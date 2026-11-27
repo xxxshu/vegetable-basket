@@ -1,0 +1,4605 @@
+{
+  "generatedAt": "2026-11-28T07:18:00+0800",
+  "source": "Bilibili view API data.pic; matched by recipe title in video title",
+  "items": {
+    "10008": {
+      "bv": "BV1vy421v76q",
+      "bvid": "BV1vy421v76q",
+      "cover": "/images/recipes/bili-BV1vy421v76q.webp",
+      "videoTitle": "当你想吃“红烧鱼”就把这部视频翻出来学着做",
+      "matchedBy": "exact-title"
+    },
+    "10019": {
+      "bv": "BV16e4y1C7iB",
+      "bvid": "BV16e4y1C7iB",
+      "cover": "/images/recipes/bili-BV16e4y1C7iB.webp",
+      "videoTitle": "沸腾鱼 来看看下厨房第一的水煮鱼配方呀",
+      "matchedBy": "exact-title"
+    },
+    "10151": {
+      "bv": "BV1pJ411v7S9",
+      "bvid": "BV1pJ411v7S9",
+      "cover": "/images/recipes/bili-BV1pJ411v7S9.webp",
+      "videoTitle": "可乐鸡翅！！好吃到都要啃骨头了，看一遍就能学会，超简单做法",
+      "matchedBy": "exact-title"
+    },
+    "10180": {
+      "bv": "BV1ys411u7Z4",
+      "bvid": "BV1ys411u7Z4",
+      "cover": "/images/recipes/bili-BV1ys411u7Z4.webp",
+      "videoTitle": "厨师长教你：“水煮肉片”的正宗做法，这味道真的很四川，先收藏了",
+      "matchedBy": "exact-title"
+    },
+    "10183": {
+      "bv": "BV1Dt411B78h",
+      "bvid": "BV1Dt411B78h",
+      "cover": "/images/recipes/bili-BV1Dt411B78h.webp",
+      "videoTitle": "(* ￣︿￣)不耍流氓的糖醋里脊！超详细！不翻车！",
+      "matchedBy": "exact-title"
+    },
+    "10236": {
+      "bv": "BV1394y1d7f6",
+      "bvid": "BV1394y1d7f6",
+      "cover": "/images/recipes/bili-BV1394y1d7f6.webp",
+      "videoTitle": "居家隔离的尽头是土豆和胡萝卜做成的罗宋汤！",
+      "matchedBy": "exact-title"
+    },
+    "10257": {
+      "bv": "BV1H7411c7Xe",
+      "bvid": "BV1H7411c7Xe",
+      "cover": "/images/recipes/bili-BV1H7411c7Xe.webp",
+      "videoTitle": "懒人必备吃法！五分钟就能搞定的黄磊同款，香到骨子里的葱油拌面",
+      "matchedBy": "exact-title"
+    },
+    "10306": {
+      "bv": "BV1sZ4y137QG",
+      "bvid": "BV1sZ4y137QG",
+      "cover": "/images/recipes/bili-BV1sZ4y137QG.webp",
+      "videoTitle": "面点大厨教你做“蒸卤面”，只需3个步骤就能做出香喷喷的蒸卤面",
+      "matchedBy": "exact-title"
+    },
+    "10325": {
+      "bv": "BV1ot4y1S7Hf",
+      "bvid": "BV1ot4y1S7Hf",
+      "cover": "/images/recipes/bili-BV1ot4y1S7Hf.webp",
+      "videoTitle": "红烧茄子以后别用油炸了，教你健康新吃法，软嫩鲜香又入味，下饭",
+      "matchedBy": "exact-title"
+    },
+    "10349": {
+      "bv": "BV1q44y1n78y",
+      "bvid": "BV1q44y1n78y",
+      "cover": "/images/recipes/bili-BV1q44y1n78y.webp",
+      "videoTitle": "蒲烧茄子🍆茄子这样做竟然这么好吃❗️味道不输鳗鱼饭！做法简单还超级下饭~你们一定要试试！",
+      "matchedBy": "exact-title"
+    },
+    "10358": {
+      "bv": "BV1zB4y1G7Ai",
+      "bvid": "BV1zB4y1G7Ai",
+      "cover": "/images/recipes/bili-BV1zB4y1G7Ai.webp",
+      "videoTitle": "厨师长教你：“松仁玉米”的家常做法，营养搭配，色香俱全",
+      "matchedBy": "exact-title"
+    },
+    "10360": {
+      "bv": "BV1wq4y1W7QA",
+      "bvid": "BV1wq4y1W7QA",
+      "cover": "/images/recipes/bili-BV1wq4y1W7QA.webp",
+      "videoTitle": "土豆丝要想做的好吃，切记不要直接下锅炒，大厨分享正确的做法",
+      "matchedBy": "normalized-title"
+    },
+    "10363": {
+      "bv": "BV1fy4y1W7z5",
+      "bvid": "BV1fy4y1W7z5",
+      "cover": "/images/recipes/bili-BV1fy4y1W7z5.webp",
+      "videoTitle": "【小高姐】蒜蓉西兰花",
+      "matchedBy": "exact-title"
+    },
+    "10366": {
+      "bv": "BV1rf4y1872R",
+      "bvid": "BV1rf4y1872R",
+      "cover": "/images/recipes/bili-BV1rf4y1872R.webp",
+      "videoTitle": "番茄炒蛋是先炒番茄还是先炒蛋？怎样做才嫩滑又下饭？方法其实很简单",
+      "matchedBy": "normalized-title"
+    },
+    "10375": {
+      "bv": "BV1NE411Q7Jj",
+      "bvid": "BV1NE411Q7Jj",
+      "cover": "/images/recipes/bili-BV1NE411Q7Jj.webp",
+      "videoTitle": "今天我们做广式腊肠煲饭",
+      "matchedBy": "normalized-title"
+    },
+    "10376": {
+      "bv": "BV1T54y1U7Cu",
+      "bvid": "BV1T54y1U7Cu",
+      "cover": "/images/recipes/bili-BV1T54y1U7Cu.webp",
+      "videoTitle": "不放一滴水的电饭煲烧鸡！好吃到舔手指巨香",
+      "matchedBy": "normalized-title"
+    },
+    "10383": {
+      "bv": "BV1dR4y1F7H2",
+      "bvid": "BV1dR4y1F7H2",
+      "cover": "/images/recipes/bili-BV1dR4y1F7H2.webp",
+      "videoTitle": "超香卤牛肉！懒人版0失败、0脂肪，咱就是说你有手就能做会",
+      "matchedBy": "normalized-title"
+    },
+    "10384": {
+      "bv": "BV1Ab4y1p7dw",
+      "bvid": "BV1Ab4y1p7dw",
+      "cover": "/images/recipes/bili-BV1Ab4y1p7dw.webp",
+      "videoTitle": "电饭煲叉烧排骨",
+      "matchedBy": "exact-title"
+    },
+    "10385": {
+      "bv": "BV1SW411t7AX",
+      "bvid": "BV1SW411t7AX",
+      "cover": "/images/recipes/bili-BV1SW411t7AX.webp",
+      "videoTitle": "错过毁一生的电饭煲红烧肉，简单快手零失败！",
+      "matchedBy": "normalized-title"
+    },
+    "10397": {
+      "bv": "BV1SW411t7AX",
+      "bvid": "BV1SW411t7AX",
+      "cover": "/images/recipes/bili-BV1SW411t7AX.webp",
+      "videoTitle": "错过毁一生的电饭煲红烧肉，简单快手零失败！",
+      "matchedBy": "normalized-title"
+    },
+    "10386": {
+      "bv": "BV16J411U79k",
+      "bvid": "BV16J411U79k",
+      "cover": "/images/recipes/bili-BV16J411U79k.webp",
+      "videoTitle": "电饭煲版可乐鸡翅，你值得拥有~",
+      "matchedBy": "exact-title"
+    },
+    "10387": {
+      "bv": "BV1H7411V7Pz",
+      "bvid": "BV1H7411V7Pz",
+      "cover": "/images/recipes/bili-BV1H7411V7Pz.webp",
+      "videoTitle": "没打蛋器，没秤，详细解说电饭煲蛋糕做法，克服一切无工具困难",
+      "matchedBy": "normalized-title"
+    },
+    "10388": {
+      "bv": "BV1ZA411E7KT",
+      "bvid": "BV1ZA411E7KT",
+      "cover": "/images/recipes/bili-BV1ZA411E7KT.webp",
+      "videoTitle": "做卤菜其实没有那么麻烦，老师傅教你用电饭煲卤菜，简单方便省事",
+      "matchedBy": "exact-title"
+    },
+    "10392": {
+      "bv": "BV18T4y1c7s1",
+      "bvid": "BV18T4y1c7s1",
+      "cover": "/images/recipes/bili-BV18T4y1c7s1.webp",
+      "videoTitle": "电饭煲茄子烧肉焖饭！好吃到爆！拿手懒人饭",
+      "matchedBy": "exact-title"
+    },
+    "10393": {
+      "bv": "BV12W411R7LA",
+      "bvid": "BV12W411R7LA",
+      "cover": "/images/recipes/bili-BV12W411R7LA.webp",
+      "videoTitle": "【电饭煲茶叶蛋】厨房小白也能做美味的茶叶蛋，放一晚，第二天早上起来吃更入味~",
+      "matchedBy": "normalized-title"
+    },
+    "10394": {
+      "bv": "BV1av411r7mL",
+      "bvid": "BV1av411r7mL",
+      "cover": "/images/recipes/bili-BV1av411r7mL.webp",
+      "videoTitle": "【番茄炖排骨】懒人最爱的省心一锅炖，用个电饭煲就能做。",
+      "matchedBy": "normalized-title"
+    },
+    "10395": {
+      "bv": "BV18i4y1g7sp",
+      "bvid": "BV18i4y1g7sp",
+      "cover": "/images/recipes/bili-BV18i4y1g7sp.webp",
+      "videoTitle": "【番茄牛腩】用电饭煲轻松把牛腩炖得软烂入味，而且炖两次会有番茄的颗粒感～～",
+      "matchedBy": "normalized-title"
+    },
+    "10396": {
+      "bv": "BV1kW411r7Py",
+      "bvid": "BV1kW411r7Py",
+      "cover": "/images/recipes/bili-BV1kW411r7Py.webp",
+      "videoTitle": "【万能电饭煲】老干妈炒泡面，真香！",
+      "matchedBy": "normalized-title"
+    },
+    "10398": {
+      "bv": "BV1tW411b7LS",
+      "bvid": "BV1tW411b7LS",
+      "cover": "/images/recipes/bili-BV1tW411b7LS.webp",
+      "videoTitle": "【电饭煲胡萝卜腊肠饭】超级简单的电饭煲料理，适合小白党上班族，不爱吃胡萝卜的人都爱上的软糯胡萝卜",
+      "matchedBy": "normalized-title"
+    },
+    "10401": {
+      "bv": "BV1ci4y1j7Rz",
+      "bvid": "BV1ci4y1j7Rz",
+      "cover": "/images/recipes/bili-BV1ci4y1j7Rz.webp",
+      "videoTitle": "电饭煲版【蜜汁叉烧肉】来了，软嫩甜香，酱汁超浓郁，好吃到不想停",
+      "matchedBy": "exact-title"
+    },
+    "10402": {
+      "bv": "BV1A4411k7iz",
+      "bvid": "BV1A4411k7iz",
+      "cover": "/images/recipes/bili-BV1A4411k7iz.webp",
+      "videoTitle": "电饭煲懒人蜜汁鸡腿，最近这个做法超火，出锅香味四溢，吃一口满嘴香【我是马小坏】",
+      "matchedBy": "normalized-title"
+    },
+    "10405": {
+      "bv": "BV13W411a7Ax",
+      "bvid": "BV13W411a7Ax",
+      "cover": "/images/recipes/bili-BV13W411a7Ax.webp",
+      "videoTitle": "拌饭超香！极简电饭煲【肉饼蛋】便当丨绵羊生存料理",
+      "matchedBy": "normalized-title"
+    },
+    "10406": {
+      "bv": "BV1mW411x7F7",
+      "bvid": "BV1mW411x7F7",
+      "cover": "/images/recipes/bili-BV1mW411x7F7.webp",
+      "videoTitle": "一碗触动灵魂的上海菜饭，见菜饭如见亲人，一个电饭煲搞定！",
+      "matchedBy": "normalized-title"
+    },
+    "10407": {
+      "bv": "BV1Dv411T7bD",
+      "bvid": "BV1Dv411T7bD",
+      "cover": "/images/recipes/bili-BV1Dv411T7bD.webp",
+      "videoTitle": "电饭锅蒜蓉排骨，我劝你现在马上进来一键三连",
+      "matchedBy": "normalized-title"
+    },
+    "10408": {
+      "bv": "BV1Kv411q7BM",
+      "bvid": "BV1Kv411q7BM",
+      "cover": "/images/recipes/bili-BV1Kv411q7BM.webp",
+      "videoTitle": "【土豆香肠焖饭】解放双手的懒人焖饭第一名，米饭粒粒分明，土豆软烂，腊肠香甜，吃起来还有炒饭的口感",
+      "matchedBy": "normalized-title"
+    },
+    "10409": {
+      "bv": "BV1vY41137F1",
+      "bvid": "BV1vY41137F1",
+      "cover": "/images/recipes/bili-BV1vY41137F1.webp",
+      "videoTitle": "电饭煲做吐司，不用烤箱也不用机器，香甜拉丝比买的好吃",
+      "matchedBy": "normalized-title"
+    },
+    "10411": {
+      "bv": "BV1EJ411Y7fU",
+      "bvid": "BV1EJ411Y7fU",
+      "cover": "/images/recipes/bili-BV1EJ411Y7fU.webp",
+      "videoTitle": "【轻食堂】电饭锅版温泉蛋 这回绝对不可能失败了！！！！",
+      "matchedBy": "normalized-title"
+    },
+    "10412": {
+      "bv": "BV1aA411q7b9",
+      "bvid": "BV1aA411q7b9",
+      "cover": "/images/recipes/bili-BV1aA411q7b9.webp",
+      "videoTitle": "抖音上学的窝蛋牛肉饭真的好吃吗？小伙拿电饭煲做了一锅尝试",
+      "matchedBy": "normalized-title"
+    },
+    "10413": {
+      "bv": "BV1sv411C7qW",
+      "bvid": "BV1sv411C7qW",
+      "cover": "/images/recipes/bili-BV1sv411C7qW.webp",
+      "videoTitle": "【电饭锅酱牛肉】厨房小白也能轻松驾驭~香味浓郁",
+      "matchedBy": "exact-title"
+    },
+    "10424": {
+      "bv": "BV1DV411x7SH",
+      "bvid": "BV1DV411x7SH",
+      "cover": "/images/recipes/bili-BV1DV411x7SH.webp",
+      "videoTitle": "7小时家用电烤箱做BBQ烟熏手撕猪肉，大成功！",
+      "matchedBy": "exact-title"
+    },
+    "10427": {
+      "bv": "BV1Kc411h7eJ",
+      "bvid": "BV1Kc411h7eJ",
+      "cover": "/images/recipes/bili-BV1Kc411h7eJ.webp",
+      "videoTitle": "【小高姐】法棍",
+      "matchedBy": "exact-title"
+    },
+    "10428": {
+      "bv": "BV1ga411h7cw",
+      "bvid": "BV1ga411h7cw",
+      "cover": "/images/recipes/bili-BV1ga411h7cw.webp",
+      "videoTitle": "【小高姐】汉堡面包",
+      "matchedBy": "exact-title"
+    },
+    "10429": {
+      "bv": "BV1Xy4y1L7ok",
+      "bvid": "BV1Xy4y1L7ok",
+      "cover": "/images/recipes/bili-BV1Xy4y1L7ok.webp",
+      "videoTitle": "土豆的新吃法，配合上鸡蛋，我给它取名“火山熔岩蛋”",
+      "matchedBy": "exact-title"
+    },
+    "10433": {
+      "bv": "BV1VS4y137dE",
+      "bvid": "BV1VS4y137dE",
+      "cover": "/images/recipes/bili-BV1VS4y137dE.webp",
+      "videoTitle": "网红脆皮五花肉来了！！外酥里嫩 肥而不腻 ， 一口冒油简直绝了。",
+      "matchedBy": "normalized-title"
+    },
+    "10439": {
+      "bv": "BV1CR4y1t7CM",
+      "bvid": "BV1CR4y1t7CM",
+      "cover": "/images/recipes/bili-BV1CR4y1t7CM.webp",
+      "videoTitle": "不用预拌粉，不用开高温，百分百膨胀起来的空心麻薯恐龙蛋～麻薯的膨胀能力在进烤箱前就已经决定了。",
+      "matchedBy": "normalized-title"
+    },
+    "10440": {
+      "bv": "BV1mR4y1E7VH",
+      "bvid": "BV1mR4y1E7VH",
+      "cover": "/images/recipes/bili-BV1mR4y1E7VH.webp",
+      "videoTitle": "烤箱版气泡土豆，健康无油又美味",
+      "matchedBy": "exact-title"
+    },
+    "10441": {
+      "bv": "BV1Ra4y1x7Ua",
+      "bvid": "BV1Ra4y1x7Ua",
+      "cover": "/images/recipes/bili-BV1Ra4y1x7Ua.webp",
+      "videoTitle": "自制家庭版烤箱烧烤，刷上秘制酱料，味道绝了！",
+      "matchedBy": "normalized-title"
+    },
+    "10443": {
+      "bv": "BV12W411A7w8",
+      "bvid": "BV12W411A7w8",
+      "cover": "/images/recipes/bili-BV12W411A7w8.webp",
+      "videoTitle": "【小高姐】最美味吮指鸡翅 鲜香滑嫩 好吃根本停不下来",
+      "matchedBy": "normalized-title"
+    },
+    "10444": {
+      "bv": "BV1Ff4y1P7ng",
+      "bvid": "BV1Ff4y1P7ng",
+      "cover": "/images/recipes/bili-BV1Ff4y1P7ng.webp",
+      "videoTitle": "会上瘾的烤箱版蒜蓉烤茄子！秒杀一切烧烤店！！",
+      "matchedBy": "exact-title"
+    },
+    "10453": {
+      "bv": "BV12F411v74c",
+      "bvid": "BV12F411v74c",
+      "cover": "/images/recipes/bili-BV12F411v74c.webp",
+      "videoTitle": "烤箱vs空气炸锅挑战炼猪油，解放双手还是翻车现场？",
+      "matchedBy": "exact-title"
+    },
+    "10459": {
+      "bv": "BV1S44y1P7Qp",
+      "bvid": "BV1S44y1P7Qp",
+      "cover": "/images/recipes/bili-BV1S44y1P7Qp.webp",
+      "videoTitle": "豆腐蔬菜团子，烤箱，空气炸锅，蒸锅都能做，无油无添真正减脂餐",
+      "matchedBy": "exact-title"
+    },
+    "10461": {
+      "bv": "BV1H4411572T",
+      "bvid": "BV1H4411572T",
+      "cover": "/images/recipes/bili-BV1H4411572T.webp",
+      "videoTitle": "【小高姐】土豆面包 做汉堡的面包 免揉 一样柔软拉丝",
+      "matchedBy": "exact-title"
+    },
+    "10464": {
+      "bv": "BV1Xg4y187BQ",
+      "bvid": "BV1Xg4y187BQ",
+      "cover": "/images/recipes/bili-BV1Xg4y187BQ.webp",
+      "videoTitle": "【小高姐】早餐白面包",
+      "matchedBy": "exact-title"
+    },
+    "10465": {
+      "bv": "BV174411Z7ar",
+      "bvid": "BV174411Z7ar",
+      "cover": "/images/recipes/bili-BV174411Z7ar.webp",
+      "videoTitle": "【猪肉脯】有没有烤箱都可以做猪肉脯，肉质紧实，不干不柴，好吃无添加",
+      "matchedBy": "exact-title"
+    },
+    "10468": {
+      "bv": "BV1MF411t7Ba",
+      "bvid": "BV1MF411t7Ba",
+      "cover": "/images/recipes/bili-BV1MF411t7Ba.webp",
+      "videoTitle": "上海梅林｜旋风午餐肉串",
+      "matchedBy": "exact-title"
+    },
+    "10469": {
+      "bv": "BV1ti4y1f7nE",
+      "bvid": "BV1ti4y1f7nE",
+      "cover": "/images/recipes/bili-BV1ti4y1f7nE.webp",
+      "videoTitle": "🍟午餐肉薯条│外酥里嫩•简单方便❗️",
+      "matchedBy": "exact-title"
+    },
+    "10475": {
+      "bv": "BV1eT4y1S7Jn",
+      "bvid": "BV1eT4y1S7Jn",
+      "cover": "/images/recipes/bili-BV1eT4y1S7Jn.webp",
+      "videoTitle": "把鸡翅加苹果放入空气炸锅中，解锁可乐鸡翅神仙吃法，特香",
+      "matchedBy": "normalized-title"
+    },
+    "10476": {
+      "bv": "BV1a5411u7TH",
+      "bvid": "BV1a5411u7TH",
+      "cover": "/images/recipes/bili-BV1a5411u7TH.webp",
+      "videoTitle": "【空气炸锅烤时蔬】健康低脂吃蔬菜",
+      "matchedBy": "exact-title"
+    },
+    "10481": {
+      "bv": "BV1aB4y1U7zQ",
+      "bvid": "BV1aB4y1U7zQ",
+      "cover": "/images/recipes/bili-BV1aB4y1U7zQ.webp",
+      "videoTitle": "瘦了20斤，无需油炸低卡虾肉茄子卷，一定要吃，外焦里嫩，汁水饱满，保证你爱上它，炫吧，嘎嘎香！",
+      "matchedBy": "exact-title"
+    },
+    "10491": {
+      "bv": "BV1pf4y1T7bx",
+      "bvid": "BV1pf4y1T7bx",
+      "cover": "/images/recipes/bili-BV1pf4y1T7bx.webp",
+      "videoTitle": "空气炸锅地三鲜｜少油少盐味道香而且还省时",
+      "matchedBy": "exact-title"
+    },
+    "10496": {
+      "bv": "BV1VR4y1s7XP",
+      "bvid": "BV1VR4y1s7XP",
+      "cover": "/images/recipes/bili-BV1VR4y1s7XP.webp",
+      "videoTitle": "空气炸锅虎皮凤爪，打败王小卤，一抿就脱骨",
+      "matchedBy": "exact-title"
+    },
+    "10498": {
+      "bv": "BV1CY4y1p7qP",
+      "bvid": "BV1CY4y1p7qP",
+      "cover": "/images/recipes/bili-BV1CY4y1p7qP.webp",
+      "videoTitle": "挑战空气炸锅减脂餐365天不重样！第3集！",
+      "matchedBy": "exact-title"
+    },
+    "10499": {
+      "bv": "BV1w44y1V7S5",
+      "bvid": "BV1w44y1V7S5",
+      "cover": "/images/recipes/bili-BV1w44y1V7S5.webp",
+      "videoTitle": "挑战空气炸锅减脂餐365天不重样！第5集！",
+      "matchedBy": "exact-title"
+    },
+    "10505": {
+      "bv": "BV1ub4y1C7bp",
+      "bvid": "BV1ub4y1C7bp",
+      "cover": "/images/recipes/bili-BV1ub4y1C7bp.webp",
+      "videoTitle": "空气炸锅烤牛奶｜烤着吃的芝士牛奶好惊艳～ 冷吃热吃都好赞！",
+      "matchedBy": "exact-title"
+    },
+    "10509": {
+      "bv": "BV1E5411D7RE",
+      "bvid": "BV1E5411D7RE",
+      "cover": "/images/recipes/bili-BV1E5411D7RE.webp",
+      "videoTitle": "空气炸锅烤土豆也太绝了，外脆里嫩，香到舔盘底",
+      "matchedBy": "exact-title"
+    },
+    "10511": {
+      "bv": "BV11q4y1Y7hW",
+      "bvid": "BV11q4y1Y7hW",
+      "cover": "/images/recipes/bili-BV11q4y1Y7hW.webp",
+      "videoTitle": "空气炸锅烤猪蹄",
+      "matchedBy": "exact-title"
+    },
+    "10512": {
+      "bv": "BV1yL4y1L71E",
+      "bvid": "BV1yL4y1L71E",
+      "cover": "/images/recipes/bili-BV1yL4y1L71E.webp",
+      "videoTitle": "空气炸锅辣子鸡最详细视频教程，看了再学不会，地址告诉我我去你家教你！",
+      "matchedBy": "exact-title"
+    },
+    "10514": {
+      "bv": "BV1Lu411z7FK",
+      "bvid": "BV1Lu411z7FK",
+      "cover": "/images/recipes/bili-BV1Lu411z7FK.webp",
+      "videoTitle": "空气炸锅气泡面包！一次成功，不用揉面，只要搅一搅，蓬松柔软，可以做起来",
+      "matchedBy": "exact-title"
+    },
+    "10519": {
+      "bv": "BV1rS4y137gC",
+      "bvid": "BV1rS4y137gC",
+      "cover": "/images/recipes/bili-BV1rS4y137gC.webp",
+      "videoTitle": "空气炸锅糖醋里脊，也太解馋了吧，和我一样减脂的小伙伴学起来！更有独家油炸裹粉配方分享！",
+      "matchedBy": "exact-title"
+    },
+    "10536": {
+      "bv": "BV1xL411A7xG",
+      "bvid": "BV1xL411A7xG",
+      "cover": "/images/recipes/bili-BV1xL411A7xG.webp",
+      "videoTitle": "空气炸锅炸酸奶",
+      "matchedBy": "exact-title"
+    },
+    "10544": {
+      "bv": "av895289430",
+      "bvid": "BV1LP4y1K7Sc",
+      "cover": "/images/recipes/bili-av895289430.webp",
+      "videoTitle": "连鸡胸肉都嫩到尖叫的蜜汁脆皮烤鸡，10块钱搞定！",
+      "matchedBy": "exact-title"
+    },
+    "10545": {
+      "bv": "BV155411S7Q1",
+      "bvid": "BV155411S7Q1",
+      "cover": "/images/recipes/bili-BV155411S7Q1.webp",
+      "videoTitle": "空气炸锅版吮指原味鸡！这次没放一滴油！",
+      "matchedBy": "exact-title"
+    },
+    "10548": {
+      "bv": "BV1mFb7z7Ex4",
+      "bvid": "BV1mFb7z7Ex4",
+      "cover": "/images/recipes/bili-BV1mFb7z7Ex4.webp",
+      "videoTitle": "【微波炉盐烤土豆】🥔低升糖+高纤维｜减脂控糖优质主食",
+      "matchedBy": "normalized-title"
+    },
+    "10553": {
+      "bv": "BV1jJ41127ML",
+      "bvid": "BV1jJ41127ML",
+      "cover": "/images/recipes/bili-BV1jJ41127ML.webp",
+      "videoTitle": "【轻食堂】微波炉懒人版 可乐鸡翅 使用零度可乐 热量更低嗷！",
+      "matchedBy": "normalized-title"
+    },
+    "10554": {
+      "bv": "BV1n441187r3",
+      "bvid": "BV1n441187r3",
+      "cover": "/images/recipes/bili-BV1n441187r3.webp",
+      "videoTitle": "【中字】【cook kafemaru】微波炉蔬菜脆片",
+      "matchedBy": "normalized-title"
+    },
+    "10555": {
+      "bv": "BV1o34y1R7BC",
+      "bvid": "BV1o34y1R7BC",
+      "cover": "/images/recipes/bili-BV1o34y1R7BC.webp",
+      "videoTitle": "微波炉火锅（叫麻辣烫也行，就是真的蛮方便）",
+      "matchedBy": "exact-title"
+    },
+    "10558": {
+      "bv": "BV145411f7R4",
+      "bvid": "BV145411f7R4",
+      "cover": "/images/recipes/bili-BV145411f7R4.webp",
+      "videoTitle": "微波炉煲仔饭 有米有肉还有菜 一人份的煲仔饭拿捏了，一个人吃饭怎么简单怎么来",
+      "matchedBy": "normalized-title"
+    },
+    "10559": {
+      "bv": "BV1cF411Y7pd",
+      "bvid": "BV1cF411Y7pd",
+      "cover": "/images/recipes/bili-BV1cF411Y7pd.webp",
+      "videoTitle": "咸香热乎，5min出炉！3款微波炉燕麦粥粥粥",
+      "matchedBy": "normalized-title"
+    },
+    "10561": {
+      "bv": "BV1T34y147qU",
+      "bvid": "BV1T34y147qU",
+      "cover": "/images/recipes/bili-BV1T34y147qU.webp",
+      "videoTitle": "微波炉蛋炒饭 懒人简单版本 三分钟搞定一碗饭，香喷喷的蛋炒饭有没有人爱？又是不用点外卖的一天～",
+      "matchedBy": "normalized-title"
+    },
+    "10562": {
+      "bv": "BV1qx411n7QF",
+      "bvid": "BV1qx411n7QF",
+      "cover": "/images/recipes/bili-BV1qx411n7QF.webp",
+      "videoTitle": "【迷迭香】西红柿蛋汤的绝妙懒人做法？有微波炉就够了！",
+      "matchedBy": "normalized-title"
+    },
+    "10563": {
+      "bv": "BV194411R7aH",
+      "bvid": "BV194411R7aH",
+      "cover": "/images/recipes/bili-BV194411R7aH.webp",
+      "videoTitle": "超美味的【番茄肉盒】微波炉5分钟就能做！绵羊生存料理26",
+      "matchedBy": "normalized-title"
+    },
+    "10564": {
+      "bv": "BV1gh411Y7TU",
+      "bvid": "BV1gh411Y7TU",
+      "cover": "/images/recipes/bili-BV1gh411Y7TU.webp",
+      "videoTitle": "懒人/打工人必备的微波炉肥牛饭 不开火不洗锅，20分钟就搞定！",
+      "matchedBy": "normalized-title"
+    },
+    "10565": {
+      "bv": "BV1pL4y1j7oe",
+      "bvid": "BV1pL4y1j7oe",
+      "cover": "/images/recipes/bili-BV1pL4y1j7oe.webp",
+      "videoTitle": "微波炉干脆面 不用油炸 有挂面就能做 超级酥脆简单！吃着也很放心～想吃的可以试试哦",
+      "matchedBy": "normalized-title"
+    },
+    "10566": {
+      "bv": "BV1VW41157uy",
+      "bvid": "BV1VW41157uy",
+      "cover": "/images/recipes/bili-BV1VW41157uy.webp",
+      "videoTitle": "轻食堂-第46期 半分钟教你做快手健身蛋白质 微波炉虾吃豆腐 不用锅！",
+      "matchedBy": "normalized-title"
+    },
+    "10575": {
+      "bv": "BV1c44y1T79A",
+      "bvid": "BV1c44y1T79A",
+      "cover": "/images/recipes/bili-BV1c44y1T79A.webp",
+      "videoTitle": "微波炉麻辣排骨 不放一滴油，非常入味好吃哟！微波炉九分钟搞定，又是一个懒人简单做法！",
+      "matchedBy": "normalized-title"
+    },
+    "10576": {
+      "bv": "BV1Nq4y1i72u",
+      "bvid": "BV1Nq4y1i72u",
+      "cover": "/images/recipes/bili-BV1Nq4y1i72u.webp",
+      "videoTitle": "微波炉蘑菇，不仅不用锅，刀都省了，简易版本蘑菇做法，早起来不及准备复杂的可以试试这个，如果如果不介意，也可以放点蒜末，贼香～",
+      "matchedBy": "normalized-title"
+    },
+    "10583": {
+      "bv": "BV1CS4y1k7Xi",
+      "bvid": "BV1CS4y1k7Xi",
+      "cover": "/images/recipes/bili-BV1CS4y1k7Xi.webp",
+      "videoTitle": "微波炉吐司杯 简单好做 快速搞定一份早餐",
+      "matchedBy": "normalized-title"
+    },
+    "10584": {
+      "bv": "BV1hL4y137Zk",
+      "bvid": "BV1hL4y137Zk",
+      "cover": "/images/recipes/bili-BV1hL4y137Zk.webp",
+      "videoTitle": "微波炉五花肉 又嫩又入味 适合带去公司",
+      "matchedBy": "normalized-title"
+    },
+    "10585": {
+      "bv": "BV1F44y1T7sQ",
+      "bvid": "BV1F44y1T7sQ",
+      "cover": "/images/recipes/bili-BV1F44y1T7sQ.webp",
+      "videoTitle": "微波炉香干，简单的家常菜来咯，好吃也好做，同样上班族早上准备好，带去公司加热也很方便！",
+      "matchedBy": "normalized-title"
+    },
+    "10589": {
+      "bv": "BV1qt411X7Do",
+      "bvid": "BV1qt411X7Do",
+      "cover": "/images/recipes/bili-BV1qt411X7Do.webp",
+      "videoTitle": "【轻食堂-68】50s教你微波炉制作简易版鱼香肉块 做饭不要10分钟！so easy！",
+      "matchedBy": "normalized-title"
+    },
+    "10590": {
+      "bv": "BV16Z4y1V774",
+      "bvid": "BV16Z4y1V774",
+      "cover": "/images/recipes/bili-BV16Z4y1V774.webp",
+      "videoTitle": "懒人/打工人必备的照烧鸡腿饭一人食，还不用刷锅，花20分钟就搞定？",
+      "matchedBy": "normalized-title"
+    },
+    "10594": {
+      "bv": "BV1HJ411L7xA",
+      "bvid": "BV1HJ411L7xA",
+      "cover": "/images/recipes/bili-BV1HJ411L7xA.webp",
+      "videoTitle": "一道白萝卜汤，简单到简陋的流程，竟做出了馋哭隔壁小孩的靓汤",
+      "matchedBy": "exact-title"
+    },
+    "10596": {
+      "bv": "BV1K5411L7Xn",
+      "bvid": "BV1K5411L7Xn",
+      "cover": "/images/recipes/bili-BV1K5411L7Xn.webp",
+      "videoTitle": "清脆爽口的炒包菜做法，包菜炒得好，给肉都不换",
+      "matchedBy": "exact-title"
+    },
+    "10597": {
+      "bv": "BV1h4411c7TV",
+      "bvid": "BV1h4411c7TV",
+      "cover": "/images/recipes/bili-BV1h4411c7TV.webp",
+      "videoTitle": "【番茄酱】自制番茄酱，酸酸甜甜，不含添加剂（防腐剂、保鲜剂类似添加剂）",
+      "matchedBy": "exact-title"
+    },
+    "10598": {
+      "bv": "BV1q7411K7gr",
+      "bvid": "BV1q7411K7gr",
+      "cover": "/images/recipes/bili-BV1q7411K7gr.webp",
+      "videoTitle": "KFC同款黑椒土豆泥，在家也能做，超简单好吃！",
+      "matchedBy": "exact-title"
+    },
+    "10599": {
+      "bv": "BV1Ai4y187KE",
+      "bvid": "BV1Ai4y187KE",
+      "cover": "/images/recipes/bili-BV1Ai4y187KE.webp",
+      "videoTitle": "在家做酱筒骨，4斤做成一锅，简单易学，肉质软糯，酱香浓郁，太有食欲了",
+      "matchedBy": "exact-title"
+    },
+    "10601": {
+      "bv": "BV1us411h7E8",
+      "bvid": "BV1us411h7E8",
+      "cover": "/images/recipes/bili-BV1us411h7E8.webp",
+      "videoTitle": "【酱油炖白萝卜】当白萝卜邂逅酱油……",
+      "matchedBy": "exact-title"
+    },
+    "10604": {
+      "bv": "BV1mQ4y1e7T8",
+      "bvid": "BV1mQ4y1e7T8",
+      "cover": "/images/recipes/bili-BV1mQ4y1e7T8.webp",
+      "videoTitle": "金汤虾片🍤一口鲜掉眉毛！捶成薄片的虾肉口感滑嫩，QQ弹弹！简直不要太好吃！",
+      "matchedBy": "exact-title"
+    },
+    "10607": {
+      "bv": "BV1k7411m7nv",
+      "bvid": "BV1k7411m7nv",
+      "cover": "/images/recipes/bili-BV1k7411m7nv.webp",
+      "videoTitle": "懒人版茄子焖饭，爆炸好吃！米饭粒粒入味！",
+      "matchedBy": "exact-title"
+    },
+    "10612": {
+      "bv": "BV1YK4y1e7bM",
+      "bvid": "BV1YK4y1e7bM",
+      "cover": "/images/recipes/bili-BV1YK4y1e7bM.webp",
+      "videoTitle": "家常菜：蒸腊肠极简版，保留最初的味道！",
+      "matchedBy": "exact-title"
+    },
+    "10613": {
+      "bv": "BV1yF411u7Me",
+      "bvid": "BV1yF411u7Me",
+      "cover": "/images/recipes/bili-BV1yF411u7Me.webp",
+      "videoTitle": "第四十道菜：蒜香牛奶焗胡萝卜",
+      "matchedBy": "exact-title"
+    },
+    "10615": {
+      "bv": "BV1954y1b7dv",
+      "bvid": "BV1954y1b7dv",
+      "cover": "/images/recipes/bili-BV1954y1b7dv.webp",
+      "videoTitle": "揭秘尘封四十多年前的国宴菜谱重量级小菜，葱油黄瓜爷爷2分钟教会大家",
+      "matchedBy": "exact-title"
+    },
+    "10617": {
+      "bv": "BV1NU4y1d7ot",
+      "bvid": "BV1NU4y1d7ot",
+      "cover": "/images/recipes/bili-BV1NU4y1d7ot.webp",
+      "videoTitle": "国宴菜在家也能做！细腻滑润，配米饭三碗起！丨烧汁牛肉粒",
+      "matchedBy": "exact-title"
+    },
+    "10619": {
+      "bv": "BV1Nm4y197ev",
+      "bvid": "BV1Nm4y197ev",
+      "cover": "/images/recipes/bili-BV1Nm4y197ev.webp",
+      "videoTitle": "蒜香口蘑牛肉粒，这样做的牛肉太好吃，绝对是下饭界的主角",
+      "matchedBy": "exact-title"
+    },
+    "10784": {
+      "bv": "BV11y4y167Wa",
+      "bvid": "BV11y4y167Wa",
+      "cover": "/images/recipes/bili-BV11y4y167Wa.webp",
+      "videoTitle": "酸爽开胃！连喝三碗都不过瘾的番茄排骨汤，搭配榨菜鲜肉锅盔～",
+      "matchedBy": "exact-title"
+    },
+    "10623": {
+      "bv": "BV1344y1n73V",
+      "bvid": "BV1344y1n73V",
+      "cover": "/images/recipes/bili-BV1344y1n73V.webp",
+      "videoTitle": "番茄土豆炖牛腩🍅好吃到汤汁都不剩❗️汤汁拌饭绝了❗️牛肉和土豆软烂入味，汤汁鲜美浓郁~浇在米饭上巨好吃！你们一定要试试！",
+      "matchedBy": "exact-title"
+    },
+    "10679": {
+      "bv": "BV1344y1n73V",
+      "bvid": "BV1344y1n73V",
+      "cover": "/images/recipes/bili-BV1344y1n73V.webp",
+      "videoTitle": "番茄土豆炖牛腩🍅好吃到汤汁都不剩❗️汤汁拌饭绝了❗️牛肉和土豆软烂入味，汤汁鲜美浓郁~浇在米饭上巨好吃！你们一定要试试！",
+      "matchedBy": "exact-title"
+    },
+    "10624": {
+      "bv": "BV1EK411s75a",
+      "bvid": "BV1EK411s75a",
+      "cover": "/images/recipes/bili-BV1EK411s75a.webp",
+      "videoTitle": "四川农村家常做法“回锅肉炒包菜”，超好吃很下饭，小时候的味道",
+      "matchedBy": "exact-title"
+    },
+    "10625": {
+      "bv": "BV1JJrWYkEH5",
+      "bvid": "BV1JJrWYkEH5",
+      "cover": "/images/recipes/bili-BV1JJrWYkEH5.webp",
+      "videoTitle": "家里腊肠不知道怎么做快来学学腊肠的做法:腊肠蒸蛋",
+      "matchedBy": "exact-title"
+    },
+    "10627": {
+      "bv": "BV1ZK4y1L7pp",
+      "bvid": "BV1ZK4y1L7pp",
+      "cover": "/images/recipes/bili-BV1ZK4y1L7pp.webp",
+      "videoTitle": "青椒炒腊肠，香辣开胃，好吃下饭，是一道简单的家常菜",
+      "matchedBy": "exact-title"
+    },
+    "10630": {
+      "bv": "BV1DR4y1p7j4",
+      "bvid": "BV1DR4y1p7j4",
+      "cover": "/images/recipes/bili-BV1DR4y1p7j4.webp",
+      "videoTitle": "厨师长教你：“蒜蓉粉丝开背虾”的快捷做法，虾鲜味美，老少皆宜",
+      "matchedBy": "normalized-title"
+    },
+    "10631": {
+      "bv": "BV1Ug4y1B7Uj",
+      "bvid": "BV1Ug4y1B7Uj",
+      "cover": "/images/recipes/bili-BV1Ug4y1B7Uj.webp",
+      "videoTitle": "土豆烧包菜，好吃又下饭，经济实惠便捷快速",
+      "matchedBy": "exact-title"
+    },
+    "10634": {
+      "bv": "BV1tQ4y1M76f",
+      "bvid": "BV1tQ4y1M76f",
+      "cover": "/images/recipes/bili-BV1tQ4y1M76f.webp",
+      "videoTitle": "【美食秘方】陈佩斯的家传秘方“陈氏醋卤面",
+      "matchedBy": "exact-title"
+    },
+    "10635": {
+      "bv": "BV1o4411A7dC",
+      "bvid": "BV1o4411A7dC",
+      "cover": "/images/recipes/bili-BV1o4411A7dC.webp",
+      "videoTitle": "白灼西兰花：家常版做法，吃起来脆爽鲜嫩，简单易学！",
+      "matchedBy": "exact-title"
+    },
+    "10636": {
+      "bv": "BV1Tv411L7V9",
+      "bvid": "BV1Tv411L7V9",
+      "cover": "/images/recipes/bili-BV1Tv411L7V9.webp",
+      "videoTitle": "牛肉和芹菜也太搭了吧！这个芹菜牛肉卷我可以吃三个哈哈！",
+      "matchedBy": "exact-title"
+    },
+    "10638": {
+      "bv": "BV1Rv411G7fD",
+      "bvid": "BV1Rv411G7fD",
+      "cover": "/images/recipes/bili-BV1Rv411G7fD.webp",
+      "videoTitle": "饭店的醋溜西葫芦为什么那么好吃？原来是这样做，酸爽开胃又下饭",
+      "matchedBy": "exact-title"
+    },
+    "10639": {
+      "bv": "BV1pT4y1F7p5",
+      "bvid": "BV1pT4y1F7p5",
+      "cover": "/images/recipes/bili-BV1pT4y1F7p5.webp",
+      "videoTitle": "吃了15公斤午餐肉，终于做出一碗无敌餐蛋面！",
+      "matchedBy": "exact-title"
+    },
+    "10642": {
+      "bv": "BV1AP4y1w7y6",
+      "bvid": "BV1AP4y1w7y6",
+      "cover": "/images/recipes/bili-BV1AP4y1w7y6.webp",
+      "videoTitle": "好吃不柴！又香又嫩的黑椒口蘑鸡胸肉，全家都爱吃！",
+      "matchedBy": "exact-title"
+    },
+    "10643": {
+      "bv": "BV17W411g71Q",
+      "bvid": "BV17W411g71Q",
+      "cover": "/images/recipes/bili-BV17W411g71Q.webp",
+      "videoTitle": "【茄汁西葫芦】一道简单易做却又超级开胃的家常菜！",
+      "matchedBy": "exact-title"
+    },
+    "10648": {
+      "bv": "BV1BK4y1Z7rF",
+      "bvid": "BV1BK4y1Z7rF",
+      "cover": "/images/recipes/bili-BV1BK4y1Z7rF.webp",
+      "videoTitle": "【超下饭的酱萝卜】奶奶用了50年的酱萝卜配方，做法超简单，酸辣脆爽，天天吃不腻",
+      "matchedBy": "exact-title"
+    },
+    "10649": {
+      "bv": "BV1HY411n7dV",
+      "bvid": "BV1HY411n7dV",
+      "cover": "/images/recipes/bili-BV1HY411n7dV.webp",
+      "videoTitle": "大鱼大肉吃腻了吧，那你就试试这道凉拌包菜，酸辣开胃 做法还简单，凉拌菜",
+      "matchedBy": "exact-title"
+    },
+    "10650": {
+      "bv": "av976520411",
+      "bvid": "BV1n44y1e7Sr",
+      "cover": "/images/recipes/bili-av976520411.webp",
+      "videoTitle": "芹菜叶子别再扔了，等于在扔钱，原来好处这么多，这样做营养好吃",
+      "matchedBy": "normalized-title"
+    },
+    "10651": {
+      "bv": "BV1Es411j7oy",
+      "bvid": "BV1Es411j7oy",
+      "cover": "/images/recipes/bili-BV1Es411j7oy.webp",
+      "videoTitle": "厨师长教你：“凉拌莴笋丝”的家常做法，夏日开胃的爽口菜",
+      "matchedBy": "exact-title"
+    },
+    "10652": {
+      "bv": "BV1L5411W7hu",
+      "bvid": "BV1L5411W7hu",
+      "cover": "/images/recipes/bili-BV1L5411W7hu.webp",
+      "videoTitle": "凉拌西葫芦，清脆爽口，酸辣开胃，做法简单又好吃",
+      "matchedBy": "exact-title"
+    },
+    "10654": {
+      "bv": "av845641799",
+      "bvid": "BV1W54y1L7jr",
+      "cover": "/images/recipes/bili-av845641799.webp",
+      "videoTitle": "爽口入味的炝拌芹菜，做法简单，好吃入味，上桌最受欢迎",
+      "matchedBy": "exact-title"
+    },
+    "10655": {
+      "bv": "BV1VT4y1J7Y8",
+      "bvid": "BV1VT4y1J7Y8",
+      "cover": "/images/recipes/bili-BV1VT4y1J7Y8.webp",
+      "videoTitle": "厨师长教你：“土豆拌茄子”的家常做法，味道很赞，先收藏起来",
+      "matchedBy": "exact-title"
+    },
+    "10656": {
+      "bv": "BV1144y1n7ZV",
+      "bvid": "BV1144y1n7ZV",
+      "cover": "/images/recipes/bili-BV1144y1n7ZV.webp",
+      "videoTitle": "我真的太爱香菜拌牛肉啦，上辈子我肯定是个香菜！喜欢吃的还不快试试呀～",
+      "matchedBy": "exact-title"
+    },
+    "10657": {
+      "bv": "BV1nS4y1X7tM",
+      "bvid": "BV1nS4y1X7tM",
+      "cover": "/images/recipes/bili-BV1nS4y1X7tM.webp",
+      "videoTitle": "开胃小菜炝拌萝卜条，怎么做入味爽脆味道足，40年老师傅教你几招",
+      "matchedBy": "exact-title"
+    },
+    "10660": {
+      "bv": "BV1uF411v7SQ",
+      "bvid": "BV1uF411v7SQ",
+      "cover": "/images/recipes/bili-BV1uF411v7SQ.webp",
+      "videoTitle": "用两根筷子在家做庙会上的薯塔",
+      "matchedBy": "exact-title"
+    },
+    "10661": {
+      "bv": "BV1aV411v7xw",
+      "bvid": "BV1aV411v7xw",
+      "cover": "/images/recipes/bili-BV1aV411v7xw.webp",
+      "videoTitle": "莴笋别再炒着吃了，教你做盖码莴笋，脆嫩爽口，简单又下饭",
+      "matchedBy": "exact-title"
+    },
+    "10662": {
+      "bv": "BV1TW411e7Ln",
+      "bvid": "BV1TW411e7Ln",
+      "cover": "/images/recipes/bili-BV1TW411e7Ln.webp",
+      "videoTitle": "大根烧——一根白萝卜的逆袭，最简单的材料制作不简单的美味",
+      "matchedBy": "exact-title"
+    },
+    "10664": {
+      "bv": "BV17b411B7H1",
+      "bvid": "BV17b411B7H1",
+      "cover": "/images/recipes/bili-BV17b411B7H1.webp",
+      "videoTitle": "【日式炖白萝】爱吃关东煮的白萝卜，慢慢的熬煮",
+      "matchedBy": "exact-title"
+    },
+    "10665": {
+      "bv": "BV1e5411t7LY",
+      "bvid": "BV1e5411t7LY",
+      "cover": "/images/recipes/bili-BV1e5411t7LY.webp",
+      "videoTitle": "【正经料理】从零开始，手把手教你在家做炸虾天妇罗，满满都是干货，干的快裂开了，是那正经老味道！",
+      "matchedBy": "exact-title"
+    },
+    "10666": {
+      "bv": "BV17x411U75q",
+      "bvid": "BV17x411U75q",
+      "cover": "/images/recipes/bili-BV17x411U75q.webp",
+      "videoTitle": "【可乐饼】没有我征服不了的熊孩子",
+      "matchedBy": "exact-title"
+    },
+    "10667": {
+      "bv": "BV1qK411H7RL",
+      "bvid": "BV1qK411H7RL",
+      "cover": "/images/recipes/bili-BV1qK411H7RL.webp",
+      "videoTitle": "上海妈妈教你做清脆爽口的“清炒莴笋丝”，营养美味，制作简单！",
+      "matchedBy": "exact-title"
+    },
+    "10669": {
+      "bv": "BV1e64y1h776",
+      "bvid": "BV1e64y1h776",
+      "cover": "/images/recipes/bili-BV1e64y1h776.webp",
+      "videoTitle": "鲜掉眉毛的口蘑汤，真的这么绝吗？我帮你们尝一下！",
+      "matchedBy": "exact-title"
+    },
+    "10670": {
+      "bv": "BV1Ut411C7Cu",
+      "bvid": "BV1Ut411C7Cu",
+      "cover": "/images/recipes/bili-BV1Ut411C7Cu.webp",
+      "videoTitle": "西餐厅里的蘑菇浓汤好喝？试试这款分分钟在家就能做的健康蘑菇浓汤",
+      "matchedBy": "exact-title"
+    },
+    "10680": {
+      "bv": "BV1ZZ4y1A7HK",
+      "bvid": "BV1ZZ4y1A7HK",
+      "cover": "/images/recipes/bili-BV1ZZ4y1A7HK.webp",
+      "videoTitle": "土豆这样做更好吃！简单又家常的干锅土豆片，太下饭了！",
+      "matchedBy": "exact-title"
+    },
+    "10681": {
+      "bv": "BV1CV411W7AD",
+      "bvid": "BV1CV411W7AD",
+      "cover": "/images/recipes/bili-BV1CV411W7AD.webp",
+      "videoTitle": "巨下饭，吃得爽也是必须的｜干锅土豆五花肉｜Jrake｜",
+      "matchedBy": "exact-title"
+    },
+    "10684": {
+      "bv": "BV1Ff4y1x7FX",
+      "bvid": "BV1Ff4y1x7FX",
+      "cover": "/images/recipes/bili-BV1Ff4y1x7FX.webp",
+      "videoTitle": "【胡萝卜炒肉】营养丰富味道好，又是一道下饭菜，太香了",
+      "matchedBy": "exact-title"
+    },
+    "10686": {
+      "bv": "BV1MJ411t7pT",
+      "bvid": "BV1MJ411t7pT",
+      "cover": "/images/recipes/bili-BV1MJ411t7pT.webp",
+      "videoTitle": "巨好吃的红烧肉教程来啦！新手不败菜谱，好吃到停不下来，香糯无敌色泽超诱人",
+      "matchedBy": "exact-title"
+    },
+    "10688": {
+      "bv": "BV1bW41127MW",
+      "bvid": "BV1bW41127MW",
+      "cover": "/images/recipes/bili-BV1bW41127MW.webp",
+      "videoTitle": "东北家常菜“腊肠烧茄子”蒜香浓郁 简单好做 非常下饭",
+      "matchedBy": "exact-title"
+    },
+    "10689": {
+      "bv": "BV1TL411V7Cp",
+      "bvid": "BV1TL411V7Cp",
+      "cover": "/images/recipes/bili-BV1TL411V7Cp.webp",
+      "videoTitle": "有了这道腊肠烧土豆，米饭又不够吃了",
+      "matchedBy": "exact-title"
+    },
+    "10690": {
+      "bv": "BV1VE411y7dr",
+      "bvid": "BV1VE411y7dr",
+      "cover": "/images/recipes/bili-BV1VE411y7dr.webp",
+      "videoTitle": "正宗朝鲜族萝卜泡菜，配方比例详细，爽脆开胃解腻，比吃肉都过瘾",
+      "matchedBy": "exact-title"
+    },
+    "10691": {
+      "bv": "BV18f4y1e7cy",
+      "bvid": "BV18f4y1e7cy",
+      "cover": "/images/recipes/bili-BV18f4y1e7cy.webp",
+      "videoTitle": "酸辣爽口，开胃解腻的麻辣凉拌包菜，配粥就馒头吃都贼有味道了！",
+      "matchedBy": "exact-title"
+    },
+    "10692": {
+      "bv": "BV1QU4y1f7sY",
+      "bvid": "BV1QU4y1f7sY",
+      "cover": "/images/recipes/bili-BV1QU4y1f7sY.webp",
+      "videoTitle": "春天饭桌上最抢手的素菜，炝炒西葫芦，太香了经济实惠，简单好做",
+      "matchedBy": "exact-title"
+    },
+    "10693": {
+      "bv": "BV1v7411T7is",
+      "bvid": "BV1v7411T7is",
+      "cover": "/images/recipes/bili-BV1v7411T7is.webp",
+      "videoTitle": "芹菜炒肉是先炒芹菜还是肉，很多人都错了，大厨教你正确做法",
+      "matchedBy": "exact-title"
+    },
+    "10695": {
+      "bv": "BV1Eh411Y7Y3",
+      "bvid": "BV1Eh411Y7Y3",
+      "cover": "/images/recipes/bili-BV1Eh411Y7Y3.webp",
+      "videoTitle": "看75岁国宴爷爷做家常菜芹菜粉，有讲究、有细节，差一样都不行",
+      "matchedBy": "exact-title"
+    },
+    "10698": {
+      "bv": "BV1ZS4y127wm",
+      "bvid": "BV1ZS4y127wm",
+      "cover": "/images/recipes/bili-BV1ZS4y127wm.webp",
+      "videoTitle": "土豆爱好者一定要做❗️肉末土豆实在太费米饭了！在家常吃这道菜，感觉连吃一周都不会腻！简简单单零失败，没胃口的时候一定要试试！",
+      "matchedBy": "exact-title"
+    },
+    "10699": {
+      "bv": "BV1d3411H7G5",
+      "bvid": "BV1d3411H7G5",
+      "cover": "/images/recipes/bili-BV1d3411H7G5.webp",
+      "videoTitle": "饭店的莴笋炒肉为啥那么好吃？原来大厨是这样做的，技巧全告诉你",
+      "matchedBy": "exact-title"
+    },
+    "10701": {
+      "bv": "BV1Sq4y137uw",
+      "bvid": "BV1Sq4y137uw",
+      "cover": "/images/recipes/bili-BV1Sq4y137uw.webp",
+      "videoTitle": "这土豆片真绝了！双11过后就不用吃土了！只用2块钱就能做出外面几十块的量？今天就来复刻一下！",
+      "matchedBy": "normalized-title"
+    },
+    "10702": {
+      "bv": "BV14p411o7zm",
+      "bvid": "BV14p411o7zm",
+      "cover": "/images/recipes/bili-BV14p411o7zm.webp",
+      "videoTitle": "小炒拆骨肉，比啃骨头绝对香一百倍！",
+      "matchedBy": "exact-title"
+    },
+    "10703": {
+      "bv": "BV1k44y147kM",
+      "bvid": "BV1k44y147kM",
+      "cover": "/images/recipes/bili-BV1k44y147kM.webp",
+      "videoTitle": "孜然土豆火腿｜在家就能吃到的路边摊小吃！厨房小白也能学会的做法",
+      "matchedBy": "exact-title"
+    },
+    "10705": {
+      "bv": "BV11g411A7QE",
+      "bvid": "BV11g411A7QE",
+      "cover": "/images/recipes/bili-BV11g411A7QE.webp",
+      "videoTitle": "200道减脂餐｜简易版包菜厚蛋烧｜香甜软脆的口感，超满足低脂营养早餐",
+      "matchedBy": "exact-title"
+    },
+    "10706": {
+      "bv": "BV1tZ4y1U7iN",
+      "bvid": "BV1tZ4y1U7iN",
+      "cover": "/images/recipes/bili-BV1tZ4y1U7iN.webp",
+      "videoTitle": "这样做风味茄子，才能久脆不回软，色香味俱全，出锅抢着吃",
+      "matchedBy": "exact-title"
+    },
+    "10707": {
+      "bv": "BV1J54y1x7ie",
+      "bvid": "BV1J54y1x7ie",
+      "cover": "/images/recipes/bili-BV1J54y1x7ie.webp",
+      "videoTitle": "油炸白萝卜，好多人没见过也没吃过，手把手教你，炸一盘都不够吃",
+      "matchedBy": "exact-title"
+    },
+    "10710": {
+      "bv": "BV1Cm4y1Q7RS",
+      "bvid": "BV1Cm4y1Q7RS",
+      "cover": "/images/recipes/bili-BV1Cm4y1Q7RS.webp",
+      "videoTitle": "巨香！妈妈都夸我的番茄肉酱面，至少两大碗才满足！",
+      "matchedBy": "exact-title"
+    },
+    "10716": {
+      "bv": "BV1Cf4y1V7sv",
+      "bvid": "BV1Cf4y1V7sv",
+      "cover": "/images/recipes/bili-BV1Cf4y1V7sv.webp",
+      "videoTitle": "好吃不怕胖的“无米”炒饭！简单饱腹没负担！（别吃一盆）",
+      "matchedBy": "exact-title"
+    },
+    "10717": {
+      "bv": "BV1Nh411Z7hZ",
+      "bvid": "BV1Nh411Z7hZ",
+      "cover": "/images/recipes/bili-BV1Nh411Z7hZ.webp",
+      "videoTitle": "【胡萝卜鸡蛋饼】减肥期生胡萝卜和煮鸡蛋吃腻了？做个胡萝卜鸡蛋饼试试。简单到起飞。",
+      "matchedBy": "normalized-title"
+    },
+    "10720": {
+      "bv": "BV1v7411t7uS",
+      "bvid": "BV1v7411t7uS",
+      "cover": "/images/recipes/bili-BV1v7411t7uS.webp",
+      "videoTitle": "【午餐肉饭团】剩米饭的最简单做法 一个管饱",
+      "matchedBy": "exact-title"
+    },
+    "10721": {
+      "bv": "BV1n5411U78R",
+      "bvid": "BV1n5411U78R",
+      "cover": "/images/recipes/bili-BV1n5411U78R.webp",
+      "videoTitle": "午餐肉米汉堡",
+      "matchedBy": "exact-title"
+    },
+    "10722": {
+      "bv": "BV1mz4y1C7H9",
+      "bvid": "BV1mz4y1C7H9",
+      "cover": "/images/recipes/bili-BV1mz4y1C7H9.webp",
+      "videoTitle": "最简单的萝卜砂锅粥，我家晚餐就爱这样吃，一锅搞定",
+      "matchedBy": "exact-title"
+    },
+    "10725": {
+      "bv": "BV1et4y127jQ",
+      "bvid": "BV1et4y127jQ",
+      "cover": "/images/recipes/bili-BV1et4y127jQ.webp",
+      "videoTitle": "奶黄包，面点厨师长教您配方，奶香浓郁，香甜绵软，快试试吧！",
+      "matchedBy": "exact-title"
+    },
+    "10726": {
+      "bv": "BV1w64y1X7cT",
+      "bvid": "BV1w64y1X7cT",
+      "cover": "/images/recipes/bili-BV1w64y1X7cT.webp",
+      "videoTitle": "蒸花卷总会遇到不蓬松不宣软，容易塌陷花型不漂亮这些问题？面点老师傅教你解决办法",
+      "matchedBy": "exact-title"
+    },
+    "10727": {
+      "bv": "BV1BA411H771",
+      "bvid": "BV1BA411H771",
+      "cover": "/images/recipes/bili-BV1BA411H771.webp",
+      "videoTitle": "【茄子焖面】如果我有罪，法律自会制裁我，而不是让我知道世上有茄子焖面这种东西，吃胖了谁负责呐？",
+      "matchedBy": "exact-title"
+    },
+    "10728": {
+      "bv": "av546464255",
+      "bvid": "BV1Sq4y1s76m",
+      "cover": "/images/recipes/bili-av546464255.webp",
+      "videoTitle": "农村小院里的芹菜肉饺子，煮饺包的比蒸饺都大，吃着真过瘾",
+      "matchedBy": "exact-title"
+    },
+    "10729": {
+      "bv": "BV1JZ4y1s7Sh",
+      "bvid": "BV1JZ4y1s7Sh",
+      "cover": "/images/recipes/bili-BV1JZ4y1s7Sh.webp",
+      "videoTitle": "【芹菜蒸面卷】蒸出来的营养餐，简单易上手！",
+      "matchedBy": "exact-title"
+    },
+    "10731": {
+      "bv": "BV17y4y1e76x",
+      "bvid": "BV17y4y1e76x",
+      "cover": "/images/recipes/bili-BV17y4y1e76x.webp",
+      "videoTitle": "家常小炒白菜炒土豆片，是先炒土豆还是先炒白菜，做对了美味加倍",
+      "matchedBy": "exact-title"
+    },
+    "10736": {
+      "bv": "BV1nf4y127Cx",
+      "bvid": "BV1nf4y127Cx",
+      "cover": "/images/recipes/bili-BV1nf4y127Cx.webp",
+      "videoTitle": "白菜鸡胸肉卷，健身减脂必吃，这样做能吃出西餐的味道，健康美味还有营养",
+      "matchedBy": "exact-title"
+    },
+    "10737": {
+      "bv": "BV1wY411n7Vk",
+      "bvid": "BV1wY411n7Vk",
+      "cover": "/images/recipes/bili-BV1wY411n7Vk.webp",
+      "videoTitle": "天热了，快来试试这个白菜卷火锅，清清爽爽好适合春夏。",
+      "matchedBy": "exact-title"
+    },
+    "10738": {
+      "bv": "BV1Q5411J7oT",
+      "bvid": "BV1Q5411J7oT",
+      "cover": "/images/recipes/bili-BV1Q5411J7oT.webp",
+      "videoTitle": "白菜酿肉！真的超级无敌好吃！过年回家露一手呀",
+      "matchedBy": "exact-title"
+    },
+    "10740": {
+      "bv": "BV1oF411B7Ys",
+      "bvid": "BV1oF411B7Ys",
+      "cover": "/images/recipes/bili-BV1oF411B7Ys.webp",
+      "videoTitle": "早餐不想出去买，试试白菜三丝饼，手不用沾面就能做，10分钟上桌",
+      "matchedBy": "exact-title"
+    },
+    "10741": {
+      "bv": "BV1dU4y1u7eb",
+      "bvid": "BV1dU4y1u7eb",
+      "cover": "/images/recipes/bili-BV1dU4y1u7eb.webp",
+      "videoTitle": "不加肉的白萝卜煲，却比肉还好吃？你信吗？",
+      "matchedBy": "exact-title"
+    },
+    "10742": {
+      "bv": "BV1PK4y157u2",
+      "bvid": "BV1PK4y157u2",
+      "cover": "/images/recipes/bili-BV1PK4y157u2.webp",
+      "videoTitle": "大厨教你白萝卜炒鸡蛋，一出锅香气四溢，味道清甜爽口，真解馋",
+      "matchedBy": "exact-title"
+    },
+    "10744": {
+      "bv": "BV1m7411c7pD",
+      "bvid": "BV1m7411c7pD",
+      "cover": "/images/recipes/bili-BV1m7411c7pD.webp",
+      "videoTitle": "白萝卜炖猪脚，家常高压锅美味，软糯入口即化，满满的胶原蛋白",
+      "matchedBy": "exact-title"
+    },
+    "10745": {
+      "bv": "BV1gf4y1u7ap",
+      "bvid": "BV1gf4y1u7ap",
+      "cover": "/images/recipes/bili-BV1gf4y1u7ap.webp",
+      "videoTitle": "这样煮出来的白萝卜骨头汤超级鲜，和秋天不要太配！",
+      "matchedBy": "exact-title"
+    },
+    "10746": {
+      "bv": "BV1fs41187XG",
+      "bvid": "BV1fs41187XG",
+      "cover": "/images/recipes/bili-BV1fs41187XG.webp",
+      "videoTitle": "【搬运】【中字】白萝卜焖鸡翅  Braised Daikon and Chicken Wing",
+      "matchedBy": "exact-title"
+    },
+    "10747": {
+      "bv": "BV1x54y147mz",
+      "bvid": "BV1x54y147mz",
+      "cover": "/images/recipes/bili-BV1x54y147mz.webp",
+      "videoTitle": "白萝卜烧肉这样做，萝卜鲜嫩入味，肉不老也不柴！",
+      "matchedBy": "exact-title"
+    },
+    "10748": {
+      "bv": "BV15h411s7Ze",
+      "bvid": "BV15h411s7Ze",
+      "cover": "/images/recipes/bili-BV15h411s7Ze.webp",
+      "videoTitle": "有手就能做的简单料理，白切肉两吃｛室友的晚餐｝",
+      "matchedBy": "exact-title"
+    },
+    "10750": {
+      "bv": "BV1w34y1k7wu",
+      "bvid": "BV1w34y1k7wu",
+      "cover": "/images/recipes/bili-BV1w34y1k7wu.webp",
+      "videoTitle": "【迪奥の厨房】不到五块钱，菜都不用洗的包菜炒蛋，穷懒症救星",
+      "matchedBy": "exact-title"
+    },
+    "10751": {
+      "bv": "BV1AW411m77S",
+      "bvid": "BV1AW411m77S",
+      "cover": "/images/recipes/bili-BV1AW411m77S.webp",
+      "videoTitle": "想吃肉？又想吃蔬菜？那就试试花样的包菜炒香肠，一上桌就抢光！",
+      "matchedBy": "exact-title"
+    },
+    "10753": {
+      "bv": "BV1Cq4y157s1",
+      "bvid": "BV1Cq4y157s1",
+      "cover": "/images/recipes/bili-BV1Cq4y157s1.webp",
+      "videoTitle": "包菜豆腐煲 每晚八点  美食趣胃计划",
+      "matchedBy": "exact-title"
+    },
+    "10754": {
+      "bv": "BV1Wp4y1a7YR",
+      "bvid": "BV1Wp4y1a7YR",
+      "cover": "/images/recipes/bili-BV1Wp4y1a7YR.webp",
+      "videoTitle": "传统农家菜包菜烧肉，有感觉满口香",
+      "matchedBy": "exact-title"
+    },
+    "10755": {
+      "bv": "BV1La411F7H4",
+      "bvid": "BV1La411F7H4",
+      "cover": "/images/recipes/bili-BV1La411F7H4.webp",
+      "videoTitle": "包菜五花肉，先炒包菜还是先炒五花肉？教你正确做法，出锅太香了",
+      "matchedBy": "exact-title"
+    },
+    "10756": {
+      "bv": "BV1Kb4y147m2",
+      "bvid": "BV1Kb4y147m2",
+      "cover": "/images/recipes/bili-BV1Kb4y147m2.webp",
+      "videoTitle": "鲜嫩多汁的抱蛋肥牛饭🔥酱汁浓郁 做法简单 配米饭吃真的好吃绝了",
+      "matchedBy": "exact-title"
+    },
+    "10759": {
+      "bv": "BV1844y157GL",
+      "bvid": "BV1844y157GL",
+      "cover": "/images/recipes/bili-BV1844y157GL.webp",
+      "videoTitle": "油泼biangbiang面做法，最近馋油泼面了，在家做我们陕西的油泼biangbiang面，撩咋咧。",
+      "matchedBy": "exact-title"
+    },
+    "10765": {
+      "bv": "BV1Yr4y137iQ",
+      "bvid": "BV1Yr4y137iQ",
+      "cover": "/images/recipes/bili-BV1Yr4y137iQ.webp",
+      "videoTitle": "【小高姐】家常葱油饼",
+      "matchedBy": "exact-title"
+    },
+    "10766": {
+      "bv": "BV1uP4y1P7oQ",
+      "bvid": "BV1uP4y1P7oQ",
+      "cover": "/images/recipes/bili-BV1uP4y1P7oQ.webp",
+      "videoTitle": "葱油焖鸡翅太香了！不加水，好吃到舔手指～",
+      "matchedBy": "exact-title"
+    },
+    "10767": {
+      "bv": "BV12K4y157im",
+      "bvid": "BV12K4y157im",
+      "cover": "/images/recipes/bili-BV12K4y157im.webp",
+      "videoTitle": "普通的食材，需要有技巧的烹饪，口感脆嫩，开胃又下饭的【醋溜白菜】一学就会。",
+      "matchedBy": "exact-title"
+    },
+    "10768": {
+      "bv": "BV1XC4y1p7Yn",
+      "bvid": "BV1XC4y1p7Yn",
+      "cover": "/images/recipes/bili-BV1XC4y1p7Yn.webp",
+      "videoTitle": "复制陈佩斯祖传“醋卤面”，半瓶醋整盆香菜，真的好吃吗？",
+      "matchedBy": "exact-title"
+    },
+    "10770": {
+      "bv": "BV1Kq4y1q7PM",
+      "bvid": "BV1Kq4y1q7PM",
+      "cover": "/images/recipes/bili-BV1Kq4y1q7PM.webp",
+      "videoTitle": "脆皮土豆虾！香酥美味巨馋人，这是什么神仙味道~",
+      "matchedBy": "exact-title"
+    },
+    "10772": {
+      "bv": "BV1yT4y157x5",
+      "bvid": "BV1yT4y157x5",
+      "cover": "/images/recipes/bili-BV1yT4y157x5.webp",
+      "videoTitle": "青岛特色菜大虾烧白菜，鲜香味美，百年老味道值得传承。",
+      "matchedBy": "exact-title"
+    },
+    "10778": {
+      "bv": "BV1xb4y167LH",
+      "bvid": "BV1xb4y167LH",
+      "cover": "/images/recipes/bili-BV1xb4y167LH.webp",
+      "videoTitle": "🍅番茄肥牛面🍜汤汁浓郁 一碗下去超满足！",
+      "matchedBy": "exact-title"
+    },
+    "10779": {
+      "bv": "BV1eZ4y1o7TK",
+      "bvid": "BV1eZ4y1o7TK",
+      "cover": "/images/recipes/bili-BV1eZ4y1o7TK.webp",
+      "videoTitle": "低脂鲜美！巨好喝的番茄虾滑汤，一口一个大虾滑超满足～搭配鳗鱼饭",
+      "matchedBy": "exact-title"
+    },
+    "10780": {
+      "bv": "BV1Ap4y147Ac",
+      "bvid": "BV1Ap4y147Ac",
+      "cover": "/images/recipes/bili-BV1Ap4y147Ac.webp",
+      "videoTitle": "比三汁焖锅还好吃的番茄鸡翅焖锅！不用加一滴水也能汤汁浓郁！一定要试试",
+      "matchedBy": "exact-title"
+    },
+    "10783": {
+      "bv": "BV1NL4y1571X",
+      "bvid": "BV1NL4y1571X",
+      "cover": "/images/recipes/bili-BV1NL4y1571X.webp",
+      "videoTitle": "吃瘦20斤，低卡版番茄焖面，汁水包裹着荞麦面，一口下去，满满的诱惑，超级满足，炫吧，嘎嘎香！",
+      "matchedBy": "exact-title"
+    },
+    "10785": {
+      "bv": "BV11b4y1i7ck",
+      "bvid": "BV11b4y1i7ck",
+      "cover": "/images/recipes/bili-BV11b4y1i7ck.webp",
+      "videoTitle": "我愿称之为米饭杀手！番茄烧茄子搭配尖椒豆腐皮，汤汁拌饭巨好吃！",
+      "matchedBy": "exact-title"
+    },
+    "10786": {
+      "bv": "BV1La411i73b",
+      "bvid": "BV1La411i73b",
+      "cover": "/images/recipes/bili-BV1La411i73b.webp",
+      "videoTitle": "端锅吃饭的一天～女朋友今天吃番茄土豆牛腩饭！！（别学我们用铁勺刮锅底 记得用木勺",
+      "matchedBy": "exact-title"
+    },
+    "10790": {
+      "bv": "BV15q4y1A784",
+      "bvid": "BV15q4y1A784",
+      "cover": "/images/recipes/bili-BV15q4y1A784.webp",
+      "videoTitle": "【富贵金钱蛋】年夜饭系列之财源滚滚金钱蛋……",
+      "matchedBy": "exact-title"
+    },
+    "10792": {
+      "bv": "BV1eP4y1T76T",
+      "bvid": "BV1eP4y1T76T",
+      "cover": "/images/recipes/bili-BV1eP4y1T76T.webp",
+      "videoTitle": "西葫芦怎么做爽脆入味不出汤？老师傅教饭店经典做法，干锅西葫芦",
+      "matchedBy": "exact-title"
+    },
+    "10793": {
+      "bv": "BV1Vu411B7o6",
+      "bvid": "BV1Vu411B7o6",
+      "cover": "/images/recipes/bili-BV1Vu411B7o6.webp",
+      "videoTitle": "不知道西葫芦怎么炒？这样做西葫芦，清脆下饭，你一定不能错过",
+      "matchedBy": "normalized-title"
+    },
+    "10798": {
+      "bv": "BV1hg4y1i7Ss",
+      "bvid": "BV1hg4y1i7Ss",
+      "cover": "/images/recipes/bili-BV1hg4y1i7Ss.webp",
+      "videoTitle": "简单好吃的 红烧大骨头 爱吃肉的福音",
+      "matchedBy": "exact-title"
+    },
+    "10801": {
+      "bv": "BV1z4411a7dy",
+      "bvid": "BV1z4411a7dy",
+      "cover": "/images/recipes/bili-BV1z4411a7dy.webp",
+      "videoTitle": "不用一粒米的低脂豪华炒饭，欧阳娜娜同款吃不胖【花菜虾仁炒饭】",
+      "matchedBy": "exact-title"
+    },
+    "10802": {
+      "bv": "BV12u411Z72s",
+      "bvid": "BV12u411Z72s",
+      "cover": "/images/recipes/bili-BV12u411Z72s.webp",
+      "videoTitle": "厨师长教你：“滑蛋牛肉”的家常做法，简单实用，健康美味",
+      "matchedBy": "exact-title"
+    },
+    "10803": {
+      "bv": "BV1Fi4y1E7pt",
+      "bvid": "BV1Fi4y1E7pt",
+      "cover": "/images/recipes/bili-BV1Fi4y1E7pt.webp",
+      "videoTitle": "黄瓜炒鸡蛋这样做老少皆宜，口感清香脆爽，营养美味，简单又下饭",
+      "matchedBy": "exact-title"
+    },
+    "10805": {
+      "bv": "BV1zi4y1w7C8",
+      "bvid": "BV1zi4y1w7C8",
+      "cover": "/images/recipes/bili-BV1zi4y1w7C8.webp",
+      "videoTitle": "黄瓜鸡蛋汤好喝有技巧，只需掌握这个技巧，蛋花漂亮汤鲜美，大人小孩都爱喝",
+      "matchedBy": "exact-title"
+    },
+    "10806": {
+      "bv": "BV1BF41137JV",
+      "bvid": "BV1BF41137JV",
+      "cover": "/images/recipes/bili-BV1BF41137JV.webp",
+      "videoTitle": "瘦了20斤，每次都会吃这个黄瓜鸡胸肉，低卡还低脂，肉质不柴嫩滑！炫吧，嘎嘎香！",
+      "matchedBy": "exact-title"
+    },
+    "10807": {
+      "bv": "BV1WS4y1r7Tx",
+      "bvid": "BV1WS4y1r7Tx",
+      "cover": "/images/recipes/bili-BV1WS4y1r7Tx.webp",
+      "videoTitle": "你看“格路不”76岁国宴大师炒一盘普通18元黄瓜钱炒肉，究竟有怎样讲究？",
+      "matchedBy": "exact-title"
+    },
+    "10808": {
+      "bv": "BV1o44y1r7hX",
+      "bvid": "BV1o44y1r7hX",
+      "cover": "/images/recipes/bili-BV1o44y1r7hX.webp",
+      "videoTitle": "太费米饭了这个！火腿白菜豆腐煲，10分钟可以搞定的晚餐搭配薯条牛肉",
+      "matchedBy": "exact-title"
+    },
+    "10809": {
+      "bv": "BV1a34y117iz",
+      "bvid": "BV1a34y117iz",
+      "cover": "/images/recipes/bili-BV1a34y117iz.webp",
+      "videoTitle": "学会这个鸡蛋饼，早餐十分钟就能搞定，金黄漂亮有食欲，直接吃卷菜吃都可以",
+      "matchedBy": "exact-title"
+    },
+    "10814": {
+      "bv": "BV1TU4y1H7Cr",
+      "bvid": "BV1TU4y1H7Cr",
+      "cover": "/images/recipes/bili-BV1TU4y1H7Cr.webp",
+      "videoTitle": "5分钟5块钱就能做的鸡蛋洋葱饭，做完不好吃来找我！",
+      "matchedBy": "exact-title"
+    },
+    "10816": {
+      "bv": "BV1hv411E7RW",
+      "bvid": "BV1hv411E7RW",
+      "cover": "/images/recipes/bili-BV1hv411E7RW.webp",
+      "videoTitle": "早餐必学！鲜嫩的鸡蛋芝士培根吐司，一口下去味蕾爆炸！",
+      "matchedBy": "exact-title"
+    },
+    "10817": {
+      "bv": "BV1i7411d7Rd",
+      "bvid": "BV1i7411d7Rd",
+      "cover": "/images/recipes/bili-BV1i7411d7Rd.webp",
+      "videoTitle": "鸡胸肉蔬菜小饼，这样做比炸鸡块还好吃，便宜又营养，孩子吃不腻",
+      "matchedBy": "exact-title"
+    },
+    "10820": {
+      "bv": "BV1d54y1v7JE",
+      "bvid": "BV1d54y1v7JE",
+      "cover": "/images/recipes/bili-BV1d54y1v7JE.webp",
+      "videoTitle": "煎蛋焖面｜我又来做面了～这次c位出道的是荷包蛋，只有鸡蛋和面条也能做出超美味的焖面！记得好好吃饭！",
+      "matchedBy": "exact-title"
+    },
+    "10822": {
+      "bv": "BV15s411A7GB",
+      "bvid": "BV15s411A7GB",
+      "cover": "/images/recipes/bili-BV15s411A7GB.webp",
+      "videoTitle": "【小高姐】煎土豆 只要四个原料 土豆油盐水 做到焦酥至极其实很容易",
+      "matchedBy": "exact-title"
+    },
+    "10824": {
+      "bv": "BV1y4411T78H",
+      "bvid": "BV1y4411T78H",
+      "cover": "/images/recipes/bili-BV1y4411T78H.webp",
+      "videoTitle": "超好吃的酱黄瓜配方分享给大家，口感清脆爽口，一次腌5斤不够吃",
+      "matchedBy": "exact-title"
+    },
+    "10831": {
+      "bv": "BV1x54y127CC",
+      "bvid": "BV1x54y127CC",
+      "cover": "/images/recipes/bili-BV1x54y127CC.webp",
+      "videoTitle": "“腊肠炒鸡蛋”这样做简单又好吃，平时不做菜看了也会做，太香了",
+      "matchedBy": "exact-title"
+    },
+    "10832": {
+      "bv": "BV1Sf4y1r7mS",
+      "bvid": "BV1Sf4y1r7mS",
+      "cover": "/images/recipes/bili-BV1Sf4y1r7mS.webp",
+      "videoTitle": "腊肠豆腐煲，微辣的，很下饭哦。",
+      "matchedBy": "exact-title"
+    },
+    "10833": {
+      "bv": "BV1vW411g7td",
+      "bvid": "BV1vW411g7td",
+      "cover": "/images/recipes/bili-BV1vW411g7td.webp",
+      "videoTitle": "一道思乡菜腊肠茄子煲，离开家乡打工只要有腊肠就有家的味道",
+      "matchedBy": "exact-title"
+    },
+    "10834": {
+      "bv": "BV1VV411C7o2",
+      "bvid": "BV1VV411C7o2",
+      "cover": "/images/recipes/bili-BV1VV411C7o2.webp",
+      "videoTitle": "家庭版腊肠烧麦，软糯咸鲜，皮薄馅多，怎么吃都吃不够！",
+      "matchedBy": "exact-title"
+    },
+    "10835": {
+      "bv": "BV1qr4y1Y792",
+      "bvid": "BV1qr4y1Y792",
+      "cover": "/images/recipes/bili-BV1qr4y1Y792.webp",
+      "videoTitle": "餐前凉拌料理｜辣味牛肉凉拌小黄瓜｜抓一抓拌一拌就可以拥有的家庭美味！！",
+      "matchedBy": "exact-title"
+    },
+    "10836": {
+      "bv": "BV1Ma4y147MA",
+      "bvid": "BV1Ma4y147MA",
+      "cover": "/images/recipes/bili-BV1Ma4y147MA.webp",
+      "videoTitle": "鸡胸肉版的“辣子鸡丁”太香了，香辣美味，又是一道下酒菜，解馋",
+      "matchedBy": "exact-title"
+    },
+    "10837": {
+      "bv": "BV1x3411y7eN",
+      "bvid": "BV1x3411y7eN",
+      "cover": "/images/recipes/bili-BV1x3411y7eN.webp",
+      "videoTitle": "降温了！十块钱以内汤菜天花板，烂糊白菜~",
+      "matchedBy": "exact-title"
+    },
+    "10842": {
+      "bv": "BV1PB4y1A73E",
+      "bvid": "BV1PB4y1A73E",
+      "cover": "/images/recipes/bili-BV1PB4y1A73E.webp",
+      "videoTitle": "怪不得饭店的凉拌洋葱那么好吃，原来诀窍全在这，2分钟教会你",
+      "matchedBy": "exact-title"
+    },
+    "10844": {
+      "bv": "BV1a7411L733",
+      "bvid": "BV1a7411L733",
+      "cover": "/images/recipes/bili-BV1a7411L733.webp",
+      "videoTitle": "粤菜经典【萝卜牛肉煲】做法简单，牛肉鲜嫩萝卜入味，好吃到停不下",
+      "matchedBy": "exact-title"
+    },
+    "10845": {
+      "bv": "BV1nK41137Lb",
+      "bvid": "BV1nK41137Lb",
+      "cover": "/images/recipes/bili-BV1nK41137Lb.webp",
+      "videoTitle": "萝卜烧牛腩，吃完浑身都暖和",
+      "matchedBy": "exact-title"
+    },
+    "10847": {
+      "bv": "BV1jA411P7LJ",
+      "bvid": "BV1jA411P7LJ",
+      "cover": "/images/recipes/bili-BV1jA411P7LJ.webp",
+      "videoTitle": "跟着小王老师一起来做简单又美味的下饭菜，萝卜丝炒牛肉！",
+      "matchedBy": "exact-title"
+    },
+    "10848": {
+      "bv": "BV1Mp4y1z7Yr",
+      "bvid": "BV1Mp4y1z7Yr",
+      "cover": "/images/recipes/bili-BV1Mp4y1z7Yr.webp",
+      "videoTitle": "天气冷了就爱吃这道萝卜鲜虾煲，汤汁鲜美，太好吃了",
+      "matchedBy": "exact-title"
+    },
+    "10849": {
+      "bv": "BV1fa4y1a7Xy",
+      "bvid": "BV1fa4y1a7Xy",
+      "cover": "/images/recipes/bili-BV1fa4y1a7Xy.webp",
+      "videoTitle": "香甜的马拉糕！山东面点老爸也来尝试做一款｜老爸的食光",
+      "matchedBy": "exact-title"
+    },
+    "10852": {
+      "bv": "BV1vT4y1E7fZ",
+      "bvid": "BV1vT4y1E7fZ",
+      "cover": "/images/recipes/bili-BV1vT4y1E7fZ.webp",
+      "videoTitle": "秘制洋葱炒肥牛｜好吃到舔盘！下饭神菜",
+      "matchedBy": "exact-title"
+    },
+    "10855": {
+      "bv": "BV1V5411S7Uv",
+      "bvid": "BV1V5411S7Uv",
+      "cover": "/images/recipes/bili-BV1V5411S7Uv.webp",
+      "videoTitle": "牛肉蒸黄瓜条，我只想吃里面的黄瓜怎么肥事？",
+      "matchedBy": "exact-title"
+    },
+    "10856": {
+      "bv": "BV1RV41167WV",
+      "bvid": "BV1RV41167WV",
+      "cover": "/images/recipes/bili-BV1RV41167WV.webp",
+      "videoTitle": "【小高姐】拍黄瓜",
+      "matchedBy": "exact-title"
+    },
+    "10861": {
+      "bv": "BV1Xb4y1p7mv",
+      "bvid": "BV1Xb4y1p7mv",
+      "cover": "/images/recipes/bili-BV1Xb4y1p7mv.webp",
+      "videoTitle": "不加一滴水的茄汁豆腐🔥汤汁浓郁巨费米饭 番茄、豆腐爱好者一定要试试！！",
+      "matchedBy": "exact-title"
+    },
+    "10862": {
+      "bv": "BV1J541187QQ",
+      "bvid": "BV1J541187QQ",
+      "cover": "/images/recipes/bili-BV1J541187QQ.webp",
+      "videoTitle": "【轻悦】热量不过百的减脂晚餐茄汁花菜，酸甜软糯，吃饱还瘦得快",
+      "matchedBy": "exact-title"
+    },
+    "10864": {
+      "bv": "BV1L3411H7EK",
+      "bvid": "BV1L3411H7EK",
+      "cover": "/images/recipes/bili-BV1L3411H7EK.webp",
+      "videoTitle": "茄子卷，米其林餐厅的招牌菜，你一定想不到的是，它的做法竟如此简单",
+      "matchedBy": "exact-title"
+    },
+    "10865": {
+      "bv": "av209779329",
+      "bvid": "BV1ha411r7iP",
+      "cover": "/images/recipes/bili-av209779329.webp",
+      "videoTitle": "饭店的芹菜炒腊肉为啥那么好吃？原来大厨都是这样做，难怪这么香",
+      "matchedBy": "exact-title"
+    },
+    "10867": {
+      "bv": "av671691480",
+      "bvid": "BV14U4y1W7sA",
+      "cover": "/images/recipes/bili-av671691480.webp",
+      "videoTitle": "原来湖南的芹菜炒香干这么做，看大厨如何操作，这烹饪技术太棒了",
+      "matchedBy": "exact-title"
+    },
+    "10869": {
+      "bv": "BV1CL4y1n76E",
+      "bvid": "BV1CL4y1n76E",
+      "cover": "/images/recipes/bili-BV1CL4y1n76E.webp",
+      "videoTitle": "清炖牛肉，调料一定不能太复杂了，简简单单的本味才是精髓",
+      "matchedBy": "exact-title"
+    },
+    "10870": {
+      "bv": "BV1u7411Z79s",
+      "bvid": "BV1u7411Z79s",
+      "cover": "/images/recipes/bili-BV1u7411Z79s.webp",
+      "videoTitle": "【当和】青瓜炒火腿肠，入口鲜香，简单家常",
+      "matchedBy": "exact-title"
+    },
+    "10871": {
+      "bv": "BV1wJ41167uH",
+      "bvid": "BV1wJ41167uH",
+      "cover": "/images/recipes/bili-BV1wJ41167uH.webp",
+      "videoTitle": "厨师长教你：“青椒炒荷包蛋”的家常做法，味道很赞先收藏起来",
+      "matchedBy": "exact-title"
+    },
+    "10873": {
+      "bv": "BV1UV411Y7HM",
+      "bvid": "BV1UV411Y7HM",
+      "cover": "/images/recipes/bili-BV1UV411Y7HM.webp",
+      "videoTitle": "日本太太教你做鲜嫩多汁的日式汉堡排，简单易学家庭必备【日本太太的私房菜#1 日式汉堡排】",
+      "matchedBy": "exact-title"
+    },
+    "10875": {
+      "bv": "BV1Fu411S78s",
+      "bvid": "BV1Fu411S78s",
+      "cover": "/images/recipes/bili-BV1Fu411S78s.webp",
+      "videoTitle": "肉末土豆茄子煲🥘巨好吃‼️缺点就是太费米饭了❗️土豆和茄子真是神仙组合 软糯入味超好吃！汤汁浓郁~拌米饭吃绝了！",
+      "matchedBy": "exact-title"
+    },
+    "10876": {
+      "bv": "BV1gT4y1m7UK",
+      "bvid": "BV1gT4y1m7UK",
+      "cover": "/images/recipes/bili-BV1gT4y1m7UK.webp",
+      "videoTitle": "肉丸萝卜煲，有菜有肉又有汤，一道菜三种口感，香",
+      "matchedBy": "exact-title"
+    },
+    "10877": {
+      "bv": "BV1ab4y1s7wk",
+      "bvid": "BV1ab4y1s7wk",
+      "cover": "/images/recipes/bili-BV1ab4y1s7wk.webp",
+      "videoTitle": "8个鸡蛋实现“螃蟹”自由！鲜香细嫩，下饭一绝~丨赛螃蟹",
+      "matchedBy": "exact-title"
+    },
+    "10878": {
+      "bv": "BV1dp4y1e73R",
+      "bvid": "BV1dp4y1e73R",
+      "cover": "/images/recipes/bili-BV1dp4y1e73R.webp",
+      "videoTitle": "在家也能做正宗三杯鸡，做法超级简单的下饭菜，调料配方全部给你！喂，饭吃多了发胖可别怪我~",
+      "matchedBy": "exact-title"
+    },
+    "10879": {
+      "bv": "BV1Yu41127Fa",
+      "bvid": "BV1Yu41127Fa",
+      "cover": "/images/recipes/bili-BV1Yu41127Fa.webp",
+      "videoTitle": "白萝卜这样炒绝对让你爱上它！甜到你心坎！生煎白萝卜！",
+      "matchedBy": "exact-title"
+    },
+    "10883": {
+      "bv": "BV1Z7411b7xo",
+      "bvid": "BV1Z7411b7xo",
+      "cover": "/images/recipes/bili-BV1Z7411b7xo.webp",
+      "videoTitle": "比肉还好吃的素烧白萝卜",
+      "matchedBy": "exact-title"
+    },
+    "10885": {
+      "bv": "BV1sy4y1273W",
+      "bvid": "BV1sy4y1273W",
+      "cover": "/images/recipes/bili-BV1sy4y1273W.webp",
+      "videoTitle": "鸡翅这样做真的太香了！好吃到舔手指搭配火山土豆泥.年夜饭系列菜单",
+      "matchedBy": "normalized-title"
+    },
+    "10886": {
+      "bv": "BV1tf4y1A7xR",
+      "bvid": "BV1tf4y1A7xR",
+      "cover": "/images/recipes/bili-BV1tf4y1A7xR.webp",
+      "videoTitle": "鸡胸肉这样做，保证你连吃两碗白米饭",
+      "matchedBy": "normalized-title"
+    },
+    "10887": {
+      "bv": "BV1Wa411C7Gc",
+      "bvid": "BV1Wa411C7Gc",
+      "cover": "/images/recipes/bili-BV1Wa411C7Gc.webp",
+      "videoTitle": "分享给你们无敌下饭的脆爽蓑衣黄瓜，配粥绝佳金不换！我敢保证这是你做了一次就会一直刷的菜谱。",
+      "matchedBy": "exact-title"
+    },
+    "10890": {
+      "bv": "BV1h7411C7PZ",
+      "bvid": "BV1h7411C7PZ",
+      "cover": "/images/recipes/bili-BV1h7411C7PZ.webp",
+      "videoTitle": "【糖醋鸡胸肉】我真的被它惊艳到了！外酥内软，搭配超棒的糖醋汁比例.还有酸辣汤",
+      "matchedBy": "exact-title"
+    },
+    "10891": {
+      "bv": "BV1TE411L7Gp",
+      "bvid": "BV1TE411L7Gp",
+      "cover": "/images/recipes/bili-BV1TE411L7Gp.webp",
+      "videoTitle": "糖醋茄子拌饭！！好吃到流泪！一定要试试.椒盐玉米",
+      "matchedBy": "exact-title"
+    },
+    "10894": {
+      "bv": "BV1uP4y1M7rt",
+      "bvid": "BV1uP4y1M7rt",
+      "cover": "/images/recipes/bili-BV1uP4y1M7rt.webp",
+      "videoTitle": "土豆炖茄子，撑死老爷子，这样做简单家常靠谱，连汤汁都那么好喝",
+      "matchedBy": "exact-title"
+    },
+    "10898": {
+      "bv": "BV1qs411u7gj",
+      "bvid": "BV1qs411u7gj",
+      "cover": "/images/recipes/bili-BV1qs411u7gj.webp",
+      "videoTitle": "厨师长教你：“土豆烧牛腩”的家常做法，色佳味美，香气扑鼻",
+      "matchedBy": "exact-title"
+    },
+    "10902": {
+      "bv": "BV1jN411o7zv",
+      "bvid": "BV1jN411o7zv",
+      "cover": "/images/recipes/bili-BV1jN411o7zv.webp",
+      "videoTitle": "“莴笋炒虾仁”莴笋清脆爽口，虾仁鲜嫩Q弹，味道好极了",
+      "matchedBy": "exact-title"
+    },
+    "10904": {
+      "bv": "BV1Ms411F7da",
+      "bvid": "BV1Ms411F7da",
+      "cover": "/images/recipes/bili-BV1Ms411F7da.webp",
+      "videoTitle": "1分钟看完 莴笋炒腊肉 做法，好吃到爆！",
+      "matchedBy": "exact-title"
+    },
+    "10908": {
+      "bv": "BV1gT4y1Q7R8",
+      "bvid": "BV1gT4y1Q7R8",
+      "cover": "/images/recipes/bili-BV1gT4y1Q7R8.webp",
+      "videoTitle": "不下三碗饭都不行的午餐肉土豆锅！嘎嘎香！",
+      "matchedBy": "exact-title"
+    },
+    "10911": {
+      "bv": "BV1R94y1d7dd",
+      "bvid": "BV1R94y1d7dd",
+      "cover": "/images/recipes/bili-BV1R94y1d7dd.webp",
+      "videoTitle": "瘦了20斤，第一次尝试西葫芦蒸蛋，配上万能减脂酱汁，味道绝绝，这个真的没啥热量，放心吃,炫吧，嘎嘎香！",
+      "matchedBy": "exact-title"
+    },
+    "10912": {
+      "bv": "BV1nv411B78i",
+      "bvid": "BV1nv411B78i",
+      "cover": "/images/recipes/bili-BV1nv411B78i.webp",
+      "videoTitle": "西兰花炒虾仁，广东人夏天爱吃这道菜，荤素搭配，清淡营养又美味",
+      "matchedBy": "exact-title"
+    },
+    "10913": {
+      "bv": "BV1Cs411G7bw",
+      "bvid": "BV1Cs411G7bw",
+      "cover": "/images/recipes/bili-BV1Cs411G7bw.webp",
+      "videoTitle": "厨师长教你：“香菇白菜汤”的家常做法，味道鲜美",
+      "matchedBy": "exact-title"
+    },
+    "10914": {
+      "bv": "BV1qS421N7QG",
+      "bvid": "BV1qS421N7QG",
+      "cover": "/images/recipes/bili-BV1qS421N7QG.webp",
+      "videoTitle": "今日减脂菜单—香煎鸡胸肉，这可能是鸡胸肉最经典的做法啦！太香了。。。",
+      "matchedBy": "exact-title"
+    },
+    "10915": {
+      "bv": "BV1M34y187r2",
+      "bvid": "BV1M34y187r2",
+      "cover": "/images/recipes/bili-BV1M34y187r2.webp",
+      "videoTitle": "香辣嫩滑的鸡胸肉，你这样做，吃一次就爱上它",
+      "matchedBy": "normalized-title"
+    },
+    "10916": {
+      "bv": "BV1pF411a7nW",
+      "bvid": "BV1pF411a7nW",
+      "cover": "/images/recipes/bili-BV1pF411a7nW.webp",
+      "videoTitle": "厨师长教你小炒鸡胸肉的家常做法，步骤详细，香辣滑嫩下酒又下饭",
+      "matchedBy": "exact-title"
+    },
+    "10917": {
+      "bv": "BV1MK411T7NX",
+      "bvid": "BV1MK411T7NX",
+      "cover": "/images/recipes/bili-BV1MK411T7NX.webp",
+      "videoTitle": "超下饭的小炒牛肉，加这几种调料滑嫩又美味，做法简单2分钟学会",
+      "matchedBy": "exact-title"
+    },
+    "10918": {
+      "bv": "BV1az4y117d1",
+      "bvid": "BV1az4y117d1",
+      "cover": "/images/recipes/bili-BV1az4y117d1.webp",
+      "videoTitle": "解锁泡面神仙吃法！黄磊老师同款雪碧拌面， 好吃到舔盘子搭配芝士脆皮鸡",
+      "matchedBy": "exact-title"
+    },
+    "10919": {
+      "bv": "BV11E411C7e7",
+      "bvid": "BV11E411C7e7",
+      "cover": "/images/recipes/bili-BV11E411C7e7.webp",
+      "videoTitle": "阳春面，看似清淡做法简单，要想好吃，也需要花费一些心思的",
+      "matchedBy": "exact-title"
+    },
+    "10920": {
+      "bv": "BV1Ki4y1P7tN",
+      "bvid": "BV1Ki4y1P7tN",
+      "cover": "/images/recipes/bili-BV1Ki4y1P7tN.webp",
+      "videoTitle": "洋葱拌鸡丝，美味又减脂，你不瘦谁瘦？",
+      "matchedBy": "exact-title"
+    },
+    "10921": {
+      "bv": "BV1n5411H7Yo",
+      "bvid": "BV1n5411H7Yo",
+      "cover": "/images/recipes/bili-BV1n5411H7Yo.webp",
+      "videoTitle": "为什么饭店里的洋葱拌木耳那么好吃？大厨教你凉拌菜的小技巧",
+      "matchedBy": "exact-title"
+    },
+    "10922": {
+      "bv": "BV1QV41127ES",
+      "bvid": "BV1QV41127ES",
+      "cover": "/images/recipes/bili-BV1QV41127ES.webp",
+      "videoTitle": "洋葱炒肉怎么做好吃？下锅顺序很重要，简单的家常菜，不一样的味道",
+      "matchedBy": "exact-title"
+    },
+    "10924": {
+      "bv": "BV1uE411N7AN",
+      "bvid": "BV1uE411N7AN",
+      "cover": "/images/recipes/bili-BV1uE411N7AN.webp",
+      "videoTitle": "简单又快 软嫩顺滑 洋葱虾仁滑蛋 简单制作技巧分享",
+      "matchedBy": "exact-title"
+    },
+    "10928": {
+      "bv": "BV1X7411a7EQ",
+      "bvid": "BV1X7411a7EQ",
+      "cover": "/images/recipes/bili-BV1X7411a7EQ.webp",
+      "videoTitle": "【一只鸡蛋糕】无称！无烤箱！无打蛋器！徒手做一只鸡蛋糕！....如何在没有设备的厨房用矿泉水瓶做蛋糕，古早味蒸蛋糕",
+      "matchedBy": "exact-title"
+    },
+    "10931": {
+      "bv": "BV1vf4y1T7gY",
+      "bvid": "BV1vf4y1T7gY",
+      "cover": "/images/recipes/bili-BV1vf4y1T7gY.webp",
+      "videoTitle": "杂粮蒸糕｜这样做蓬松暄软，放点小米健康又养胃｜老爸的食光",
+      "matchedBy": "exact-title"
+    },
+    "10933": {
+      "bv": "BV11a411i7f4",
+      "bvid": "BV11a411i7f4",
+      "cover": "/images/recipes/bili-BV11a411i7f4.webp",
+      "videoTitle": "长春封城的第31天，炸胡萝卜块",
+      "matchedBy": "exact-title"
+    },
+    "10935": {
+      "bv": "BV1df4y177NB",
+      "bvid": "BV1df4y177NB",
+      "cover": "/images/recipes/bili-BV1df4y177NB.webp",
+      "videoTitle": "厨师长教你：家常“炸茄盒”的3种口味，简单易学，值得收藏",
+      "matchedBy": "exact-title"
+    },
+    "10937": {
+      "bv": "BV1ib411V7H2",
+      "bvid": "BV1ib411V7H2",
+      "cover": "/images/recipes/bili-BV1ib411V7H2.webp",
+      "videoTitle": "谁说洋葱只能当配角，今天就靠这道【炸洋葱】C位出道",
+      "matchedBy": "exact-title"
+    },
+    "10938": {
+      "bv": "BV12Q4y1K7CA",
+      "bvid": "BV12Q4y1K7CA",
+      "cover": "/images/recipes/bili-BV12Q4y1K7CA.webp",
+      "videoTitle": "鲜嫩多汁照烧鸡胸肉",
+      "matchedBy": "exact-title"
+    },
+    "10945": {
+      "bv": "BV1qX4y1T7ax",
+      "bvid": "BV1qX4y1T7ax",
+      "cover": "/images/recipes/bili-BV1qX4y1T7ax.webp",
+      "videoTitle": "【孜然土豆牛肉】拉面馆的牛肉能用一年，我家的牛肉只够用7天",
+      "matchedBy": "exact-title"
+    },
+    "10946": {
+      "bv": "BV1Ht411d71Q",
+      "bvid": "BV1Ht411d71Q",
+      "cover": "/images/recipes/bili-BV1Ht411d71Q.webp",
+      "videoTitle": "自制牛肉干，一只平底锅完全可以，咬一口停不下",
+      "matchedBy": "exact-title"
+    },
+    "10950": {
+      "bv": "BV1eQYe63EYi",
+      "bvid": "BV1eQYe63EYi",
+      "cover": "/images/recipes/bili-BV1eQYe63EYi.webp",
+      "videoTitle": "当你想做“葱油鲈鱼”就把这部视频翻出来",
+      "matchedBy": "exact-title"
+    },
+    "10951": {
+      "bv": "BV1dE411L7uj",
+      "bvid": "BV1dE411L7uj",
+      "cover": "/images/recipes/bili-BV1dE411L7uj.webp",
+      "videoTitle": "糖醋鱼怎么做才好吃？如此巧妙地做法，简单易学又好吃，超级下饭",
+      "matchedBy": "exact-title"
+    },
+    "10954": {
+      "bv": "BV1Km4y1P7W7",
+      "bvid": "BV1Km4y1P7W7",
+      "cover": "/images/recipes/bili-BV1Km4y1P7W7.webp",
+      "videoTitle": "鱼片别水煮了，教你番茄鱼的做法，鱼肉鲜嫩不腥，比酸菜鱼还好吃",
+      "matchedBy": "exact-title"
+    },
+    "10955": {
+      "bv": "BV1zV411m7Rf",
+      "bvid": "BV1zV411m7Rf",
+      "cover": "/images/recipes/bili-BV1zV411m7Rf.webp",
+      "videoTitle": "厨师长教你：“鲫鱼豆腐汤”的家常做法，满满的烹饪原理",
+      "matchedBy": "exact-title"
+    },
+    "10956": {
+      "bv": "BV1EW411t7Bg",
+      "bvid": "BV1EW411t7Bg",
+      "cover": "/images/recipes/bili-BV1EW411t7Bg.webp",
+      "videoTitle": "【小高姐】红烧带鱼 小高姐细心讲解炒糖色的方法",
+      "matchedBy": "exact-title"
+    },
+    "10957": {
+      "bv": "BV1ZK4y1f7hZ",
+      "bvid": "BV1ZK4y1f7hZ",
+      "cover": "/images/recipes/bili-BV1ZK4y1f7hZ.webp",
+      "videoTitle": "买鲢鱼做剁椒鱼头，泼上热油瞬间就馋了，孩子们拌着米饭吃着带劲",
+      "matchedBy": "exact-title"
+    },
+    "10958": {
+      "bv": "BV1b4411j7aM",
+      "bvid": "BV1b4411j7aM",
+      "cover": "/images/recipes/bili-BV1b4411j7aM.webp",
+      "videoTitle": "厨师长教你：“红烧鲟鱼”的家常做法，鱼骨头爽脆而且很有嚼劲",
+      "matchedBy": "exact-title"
+    },
+    "10961": {
+      "bv": "BV1Mf4y1E7tr",
+      "bvid": "BV1Mf4y1E7tr",
+      "cover": "/images/recipes/bili-BV1Mf4y1E7tr.webp",
+      "videoTitle": "家常美味，微波炉蒸鱼，又是一道懒人菜！",
+      "matchedBy": "exact-title"
+    },
+    "10962": {
+      "bv": "BV18y4y1s7ze",
+      "bvid": "BV18y4y1s7ze",
+      "cover": "/images/recipes/bili-BV18y4y1s7ze.webp",
+      "videoTitle": "只需3分钟！【微波炉三文鱼简餐】不用洗盘子，懒人福音！",
+      "matchedBy": "exact-title"
+    },
+    "10964": {
+      "bv": "BV1Nf4y127a7",
+      "bvid": "BV1Nf4y127a7",
+      "cover": "/images/recipes/bili-BV1Nf4y127a7.webp",
+      "videoTitle": "奶爸来做锡纸烤黄鱼 开启黄花鱼新吃法 味道不输垮炖鱼红烧鱼",
+      "matchedBy": "exact-title"
+    },
+    "10966": {
+      "bv": "BV1it411Y7no",
+      "bvid": "BV1it411Y7no",
+      "cover": "/images/recipes/bili-BV1it411Y7no.webp",
+      "videoTitle": "难怪饭店的香酥小黄鱼那么好吃？其实诀窍很简单，3分钟就能学会",
+      "matchedBy": "exact-title"
+    },
+    "10967": {
+      "bv": "BV1m441177A8",
+      "bvid": "BV1m441177A8",
+      "cover": "/images/recipes/bili-BV1m441177A8.webp",
+      "videoTitle": "厨师长教你：“干煎带鱼”的家常做法，味道很赞，先收藏起来",
+      "matchedBy": "exact-title"
+    },
+    "10968": {
+      "bv": "BV1mY411V7sk",
+      "bvid": "BV1mY411V7sk",
+      "cover": "/images/recipes/bili-BV1mY411V7sk.webp",
+      "videoTitle": "当你想做“红烧鲫鱼”的时候就把这部视频翻出来、全家夸你是大厨",
+      "matchedBy": "exact-title"
+    },
+    "10970": {
+      "bv": "BV1EE411o7ta",
+      "bvid": "BV1EE411o7ta",
+      "cover": "/images/recipes/bili-BV1EE411o7ta.webp",
+      "videoTitle": "龙利鱼如何做酸汤鱼？大厨教您做青椒金汤鱼，味道媲美大餐厅！",
+      "matchedBy": "exact-title"
+    },
+    "10971": {
+      "bv": "BV1xU4y127Z3",
+      "bvid": "BV1xU4y127Z3",
+      "cover": "/images/recipes/bili-BV1xU4y127Z3.webp",
+      "videoTitle": "用空气炸锅烤带鱼，做法简单，外酥里嫩，少油又好吃",
+      "matchedBy": "exact-title"
+    },
+    "10974": {
+      "bv": "BV1Cs411N7RA",
+      "bvid": "BV1Cs411N7RA",
+      "cover": "/images/recipes/bili-BV1Cs411N7RA.webp",
+      "videoTitle": "厨师长教你：“鱼头豆腐汤”的创新做法，老少皆宜，赶紧收藏",
+      "matchedBy": "exact-title"
+    },
+    "10975": {
+      "bv": "BV1oX4y127ZA",
+      "bvid": "BV1oX4y127ZA",
+      "cover": "/images/recipes/bili-BV1oX4y127ZA.webp",
+      "videoTitle": "老冯教你在家做【红烧瓦块鱼】传统名菜，芡汁明亮，略带酸甜，快在家试着做做吧！",
+      "matchedBy": "exact-title"
+    },
+    "10976": {
+      "bv": "BV1Zp421D76M",
+      "bvid": "BV1Zp421D76M",
+      "cover": "/images/recipes/bili-BV1Zp421D76M.webp",
+      "videoTitle": "这才是红焖鱼头的正确做法，肉鲜不腥有秘诀，教会你家常炖鱼绝招",
+      "matchedBy": "exact-title"
+    },
+    "10977": {
+      "bv": "BV1eU4y1j72P",
+      "bvid": "BV1eU4y1j72P",
+      "cover": "/images/recipes/bili-BV1eU4y1j72P.webp",
+      "videoTitle": "清炒菠菜到底需不需要焯水？菠菜翠绿少水无涩味，这才是清炒菠菜最科学、最简单、最香滑的做法，没有之一。",
+      "matchedBy": "exact-title"
+    },
+    "10978": {
+      "bv": "BV1k44y1W71Z",
+      "bvid": "BV1k44y1W71Z",
+      "cover": "/images/recipes/bili-BV1k44y1W71Z.webp",
+      "videoTitle": "菠菜鸡蛋汤这样做最好喝，大厨手把手教你，鸡蛋不散花菠菜不发涩",
+      "matchedBy": "exact-title"
+    },
+    "10979": {
+      "bv": "BV1bu4m137KL",
+      "bvid": "BV1bu4m137KL",
+      "cover": "/images/recipes/bili-BV1bu4m137KL.webp",
+      "videoTitle": "为什么饭店的拌菠菜特别好吃？凉拌料汁有秘诀，做对了爽口更开胃",
+      "matchedBy": "normalized-title"
+    },
+    "10980": {
+      "bv": "BV1QE41177Sv",
+      "bvid": "BV1QE41177Sv",
+      "cover": "/images/recipes/bili-BV1QE41177Sv.webp",
+      "videoTitle": "【菠菜炖豆腐】简单的食材，却有着千年的传承，一道简单的菠菜炖豆腐却是我们永恒不变的情怀",
+      "matchedBy": "exact-title"
+    },
+    "10981": {
+      "bv": "BV1P7411N7Mu",
+      "bvid": "BV1P7411N7Mu",
+      "cover": "/images/recipes/bili-BV1P7411N7Mu.webp",
+      "videoTitle": "【好好吃瘦】微波炉菠菜脆片，吃不完的菠菜都靠这样秒光",
+      "matchedBy": "exact-title"
+    },
+    "10982": {
+      "bv": "BV1Rg411U7YV",
+      "bvid": "BV1Rg411U7YV",
+      "cover": "/images/recipes/bili-BV1Rg411U7YV.webp",
+      "videoTitle": "厨师长小技巧：“炒空心菜”，秘密武器让菜梗也能脆、绿、口感好",
+      "matchedBy": "normalized-title"
+    },
+    "10983": {
+      "bv": "BV1a34y1v7Vh",
+      "bvid": "BV1a34y1v7Vh",
+      "cover": "/images/recipes/bili-BV1a34y1v7Vh.webp",
+      "videoTitle": "虾酱啫空心菜",
+      "matchedBy": "exact-title"
+    },
+    "10985": {
+      "bv": "BV1sq4y1U7jZ",
+      "bvid": "BV1sq4y1U7jZ",
+      "cover": "/images/recipes/bili-BV1sq4y1U7jZ.webp",
+      "videoTitle": "真的太爱炒空心菜梗啦~就着它得多吃几碗饭，千万别错过哦～",
+      "matchedBy": "exact-title"
+    },
+    "10986": {
+      "bv": "BV1K44113741",
+      "bvid": "BV1K44113741",
+      "cover": "/images/recipes/bili-BV1K44113741.webp",
+      "videoTitle": "【每日一食#3】肉末空心菜，夏日里的无敌下饭菜，一碗饭都不够吃!",
+      "matchedBy": "exact-title"
+    },
+    "10987": {
+      "bv": "BV1Xs411v781",
+      "bvid": "BV1Xs411v781",
+      "cover": "/images/recipes/bili-BV1Xs411v781.webp",
+      "videoTitle": "【美食台】如何做出酥脆香甜的玉米烙？",
+      "matchedBy": "exact-title"
+    },
+    "10989": {
+      "bv": "BV1Ks411F7NS",
+      "bvid": "BV1Ks411F7NS",
+      "cover": "/images/recipes/bili-BV1Ks411F7NS.webp",
+      "videoTitle": "家常美食玉米炒虾仁，教你怎么能让虾仁快速入味，方法零失误！",
+      "matchedBy": "exact-title"
+    },
+    "10990": {
+      "bv": "BV1pG411g7kS",
+      "bvid": "BV1pG411g7kS",
+      "cover": "/images/recipes/bili-BV1pG411g7kS.webp",
+      "videoTitle": "不用锅，不用水！风靡网络的“微波炉玉米”真比煮的香？",
+      "matchedBy": "exact-title"
+    },
+    "10991": {
+      "bv": "BV1nx411x71q",
+      "bvid": "BV1nx411x71q",
+      "cover": "/images/recipes/bili-BV1nx411x71q.webp",
+      "videoTitle": "苦瓜炒蛋的做法、苦味减一半、越吃越想吃。@小彪美食",
+      "matchedBy": "exact-title"
+    },
+    "10992": {
+      "bv": "BV1rX4y1a7Zz",
+      "bvid": "BV1rX4y1a7Zz",
+      "cover": "/images/recipes/bili-BV1rX4y1a7Zz.webp",
+      "videoTitle": "厨师长教你：“辣拌苦瓜”的家常做法，鲜辣开胃，口感爽脆",
+      "matchedBy": "exact-title"
+    },
+    "10993": {
+      "bv": "BV1mE411p7aQ",
+      "bvid": "BV1mE411p7aQ",
+      "cover": "/images/recipes/bili-BV1mE411p7aQ.webp",
+      "videoTitle": "厨师长教你：“苦瓜酿肉”的家常做法，口感和味道很棒，先收藏了",
+      "matchedBy": "exact-title"
+    },
+    "10996": {
+      "bv": "BV1ot411D7yG",
+      "bvid": "BV1ot411D7yG",
+      "cover": "/images/recipes/bili-BV1ot411D7yG.webp",
+      "videoTitle": "厨师长教你：“老鸭萝卜汤”的家常做法，天气冷了很适合老人孩子",
+      "matchedBy": "exact-title"
+    },
+    "10999": {
+      "bv": "BV1tr421K7uc",
+      "bvid": "BV1tr421K7uc",
+      "cover": "/images/recipes/bili-BV1tr421K7uc.webp",
+      "videoTitle": "我做的\"仔姜鸭\"特别好吃！四川朋友尝了都竖大拇指",
+      "matchedBy": "exact-title"
+    },
+    "11000": {
+      "bv": "BV1aTozBgE73",
+      "bvid": "BV1aTozBgE73",
+      "cover": "/images/recipes/bili-BV1aTozBgE73.webp",
+      "videoTitle": "家庭版盐水鸭真的有手就行？",
+      "matchedBy": "exact-title"
+    },
+    "11001": {
+      "bv": "BV1aT411v7ZV",
+      "bvid": "BV1aT411v7ZV",
+      "cover": "/images/recipes/bili-BV1aT411v7ZV.webp",
+      "videoTitle": "【小高姐】葱爆羊肉",
+      "matchedBy": "exact-title"
+    },
+    "11002": {
+      "bv": "BV1YV411b7yp",
+      "bvid": "BV1YV411b7yp",
+      "cover": "/images/recipes/bili-BV1YV411b7yp.webp",
+      "videoTitle": "厨师长教你：“孜然羊肉”的家常做法，香味浓郁，简单易学，收藏",
+      "matchedBy": "exact-title"
+    },
+    "11003": {
+      "bv": "BV1rR4y1d7Hb",
+      "bvid": "BV1rR4y1d7Hb",
+      "cover": "/images/recipes/bili-BV1rR4y1d7Hb.webp",
+      "videoTitle": "厨师长教你：“红烧羊排”的家常做法，汤汁浓郁，软烂脱骨",
+      "matchedBy": "exact-title"
+    },
+    "11005": {
+      "bv": "BV1r34y1u7Uc",
+      "bvid": "BV1r34y1u7Uc",
+      "cover": "/images/recipes/bili-BV1r34y1u7Uc.webp",
+      "videoTitle": "家庭版新疆羊肉抓饭！电饭煲就可以完成，至少三碗起步~",
+      "matchedBy": "normalized-title"
+    },
+    "11006": {
+      "bv": "BV11K4y1j71q",
+      "bvid": "BV11K4y1j71q",
+      "cover": "/images/recipes/bili-BV11K4y1j71q.webp",
+      "videoTitle": "大厨教你“萝卜炖羊肉”的家常做法，汤浓肉香，不腥不膻，先收藏了",
+      "matchedBy": "exact-title"
+    },
+    "11007": {
+      "bv": "BV1sh411X7uy",
+      "bvid": "BV1sh411X7uy",
+      "cover": "/images/recipes/bili-BV1sh411X7uy.webp",
+      "videoTitle": "醋溜豆芽，不要直接下锅，这样做才脆爽入味！|美味薇薇安",
+      "matchedBy": "exact-title"
+    },
+    "11008": {
+      "bv": "BV1Sr4y1V7K4",
+      "bvid": "BV1Sr4y1V7K4",
+      "cover": "/images/recipes/bili-BV1Sr4y1V7K4.webp",
+      "videoTitle": "家常小炒【肉丝炒豆芽】简单营养又美味！",
+      "matchedBy": "exact-title"
+    },
+    "11009": {
+      "bv": "BV1up4y1X7h4",
+      "bvid": "BV1up4y1X7h4",
+      "cover": "/images/recipes/bili-BV1up4y1X7h4.webp",
+      "videoTitle": "厨师长教你：“凉拌豆芽”的费时做法，口感爽脆味道很赞，收藏",
+      "matchedBy": "exact-title"
+    },
+    "11010": {
+      "bv": "BV18E411Y7xh",
+      "bvid": "BV18E411Y7xh",
+      "cover": "/images/recipes/bili-BV18E411Y7xh.webp",
+      "videoTitle": "冬瓜排骨汤，汤浓肉香，越喝越想喝",
+      "matchedBy": "exact-title"
+    },
+    "11011": {
+      "bv": "BV1rs411n7kF",
+      "bvid": "BV1rs411n7kF",
+      "cover": "/images/recipes/bili-BV1rs411n7kF.webp",
+      "videoTitle": "厨师长教你：“青椒炒鸡蛋”的家常做法，味道非常赞",
+      "matchedBy": "exact-title"
+    },
+    "11012": {
+      "bv": "BV19V4y1p77d",
+      "bvid": "BV19V4y1p77d",
+      "cover": "/images/recipes/bili-BV19V4y1p77d.webp",
+      "videoTitle": "2分钟就能完成的生菜鸡蛋汤，做法简单，好喝又有营养",
+      "matchedBy": "exact-title"
+    },
+    "11014": {
+      "bv": "BV1Dr4y1u7mu",
+      "bvid": "BV1Dr4y1u7mu",
+      "cover": "/images/recipes/bili-BV1Dr4y1u7mu.webp",
+      "videoTitle": "饭店的豆角炒肉为什么好吃，原来做法有诀窍，豆角脆爽肉片鲜嫩",
+      "matchedBy": "exact-title"
+    },
+    "11015": {
+      "bv": "BV11Z421H7gM",
+      "bvid": "BV11Z421H7gM",
+      "cover": "/images/recipes/bili-BV11Z421H7gM.webp",
+      "videoTitle": "土豆炖豆角的方法",
+      "matchedBy": "exact-title"
+    },
+    "11016": {
+      "bv": "BV1MA4y1D75V",
+      "bvid": "BV1MA4y1D75V",
+      "cover": "/images/recipes/bili-BV1MA4y1D75V.webp",
+      "videoTitle": "炒生菜看似简单，但好多人第一步就做错了，厨师长教你正确做法！",
+      "matchedBy": "normalized-title"
+    },
+    "11017": {
+      "bv": "BV1oq4y177MZ",
+      "bvid": "BV1oq4y177MZ",
+      "cover": "/images/recipes/bili-BV1oq4y177MZ.webp",
+      "videoTitle": "香菇青菜分开炒就错了，难怪香菇咸青菜没味，饭店大厨教你新吃法",
+      "matchedBy": "exact-title"
+    },
+    "11018": {
+      "bv": "BV1SV411R7Ap",
+      "bvid": "BV1SV411R7Ap",
+      "cover": "/images/recipes/bili-BV1SV411R7Ap.webp",
+      "videoTitle": "【当和】小白菜炖豆腐，汤浓味鲜，营养丰富，连喝一碗还想喝",
+      "matchedBy": "exact-title"
+    },
+    "11019": {
+      "bv": "BV1dy4y177DB",
+      "bvid": "BV1dy4y177DB",
+      "cover": "/images/recipes/bili-BV1dy4y177DB.webp",
+      "videoTitle": "辣椒炒鸡蛋怎么做才好吃？下锅顺序很重要，简单好吃又下饭",
+      "matchedBy": "exact-title"
+    },
+    "10417": {
+      "bv": "BV19v411J7MG",
+      "bvid": "BV19v411J7MG",
+      "cover": "/images/recipes/bili-BV19v411J7MG.webp",
+      "videoTitle": "低脂版✅烤箱版麦乐鸡块来啦❗️❗️非油炸❌零失败✨减脂期不可少，好吃不胖❗️",
+      "matchedBy": "normalized-title"
+    },
+    "10418": {
+      "bv": "BV1jA4y197RR",
+      "bvid": "BV1jA4y197RR",
+      "cover": "/images/recipes/bili-BV1jA4y197RR.webp",
+      "videoTitle": "免油炸！超简易！2步教你实现香辣鸡翅自由~",
+      "matchedBy": "normalized-title"
+    },
+    "10445": {
+      "bv": "BV1et411R7kG",
+      "bvid": "BV1et411R7kG",
+      "cover": "/images/recipes/bili-BV1et411R7kG.webp",
+      "videoTitle": "*烤箱菜之空气炸猪排&鸡翅根 | cake.lab第81期",
+      "matchedBy": "normalized-title"
+    },
+    "10446": {
+      "bv": "BV1Vp4y167P4",
+      "bvid": "BV1Vp4y167P4",
+      "cover": "/images/recipes/bili-BV1Vp4y167P4.webp",
+      "videoTitle": "【盐烤鸡蛋】你用烤箱烤过鸡蛋吗？超简单又醇香！",
+      "matchedBy": "normalized-title"
+    },
+    "10449": {
+      "bv": "BV1wJ411E7YS",
+      "bvid": "BV1wJ411E7YS",
+      "cover": "/images/recipes/bili-BV1wJ411E7YS.webp",
+      "videoTitle": "最治愈的莫过于面包在烤箱中膨胀时的瞬间。",
+      "matchedBy": "normalized-title"
+    },
+    "10450": {
+      "bv": "BV1L64y1r7bk",
+      "bvid": "BV1L64y1r7bk",
+      "cover": "/images/recipes/bili-BV1L64y1r7bk.webp",
+      "videoTitle": "用10公斤的牛肉来测试工作室新烤箱的极限，烤了整整一个晚上，结果…",
+      "matchedBy": "normalized-title"
+    },
+    "10451": {
+      "bv": "BV165411N7fQ",
+      "bvid": "BV165411N7fQ",
+      "cover": "/images/recipes/bili-BV165411N7fQ.webp",
+      "videoTitle": "FEB VLOG ｜开春播种啦｜烤箱烤茄子做法｜久违的周末约会💗｜单簇假睫毛贴法｜",
+      "matchedBy": "normalized-title"
+    },
+    "10457": {
+      "bv": "BV1KF411Y7WP",
+      "bvid": "BV1KF411Y7WP",
+      "cover": "/images/recipes/bili-BV1KF411Y7WP.webp",
+      "videoTitle": "空气炸锅牛奶烤吐司，又是一个丢进去就ok的吃法，烤箱也可以哦～",
+      "matchedBy": "normalized-title"
+    },
+    "10472": {
+      "bv": "BV1Cb4y167zK",
+      "bvid": "BV1Cb4y167zK",
+      "cover": "/images/recipes/bili-BV1Cb4y167zK.webp",
+      "videoTitle": "空气炸锅版脆薯饼，免油炸～ 能嚼到土豆颗粒～",
+      "matchedBy": "normalized-title"
+    },
+    "10473": {
+      "bv": "BV1EQ4y1a7C9",
+      "bvid": "BV1EQ4y1a7C9",
+      "cover": "/images/recipes/bili-BV1EQ4y1a7C9.webp",
+      "videoTitle": "空气炸锅做奥尔良烤翅，酥香脱骨又鲜嫩，好吃到没朋友",
+      "matchedBy": "normalized-title"
+    },
+    "10482": {
+      "bv": "BV1uu411v7Qf",
+      "bvid": "BV1uu411v7Qf",
+      "cover": "/images/recipes/bili-BV1uu411v7Qf.webp",
+      "videoTitle": "瘦了20斤，减脂期也能吃的麦乐鸡块，绝绝，幸福感又增加了,炫吧，嘎嘎香！！",
+      "matchedBy": "normalized-title"
+    },
+    "10484": {
+      "bv": "BV1JU4y1G7hq",
+      "bvid": "BV1JU4y1G7hq",
+      "cover": "/images/recipes/bili-BV1JU4y1G7hq.webp",
+      "videoTitle": "用空气炸锅，做新奥尔良炸鸡腿",
+      "matchedBy": "normalized-title"
+    },
+    "10487": {
+      "bv": "BV11P4y1u7R1",
+      "bvid": "BV11P4y1u7R1",
+      "cover": "/images/recipes/bili-BV11P4y1u7R1.webp",
+      "videoTitle": "酸菜是不敢吃了，只能拜托空气炸锅做成炒面这样子了",
+      "matchedBy": "normalized-title"
+    },
+    "10488": {
+      "bv": "BV1k44y1P7VY",
+      "bvid": "BV1k44y1P7VY",
+      "cover": "/images/recipes/bili-BV1k44y1P7VY.webp",
+      "videoTitle": "全网最好吃的干炒牛河，空气炸锅版！",
+      "matchedBy": "normalized-title"
+    },
+    "10489": {
+      "bv": "BV1qU4y1f7G1",
+      "bvid": "BV1qU4y1f7G1",
+      "cover": "/images/recipes/bili-BV1qU4y1f7G1.webp",
+      "videoTitle": "家里有空气炸锅，一定要做一次脆皮烤肉！香脆不油腻，秒杀夜市",
+      "matchedBy": "normalized-title"
+    },
+    "10495": {
+      "bv": "BV1L3411573m",
+      "bvid": "BV1L3411573m",
+      "cover": "/images/recipes/bili-BV1L3411573m.webp",
+      "videoTitle": "爆浆芝士虾球！我怕不是有空气炸锅牛逼症！",
+      "matchedBy": "normalized-title"
+    },
+    "10500": {
+      "bv": "BV19L411x7bB",
+      "bvid": "BV19L411x7bB",
+      "cover": "/images/recipes/bili-BV19L411x7bB.webp",
+      "videoTitle": "空气炸锅炸万物？鉴定一下 香烤豆腐",
+      "matchedBy": "normalized-title"
+    },
+    "10507": {
+      "bv": "BV1gP4y1s7GJ",
+      "bvid": "BV1gP4y1s7GJ",
+      "cover": "/images/recipes/bili-BV1gP4y1s7GJ.webp",
+      "videoTitle": "空气炸锅食谱｜超级简单的烤茄子，仅需2块钱，学会了还去啥烧烤店？！",
+      "matchedBy": "normalized-title"
+    },
+    "10508": {
+      "bv": "BV1WY411G7aX",
+      "bvid": "BV1WY411G7aX",
+      "cover": "/images/recipes/bili-BV1WY411G7aX.webp",
+      "videoTitle": "空气炸锅版烤肉串！",
+      "matchedBy": "normalized-title"
+    },
+    "10518": {
+      "bv": "BV1v54y1B7cA",
+      "bvid": "BV1v54y1B7cA",
+      "cover": "/images/recipes/bili-BV1v54y1B7cA.webp",
+      "videoTitle": "香到骨头里的蒜香排骨，连大厨都不禁点赞！",
+      "matchedBy": "normalized-title"
+    },
+    "10521": {
+      "bv": "BV1Mq4y1h78M",
+      "bvid": "BV1Mq4y1h78M",
+      "cover": "/images/recipes/bili-BV1Mq4y1h78M.webp",
+      "videoTitle": "闲置的空气炸锅终于派上用场了！「5款新年硬菜」没厨艺也能在家露一手~",
+      "matchedBy": "normalized-title"
+    },
+    "10522": {
+      "bv": "BV1mu411q715",
+      "bvid": "BV1mu411q715",
+      "cover": "/images/recipes/bili-BV1mu411q715.webp",
+      "videoTitle": "空气炸锅一分钟交会你低卡早餐饼",
+      "matchedBy": "normalized-title"
+    },
+    "10540": {
+      "bv": "BV1AZ4y1R7T2",
+      "bvid": "BV1AZ4y1R7T2",
+      "cover": "/images/recipes/bili-BV1AZ4y1R7T2.webp",
+      "videoTitle": "空气炸锅版【炸鲜奶】外酥里嫩，满口奶香！！！",
+      "matchedBy": "normalized-title"
+    },
+    "10671": {
+      "bv": "BV1A7411u7Ji",
+      "bvid": "BV1A7411u7Ji",
+      "cover": "/images/recipes/bili-BV1A7411u7Ji.webp",
+      "videoTitle": "自制KFC肯德基炸鸡翅，鲜嫩多汁，酥脆外皮的关键",
+      "matchedBy": "normalized-title"
+    },
+    "10672": {
+      "bv": "BV1Jx411x7iU",
+      "bvid": "BV1Jx411x7iU",
+      "cover": "/images/recipes/bili-BV1Jx411x7iU.webp",
+      "videoTitle": "【小高姐】炸薯条",
+      "matchedBy": "normalized-title"
+    },
+    "10674": {
+      "bv": "BV1KA411e7Gr",
+      "bvid": "BV1KA411e7Gr",
+      "cover": "/images/recipes/bili-BV1KA411e7Gr.webp",
+      "videoTitle": "想吃麦乐鸡，10块搞定一盆够吃不？",
+      "matchedBy": "normalized-title"
+    },
+    "10959": {
+      "bv": "BV1Cg411r7iQ",
+      "bvid": "BV1Cg411r7iQ",
+      "cover": "/images/recipes/bili-BV1Cg411r7iQ.webp",
+      "videoTitle": "空气炸锅版秋刀鱼 ，想吃秋刀鱼吗，家里有空气炸锅就可以烤",
+      "matchedBy": "normalized-title"
+    },
+    "10960": {
+      "bv": "BV12c3462E47",
+      "bvid": "BV12c3462E47",
+      "cover": "/images/recipes/bili-BV12c3462E47.webp",
+      "videoTitle": "【空气炸锅】金枪鱼+鸡蛋！简单三步做出无敌香浓金枪鱼球，香迷糊了！",
+      "matchedBy": "normalized-title"
+    },
+    "10963": {
+      "bv": "BV1Db411k7gM",
+      "bvid": "BV1Db411k7gM",
+      "cover": "/images/recipes/bili-BV1Db411k7gM.webp",
+      "videoTitle": "【小高姐】烤鱼  从鱼背开鱼的方法和步骤",
+      "matchedBy": "normalized-title"
+    },
+    "10988": {
+      "bv": "BV1f8411G7sy",
+      "bvid": "BV1f8411G7sy",
+      "cover": "/images/recipes/bili-BV1f8411G7sy.webp",
+      "videoTitle": "空气炸锅版喷香烤玉米！秒杀烧烤店！",
+      "matchedBy": "normalized-title"
+    },
+    "10997": {
+      "bv": "BV1VV4117761",
+      "bvid": "BV1VV4117761",
+      "cover": "/images/recipes/bili-BV1VV4117761.webp",
+      "videoTitle": "【气炸锅】脆皮烤鸭腿：鸭皮如玻璃般薄脆，鸭肉柔软多汁的餐厅级烤鸭腿，在家做并不麻烦哦～",
+      "matchedBy": "normalized-title"
+    },
+    "11004": {
+      "bv": "BV1hT421D7tT",
+      "bvid": "BV1hT421D7tT",
+      "cover": "/images/recipes/bili-BV1hT421D7tT.webp",
+      "videoTitle": "空气炸锅烤羊肉串，又鲜又嫩的秘密，简单到有手就能做",
+      "matchedBy": "normalized-title"
+    },
+    "10029": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10430": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10749": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10773": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10775": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10799": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10812": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10857": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10882": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10888": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10889": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10929": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10932": {
+      "bv": "BV1TT4y127vu",
+      "bvid": "BV1TT4y127vu",
+      "cover": "/images/recipes/bili-BV1TT4y127vu.webp",
+      "videoTitle": "5天60颗鸡蛋，13个难度19种吃法，尽管收藏，我还能卷自己",
+      "matchedBy": "linked-video"
+    },
+    "10377": {
+      "bv": "BV14b411q7rM",
+      "bvid": "BV14b411q7rM",
+      "cover": "/images/recipes/bili-BV14b411q7rM.webp",
+      "videoTitle": "面条别再水煮了，电饭煲里一放，不加水不放油，这做法简单还好吃",
+      "matchedBy": "linked-video"
+    },
+    "10378": {
+      "bv": "BV1Bv411C7X3",
+      "bvid": "BV1Bv411C7X3",
+      "cover": "/images/recipes/bili-BV1Bv411C7X3.webp",
+      "videoTitle": "一周五款不重样的电饭煲焖饭！妈妈再也不用担心我没好好吃饭了~",
+      "matchedBy": "linked-video"
+    },
+    "10380": {
+      "bv": "BV1Bv411C7X3",
+      "bvid": "BV1Bv411C7X3",
+      "cover": "/images/recipes/bili-BV1Bv411C7X3.webp",
+      "videoTitle": "一周五款不重样的电饭煲焖饭！妈妈再也不用担心我没好好吃饭了~",
+      "matchedBy": "linked-video"
+    },
+    "10381": {
+      "bv": "BV1Bv411C7X3",
+      "bvid": "BV1Bv411C7X3",
+      "cover": "/images/recipes/bili-BV1Bv411C7X3.webp",
+      "videoTitle": "一周五款不重样的电饭煲焖饭！妈妈再也不用担心我没好好吃饭了~",
+      "matchedBy": "linked-video"
+    },
+    "10382": {
+      "bv": "BV1Bv411C7X3",
+      "bvid": "BV1Bv411C7X3",
+      "cover": "/images/recipes/bili-BV1Bv411C7X3.webp",
+      "videoTitle": "一周五款不重样的电饭煲焖饭！妈妈再也不用担心我没好好吃饭了~",
+      "matchedBy": "linked-video"
+    },
+    "10947": {
+      "bv": "BV1Bv411C7X3",
+      "bvid": "BV1Bv411C7X3",
+      "cover": "/images/recipes/bili-BV1Bv411C7X3.webp",
+      "videoTitle": "一周五款不重样的电饭煲焖饭！妈妈再也不用担心我没好好吃饭了~",
+      "matchedBy": "linked-video"
+    },
+    "10948": {
+      "bv": "BV1Bv411C7X3",
+      "bvid": "BV1Bv411C7X3",
+      "cover": "/images/recipes/bili-BV1Bv411C7X3.webp",
+      "videoTitle": "一周五款不重样的电饭煲焖饭！妈妈再也不用担心我没好好吃饭了~",
+      "matchedBy": "linked-video"
+    },
+    "10379": {
+      "bv": "BV1dj411f7sR",
+      "bvid": "BV1dj411f7sR",
+      "cover": "/images/recipes/bili-BV1dj411f7sR.webp",
+      "videoTitle": "【电饭煲生存指南】一键可做一只番茄饭+蜜汁鸡翅+香软蛋糕！",
+      "matchedBy": "linked-video"
+    },
+    "10391": {
+      "bv": "BV1dj411f7sR",
+      "bvid": "BV1dj411f7sR",
+      "cover": "/images/recipes/bili-BV1dj411f7sR.webp",
+      "videoTitle": "【电饭煲生存指南】一键可做一只番茄饭+蜜汁鸡翅+香软蛋糕！",
+      "matchedBy": "linked-video"
+    },
+    "10389": {
+      "bv": "BV1aM4y1L7QR",
+      "bvid": "BV1aM4y1L7QR",
+      "cover": "/images/recipes/bili-BV1aM4y1L7QR.webp",
+      "videoTitle": "超简单！懒人版电饭煲卤味",
+      "matchedBy": "linked-video"
+    },
+    "10390": {
+      "bv": "BV16Q4y1m7nU",
+      "bvid": "BV16Q4y1m7nU",
+      "cover": "/images/recipes/bili-BV16Q4y1m7nU.webp",
+      "videoTitle": "哇塞！学废三道【电饭煲暖身汤】这个秋冬不用慌！",
+      "matchedBy": "linked-video"
+    },
+    "10403": {
+      "bv": "BV16Q4y1m7nU",
+      "bvid": "BV16Q4y1m7nU",
+      "cover": "/images/recipes/bili-BV16Q4y1m7nU.webp",
+      "videoTitle": "哇塞！学废三道【电饭煲暖身汤】这个秋冬不用慌！",
+      "matchedBy": "linked-video"
+    },
+    "10399": {
+      "bv": "BV1UK4y1Y7aC",
+      "bvid": "BV1UK4y1Y7aC",
+      "cover": "/images/recipes/bili-BV1UK4y1Y7aC.webp",
+      "videoTitle": "【卤三鸡】鸡蛋鸡翅鸡腿，把鸡身上最好吃的三个部位都卤了！！！",
+      "matchedBy": "linked-video"
+    },
+    "10400": {
+      "bv": "BV1tR4y1g7kv",
+      "bvid": "BV1tR4y1g7kv",
+      "cover": "/images/recipes/bili-BV1tR4y1g7kv.webp",
+      "videoTitle": "一锅在手，天下我有！这个电饭煲焖鸡腿，也算是懒人必备硬菜了吧",
+      "matchedBy": "linked-video"
+    },
+    "10404": {
+      "bv": "BV1ib41137ig",
+      "bvid": "BV1ib41137ig",
+      "cover": "/images/recipes/bili-BV1ib41137ig.webp",
+      "videoTitle": "面条的懒人做法，往电饭锅里一丢，不放水不放油，做法简单还好吃",
+      "matchedBy": "linked-video"
+    },
+    "10410": {
+      "bv": "BV127411W75D",
+      "bvid": "BV127411W75D",
+      "cover": "/images/recipes/bili-BV127411W75D.webp",
+      "videoTitle": "一块肉，它进了电饭煲之后，竟然变成了这个样子……",
+      "matchedBy": "linked-video"
+    },
+    "10414": {
+      "bv": "BV1nA411P7aX",
+      "bvid": "BV1nA411P7aX",
+      "cover": "/images/recipes/bili-BV1nA411P7aX.webp",
+      "videoTitle": "烤箱薯条：免油炸巨香酥，1点点油就可以！",
+      "matchedBy": "linked-video"
+    },
+    "10442": {
+      "bv": "BV1nA411P7aX",
+      "bvid": "BV1nA411P7aX",
+      "cover": "/images/recipes/bili-BV1nA411P7aX.webp",
+      "videoTitle": "烤箱薯条：免油炸巨香酥，1点点油就可以！",
+      "matchedBy": "linked-video"
+    },
+    "10415": {
+      "bv": "BV1N5411D79P",
+      "bvid": "BV1N5411D79P",
+      "cover": "/images/recipes/bili-BV1N5411D79P.webp",
+      "videoTitle": "只要还剩一个____，足不出户就能实现零食自由！",
+      "matchedBy": "linked-video"
+    },
+    "10416": {
+      "bv": "BV1sL41137jN",
+      "bvid": "BV1sL41137jN",
+      "cover": "/images/recipes/bili-BV1sL41137jN.webp",
+      "videoTitle": "又解锁了一个土豆新吃法！我真太喜欢了",
+      "matchedBy": "linked-video"
+    },
+    "10419": {
+      "bv": "BV1qy4y1y7Mn",
+      "bvid": "BV1qy4y1y7Mn",
+      "cover": "/images/recipes/bili-BV1qy4y1y7Mn.webp",
+      "videoTitle": "三个土豆就能做出麦当劳最火招牌，再也不用花钱买了！",
+      "matchedBy": "linked-video"
+    },
+    "10420": {
+      "bv": "BV17P4y1W7Ze",
+      "bvid": "BV17P4y1W7Ze",
+      "cover": "/images/recipes/bili-BV17P4y1W7Ze.webp",
+      "videoTitle": "这才是烤箱的正确打开方式吧！哈啊哈~",
+      "matchedBy": "linked-video"
+    },
+    "10435": {
+      "bv": "BV17P4y1W7Ze",
+      "bvid": "BV17P4y1W7Ze",
+      "cover": "/images/recipes/bili-BV17P4y1W7Ze.webp",
+      "videoTitle": "这才是烤箱的正确打开方式吧！哈啊哈~",
+      "matchedBy": "linked-video"
+    },
+    "10421": {
+      "bv": "BV1ug4y1B7CR",
+      "bvid": "BV1ug4y1B7CR",
+      "cover": "/images/recipes/bili-BV1ug4y1B7CR.webp",
+      "videoTitle": "这大概才是烤箱的正确用法！教你只用烤箱做7道菜！",
+      "matchedBy": "linked-video"
+    },
+    "10422": {
+      "bv": "BV1ju411X7mx",
+      "bvid": "BV1ju411X7mx",
+      "cover": "/images/recipes/bili-BV1ju411X7mx.webp",
+      "videoTitle": "疯了！好吃到疯了！【会爆浆的鸡腿】非常的哇塞！",
+      "matchedBy": "linked-video"
+    },
+    "10431": {
+      "bv": "BV1ju411X7mx",
+      "bvid": "BV1ju411X7mx",
+      "cover": "/images/recipes/bili-BV1ju411X7mx.webp",
+      "videoTitle": "疯了！好吃到疯了！【会爆浆的鸡腿】非常的哇塞！",
+      "matchedBy": "linked-video"
+    },
+    "10423": {
+      "bv": "BV1Zr4y1B7UQ",
+      "bvid": "BV1Zr4y1B7UQ",
+      "cover": "/images/recipes/bili-BV1Zr4y1B7UQ.webp",
+      "videoTitle": "用空气炸锅也可以做出像BBQ一样的烤鸡腿！！烤箱也适用！！焦香多汁才是鸡腿的正确归属啊！！",
+      "matchedBy": "linked-video"
+    },
+    "10501": {
+      "bv": "BV1Zr4y1B7UQ",
+      "bvid": "BV1Zr4y1B7UQ",
+      "cover": "/images/recipes/bili-BV1Zr4y1B7UQ.webp",
+      "videoTitle": "用空气炸锅也可以做出像BBQ一样的烤鸡腿！！烤箱也适用！！焦香多汁才是鸡腿的正确归属啊！！",
+      "matchedBy": "linked-video"
+    },
+    "10425": {
+      "bv": "BV1wv411h7d6",
+      "bvid": "BV1wv411h7d6",
+      "cover": "/images/recipes/bili-BV1wv411h7d6.webp",
+      "videoTitle": "香爆了！夜深来顿烤箱烧烤，烤肠，鸡翅，大辣椒，来杯可乐太美了",
+      "matchedBy": "linked-video"
+    },
+    "10426": {
+      "bv": "BV17u411i7jF",
+      "bvid": "BV17u411i7jF",
+      "cover": "/images/recipes/bili-BV17u411i7jF.webp",
+      "videoTitle": "脆皮烧肉和蜜汁叉烧的简单做法，烤箱空气炸锅都友好！",
+      "matchedBy": "linked-video"
+    },
+    "10432": {
+      "bv": "BV1Mb4y1Q7DU",
+      "bvid": "BV1Mb4y1Q7DU",
+      "cover": "/images/recipes/bili-BV1Mb4y1Q7DU.webp",
+      "videoTitle": "金子的晚餐丨橙子烤鸡翅～清新不腻！好吃到舔手指啦～",
+      "matchedBy": "linked-video"
+    },
+    "10434": {
+      "bv": "BV14x411D7uN",
+      "bvid": "BV14x411D7uN",
+      "cover": "/images/recipes/bili-BV14x411D7uN.webp",
+      "videoTitle": "【销魂焖饭】这三碗烤箱做出的焖饭，足够化解你的孤独感",
+      "matchedBy": "linked-video"
+    },
+    "10447": {
+      "bv": "BV14x411D7uN",
+      "bvid": "BV14x411D7uN",
+      "cover": "/images/recipes/bili-BV14x411D7uN.webp",
+      "videoTitle": "【销魂焖饭】这三碗烤箱做出的焖饭，足够化解你的孤独感",
+      "matchedBy": "linked-video"
+    },
+    "10436": {
+      "bv": "BV1Nv411Y7kV",
+      "bvid": "BV1Nv411Y7kV",
+      "cover": "/images/recipes/bili-BV1Nv411Y7kV.webp",
+      "videoTitle": "【烤蔬菜】减脂备餐必备，简单蒜香烤蔬菜，营养健康低卡",
+      "matchedBy": "linked-video"
+    },
+    "10437": {
+      "bv": "BV1Nv411Y7kV",
+      "bvid": "BV1Nv411Y7kV",
+      "cover": "/images/recipes/bili-BV1Nv411Y7kV.webp",
+      "videoTitle": "【烤蔬菜】减脂备餐必备，简单蒜香烤蔬菜，营养健康低卡",
+      "matchedBy": "linked-video"
+    },
+    "10438": {
+      "bv": "BV1Nv411Y7kV",
+      "bvid": "BV1Nv411Y7kV",
+      "cover": "/images/recipes/bili-BV1Nv411Y7kV.webp",
+      "videoTitle": "【烤蔬菜】减脂备餐必备，简单蒜香烤蔬菜，营养健康低卡",
+      "matchedBy": "linked-video"
+    },
+    "10448": {
+      "bv": "BV1dJ411d7UV",
+      "bvid": "BV1dJ411d7UV",
+      "cover": "/images/recipes/bili-BV1dJ411d7UV.webp",
+      "videoTitle": "亲们，蜜汁烤鸡腿/烤箱版来啦，皮脆肉嫩，味达肌理，简单至极，好吃到根本停不下来",
+      "matchedBy": "linked-video"
+    },
+    "10452": {
+      "bv": "BV1HE411L7T2",
+      "bvid": "BV1HE411L7T2",
+      "cover": "/images/recipes/bili-BV1HE411L7T2.webp",
+      "videoTitle": "空气炸vs.油炸vs.烤箱炸，这个up快把鸡米花玩儿坏了",
+      "matchedBy": "linked-video"
+    },
+    "10454": {
+      "bv": "BV1aZ4y1R7SL",
+      "bvid": "BV1aZ4y1R7SL",
+      "cover": "/images/recipes/bili-BV1aZ4y1R7SL.webp",
+      "videoTitle": "全麦面包做的，吃了不会瘦飞吧？",
+      "matchedBy": "linked-video"
+    },
+    "10455": {
+      "bv": "BV1P8411y7rv",
+      "bvid": "BV1P8411y7rv",
+      "cover": "/images/recipes/bili-BV1P8411y7rv.webp",
+      "videoTitle": "如何用烤箱制作美味牛排？傻瓜式牛排教程，稳得一匹！永远不会出错的牛排教程！",
+      "matchedBy": "linked-video"
+    },
+    "10456": {
+      "bv": "BV1WQ4y1q7iz",
+      "bvid": "BV1WQ4y1q7iz",
+      "cover": "/images/recipes/bili-BV1WQ4y1q7iz.webp",
+      "videoTitle": "解锁一个烤箱的隐藏功能，一起做年轮",
+      "matchedBy": "linked-video"
+    },
+    "10458": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10462": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10605": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10606": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10618": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10632": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10675": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10718": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10853": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10880": {
+      "bv": "BV1fY41187Xo",
+      "bvid": "BV1fY41187Xo",
+      "cover": "/images/recipes/bili-BV1fY41187Xo.webp",
+      "videoTitle": "土豆的十二个宅家吃法，十二个啊，这个系列再做下去我迟早卷死自己",
+      "matchedBy": "linked-video"
+    },
+    "10460": {
+      "bv": "BV1gB4y1c7GY",
+      "bvid": "BV1gB4y1c7GY",
+      "cover": "/images/recipes/bili-BV1gB4y1c7GY.webp",
+      "videoTitle": "早餐系列 | 芝士爆浆预警！蒜香面包虾烤箱版，快手满足的早餐！",
+      "matchedBy": "linked-video"
+    },
+    "10463": {
+      "bv": "BV1DL4y1j7Nu",
+      "bvid": "BV1DL4y1j7Nu",
+      "cover": "/images/recipes/bili-BV1DL4y1j7Nu.webp",
+      "videoTitle": "土豆的三种神仙吃法！每一款都好吃到跺脚，减肥的朋友进来看",
+      "matchedBy": "linked-video"
+    },
+    "10897": {
+      "bv": "BV1DL4y1j7Nu",
+      "bvid": "BV1DL4y1j7Nu",
+      "cover": "/images/recipes/bili-BV1DL4y1j7Nu.webp",
+      "videoTitle": "土豆的三种神仙吃法！每一款都好吃到跺脚，减肥的朋友进来看",
+      "matchedBy": "linked-video"
+    },
+    "10466": {
+      "bv": "BV1SJ411L7dG",
+      "bvid": "BV1SJ411L7dG",
+      "cover": "/images/recipes/bili-BV1SJ411L7dG.webp",
+      "videoTitle": "做面包太麻烦？那是方法不对，教你这款有手就会做的欧式面包！超简单，零失败！",
+      "matchedBy": "linked-video"
+    },
+    "10467": {
+      "bv": "BV1Y5411S7mu",
+      "bvid": "BV1Y5411S7mu",
+      "cover": "/images/recipes/bili-BV1Y5411S7mu.webp",
+      "videoTitle": "土豆花样吃法⁉️83大卡一块，切一切就get！",
+      "matchedBy": "linked-video"
+    },
+    "10470": {
+      "bv": "BV1aQ4y1D77r",
+      "bvid": "BV1aQ4y1D77r",
+      "cover": "/images/recipes/bili-BV1aQ4y1D77r.webp",
+      "videoTitle": "我应该得了空气炸锅牛逼症！",
+      "matchedBy": "linked-video"
+    },
+    "10538": {
+      "bv": "BV1aQ4y1D77r",
+      "bvid": "BV1aQ4y1D77r",
+      "cover": "/images/recipes/bili-BV1aQ4y1D77r.webp",
+      "videoTitle": "我应该得了空气炸锅牛逼症！",
+      "matchedBy": "linked-video"
+    },
+    "10471": {
+      "bv": "BV1tq4y1j72x",
+      "bvid": "BV1tq4y1j72x",
+      "cover": "/images/recipes/bili-BV1tq4y1j72x.webp",
+      "videoTitle": "空气炸锅薯条的正确打开方式，就这一种。",
+      "matchedBy": "linked-video"
+    },
+    "10534": {
+      "bv": "BV1tq4y1j72x",
+      "bvid": "BV1tq4y1j72x",
+      "cover": "/images/recipes/bili-BV1tq4y1j72x.webp",
+      "videoTitle": "空气炸锅薯条的正确打开方式，就这一种。",
+      "matchedBy": "linked-video"
+    },
+    "10474": {
+      "bv": "BV1eR4y1j715",
+      "bvid": "BV1eR4y1j715",
+      "cover": "/images/recipes/bili-BV1eR4y1j715.webp",
+      "videoTitle": "空气炸锅！你大可不必这么完美！！！！！",
+      "matchedBy": "linked-video"
+    },
+    "10525": {
+      "bv": "BV1eR4y1j715",
+      "bvid": "BV1eR4y1j715",
+      "cover": "/images/recipes/bili-BV1eR4y1j715.webp",
+      "videoTitle": "空气炸锅！你大可不必这么完美！！！！！",
+      "matchedBy": "linked-video"
+    },
+    "10533": {
+      "bv": "BV1eR4y1j715",
+      "bvid": "BV1eR4y1j715",
+      "cover": "/images/recipes/bili-BV1eR4y1j715.webp",
+      "videoTitle": "空气炸锅！你大可不必这么完美！！！！！",
+      "matchedBy": "linked-video"
+    },
+    "10477": {
+      "bv": "BV1wL411F7Cd",
+      "bvid": "BV1wL411F7Cd",
+      "cover": "/images/recipes/bili-BV1wL411F7Cd.webp",
+      "videoTitle": "空气炸锅食谱合集，万物皆可空气炸锅，收藏起来试试吧",
+      "matchedBy": "linked-video"
+    },
+    "10478": {
+      "bv": "BV1DL4y137CD",
+      "bvid": "BV1DL4y137CD",
+      "cover": "/images/recipes/bili-BV1DL4y137CD.webp",
+      "videoTitle": "一锅在手！我能给你炸出一条小吃街！！",
+      "matchedBy": "linked-video"
+    },
+    "10479": {
+      "bv": "BV1DL4y137CD",
+      "bvid": "BV1DL4y137CD",
+      "cover": "/images/recipes/bili-BV1DL4y137CD.webp",
+      "videoTitle": "一锅在手！我能给你炸出一条小吃街！！",
+      "matchedBy": "linked-video"
+    },
+    "10480": {
+      "bv": "BV1DL4y137CD",
+      "bvid": "BV1DL4y137CD",
+      "cover": "/images/recipes/bili-BV1DL4y137CD.webp",
+      "videoTitle": "一锅在手！我能给你炸出一条小吃街！！",
+      "matchedBy": "linked-video"
+    },
+    "10542": {
+      "bv": "BV1DL4y137CD",
+      "bvid": "BV1DL4y137CD",
+      "cover": "/images/recipes/bili-BV1DL4y137CD.webp",
+      "videoTitle": "一锅在手！我能给你炸出一条小吃街！！",
+      "matchedBy": "linked-video"
+    },
+    "10483": {
+      "bv": "BV1sq4y197TK",
+      "bvid": "BV1sq4y197TK",
+      "cover": "/images/recipes/bili-BV1sq4y197TK.webp",
+      "videoTitle": "空气炸锅美食又又又来啦！快来试试吧～",
+      "matchedBy": "linked-video"
+    },
+    "10485": {
+      "bv": "BV1Ja411v7DK",
+      "bvid": "BV1Ja411v7DK",
+      "cover": "/images/recipes/bili-BV1Ja411v7DK.webp",
+      "videoTitle": "这玩意儿凭什么卖1毛钱一个！！！",
+      "matchedBy": "linked-video"
+    },
+    "10493": {
+      "bv": "BV1Ja411v7DK",
+      "bvid": "BV1Ja411v7DK",
+      "cover": "/images/recipes/bili-BV1Ja411v7DK.webp",
+      "videoTitle": "这玩意儿凭什么卖1毛钱一个！！！",
+      "matchedBy": "linked-video"
+    },
+    "10520": {
+      "bv": "BV1Ja411v7DK",
+      "bvid": "BV1Ja411v7DK",
+      "cover": "/images/recipes/bili-BV1Ja411v7DK.webp",
+      "videoTitle": "这玩意儿凭什么卖1毛钱一个！！！",
+      "matchedBy": "linked-video"
+    },
+    "10486": {
+      "bv": "BV1oL4y1T7BX",
+      "bvid": "BV1oL4y1T7BX",
+      "cover": "/images/recipes/bili-BV1oL4y1T7BX.webp",
+      "videoTitle": "用空气炸锅炒了碗饭~巨香！不用洗碗！",
+      "matchedBy": "linked-video"
+    },
+    "10490": {
+      "bv": "BV1yS4y1u7M6",
+      "bvid": "BV1yS4y1u7M6",
+      "cover": "/images/recipes/bili-BV1yS4y1u7M6.webp",
+      "videoTitle": "空气炸锅食谱系列。",
+      "matchedBy": "linked-video"
+    },
+    "10492": {
+      "bv": "BV1Fh41187GB",
+      "bvid": "BV1Fh41187GB",
+      "cover": "/images/recipes/bili-BV1Fh41187GB.webp",
+      "videoTitle": "就这一个锅，咋这么好使～空气炸锅第四弹请查收！",
+      "matchedBy": "linked-video"
+    },
+    "10494": {
+      "bv": "BV1Ka41117mc",
+      "bvid": "BV1Ka41117mc",
+      "cover": "/images/recipes/bili-BV1Ka41117mc.webp",
+      "videoTitle": "用空气炸锅做的两种神仙料理，没想到这么轻松",
+      "matchedBy": "linked-video"
+    },
+    "10497": {
+      "bv": "BV1Hq4y137Vu",
+      "bvid": "BV1Hq4y137Vu",
+      "cover": "/images/recipes/bili-BV1Hq4y137Vu.webp",
+      "videoTitle": "我拥有空气炸锅的第n天，停不下来了～",
+      "matchedBy": "linked-video"
+    },
+    "10502": {
+      "bv": "BV1dF411q7of",
+      "bvid": "BV1dF411q7of",
+      "cover": "/images/recipes/bili-BV1dF411q7of.webp",
+      "videoTitle": "空气炸锅做的鸡胸肉，也太好吃了 \"减脂餐 \"减肥 \"低卡低脂餐",
+      "matchedBy": "linked-video"
+    },
+    "10503": {
+      "bv": "BV1T34y1b7FS",
+      "bvid": "BV1T34y1b7FS",
+      "cover": "/images/recipes/bili-BV1T34y1b7FS.webp",
+      "videoTitle": "再也不用去外面买面包了，不用鸡蛋不用揉出手套膜，也可以做出柔软的面包来",
+      "matchedBy": "linked-video"
+    },
+    "10504": {
+      "bv": "BV1Jq4y147oM",
+      "bvid": "BV1Jq4y147oM",
+      "cover": "/images/recipes/bili-BV1Jq4y147oM.webp",
+      "videoTitle": "空 气 炸 锅 牛 逼 症 ②",
+      "matchedBy": "linked-video"
+    },
+    "10510": {
+      "bv": "BV1Jq4y147oM",
+      "bvid": "BV1Jq4y147oM",
+      "cover": "/images/recipes/bili-BV1Jq4y147oM.webp",
+      "videoTitle": "空 气 炸 锅 牛 逼 症 ②",
+      "matchedBy": "linked-video"
+    },
+    "10539": {
+      "bv": "BV1Jq4y147oM",
+      "bvid": "BV1Jq4y147oM",
+      "cover": "/images/recipes/bili-BV1Jq4y147oM.webp",
+      "videoTitle": "空 气 炸 锅 牛 逼 症 ②",
+      "matchedBy": "linked-video"
+    },
+    "10506": {
+      "bv": "BV1H3411J7TH",
+      "bvid": "BV1H3411J7TH",
+      "cover": "/images/recipes/bili-BV1H3411J7TH.webp",
+      "videoTitle": "空 气 炸 锅 牛 逼 症③",
+      "matchedBy": "linked-video"
+    },
+    "10513": {
+      "bv": "BV1L3411W7Nr",
+      "bvid": "BV1L3411W7Nr",
+      "cover": "/images/recipes/bili-BV1L3411W7Nr.webp",
+      "videoTitle": "空气炸锅超嫩鸡胸肉，啥都不说了，鸡胸肉的天花板，不接受反驳，快试试吧",
+      "matchedBy": "linked-video"
+    },
+    "10515": {
+      "bv": "BV1VY411E74H",
+      "bvid": "BV1VY411E74H",
+      "cover": "/images/recipes/bili-BV1VY411E74H.webp",
+      "videoTitle": "有空气炸锅的都快去做全麦欧包！！",
+      "matchedBy": "linked-video"
+    },
+    "10516": {
+      "bv": "BV1Ja411C75G",
+      "bvid": "BV1Ja411C75G",
+      "cover": "/images/recipes/bili-BV1Ja411C75G.webp",
+      "videoTitle": "空气炸锅食谱（十一）。",
+      "matchedBy": "linked-video"
+    },
+    "10517": {
+      "bv": "BV1HL4y177B3",
+      "bvid": "BV1HL4y177B3",
+      "cover": "/images/recipes/bili-BV1HL4y177B3.webp",
+      "videoTitle": "减脂期放心吃的甜品！太好吃了！姐妹们冲啊！",
+      "matchedBy": "linked-video"
+    },
+    "10523": {
+      "bv": "BV1NB4y1N7SH",
+      "bvid": "BV1NB4y1N7SH",
+      "cover": "/images/recipes/bili-BV1NB4y1N7SH.webp",
+      "videoTitle": "空气炸锅烤包菜！有手就会做！10分钟搞定！",
+      "matchedBy": "linked-video"
+    },
+    "10524": {
+      "bv": "BV1cF411s7QH",
+      "bvid": "BV1cF411s7QH",
+      "cover": "/images/recipes/bili-BV1cF411s7QH.webp",
+      "videoTitle": "怎样让你的空气炸锅不闲置，分享5款空气炸锅低卡美食，一锅搞定",
+      "matchedBy": "linked-video"
+    },
+    "10526": {
+      "bv": "BV18q4y117Cm",
+      "bvid": "BV18q4y117Cm",
+      "cover": "/images/recipes/bili-BV18q4y117Cm.webp",
+      "videoTitle": "六款空气炸锅食谱，每周不重样！土豆火腿、玉米鸡翅、花生米、蜜汁虾、烤鱿鱼、烤花菜",
+      "matchedBy": "linked-video"
+    },
+    "10527": {
+      "bv": "BV1S44y1j7YM",
+      "bvid": "BV1S44y1j7YM",
+      "cover": "/images/recipes/bili-BV1S44y1j7YM.webp",
+      "videoTitle": "“鸡的一生” 空气炸锅与鸡一身的各种做法，来试试看吧",
+      "matchedBy": "linked-video"
+    },
+    "10528": {
+      "bv": "BV14b4y1p7XS",
+      "bvid": "BV14b4y1p7XS",
+      "cover": "/images/recipes/bili-BV14b4y1p7XS.webp",
+      "videoTitle": "自从有了空气炸锅，没有一个鸡翅能留到第二天！",
+      "matchedBy": "linked-video"
+    },
+    "10529": {
+      "bv": "BV1FU4y1Z7T1",
+      "bvid": "BV1FU4y1Z7T1",
+      "cover": "/images/recipes/bili-BV1FU4y1Z7T1.webp",
+      "videoTitle": "空气炸锅入门必备菜谱！买锅必看！！",
+      "matchedBy": "linked-video"
+    },
+    "10530": {
+      "bv": "BV1x4411V7at",
+      "bvid": "BV1x4411V7at",
+      "cover": "/images/recipes/bili-BV1x4411V7at.webp",
+      "videoTitle": "竟然被两块钱的金针菇惊艳到了，怎么从来没想过这么做？",
+      "matchedBy": "linked-video"
+    },
+    "10531": {
+      "bv": "BV1xP4y1J7eJ",
+      "bvid": "BV1xP4y1J7eJ",
+      "cover": "/images/recipes/bili-BV1xP4y1J7eJ.webp",
+      "videoTitle": "空气炸锅炸藕盒，省了我半桶油，直接加入年夜饭菜单！",
+      "matchedBy": "linked-video"
+    },
+    "10532": {
+      "bv": "BV1qr4y1p7BX",
+      "bvid": "BV1qr4y1p7BX",
+      "cover": "/images/recipes/bili-BV1qr4y1p7BX.webp",
+      "videoTitle": "千层蔬菜烘蛋✔高颜值空气炸锅食谱口感丰富，层次分明～♡",
+      "matchedBy": "linked-video"
+    },
+    "10535": {
+      "bv": "BV12sqaYiEWj",
+      "bvid": "BV12sqaYiEWj",
+      "cover": "/images/recipes/bili-BV12sqaYiEWj.webp",
+      "videoTitle": "空气炸锅复刻八种烧烤素菜",
+      "matchedBy": "linked-video"
+    },
+    "10537": {
+      "bv": "BV15Z4y1D73J",
+      "bvid": "BV15Z4y1D73J",
+      "cover": "/images/recipes/bili-BV15Z4y1D73J.webp",
+      "videoTitle": "空气炸锅的4种懒人吃法，放进去就能吃！",
+      "matchedBy": "linked-video"
+    },
+    "10541": {
+      "bv": "BV15r4y1W7vA",
+      "bvid": "BV15r4y1W7vA",
+      "cover": "/images/recipes/bili-BV15r4y1W7vA.webp",
+      "videoTitle": "当我拥有个空气炸锅的第N天！！！！",
+      "matchedBy": "linked-video"
+    },
+    "10543": {
+      "bv": "BV1A44y1P7JY",
+      "bvid": "BV1A44y1P7JY",
+      "cover": "/images/recipes/bili-BV1A44y1P7JY.webp",
+      "videoTitle": "终于实现了蛋挞芯自由！大口吃蛋挞芯也太爽了吧！",
+      "matchedBy": "linked-video"
+    },
+    "10546": {
+      "bv": "BV193411W7nb",
+      "bvid": "BV193411W7nb",
+      "cover": "/images/recipes/bili-BV193411W7nb.webp",
+      "videoTitle": "《15min微波炉焖饭》：从入门到精通",
+      "matchedBy": "linked-video"
+    },
+    "10547": {
+      "bv": "BV193411W7nb",
+      "bvid": "BV193411W7nb",
+      "cover": "/images/recipes/bili-BV193411W7nb.webp",
+      "videoTitle": "《15min微波炉焖饭》：从入门到精通",
+      "matchedBy": "linked-video"
+    },
+    "10588": {
+      "bv": "BV193411W7nb",
+      "bvid": "BV193411W7nb",
+      "cover": "/images/recipes/bili-BV193411W7nb.webp",
+      "videoTitle": "《15min微波炉焖饭》：从入门到精通",
+      "matchedBy": "linked-video"
+    },
+    "10592": {
+      "bv": "BV193411W7nb",
+      "bvid": "BV193411W7nb",
+      "cover": "/images/recipes/bili-BV193411W7nb.webp",
+      "videoTitle": "《15min微波炉焖饭》：从入门到精通",
+      "matchedBy": "linked-video"
+    },
+    "10549": {
+      "bv": "BV18v411i7JM",
+      "bvid": "BV18v411i7JM",
+      "cover": "/images/recipes/bili-BV18v411i7JM.webp",
+      "videoTitle": "【美食】五分钟搞定微波炉方便面荷包蛋",
+      "matchedBy": "linked-video"
+    },
+    "10550": {
+      "bv": "BV1Ji4y1773B",
+      "bvid": "BV1Ji4y1773B",
+      "cover": "/images/recipes/bili-BV1Ji4y1773B.webp",
+      "videoTitle": "嘘！「微波炉KFC」秘方详解~拿好不谢！",
+      "matchedBy": "linked-video"
+    },
+    "10552": {
+      "bv": "BV1Ji4y1773B",
+      "bvid": "BV1Ji4y1773B",
+      "cover": "/images/recipes/bili-BV1Ji4y1773B.webp",
+      "videoTitle": "嘘！「微波炉KFC」秘方详解~拿好不谢！",
+      "matchedBy": "linked-video"
+    },
+    "10551": {
+      "bv": "BV1Ms411D7Qg",
+      "bvid": "BV1Ms411D7Qg",
+      "cover": "/images/recipes/bili-BV1Ms411D7Qg.webp",
+      "videoTitle": "用微波炉就能自己做的薯片",
+      "matchedBy": "linked-video"
+    },
+    "10556": {
+      "bv": "BV1HL411E7MM",
+      "bvid": "BV1HL411E7MM",
+      "cover": "/images/recipes/bili-BV1HL411E7MM.webp",
+      "videoTitle": "当你有一台微波炉的早餐系列……",
+      "matchedBy": "linked-video"
+    },
+    "10557": {
+      "bv": "BV1HL411E7MM",
+      "bvid": "BV1HL411E7MM",
+      "cover": "/images/recipes/bili-BV1HL411E7MM.webp",
+      "videoTitle": "当你有一台微波炉的早餐系列……",
+      "matchedBy": "linked-video"
+    },
+    "10560": {
+      "bv": "BV1Hi4y1s7Sc",
+      "bvid": "BV1Hi4y1s7Sc",
+      "cover": "/images/recipes/bili-BV1Hi4y1s7Sc.webp",
+      "videoTitle": "【轻食堂】微波炉10分钟搞定叉烧鸡胸/鸡腿肉 || 懒人料理又来了",
+      "matchedBy": "linked-video"
+    },
+    "10567": {
+      "bv": "BV17Q4y1y7NC",
+      "bvid": "BV17Q4y1y7NC",
+      "cover": "/images/recipes/bili-BV17Q4y1y7NC.webp",
+      "videoTitle": "炸厨房懒人的福音！3道微波炉快手减脂菜，好吃的嘞~",
+      "matchedBy": "linked-video"
+    },
+    "10574": {
+      "bv": "BV17Q4y1y7NC",
+      "bvid": "BV17Q4y1y7NC",
+      "cover": "/images/recipes/bili-BV17Q4y1y7NC.webp",
+      "videoTitle": "炸厨房懒人的福音！3道微波炉快手减脂菜，好吃的嘞~",
+      "matchedBy": "linked-video"
+    },
+    "10568": {
+      "bv": "BV1bT4y1o7dv",
+      "bvid": "BV1bT4y1o7dv",
+      "cover": "/images/recipes/bili-BV1bT4y1o7dv.webp",
+      "videoTitle": "《微波炉可以做的100种美食》烤鸡翅.披萨.厚蛋烧.香辣豆腐",
+      "matchedBy": "linked-video"
+    },
+    "10569": {
+      "bv": "BV1bT4y1o7dv",
+      "bvid": "BV1bT4y1o7dv",
+      "cover": "/images/recipes/bili-BV1bT4y1o7dv.webp",
+      "videoTitle": "《微波炉可以做的100种美食》烤鸡翅.披萨.厚蛋烧.香辣豆腐",
+      "matchedBy": "linked-video"
+    },
+    "10573": {
+      "bv": "BV1bT4y1o7dv",
+      "bvid": "BV1bT4y1o7dv",
+      "cover": "/images/recipes/bili-BV1bT4y1o7dv.webp",
+      "videoTitle": "《微波炉可以做的100种美食》烤鸡翅.披萨.厚蛋烧.香辣豆腐",
+      "matchedBy": "linked-video"
+    },
+    "10586": {
+      "bv": "BV1bT4y1o7dv",
+      "bvid": "BV1bT4y1o7dv",
+      "cover": "/images/recipes/bili-BV1bT4y1o7dv.webp",
+      "videoTitle": "《微波炉可以做的100种美食》烤鸡翅.披萨.厚蛋烧.香辣豆腐",
+      "matchedBy": "linked-video"
+    },
+    "10570": {
+      "bv": "BV1A94y1o7aW",
+      "bvid": "BV1A94y1o7aW",
+      "cover": "/images/recipes/bili-BV1A94y1o7aW.webp",
+      "videoTitle": "微波炉蒸菜 有胡萝卜和面粉就行 口感很特别 值得一试！做法也很简单 面粉加上胡萝卜丝真的有点好吃！",
+      "matchedBy": "linked-video"
+    },
+    "10571": {
+      "bv": "BV1xu41197tU",
+      "bvid": "BV1xu41197tU",
+      "cover": "/images/recipes/bili-BV1xu41197tU.webp",
+      "videoTitle": "微波炉鸡胸肉按头安利给所有减脂的姐妹 ！",
+      "matchedBy": "linked-video"
+    },
+    "10572": {
+      "bv": "BV1xu41197tU",
+      "bvid": "BV1xu41197tU",
+      "cover": "/images/recipes/bili-BV1xu41197tU.webp",
+      "videoTitle": "微波炉鸡胸肉按头安利给所有减脂的姐妹 ！",
+      "matchedBy": "linked-video"
+    },
+    "10579": {
+      "bv": "BV1xu41197tU",
+      "bvid": "BV1xu41197tU",
+      "cover": "/images/recipes/bili-BV1xu41197tU.webp",
+      "videoTitle": "微波炉鸡胸肉按头安利给所有减脂的姐妹 ！",
+      "matchedBy": "linked-video"
+    },
+    "10587": {
+      "bv": "BV1xu41197tU",
+      "bvid": "BV1xu41197tU",
+      "cover": "/images/recipes/bili-BV1xu41197tU.webp",
+      "videoTitle": "微波炉鸡胸肉按头安利给所有减脂的姐妹 ！",
+      "matchedBy": "linked-video"
+    },
+    "10577": {
+      "bv": "BV1DZ4y1o7ZM",
+      "bvid": "BV1DZ4y1o7ZM",
+      "cover": "/images/recipes/bili-BV1DZ4y1o7ZM.webp",
+      "videoTitle": "微波炉豆腐，又是不用洗锅的一天，超级嫩滑",
+      "matchedBy": "linked-video"
+    },
+    "10578": {
+      "bv": "BV1W7411c7As",
+      "bvid": "BV1W7411c7As",
+      "cover": "/images/recipes/bili-BV1W7411c7As.webp",
+      "videoTitle": "【微波炉】一台微波炉搞定！13道轻松学会的美食！",
+      "matchedBy": "linked-video"
+    },
+    "10580": {
+      "bv": "BV19x411H7ig",
+      "bvid": "BV19x411H7ig",
+      "cover": "/images/recipes/bili-BV19x411H7ig.webp",
+      "videoTitle": "【迷迭香】1分钟学会秒杀烧烤摊的微波炉蒜香烤茄子!",
+      "matchedBy": "linked-video"
+    },
+    "10581": {
+      "bv": "BV19x411H7ig",
+      "bvid": "BV19x411H7ig",
+      "cover": "/images/recipes/bili-BV19x411H7ig.webp",
+      "videoTitle": "【迷迭香】1分钟学会秒杀烧烤摊的微波炉蒜香烤茄子!",
+      "matchedBy": "linked-video"
+    },
+    "10582": {
+      "bv": "BV1qx411777p",
+      "bvid": "BV1qx411777p",
+      "cover": "/images/recipes/bili-BV1qx411777p.webp",
+      "videoTitle": "微波炉才不只是热剩饭的！它是万能的！",
+      "matchedBy": "linked-video"
+    },
+    "10591": {
+      "bv": "BV19T4y1D7Zd",
+      "bvid": "BV19T4y1D7Zd",
+      "cover": "/images/recipes/bili-BV19T4y1D7Zd.webp",
+      "videoTitle": "我不管，有微波炉的都给我去做！好吃疯了！！！",
+      "matchedBy": "linked-video"
+    },
+    "10595": {
+      "bv": "BV1zH4y1s7Ln",
+      "bvid": "BV1zH4y1s7Ln",
+      "cover": "/images/recipes/bili-BV1zH4y1s7Ln.webp",
+      "videoTitle": "你真的会做白灼虾？原来过程还要加东西？",
+      "matchedBy": "linked-video"
+    },
+    "10600": {
+      "bv": "BV1YD4y1c7ip",
+      "bvid": "BV1YD4y1c7ip",
+      "cover": "/images/recipes/bili-BV1YD4y1c7ip.webp",
+      "videoTitle": "土豆秒变下饭神器的n种做法，没钱没厨艺也可以好好吃饭！",
+      "matchedBy": "linked-video"
+    },
+    "10893": {
+      "bv": "BV1YD4y1c7ip",
+      "bvid": "BV1YD4y1c7ip",
+      "cover": "/images/recipes/bili-BV1YD4y1c7ip.webp",
+      "videoTitle": "土豆秒变下饭神器的n种做法，没钱没厨艺也可以好好吃饭！",
+      "matchedBy": "linked-video"
+    },
+    "10602": {
+      "bv": "BV1P54y1L7FS",
+      "bvid": "BV1P54y1L7FS",
+      "cover": "/images/recipes/bili-BV1P54y1L7FS.webp",
+      "videoTitle": "5块钱的蔬菜炸出肉味？室友吃了直呼神奇！",
+      "matchedBy": "linked-video"
+    },
+    "10603": {
+      "bv": "BV1aP4y1d7Q7",
+      "bvid": "BV1aP4y1d7Q7",
+      "cover": "/images/recipes/bili-BV1aP4y1d7Q7.webp",
+      "videoTitle": "原来饭店的蚝油西兰花是这样做，难怪脆嫩入味又好看，技巧全告诉你",
+      "matchedBy": "linked-video"
+    },
+    "10608": {
+      "bv": "BV1n4j36GEzn",
+      "bvid": "BV1n4j36GEzn",
+      "cover": "/images/recipes/bili-BV1n4j36GEzn.webp",
+      "videoTitle": "家庭版清炖大骨头，简单又好吃～",
+      "matchedBy": "linked-video"
+    },
+    "10609": {
+      "bv": "BV1bY4y1H7L9",
+      "bvid": "BV1bY4y1H7L9",
+      "cover": "/images/recipes/bili-BV1bY4y1H7L9.webp",
+      "videoTitle": "土豆泥只能做沙拉？快来解锁薯球、意面、土豆派的新吃法！",
+      "matchedBy": "linked-video"
+    },
+    "10610": {
+      "bv": "BV1bY4y1H7L9",
+      "bvid": "BV1bY4y1H7L9",
+      "cover": "/images/recipes/bili-BV1bY4y1H7L9.webp",
+      "videoTitle": "土豆泥只能做沙拉？快来解锁薯球、意面、土豆派的新吃法！",
+      "matchedBy": "linked-video"
+    },
+    "10611": {
+      "bv": "BV1mt4y1i7Zr",
+      "bvid": "BV1mt4y1i7Zr",
+      "cover": "/images/recipes/bili-BV1mt4y1i7Zr.webp",
+      "videoTitle": "【炸土豆片】成本不到3块钱，香酥美味，炸出的土豆比吃肉还香！",
+      "matchedBy": "linked-video"
+    },
+    "10614": {
+      "bv": "BV1UR4y1V7nV",
+      "bvid": "BV1UR4y1V7nV",
+      "cover": "/images/recipes/bili-BV1UR4y1V7nV.webp",
+      "videoTitle": "法式炖肉秘籍大公开！今天分享法式胡萝卜炖牛肉，大冷天一吃就暖",
+      "matchedBy": "linked-video"
+    },
+    "10776": {
+      "bv": "BV1UR4y1V7nV",
+      "bvid": "BV1UR4y1V7nV",
+      "cover": "/images/recipes/bili-BV1UR4y1V7nV.webp",
+      "videoTitle": "法式炖肉秘籍大公开！今天分享法式胡萝卜炖牛肉，大冷天一吃就暖",
+      "matchedBy": "linked-video"
+    },
+    "10616": {
+      "bv": "BV1y3411W7Mz",
+      "bvid": "BV1y3411W7Mz",
+      "cover": "/images/recipes/bili-BV1y3411W7Mz.webp",
+      "videoTitle": "骨头渣子吊锅汤，6根黄瓜一碗羹！清香又美味~丨翡翠羹",
+      "matchedBy": "linked-video"
+    },
+    "10620": {
+      "bv": "BV1Py4y1S7EF",
+      "bvid": "BV1Py4y1S7EF",
+      "cover": "/images/recipes/bili-BV1Py4y1S7EF.webp",
+      "videoTitle": "厨师长分享：“番茄炒蛋”的6种做法，多种版本适合各类人群",
+      "matchedBy": "linked-video"
+    },
+    "10621": {
+      "bv": "BV11P4y1D7vU",
+      "bvid": "BV11P4y1D7vU",
+      "cover": "/images/recipes/bili-BV11P4y1D7vU.webp",
+      "videoTitle": "【白萝卜炖土鸡】特殊的时刻，大家要多多补营养！",
+      "matchedBy": "linked-video"
+    },
+    "10622": {
+      "bv": "BV11y4y167Wa",
+      "bvid": "BV11y4y167Wa",
+      "cover": "/images/recipes/bili-BV11y4y167Wa.webp",
+      "videoTitle": "酸爽开胃！连喝三碗都不过瘾的番茄排骨汤，搭配榨菜鲜肉锅盔～",
+      "matchedBy": "linked-video"
+    },
+    "10626": {
+      "bv": "BV1K4411Z7do",
+      "bvid": "BV1K4411Z7do",
+      "cover": "/images/recipes/bili-BV1K4411Z7do.webp",
+      "videoTitle": "午餐肉怎么炒才好吃？大厨教你一道家常的做法，简单美味还很好吃",
+      "matchedBy": "linked-video"
+    },
+    "10628": {
+      "bv": "BV1xJ411M7bc",
+      "bvid": "BV1xJ411M7bc",
+      "cover": "/images/recipes/bili-BV1xJ411M7bc.webp",
+      "videoTitle": "怪不得饭店的莴笋叶那么好吃，原来大厨都是这样炒的，先收藏了",
+      "matchedBy": "linked-video"
+    },
+    "10872": {
+      "bv": "BV1xJ411M7bc",
+      "bvid": "BV1xJ411M7bc",
+      "cover": "/images/recipes/bili-BV1xJ411M7bc.webp",
+      "videoTitle": "怪不得饭店的莴笋叶那么好吃，原来大厨都是这样炒的，先收藏了",
+      "matchedBy": "linked-video"
+    },
+    "10629": {
+      "bv": "BV1Zu411e7fp",
+      "bvid": "BV1Zu411e7fp",
+      "cover": "/images/recipes/bili-BV1Zu411e7fp.webp",
+      "videoTitle": "土豆and胡萝卜，竟然能做出蟹粉！",
+      "matchedBy": "linked-video"
+    },
+    "10633": {
+      "bv": "BV1C7411J7cb",
+      "bvid": "BV1C7411J7cb",
+      "cover": "/images/recipes/bili-BV1C7411J7cb.webp",
+      "videoTitle": "莴笋加两个人鸡蛋这样做太香了，家人三天两头点名吃，上桌就抢光",
+      "matchedBy": "linked-video"
+    },
+    "10637": {
+      "bv": "BV1UQ4y1i7JY",
+      "bvid": "BV1UQ4y1i7JY",
+      "cover": "/images/recipes/bili-BV1UQ4y1i7JY.webp",
+      "videoTitle": "又解锁一道减脂主食，吃完会上头的胡萝卜，不会做饭的宝更要学起来",
+      "matchedBy": "linked-video"
+    },
+    "10640": {
+      "bv": "BV1aK4y177Xm",
+      "bvid": "BV1aK4y177Xm",
+      "cover": "/images/recipes/bili-BV1aK4y177Xm.webp",
+      "videoTitle": "福米 鸡蛋香煎午餐肉，3分钟一个简单营养午餐就做好啦，罐头肉饼也可以好美味",
+      "matchedBy": "linked-video"
+    },
+    "10641": {
+      "bv": "BV1aW411H7fZ",
+      "bvid": "BV1aW411H7fZ",
+      "cover": "/images/recipes/bili-BV1aW411H7fZ.webp",
+      "videoTitle": "减肥人士的必备菜谱，娃娃菜叶包裹着金针菇和胡萝卜美味又低卡",
+      "matchedBy": "linked-video"
+    },
+    "10644": {
+      "bv": "BV1P54y1H7oG",
+      "bvid": "BV1P54y1H7oG",
+      "cover": "/images/recipes/bili-BV1P54y1H7oG.webp",
+      "videoTitle": "面条终结者！开胃解腻裹满浓郁酱汁，对不起又舔盘了",
+      "matchedBy": "linked-video"
+    },
+    "10645": {
+      "bv": "BV1Z7411G7AW",
+      "bvid": "BV1Z7411G7AW",
+      "cover": "/images/recipes/bili-BV1Z7411G7AW.webp",
+      "videoTitle": "好吃到一滴汤都不想剩的茄汁酸汤面！超简单",
+      "matchedBy": "linked-video"
+    },
+    "10646": {
+      "bv": "BV1Yb411T7ED",
+      "bvid": "BV1Yb411T7ED",
+      "cover": "/images/recipes/bili-BV1Yb411T7ED.webp",
+      "videoTitle": "清水汤面  |  最朴素最常见的几款调料，热水冲一碗神仙汤，下一碗面条~（简版酱油面、阳春面）",
+      "matchedBy": "linked-video"
+    },
+    "10647": {
+      "bv": "BV1Q64y1B7eq",
+      "bvid": "BV1Q64y1B7eq",
+      "cover": "/images/recipes/bili-BV1Q64y1B7eq.webp",
+      "videoTitle": "凉拌菜，还是这个做法好吃，鸡蛋加包菜，简单一拌，酸辣又开胃",
+      "matchedBy": "linked-video"
+    },
+    "10653": {
+      "bv": "BV1Th411U7nW",
+      "bvid": "BV1Th411U7nW",
+      "cover": "/images/recipes/bili-BV1Th411U7nW.webp",
+      "videoTitle": "这才是西葫芦最好吃的做法，清脆爽口开胃解腻，酒店招牌菜之一",
+      "matchedBy": "linked-video"
+    },
+    "10658": {
+      "bv": "BV16T4y1i78D",
+      "bvid": "BV16T4y1i78D",
+      "cover": "/images/recipes/bili-BV16T4y1i78D.webp",
+      "videoTitle": "又一个虾的新吃法！鲜嫩多汁，一口一个超满足",
+      "matchedBy": "linked-video"
+    },
+    "10659": {
+      "bv": "BV1Z64y1674r",
+      "bvid": "BV1Z64y1674r",
+      "cover": "/images/recipes/bili-BV1Z64y1674r.webp",
+      "videoTitle": "1分钟教会你1个土豆就能做出的QQ弹弹不能拉丝土豆丸子？",
+      "matchedBy": "linked-video"
+    },
+    "10663": {
+      "bv": "BV1ET4y1A7Xd",
+      "bvid": "BV1ET4y1A7Xd",
+      "cover": "/images/recipes/bili-BV1ET4y1A7Xd.webp",
+      "videoTitle": "【曼食慢语】有4种吃法的名古屋炸鸡翅，不来试试？",
+      "matchedBy": "linked-video"
+    },
+    "10668": {
+      "bv": "BV1Ht421E75g",
+      "bvid": "BV1Ht421E75g",
+      "cover": "/images/recipes/bili-BV1Ht421E75g.webp",
+      "videoTitle": "你吃过莴笋做的泡菜吗？清脆爽口又开胃做法简单，泡三天就可以吃",
+      "matchedBy": "linked-video"
+    },
+    "10673": {
+      "bv": "BV1vR4y1N7fN",
+      "bvid": "BV1vR4y1N7fN",
+      "cover": "/images/recipes/bili-BV1vR4y1N7fN.webp",
+      "videoTitle": "乐事再也赚不到我的钱了！！！",
+      "matchedBy": "linked-video"
+    },
+    "10676": {
+      "bv": "BV1TJgvzXEUd",
+      "bvid": "BV1TJgvzXEUd",
+      "cover": "/images/recipes/bili-BV1TJgvzXEUd.webp",
+      "videoTitle": "天热吃饭没胃口，试试这个萝卜炒肉吧，特下饭",
+      "matchedBy": "linked-video"
+    },
+    "10677": {
+      "bv": "BV1rL4y1L751",
+      "bvid": "BV1rL4y1L751",
+      "cover": "/images/recipes/bili-BV1rL4y1L751.webp",
+      "videoTitle": "疯了！好吃到疯了！【会爆汁的茄子】疫情在家学学这道菜吧，一起加油！",
+      "matchedBy": "linked-video"
+    },
+    "10678": {
+      "bv": "BV1hF411t7hS",
+      "bvid": "BV1hF411t7hS",
+      "cover": "/images/recipes/bili-BV1hF411t7hS.webp",
+      "videoTitle": "把一箱番茄炫出八道硬菜，番茄的八种宅家吃法",
+      "matchedBy": "linked-video"
+    },
+    "10761": {
+      "bv": "BV1hF411t7hS",
+      "bvid": "BV1hF411t7hS",
+      "cover": "/images/recipes/bili-BV1hF411t7hS.webp",
+      "videoTitle": "把一箱番茄炫出八道硬菜，番茄的八种宅家吃法",
+      "matchedBy": "linked-video"
+    },
+    "10777": {
+      "bv": "BV1hF411t7hS",
+      "bvid": "BV1hF411t7hS",
+      "cover": "/images/recipes/bili-BV1hF411t7hS.webp",
+      "videoTitle": "把一箱番茄炫出八道硬菜，番茄的八种宅家吃法",
+      "matchedBy": "linked-video"
+    },
+    "10782": {
+      "bv": "BV1hF411t7hS",
+      "bvid": "BV1hF411t7hS",
+      "cover": "/images/recipes/bili-BV1hF411t7hS.webp",
+      "videoTitle": "把一箱番茄炫出八道硬菜，番茄的八种宅家吃法",
+      "matchedBy": "linked-video"
+    },
+    "10682": {
+      "bv": "BV1vk4y127ZB",
+      "bvid": "BV1vk4y127ZB",
+      "cover": "/images/recipes/bili-BV1vk4y127ZB.webp",
+      "videoTitle": "一人独享！不加一滴水的大块烧肉是什么滋味？",
+      "matchedBy": "linked-video"
+    },
+    "10683": {
+      "bv": "BV1Ff4y1x7FX",
+      "bvid": "BV1Ff4y1x7FX",
+      "cover": "/images/recipes/bili-BV1Ff4y1x7FX.webp",
+      "videoTitle": "【胡萝卜炒肉】营养丰富味道好，又是一道下饭菜，太香了",
+      "matchedBy": "linked-video"
+    },
+    "10685": {
+      "bv": "BV1jW411Z7yd",
+      "bvid": "BV1jW411Z7yd",
+      "cover": "/images/recipes/bili-BV1jW411Z7yd.webp",
+      "videoTitle": "胡萝卜最简单的做法，家常味道，非常下饭，味道杠杠滴！",
+      "matchedBy": "linked-video"
+    },
+    "10687": {
+      "bv": "BV1Pb4y1p7mi",
+      "bvid": "BV1Pb4y1p7mi",
+      "cover": "/images/recipes/bili-BV1Pb4y1p7mi.webp",
+      "videoTitle": "疯了！好吃到疯了【会爆汁的无骨鸡翅虾滑】非常哇塞",
+      "matchedBy": "linked-video"
+    },
+    "10694": {
+      "bv": "BV1ML4y1G7ba",
+      "bvid": "BV1ML4y1G7ba",
+      "cover": "/images/recipes/bili-BV1ML4y1G7ba.webp",
+      "videoTitle": "肥牛新吃法！5分钟搞定，焯一下拌一下香辣爽口，做法零难度～搭配芹菜炒粉",
+      "matchedBy": "linked-video"
+    },
+    "10696": {
+      "bv": "BV1Dt411o7hq",
+      "bvid": "BV1Dt411o7hq",
+      "cover": "/images/recipes/bili-BV1Dt411o7hq.webp",
+      "videoTitle": "芹菜最解馋的做法，花了2年研究，我家一周至少要吃4次，天冷必吃",
+      "matchedBy": "linked-video"
+    },
+    "10697": {
+      "bv": "BV1AZ4y1j7rE",
+      "bvid": "BV1AZ4y1j7rE",
+      "cover": "/images/recipes/bili-BV1AZ4y1j7rE.webp",
+      "videoTitle": "【芹菜炒油豆腐】非常简单的家常菜，又香又入味，比肉还下饭",
+      "matchedBy": "linked-video"
+    },
+    "10700": {
+      "bv": "BV1TL411T7eX",
+      "bvid": "BV1TL411T7eX",
+      "cover": "/images/recipes/bili-BV1TL411T7eX.webp",
+      "videoTitle": "三根西葫芦一块五花肉，简单的食材简单烹饪，吃着也太下饭了",
+      "matchedBy": "linked-video"
+    },
+    "10704": {
+      "bv": "BV18b411r7CP",
+      "bvid": "BV18b411r7CP",
+      "cover": "/images/recipes/bili-BV18b411r7CP.webp",
+      "videoTitle": "【寺洞】芹菜劝退是什么梗？芹菜猪肉馅儿的饺子不好吃吗？",
+      "matchedBy": "linked-video"
+    },
+    "10708": {
+      "bv": "BV1Ts411F7q3",
+      "bvid": "BV1Ts411F7q3",
+      "cover": "/images/recipes/bili-BV1Ts411F7q3.webp",
+      "videoTitle": "把包头菜做成这样，比外面卖的炸串都好吃，香辣入味，贼好吃",
+      "matchedBy": "linked-video"
+    },
+    "10709": {
+      "bv": "BV1mY411774Z",
+      "bvid": "BV1mY411774Z",
+      "cover": "/images/recipes/bili-BV1mY411774Z.webp",
+      "videoTitle": "疫情在家学学这道菜吧！大量的胡萝卜快速消耗又好吃的方法哦！",
+      "matchedBy": "linked-video"
+    },
+    "10711": {
+      "bv": "BV11E411Q7WB",
+      "bvid": "BV11E411Q7WB",
+      "cover": "/images/recipes/bili-BV11E411Q7WB.webp",
+      "videoTitle": "2根胡萝卜3个鸡蛋，简单一做，老婆隔三差五点名吃，上桌一扫光",
+      "matchedBy": "linked-video"
+    },
+    "10712": {
+      "bv": "BV1yz4y1C7Qu",
+      "bvid": "BV1yz4y1C7Qu",
+      "cover": "/images/recipes/bili-BV1yz4y1C7Qu.webp",
+      "videoTitle": "一个人要好好吃饭，没有什么是一顿火锅解决不了的",
+      "matchedBy": "linked-video"
+    },
+    "10713": {
+      "bv": "BV1bi4y187ro",
+      "bvid": "BV1bi4y187ro",
+      "cover": "/images/recipes/bili-BV1bi4y187ro.webp",
+      "videoTitle": "老师傅教你高汤熬法，学会做米线、酸辣粉、面条、火锅味道都很棒",
+      "matchedBy": "linked-video"
+    },
+    "10714": {
+      "bv": "BV1Qb411u7Vu",
+      "bvid": "BV1Qb411u7Vu",
+      "cover": "/images/recipes/bili-BV1Qb411u7Vu.webp",
+      "videoTitle": "你冰箱里有啥就放啥，快一起来做【乱炖】吧!",
+      "matchedBy": "linked-video"
+    },
+    "10715": {
+      "bv": "BV1zD4y197Us",
+      "bvid": "BV1zD4y197Us",
+      "cover": "/images/recipes/bili-BV1zD4y197Us.webp",
+      "videoTitle": "家庭速成“万能高汤”，轻松几步就搞定，有了它，煮什么都超香",
+      "matchedBy": "linked-video"
+    },
+    "10719": {
+      "bv": "BV1d34y1X7A5",
+      "bvid": "BV1d34y1X7A5",
+      "cover": "/images/recipes/bili-BV1d34y1X7A5.webp",
+      "videoTitle": "快手早餐｜午餐肉吐司煎蛋",
+      "matchedBy": "linked-video"
+    },
+    "10723": {
+      "bv": "BV1y64y1U7jY",
+      "bvid": "BV1y64y1U7jY",
+      "cover": "/images/recipes/bili-BV1y64y1U7jY.webp",
+      "videoTitle": "蒸包子这样做更简单，2个诀窍，不塌陷不回缩，咸香麻辣实在过瘾",
+      "matchedBy": "linked-video"
+    },
+    "10724": {
+      "bv": "BV1SK4y1r7dr",
+      "bvid": "BV1SK4y1r7dr",
+      "cover": "/images/recipes/bili-BV1SK4y1r7dr.webp",
+      "videoTitle": "花式馒头全新做法，零基础无难度，学会这一招，做馒头不用愁了",
+      "matchedBy": "linked-video"
+    },
+    "10730": {
+      "bv": "BV1nJ411j7c9",
+      "bvid": "BV1nJ411j7c9",
+      "cover": "/images/recipes/bili-BV1nJ411j7c9.webp",
+      "videoTitle": "芹菜叶子别扔，在家做一道 蒸菜 简单 美味 健康 芹菜叶蒸菜",
+      "matchedBy": "linked-video"
+    },
+    "10732": {
+      "bv": "BV1MS4y117Kp",
+      "bvid": "BV1MS4y117Kp",
+      "cover": "/images/recipes/bili-BV1MS4y117Kp.webp",
+      "videoTitle": "白菜和香菇简单这样一炒，又快又简单，爽口不油腻，比肉还好吃",
+      "matchedBy": "linked-video"
+    },
+    "10733": {
+      "bv": "BV16W411a7V8",
+      "bvid": "BV16W411a7V8",
+      "cover": "/images/recipes/bili-BV16W411a7V8.webp",
+      "videoTitle": "【上班族的便当】-致荷包蛋和大白菜的小美好 : )",
+      "matchedBy": "linked-video"
+    },
+    "10734": {
+      "bv": "BV1rb411F7en",
+      "bvid": "BV1rb411F7en",
+      "cover": "/images/recipes/bili-BV1rb411F7en.webp",
+      "videoTitle": "白菜这样做实在太好吃了，我家隔天就吃一次，比红烧肉还解馋过瘾",
+      "matchedBy": "linked-video"
+    },
+    "10735": {
+      "bv": "BV1AYFzzPEGn",
+      "bvid": "BV1AYFzzPEGn",
+      "cover": "/images/recipes/bili-BV1AYFzzPEGn.webp",
+      "videoTitle": "生活化减脂餐 白菜炒鸡胸肉超详细做法来啦",
+      "matchedBy": "linked-video"
+    },
+    "10739": {
+      "bv": "BV1Ru411C7Hn",
+      "bvid": "BV1Ru411C7Hn",
+      "cover": "/images/recipes/bili-BV1Ru411C7Hn.webp",
+      "videoTitle": "变着花样吃白菜！吸饱了番茄酱汁的菜叶卷肉，在家也能拥有西餐厅的精致体验",
+      "matchedBy": "linked-video"
+    },
+    "10743": {
+      "bv": "BV13i4y1q7JJ",
+      "bvid": "BV13i4y1q7JJ",
+      "cover": "/images/recipes/bili-BV13i4y1q7JJ.webp",
+      "videoTitle": "白萝卜炖骨头汤好喝有诀窍，喜欢记得收藏",
+      "matchedBy": "linked-video"
+    },
+    "10752": {
+      "bv": "BV1vb411c7kf",
+      "bvid": "BV1vb411c7kf",
+      "cover": "/images/recipes/bili-BV1vb411c7kf.webp",
+      "videoTitle": "从大阪学回来的【大阪烧】在家轻松做，简单又正宗！",
+      "matchedBy": "linked-video"
+    },
+    "10757": {
+      "bv": "BV1Cm4y1X7ej",
+      "bvid": "BV1Cm4y1X7ej",
+      "cover": "/images/recipes/bili-BV1Cm4y1X7ej.webp",
+      "videoTitle": "口口爆汁的肉饼，比汉堡香十倍！",
+      "matchedBy": "linked-video"
+    },
+    "10758": {
+      "bv": "BV1yR4y1575Y",
+      "bvid": "BV1yR4y1575Y",
+      "cover": "/images/recipes/bili-BV1yR4y1575Y.webp",
+      "videoTitle": "疯了！好吃到疯了！【会爆汁的香脆鸡蛋】非常哇塞！",
+      "matchedBy": "linked-video"
+    },
+    "10760": {
+      "bv": "BV1h54y1Q7pf",
+      "bvid": "BV1h54y1Q7pf",
+      "cover": "/images/recipes/bili-BV1h54y1Q7pf.webp",
+      "videoTitle": "鸡胸肉别再水煮了，5种花样做法饱腹减脂，亲测好吃！",
+      "matchedBy": "linked-video"
+    },
+    "10841": {
+      "bv": "BV1h54y1Q7pf",
+      "bvid": "BV1h54y1Q7pf",
+      "cover": "/images/recipes/bili-BV1h54y1Q7pf.webp",
+      "videoTitle": "鸡胸肉别再水煮了，5种花样做法饱腹减脂，亲测好吃！",
+      "matchedBy": "linked-video"
+    },
+    "10884": {
+      "bv": "BV1h54y1Q7pf",
+      "bvid": "BV1h54y1Q7pf",
+      "cover": "/images/recipes/bili-BV1h54y1Q7pf.webp",
+      "videoTitle": "鸡胸肉别再水煮了，5种花样做法饱腹减脂，亲测好吃！",
+      "matchedBy": "linked-video"
+    },
+    "10762": {
+      "bv": "BV1ph411p7Pm",
+      "bvid": "BV1ph411p7Pm",
+      "cover": "/images/recipes/bili-BV1ph411p7Pm.webp",
+      "videoTitle": "白萝卜怎么炒才好吃？炒前多个步骤，脆嫩不苦涩，再也不煮汤了",
+      "matchedBy": "linked-video"
+    },
+    "10763": {
+      "bv": "BV15E411K7B5",
+      "bvid": "BV15E411K7B5",
+      "cover": "/images/recipes/bili-BV15E411K7B5.webp",
+      "videoTitle": "杂菇煲，潮汕特色家常菜，做法简单味道好，先收藏了",
+      "matchedBy": "linked-video"
+    },
+    "10764": {
+      "bv": "BV1G7411f7FA",
+      "bvid": "BV1G7411f7FA",
+      "cover": "/images/recipes/bili-BV1G7411f7FA.webp",
+      "videoTitle": "五款深夜泡面神仙吃法！好吃程度堪比米其林！",
+      "matchedBy": "linked-video"
+    },
+    "10796": {
+      "bv": "BV1G7411f7FA",
+      "bvid": "BV1G7411f7FA",
+      "cover": "/images/recipes/bili-BV1G7411f7FA.webp",
+      "videoTitle": "五款深夜泡面神仙吃法！好吃程度堪比米其林！",
+      "matchedBy": "linked-video"
+    },
+    "10769": {
+      "bv": "BV1dU4y1d7hz",
+      "bvid": "BV1dU4y1d7hz",
+      "cover": "/images/recipes/bili-BV1dU4y1d7hz.webp",
+      "videoTitle": "有手就能做的十种豆腐吃法，我也没想到这期是从做豆腐开始",
+      "matchedBy": "linked-video"
+    },
+    "10774": {
+      "bv": "BV1dU4y1d7hz",
+      "bvid": "BV1dU4y1d7hz",
+      "cover": "/images/recipes/bili-BV1dU4y1d7hz.webp",
+      "videoTitle": "有手就能做的十种豆腐吃法，我也没想到这期是从做豆腐开始",
+      "matchedBy": "linked-video"
+    },
+    "10892": {
+      "bv": "BV1dU4y1d7hz",
+      "bvid": "BV1dU4y1d7hz",
+      "cover": "/images/recipes/bili-BV1dU4y1d7hz.webp",
+      "videoTitle": "有手就能做的十种豆腐吃法，我也没想到这期是从做豆腐开始",
+      "matchedBy": "linked-video"
+    },
+    "10927": {
+      "bv": "BV1dU4y1d7hz",
+      "bvid": "BV1dU4y1d7hz",
+      "cover": "/images/recipes/bili-BV1dU4y1d7hz.webp",
+      "videoTitle": "有手就能做的十种豆腐吃法，我也没想到这期是从做豆腐开始",
+      "matchedBy": "linked-video"
+    },
+    "10771": {
+      "bv": "BV1s34y1X74a",
+      "bvid": "BV1s34y1X74a",
+      "cover": "/images/recipes/bili-BV1s34y1X74a.webp",
+      "videoTitle": "一包泡面十种吃法，难度从一到十，一个视频带你吃透泡面",
+      "matchedBy": "linked-video"
+    },
+    "10819": {
+      "bv": "BV1s34y1X74a",
+      "bvid": "BV1s34y1X74a",
+      "cover": "/images/recipes/bili-BV1s34y1X74a.webp",
+      "videoTitle": "一包泡面十种吃法，难度从一到十，一个视频带你吃透泡面",
+      "matchedBy": "linked-video"
+    },
+    "10851": {
+      "bv": "BV1s34y1X74a",
+      "bvid": "BV1s34y1X74a",
+      "cover": "/images/recipes/bili-BV1s34y1X74a.webp",
+      "videoTitle": "一包泡面十种吃法，难度从一到十，一个视频带你吃透泡面",
+      "matchedBy": "linked-video"
+    },
+    "10854": {
+      "bv": "BV1s34y1X74a",
+      "bvid": "BV1s34y1X74a",
+      "cover": "/images/recipes/bili-BV1s34y1X74a.webp",
+      "videoTitle": "一包泡面十种吃法，难度从一到十，一个视频带你吃透泡面",
+      "matchedBy": "linked-video"
+    },
+    "10860": {
+      "bv": "BV1s34y1X74a",
+      "bvid": "BV1s34y1X74a",
+      "cover": "/images/recipes/bili-BV1s34y1X74a.webp",
+      "videoTitle": "一包泡面十种吃法，难度从一到十，一个视频带你吃透泡面",
+      "matchedBy": "linked-video"
+    },
+    "10900": {
+      "bv": "BV1s34y1X74a",
+      "bvid": "BV1s34y1X74a",
+      "cover": "/images/recipes/bili-BV1s34y1X74a.webp",
+      "videoTitle": "一包泡面十种吃法，难度从一到十，一个视频带你吃透泡面",
+      "matchedBy": "linked-video"
+    },
+    "10940": {
+      "bv": "BV1s34y1X74a",
+      "bvid": "BV1s34y1X74a",
+      "cover": "/images/recipes/bili-BV1s34y1X74a.webp",
+      "videoTitle": "一包泡面十种吃法，难度从一到十，一个视频带你吃透泡面",
+      "matchedBy": "linked-video"
+    },
+    "10944": {
+      "bv": "BV1s34y1X74a",
+      "bvid": "BV1s34y1X74a",
+      "cover": "/images/recipes/bili-BV1s34y1X74a.webp",
+      "videoTitle": "一包泡面十种吃法，难度从一到十，一个视频带你吃透泡面",
+      "matchedBy": "linked-video"
+    },
+    "10781": {
+      "bv": "BV1tL4y1b7SM",
+      "bvid": "BV1tL4y1b7SM",
+      "cover": "/images/recipes/bili-BV1tL4y1b7SM.webp",
+      "videoTitle": "泡面会了这个做法，剩下的就是舔锅了",
+      "matchedBy": "linked-video"
+    },
+    "10787": {
+      "bv": "BV1PQ4y1d7ew",
+      "bvid": "BV1PQ4y1d7ew",
+      "cover": "/images/recipes/bili-BV1PQ4y1d7ew.webp",
+      "videoTitle": "Vlog | 与众不同的番茄鸡蛋新吃法",
+      "matchedBy": "linked-video"
+    },
+    "10788": {
+      "bv": "BV1Uf4y157RG",
+      "bvid": "BV1Uf4y157RG",
+      "cover": "/images/recipes/bili-BV1Uf4y157RG.webp",
+      "videoTitle": "方便面的第n种不方便吃法，质量堪比星级酒店，手残党也可以做！",
+      "matchedBy": "linked-video"
+    },
+    "10794": {
+      "bv": "BV1Uf4y157RG",
+      "bvid": "BV1Uf4y157RG",
+      "cover": "/images/recipes/bili-BV1Uf4y157RG.webp",
+      "videoTitle": "方便面的第n种不方便吃法，质量堪比星级酒店，手残党也可以做！",
+      "matchedBy": "linked-video"
+    },
+    "10789": {
+      "bv": "BV1E4411w7wC",
+      "bvid": "BV1E4411w7wC",
+      "cover": "/images/recipes/bili-BV1E4411w7wC.webp",
+      "videoTitle": "上海大厨有绝招，一秒教你把【虾仁】变大菜！",
+      "matchedBy": "linked-video"
+    },
+    "10791": {
+      "bv": "BV1TC4y1W76c",
+      "bvid": "BV1TC4y1W76c",
+      "cover": "/images/recipes/bili-BV1TC4y1W76c.webp",
+      "videoTitle": "大厨分享干锅莴苣的做法，色香味俱全，在家做出饭店的味道",
+      "matchedBy": "linked-video"
+    },
+    "10795": {
+      "bv": "BV18ZXZB5EFe",
+      "bvid": "BV18ZXZB5EFe",
+      "cover": "/images/recipes/bili-BV18ZXZB5EFe.webp",
+      "videoTitle": "虽耗时、但操作简单的“家炖大骨头”软烂脱骨、肉香十足，真是香迷糊了……",
+      "matchedBy": "linked-video"
+    },
+    "10797": {
+      "bv": "BV1PX4y1V7S3",
+      "bvid": "BV1PX4y1V7S3",
+      "cover": "/images/recipes/bili-BV1PX4y1V7S3.webp",
+      "videoTitle": "吃到过最嫩的鸡胸肉做法，好吃到跳脚！搭配低脂波奇饭",
+      "matchedBy": "linked-video"
+    },
+    "10800": {
+      "bv": "BV1NW411T7Xb",
+      "bvid": "BV1NW411T7Xb",
+      "cover": "/images/recipes/bili-BV1NW411T7Xb.webp",
+      "videoTitle": "一笋两吃，香脆爽滑你钟爱哪一款？",
+      "matchedBy": "linked-video"
+    },
+    "10804": {
+      "bv": "BV1GW411L7Sb",
+      "bvid": "BV1GW411L7Sb",
+      "cover": "/images/recipes/bili-BV1GW411L7Sb.webp",
+      "videoTitle": "1根黄瓜，2个鸡蛋，做出美味的营养早餐，一上桌就被抢光",
+      "matchedBy": "linked-video"
+    },
+    "10810": {
+      "bv": "BV1SS4y1G7fp",
+      "bvid": "BV1SS4y1G7fp",
+      "cover": "/images/recipes/bili-BV1SS4y1G7fp.webp",
+      "videoTitle": "分享3种天花板级方便面吃法",
+      "matchedBy": "linked-video"
+    },
+    "10811": {
+      "bv": "BV1SS4y1G7fp",
+      "bvid": "BV1SS4y1G7fp",
+      "cover": "/images/recipes/bili-BV1SS4y1G7fp.webp",
+      "videoTitle": "分享3种天花板级方便面吃法",
+      "matchedBy": "linked-video"
+    },
+    "10815": {
+      "bv": "BV1SS4y1G7fp",
+      "bvid": "BV1SS4y1G7fp",
+      "cover": "/images/recipes/bili-BV1SS4y1G7fp.webp",
+      "videoTitle": "分享3种天花板级方便面吃法",
+      "matchedBy": "linked-video"
+    },
+    "10813": {
+      "bv": "BV164411g77n",
+      "bvid": "BV164411g77n",
+      "cover": "/images/recipes/bili-BV164411g77n.webp",
+      "videoTitle": "瘦身又饱腹！【鸡蛋西蓝花豆腐羹】",
+      "matchedBy": "linked-video"
+    },
+    "10818": {
+      "bv": "BV17u411X7rR",
+      "bvid": "BV17u411X7rR",
+      "cover": "/images/recipes/bili-BV17u411X7rR.webp",
+      "videoTitle": "我做的“黄焖鸡”很好吃！靠谱易学接地气、处女座做的放心学吧",
+      "matchedBy": "linked-video"
+    },
+    "10821": {
+      "bv": "BV15z4y1c7xT",
+      "bvid": "BV15z4y1c7xT",
+      "cover": "/images/recipes/bili-BV15z4y1c7xT.webp",
+      "videoTitle": "你吃过用方便面做的“蛋饼”吗？",
+      "matchedBy": "linked-video"
+    },
+    "10823": {
+      "bv": "BV1AbLu6uE8u",
+      "bvid": "BV1AbLu6uE8u",
+      "cover": "/images/recipes/bili-BV1AbLu6uE8u.webp",
+      "videoTitle": "酱炒西葫芦，锅气十足，脆嫩入味，简单又好吃。",
+      "matchedBy": "linked-video"
+    },
+    "10825": {
+      "bv": "BV19L411u7H4",
+      "bvid": "BV19L411u7H4",
+      "cover": "/images/recipes/bili-BV19L411u7H4.webp",
+      "videoTitle": "简单又实用的8种鸡蛋做法！总有一种你会用到",
+      "matchedBy": "linked-video"
+    },
+    "10826": {
+      "bv": "BV1HK4y1o77T",
+      "bvid": "BV1HK4y1o77T",
+      "cover": "/images/recipes/bili-BV1HK4y1o77T.webp",
+      "videoTitle": "又发现鸡翅的神仙吃法！不炸不烤，皮酥肉嫩！+番茄炖排骨+蒜蓉虾",
+      "matchedBy": "linked-video"
+    },
+    "10827": {
+      "bv": "BV1W34y1k7Bg",
+      "bvid": "BV1W34y1k7Bg",
+      "cover": "/images/recipes/bili-BV1W34y1k7Bg.webp",
+      "videoTitle": "如何把土豆和午餐肉做成吃不起的样子",
+      "matchedBy": "linked-video"
+    },
+    "10828": {
+      "bv": "BV1wY4y1k77R",
+      "bvid": "BV1wY4y1k77R",
+      "cover": "/images/recipes/bili-BV1wY4y1k77R.webp",
+      "videoTitle": "莴笋叶子千万别扔了，跟着20年大厨做凉菜，营养又美味，减肥人士首选",
+      "matchedBy": "linked-video"
+    },
+    "10829": {
+      "bv": "BV1RL411E7Uv",
+      "bvid": "BV1RL411E7Uv",
+      "cover": "/images/recipes/bili-BV1RL411E7Uv.webp",
+      "videoTitle": "气泡土豆真的有这么简单吗？实际上超级容易翻车！太痛苦了",
+      "matchedBy": "linked-video"
+    },
+    "10830": {
+      "bv": "BV1dY4y1H7KA",
+      "bvid": "BV1dY4y1H7KA",
+      "cover": "/images/recipes/bili-BV1dY4y1H7KA.webp",
+      "videoTitle": "黄瓜炒腊肠，搭配太完美了，超级下饭，做法简单",
+      "matchedBy": "linked-video"
+    },
+    "10838": {
+      "bv": "BV1MW411T7Cv",
+      "bvid": "BV1MW411T7Cv",
+      "cover": "/images/recipes/bili-BV1MW411T7Cv.webp",
+      "videoTitle": "洋葱简单切几刀，丢进锅里，浇一点油就能开出漂亮的莲花",
+      "matchedBy": "linked-video"
+    },
+    "10839": {
+      "bv": "BV1RF411W7v7",
+      "bvid": "BV1RF411W7v7",
+      "cover": "/images/recipes/bili-BV1RF411W7v7.webp",
+      "videoTitle": "我妈尝了一口，让我原地开店！",
+      "matchedBy": "linked-video"
+    },
+    "10840": {
+      "bv": "BV1z3411Y7Bs",
+      "bvid": "BV1z3411Y7Bs",
+      "cover": "/images/recipes/bili-BV1z3411Y7Bs.webp",
+      "videoTitle": "花1元钱成本，5分钟就能做好的小菜，清脆爽口，来客人也倍有面子",
+      "matchedBy": "linked-video"
+    },
+    "10843": {
+      "bv": "BV1Yt411G7Ut",
+      "bvid": "BV1Yt411G7Ut",
+      "cover": "/images/recipes/bili-BV1Yt411G7Ut.webp",
+      "videoTitle": "用作弊的方法做一个二次元质感完美鸡蛋！流心满分蛋！半熟荷包蛋！水煎蛋！",
+      "matchedBy": "linked-video"
+    },
+    "10846": {
+      "bv": "BV1TL411j7Bc",
+      "bvid": "BV1TL411j7Bc",
+      "cover": "/images/recipes/bili-BV1TL411j7Bc.webp",
+      "videoTitle": "白萝卜和排骨最好吃的做法，我家一周吃6次，做一锅不够吃，真香",
+      "matchedBy": "linked-video"
+    },
+    "10850": {
+      "bv": "BV1Yp411o7MB",
+      "bvid": "BV1Yp411o7MB",
+      "cover": "/images/recipes/bili-BV1Yp411o7MB.webp",
+      "videoTitle": "方便面新吃法，老公一顿能吃3碗，做法简单，看着诱人吃的过瘾",
+      "matchedBy": "linked-video"
+    },
+    "10858": {
+      "bv": "BV1nb4y147D6",
+      "bvid": "BV1nb4y147D6",
+      "cover": "/images/recipes/bili-BV1nb4y147D6.webp",
+      "videoTitle": "又一个土豆的神仙吃法，快安排起来吧",
+      "matchedBy": "linked-video"
+    },
+    "10863": {
+      "bv": "BV1L54y1b7Xq",
+      "bvid": "BV1L54y1b7Xq",
+      "cover": "/images/recipes/bili-BV1L54y1b7Xq.webp",
+      "videoTitle": "低脂！鸡胸肉这么做，酸甜可口！好吃不胖！",
+      "matchedBy": "linked-video"
+    },
+    "10866": {
+      "bv": "av806554209",
+      "bvid": "BV1W34y1Z7oZ",
+      "cover": "/images/recipes/bili-av806554209.webp",
+      "videoTitle": "芹菜炒肉先炒芹菜还是先炒肉？好多人搞不清楚，大厨教你正确做法",
+      "matchedBy": "linked-video"
+    },
+    "10868": {
+      "bv": "av247131174",
+      "bvid": "BV1Pv411a7df",
+      "cover": "/images/recipes/bili-av247131174.webp",
+      "videoTitle": "芹菜里打入2个鸡蛋，不炒也不炸，我家一周吃7次，孩子超爱吃",
+      "matchedBy": "linked-video"
+    },
+    "10874": {
+      "bv": "BV14E411t7wh",
+      "bvid": "BV14E411t7wh",
+      "cover": "/images/recipes/bili-BV14E411t7wh.webp",
+      "videoTitle": "在家自己做系列之\"肉炒莴笋“，简单美味你也可以！",
+      "matchedBy": "linked-video"
+    },
+    "10881": {
+      "bv": "BV1Vv411V7SE",
+      "bvid": "BV1Vv411V7SE",
+      "cover": "/images/recipes/bili-BV1Vv411V7SE.webp",
+      "videoTitle": "爽口莴笋最简单腌制方法，一次做5斤够吃半个月，20元腌了一大缸",
+      "matchedBy": "linked-video"
+    },
+    "10895": {
+      "bv": "BV1R54y1E7JX",
+      "bvid": "BV1R54y1E7JX",
+      "cover": "/images/recipes/bili-BV1R54y1E7JX.webp",
+      "videoTitle": "祖传红烧牛腩秘籍！软烂入味，出锅香到隔壁楼",
+      "matchedBy": "linked-video"
+    },
+    "10896": {
+      "bv": "BV1wV411o7Sq",
+      "bvid": "BV1wV411o7Sq",
+      "cover": "/images/recipes/bili-BV1wV411o7Sq.webp",
+      "videoTitle": "懒人版！【腊肠土豆焖饭】每一口都超满足，宿舍党也可以做！搭配冰粉.凉拌杏鲍菇",
+      "matchedBy": "linked-video"
+    },
+    "10899": {
+      "bv": "BV1Tq4y1t7DC",
+      "bvid": "BV1Tq4y1t7DC",
+      "cover": "/images/recipes/bili-BV1Tq4y1t7DC.webp",
+      "videoTitle": "吐司的十二种吃法，直接戒吐司，目前最痛苦的一期",
+      "matchedBy": "linked-video"
+    },
+    "10901": {
+      "bv": "BV1wC4y1Y7iY",
+      "bvid": "BV1wC4y1Y7iY",
+      "cover": "/images/recipes/bili-BV1wC4y1Y7iY.webp",
+      "videoTitle": "莴笋叶不要扔了，试试江南地区经典美味的菜饭吧，营养价值丰富",
+      "matchedBy": "linked-video"
+    },
+    "10903": {
+      "bv": "BV1hb411i7X2",
+      "bvid": "BV1hb411i7X2",
+      "cover": "/images/recipes/bili-BV1hb411i7X2.webp",
+      "videoTitle": "鸡肉怎么炒才好吃，简单这样操作，口感嫩滑，美味下饭",
+      "matchedBy": "linked-video"
+    },
+    "10905": {
+      "bv": "BV1754y1y7eV",
+      "bvid": "BV1754y1y7eV",
+      "cover": "/images/recipes/bili-BV1754y1y7eV.webp",
+      "videoTitle": "胡萝卜加1根莴苣，中秋这样做一盘，好看好吃寓意好，待客真有面",
+      "matchedBy": "linked-video"
+    },
+    "10906": {
+      "bv": "BV1Bf4y1E7BR",
+      "bvid": "BV1Bf4y1E7BR",
+      "cover": "/images/recipes/bili-BV1Bf4y1E7BR.webp",
+      "videoTitle": "莴苣的3种不同吃法：牛肉拌莴笋丝，腊肉炒莴笋片，蒜泥莴笋叶，脆咸鲜辣的家常美味。",
+      "matchedBy": "linked-video"
+    },
+    "10907": {
+      "bv": "BV1HE411X7xR",
+      "bvid": "BV1HE411X7xR",
+      "cover": "/images/recipes/bili-BV1HE411X7xR.webp",
+      "videoTitle": "饿的时候只要冰箱里还有它，就能做出金光闪闪的炒饭了！",
+      "matchedBy": "linked-video"
+    },
+    "10909": {
+      "bv": "BV1Vz4y1D7nF",
+      "bvid": "BV1Vz4y1D7nF",
+      "cover": "/images/recipes/bili-BV1Vz4y1D7nF.webp",
+      "videoTitle": "【土豆鸡蛋饼】外脆里嫩",
+      "matchedBy": "linked-video"
+    },
+    "10910": {
+      "bv": "BV1Mt411T7pF",
+      "bvid": "BV1Mt411T7pF",
+      "cover": "/images/recipes/bili-BV1Mt411T7pF.webp",
+      "videoTitle": "【小高姐】鸡蛋西葫芦饼 简单易操作的早餐食谱",
+      "matchedBy": "linked-video"
+    },
+    "10923": {
+      "bv": "BV1EL41177ig",
+      "bvid": "BV1EL41177ig",
+      "cover": "/images/recipes/bili-BV1EL41177ig.webp",
+      "videoTitle": "洋葱土豆超好吃的做法，绵软鲜香又入味，营养又下饭，没肉也特香",
+      "matchedBy": "linked-video"
+    },
+    "10925": {
+      "bv": "BV12k4y1Y7bc",
+      "bvid": "BV12k4y1Y7bc",
+      "cover": "/images/recipes/bili-BV12k4y1Y7bc.webp",
+      "videoTitle": "吃洋葱让人快乐，加上排骨让快乐翻倍｜洋葱烧排骨｜一人食",
+      "matchedBy": "linked-video"
+    },
+    "10926": {
+      "bv": "BV1hW411y7Dp",
+      "bvid": "BV1hW411y7Dp",
+      "cover": "/images/recipes/bili-BV1hW411y7Dp.webp",
+      "videoTitle": "只需一个洋葱，竟让鸡肉变得如此美味，这么一盘都不够吃！",
+      "matchedBy": "linked-video"
+    },
+    "10930": {
+      "bv": "BV12b4y1i7DP",
+      "bvid": "BV12b4y1i7DP",
+      "cover": "/images/recipes/bili-BV12b4y1i7DP.webp",
+      "videoTitle": "这玩意凭什么这么便宜？现在想吃都吃不到了！！",
+      "matchedBy": "linked-video"
+    },
+    "10934": {
+      "bv": "BV12r4y1i7ud",
+      "bvid": "BV12r4y1i7ud",
+      "cover": "/images/recipes/bili-BV12r4y1i7ud.webp",
+      "videoTitle": "胡萝卜别再包饺子了，加一根火腿做丸子，鲜香美味口感酥脆！",
+      "matchedBy": "linked-video"
+    },
+    "10936": {
+      "bv": "BV1Na4y1a7LA",
+      "bvid": "BV1Na4y1a7LA",
+      "cover": "/images/recipes/bili-BV1Na4y1a7LA.webp",
+      "videoTitle": "一根火腿肠做一盘，月入2w不是梦！",
+      "matchedBy": "linked-video"
+    },
+    "10939": {
+      "bv": "BV1mq4y1x7o3",
+      "bvid": "BV1mq4y1x7o3",
+      "cover": "/images/recipes/bili-BV1mq4y1x7o3.webp",
+      "videoTitle": "疯了！好吃到疯了【会爆汁的牛肉】非常哇塞",
+      "matchedBy": "linked-video"
+    },
+    "10941": {
+      "bv": "BV1Wt411Z7td",
+      "bvid": "BV1Wt411Z7td",
+      "cover": "/images/recipes/bili-BV1Wt411Z7td.webp",
+      "videoTitle": "【小高姐】软嫩滑口 用科学的方法蒸出完美的鸡蛋羹",
+      "matchedBy": "linked-video"
+    },
+    "10942": {
+      "bv": "BV1x441117r4",
+      "bvid": "BV1x441117r4",
+      "cover": "/images/recipes/bili-BV1x441117r4.webp",
+      "videoTitle": "50+个蛋总结出史上最硬核的蒸蛋教程，喃猫良心出品，蒸蛋必胜法宝【原版】",
+      "matchedBy": "linked-video"
+    },
+    "10943": {
+      "bv": "av809152626",
+      "bvid": "BV1X34y1C7AU",
+      "cover": "/images/recipes/bili-av809152626.webp",
+      "videoTitle": "不会和面也能做的芹菜饼，不加水不放油，鲜嫩又营养，孩子也爱吃",
+      "matchedBy": "linked-video"
+    },
+    "10949": {
+      "bv": "BV1hr4y1k7A5",
+      "bvid": "BV1hr4y1k7A5",
+      "cover": "/images/recipes/bili-BV1hr4y1k7A5.webp",
+      "videoTitle": "只需要剩米饭和牛奶就能做的甜品！无需烤箱，有手就能做",
+      "matchedBy": "linked-video"
+    },
+    "10952": {
+      "bv": "BV1mK411F7oM",
+      "bvid": "BV1mK411F7oM",
+      "cover": "/images/recipes/bili-BV1mK411F7oM.webp",
+      "videoTitle": "厨师长教你：川菜“酸菜水煮鱼”的家常做法，鱼片滑嫩，麻辣鲜香",
+      "matchedBy": "linked-video"
+    },
+    "10953": {
+      "bv": "BV1Fv411p7zg",
+      "bvid": "BV1Fv411p7zg",
+      "cover": "/images/recipes/bili-BV1Fv411p7zg.webp",
+      "videoTitle": "用巴沙鱼来做酸菜鱼，鱼肉特别滑嫩，没有一根鱼刺，吃起来真过瘾",
+      "matchedBy": "linked-video"
+    },
+    "10965": {
+      "bv": "BV12m421V7Nh",
+      "bvid": "BV12m421V7Nh",
+      "cover": "/images/recipes/bili-BV12m421V7Nh.webp",
+      "videoTitle": "广东人蒸鱼确实有一手，配料简单味道鲜美，凸显鱼的原本味道",
+      "matchedBy": "linked-video"
+    },
+    "10969": {
+      "bv": "BV14W411p7vp",
+      "bvid": "BV14W411p7vp",
+      "cover": "/images/recipes/bili-BV14W411p7vp.webp",
+      "videoTitle": "【松鼠桂鱼】如何在家烧出漂亮的松鼠桂鱼",
+      "matchedBy": "linked-video"
+    },
+    "10972": {
+      "bv": "BV1af4y1W7WL",
+      "bvid": "BV1af4y1W7WL",
+      "cover": "/images/recipes/bili-BV1af4y1W7WL.webp",
+      "videoTitle": "用饭店的做法教你做鱼汤，做出来的鱼汤色泽奶白，又浓又滑又鲜香",
+      "matchedBy": "linked-video"
+    },
+    "10973": {
+      "bv": "BV1kf4y147ek",
+      "bvid": "BV1kf4y147ek",
+      "cover": "/images/recipes/bili-BV1kf4y147ek.webp",
+      "videoTitle": "千炖豆腐万炖鱼，鱼和豆腐这样做太好吃了，鱼肉鲜香味美豆腐筋道入味",
+      "matchedBy": "linked-video"
+    },
+    "10984": {
+      "bv": "BV17g4y1V7Gh",
+      "bvid": "BV17g4y1V7Gh",
+      "cover": "/images/recipes/bili-BV17g4y1V7Gh.webp",
+      "videoTitle": "【泰国飞天通菜】初夏时令🌟我心里炒空心菜NO.1的做法！好吃起飞~",
+      "matchedBy": "linked-video"
+    },
+    "10994": {
+      "bv": "BV1Gb4y1S7ts",
+      "bvid": "BV1Gb4y1S7ts",
+      "cover": "/images/recipes/bili-BV1Gb4y1S7ts.webp",
+      "videoTitle": "厨师长教你：“苦瓜骨头汤”的家常做法，清淡营养，清热祛暑",
+      "matchedBy": "linked-video"
+    },
+    "10998": {
+      "bv": "BV1ca4y1E72G",
+      "bvid": "BV1ca4y1E72G",
+      "cover": "/images/recipes/bili-BV1ca4y1E72G.webp",
+      "videoTitle": "吃了几十年鸭腿，烧鸭腿是最好吃的一种做法，色泽红亮冷热皆宜",
+      "matchedBy": "linked-video"
+    },
+    "11013": {
+      "bv": "BV1Yh411S7Vp",
+      "bvid": "BV1Yh411S7Vp",
+      "cover": "/images/recipes/bili-BV1Yh411S7Vp.webp",
+      "videoTitle": "干煸豆角到底用不用油炸？大厨教你正确做法，比饭店做的还好吃",
+      "matchedBy": "linked-video"
+    }
+  }
+}

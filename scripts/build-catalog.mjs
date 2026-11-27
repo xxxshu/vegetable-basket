@@ -54,6 +54,8 @@ const DETAIL_ROOT = join(OUTPUT_ROOT, 'details')
 const IMAGE_ROOT = join(SCRIPT_ROOT, 'public', 'images', 'recipes')
 // R5 数据重构：食材按品类拆到 8 个 JSON 文件（全部食材数据都在这里）
 const INGREDIENT_ROOT = join(SCRIPT_ROOT, 'src', 'mock', 'data', 'ingredients')
+// B 站视频封面映射：由 scripts/fetch_bilibili_covers.py 生成，按菜谱 id 精确对应
+const BILIBILI_COVER_MAP_PATH = join(SCRIPT_ROOT, 'scripts', 'data', 'bilibili-covers.json')
 const REPORT_PATH = join(SCRIPT_ROOT, 'scripts', '.cache', 'build-report.json')
 
 // 菜品分类 key → 展示信息（目录映射已含 other）
@@ -106,6 +108,7 @@ const stats = {
   structuredIngredientEntries: 0,
   ingredientDict: { seed: 0, generated: 0, observed: 0, categoryCounts: {} },
   ingredientResolution: { total: 0, resolved: 0, unresolved: 0, unresolvedSamples: [] },
+  bilibiliCovers: { mapSize: 0, applied: 0, missingFiles: [] },
   images: {
     planned: 0,
     downloaded: 0,
@@ -118,6 +121,17 @@ const stats = {
   },
   files: {},
   samples: {},
+}
+
+/** 读取 Python 脚本生成的 B 站封面映射（文件不存在时不影响构建） */
+function loadBilibiliCoverMap() {
+  if (!existsSync(BILIBILI_COVER_MAP_PATH)) return new Map()
+  try {
+    const payload = JSON.parse(readFileSync(BILIBILI_COVER_MAP_PATH, 'utf8').replace(/^\uFEFF/, ''))
+    return new Map(Object.entries(payload.items || {}))
+  } catch {
+    return new Map()
+  }
 }
 
 /** 主流程 */
@@ -256,6 +270,27 @@ async function main() {
     (sum, category) => sum + category.items.filter((item) => item.source === 'generated').length,
     0,
   )
+
+  // 7.2 B 站视频封面：只按脚本生成的「菜谱 id → 封面」映射写入，避免 BV 复用导致错配
+  const bilibiliCoverMap = loadBilibiliCoverMap()
+  stats.bilibiliCovers.mapSize = bilibiliCoverMap.size
+  for (const record of records) {
+    const coverInfo = bilibiliCoverMap.get(String(record.id))
+    if (!coverInfo?.cover || record.cover) continue
+    const coverAbsPath = join(SCRIPT_ROOT, 'public', coverInfo.cover.replace(/^\//, ''))
+    if (!existsSync(coverAbsPath)) {
+      stats.bilibiliCovers.missingFiles.push(coverInfo.cover)
+      continue
+    }
+    record.cover = coverInfo.cover
+    if (record.images.length === 0) record.images = [coverInfo.cover]
+    stats.bilibiliCovers.applied += 1
+  }
+  if (stats.bilibiliCovers.missingFiles.length > 0) {
+    warnings.push(
+      `B 站封面映射文件缺失 ${stats.bilibiliCovers.missingFiles.length} 个：${stats.bilibiliCovers.missingFiles.slice(0, 5).join('、')}`,
+    )
+  }
 
   validateRecords(records, cookRows, stats)
 
@@ -819,6 +854,7 @@ function printSummary(stats, warnings) {
       .map(([key, count]) => `${key} ${count}`)
       .join(' / ')}`,
     `食材解析：${stats.ingredientResolution.resolved} / ${stats.ingredientResolution.total} 条已归入品类（未归类 ${stats.ingredientResolution.unresolved}）`,
+    `B 站封面：映射 ${stats.bilibiliCovers.mapSize} 条，应用 ${stats.bilibiliCovers.applied} 条${stats.bilibiliCovers.missingFiles.length > 0 ? `，缺失文件 ${stats.bilibiliCovers.missingFiles.length}` : ''}`,
     `图片：计划 ${stats.images.planned}，下载 ${stats.images.downloaded}，跳过 ${stats.images.skipped}，失败 ${stats.images.failed.length}`,
     `HowToCook 本地封面：计划 ${stats.images.localPlanned}，生成 ${stats.images.localOptimized}，跳过 ${stats.images.localSkipped}，失败 ${stats.images.localFailed.length}`,
     `产物：index ${stats.files.index.kb} KB（gzip ${stats.files.index.gzipKb} KB）/ details ${stats.files.details.kb} KB（gzip ${stats.files.details.gzipKb} KB，${stats.files.details.files} 个）/ 图片 ${stats.files.images.mb} MB`,
