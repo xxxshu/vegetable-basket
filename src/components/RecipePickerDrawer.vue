@@ -111,8 +111,8 @@ watch(
 </script>
 
 <template>
-  <!-- 选菜抽屉：宽度固定，底部固定操作区 -->
-  <el-drawer v-model="visible" :title="drawerTitle" size="720px">
+  <!-- 选菜抽屉：桌面宽 720，手机限制到视口宽度 -->
+  <el-drawer v-model="visible" :title="drawerTitle" size="720px" class="picker-drawer">
     <!-- 搜索区 -->
     <el-input v-model="keyword" class="picker__search" placeholder="搜索菜名 / 简介" clearable />
 
@@ -163,6 +163,11 @@ watch(
 </template>
 
 <style scoped lang="scss">
+// 抽屉容器：手机限制到视口宽度（el-drawer 会被 teleport，用 :global 精准限定）
+:global(.picker-drawer.el-drawer) {
+  max-width: 100vw;
+}
+
 // 搜索框：与下方卡片留出间距
 .picker__search {
   margin-bottom: $spacing-md;
@@ -227,5 +232,20 @@ watch(
 // 份数输入框宽度
 .picker__servings {
   width: 120px;
+}
+
+// 手机断点：选菜抽屉底部操作换行，已选菜名独占一行
+@media (max-width: $bp-mobile) {
+  .picker__footer {
+    flex-wrap: wrap;
+  }
+
+  .picker__selected {
+    flex: 1 1 100%;
+  }
+
+  .picker__servings {
+    width: 100px;
+  }
 }
 </style>

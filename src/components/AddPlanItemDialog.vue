@@ -9,7 +9,7 @@ import { computed, reactive, ref, watch } from 'vue'
 
 import { addPlanItem, getPlan } from '@/api/plan'
 import { MEAL_LABEL } from '@/utils/constants'
-import { getWeekDates, getWeekdayLabel, getWeekStart } from '@/utils/date'
+import { formatDate, getWeekDates, getWeekdayLabel, getWeekStart } from '@/utils/date'
 
 const props = defineProps({
   // 弹窗显隐（v-model）
@@ -40,16 +40,22 @@ const MEAL_OPTIONS = Object.entries(MEAL_LABEL).map(([value, label]) => ({ value
 // 一周固定 7 天 × 3 餐
 const PLAN_MEAL_TYPES = ['breakfast', 'lunch', 'dinner']
 
-// 本周 7 天：[{ date, weekday }]
+// 本周 7 天：[{ date, weekday, disabled }]；R4 起过去日期只展示不可选
+const today = formatDate(new Date())
 const weekDays = computed(() =>
-  getWeekDates(weekStart.value).map((date) => ({ date, weekday: getWeekdayLabel(date) })),
+  getWeekDates(weekStart.value).map((date) => ({
+    date,
+    weekday: getWeekdayLabel(date),
+    disabled: date < today,
+  })),
 )
 
-// 本周所有空餐次（某天某餐还没有任何菜）
+// 本周所有空餐次（某天某餐还没有任何菜）；只从今天起算，避免默认落到过去
 const emptySlots = computed(() => {
   const used = new Set(planItems.value.map((item) => `${item.date}_${item.mealType}`))
   const slots = []
   weekDays.value.forEach((day) => {
+    if (day.disabled) return
     PLAN_MEAL_TYPES.forEach((mealType) => {
       if (!used.has(`${day.date}_${mealType}`)) slots.push({ date: day.date, mealType })
     })
@@ -71,9 +77,10 @@ async function prepare() {
     // 失败提示由请求层统一弹出；这里保留空计划，用户仍可手动选日期
     planItems.value = []
   } finally {
-    // 默认落点：第一个空餐次；整周排满时退回周一晚餐
+    // 默认落点：今天及以后第一个空餐次；本周已无可排日期时退回最后一个可用日期晚餐
+    const fallbackDay = weekDays.value.find((day) => !day.disabled)
     const slot = emptySlots.value[0] || {
-      date: weekDays.value[0]?.date || '',
+      date: fallbackDay?.date || weekDays.value[0]?.date || '',
       mealType: 'dinner',
     }
     form.date = slot.date
@@ -137,6 +144,7 @@ async function handleConfirm() {
             :key="day.date"
             :label="`${day.weekday} ${day.date.slice(5)}`"
             :value="day.date"
+            :disabled="day.disabled"
           />
         </el-select>
       </el-form-item>

@@ -12,31 +12,54 @@ defineProps({
   mealType: { type: String, required: true },
   // 该格子里的计划项（已 join 菜谱信息）
   items: { type: Array, default: () => [] },
+  // 是否禁用（R4）：过去日期只能查看，不能添加/修改/删除
+  disabled: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['add', 'edit', 'remove'])
 </script>
 
 <template>
-  <!-- 格子容器：虚线边框区分每一餐 -->
-  <div class="meal-cell">
+  <!-- 格子容器：虚线边框区分每一餐；过去日期整体置灰禁用 -->
+  <div class="meal-cell" :class="{ 'is-disabled': disabled }">
     <!-- 已排的菜：菜名 + 份数 + 操作 -->
     <template v-if="items.length > 0">
       <div v-for="item in items" :key="item.id" class="meal-cell__item">
         <span class="meal-cell__title">{{ item.recipe.title }}</span>
         <span class="meal-cell__servings">×{{ item.servings }}</span>
         <span class="meal-cell__actions">
-          <el-button link type="primary" size="small" @click="emit('edit', item)">改</el-button>
-          <el-button link type="danger" size="small" @click="emit('remove', item)">删</el-button>
+          <el-button
+            link
+            type="primary"
+            size="small"
+            :disabled="disabled"
+            @click="emit('edit', item)"
+          >
+            改
+          </el-button>
+          <el-button
+            link
+            type="danger"
+            size="small"
+            :disabled="disabled"
+            @click="emit('remove', item)"
+          >
+            删
+          </el-button>
         </span>
       </div>
     </template>
 
-    <!-- 空格子提示 -->
-    <p v-else class="meal-cell__empty">未安排</p>
+    <!-- 空格子提示：过期格子显示不可添加 -->
+    <p v-else class="meal-cell__empty">{{ disabled ? '已过期' : '未安排' }}</p>
 
-    <!-- 添加入口：把当前日期/餐次抛给父组件，父组件打开选菜抽屉 -->
-    <el-button link class="meal-cell__add" @click="emit('add', { date, mealType })">
+    <!-- 添加入口：过去日期不显示（R4 只允许今天及以后） -->
+    <el-button
+      v-if="!disabled"
+      link
+      class="meal-cell__add"
+      @click="emit('add', { date, mealType })"
+    >
       + 添加
     </el-button>
   </div>
@@ -91,6 +114,18 @@ const emit = defineEmits(['add', 'edit', 'remove'])
 .meal-cell__empty {
   font-size: $font-size-sm;
   color: $text-placeholder;
+}
+
+// 过去日期禁用态：浅灰底 + 降低透明度，只允许查看
+.meal-cell.is-disabled {
+  background-color: $bg-page;
+  border-style: solid;
+  border-color: $border-color-light;
+  opacity: 0.72;
+
+  &:hover {
+    border-color: $border-color-light;
+  }
 }
 
 // 添加入口：小号链接按钮

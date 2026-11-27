@@ -789,7 +789,7 @@ const MEAL_ORDER = { breakfast: 0, lunch: 1, dinner: 2 }
 function ensurePlan(weekStart) {
   let plan = plans.find((item) => item.weekStart === weekStart)
   if (!plan) {
-    plan = { id: planSeedId++, familyId: 1, weekStart }
+    plan = { id: planSeedId++, familyId: 1, weekStart, budgetFen: null }
     plans.push(plan)
   }
   return plan
@@ -920,6 +920,7 @@ function seedLastWeekPlan() {
 seedLastWeekPlan()
 
 // 查询某一周计划：按日期 + 餐次排序返回（导入菜谱先补详情，保证每份成本可算）
+// R4：返回本周预算（计划未单独设置时继承家庭周预算；计划预算只影响推荐/展示，不回写家庭设置）
 async function getPlanHandler(config) {
   const weekStart = String(config.params?.weekStart || getWeekStart(new Date()))
   const plan = plans.find((item) => item.weekStart === weekStart)
@@ -931,7 +932,11 @@ async function getPlanHandler(config) {
       (MEAL_ORDER[a.mealType] ?? 0) - (MEAL_ORDER[b.mealType] ?? 0) ||
       a.id - b.id,
   )
-  return { weekStart, items: sorted.map(toPlanItemResponse) }
+  return {
+    weekStart,
+    budgetFen: plan?.budgetFen ?? family.weekBudgetFen,
+    items: sorted.map(toPlanItemResponse),
+  }
 }
 
 // 添加计划项：定位到某一周 + 某一天 + 某一餐
@@ -942,6 +947,14 @@ async function addPlanItemHandler(config) {
   if (!body.date || !body.mealType || !body.recipeId) businessError(400, '计划项参数不完整')
   if (!['breakfast', 'lunch', 'dinner'].includes(body.mealType)) businessError(400, '餐次不合法')
 
+  // R4：只允许安排本周、今天及以后的日期（前端禁用过去格子，mock 再做一次服务端校验）
+  const today = formatDate(new Date())
+  const currentWeekStart = getWeekStart(new Date())
+  const date = String(body.date)
+  if (weekStart !== currentWeekStart) businessError(400, '只能安排本周的计划')
+  if (date < today) businessError(400, '不能安排过去的日期')
+  if (date < weekStart || date > addDays(weekStart, 6)) businessError(400, '日期不在本周内')
+
   const summary = findRecipeSummary(body.recipeId)
   if (!summary) httpError(404, '菜谱不存在')
 
@@ -949,7 +962,7 @@ async function addPlanItemHandler(config) {
   const item = {
     id: planItemSeedId++,
     planId: plan.id,
-    date: String(body.date),
+    date,
     mealType: body.mealType,
     recipeId: Number(body.recipeId),
     // 份数限制在 1-10，和前端 el-input-number 保持一致
@@ -982,32 +995,17 @@ function deletePlanItemHandler(config, routeParams) {
   return { id: removed.id }
 }
 
-// 复制整周计划（mock 端实现；页面按交付物要求走"前端深拷贝 + 批量新增"，此接口保留给真实后端实现）
-function copyPlanHandler(config) {
+// 修改本周预算（R4）：只写当前计划，不回写家庭设置；默认值仍来自家庭周预算
+function updatePlanBudgetHandler(config) {
   const body = parseBody(config)
-  const fromWeekStart = String(body.fromWeekStart || '')
-  const toWeekStart = String(body.toWeekStart || '')
-  if (!fromWeekStart || !toWeekStart) businessError(400, '缺少周起始日期')
+  const weekStart = String(body.weekStart || '').trim()
+  if (!weekStart) businessError(400, '缺少周起始日期')
+  const budgetFen = Math.round(Number(body.budgetFen))
+  if (!Number.isFinite(budgetFen) || budgetFen < 0) businessError(400, '周预算不能为负数')
 
-  const sourcePlan = plans.find((item) => item.weekStart === fromWeekStart)
-  const sourceItems = sourcePlan ? planItems.filter((item) => item.planId === sourcePlan.id) : []
-  const targetPlan = ensurePlan(toWeekStart)
-  const sourceStart = parseDate(fromWeekStart)
-
-  sourceItems.forEach((item) => {
-    // 保持"星期几"不变：计算相差天数后加到目标周的周一上
-    const offsetDays = Math.round((parseDate(item.date) - sourceStart) / 86400000)
-    planItems.push({
-      id: planItemSeedId++,
-      planId: targetPlan.id,
-      date: addDays(toWeekStart, offsetDays),
-      mealType: item.mealType,
-      recipeId: item.recipeId,
-      servings: item.servings,
-      sort: item.sort,
-    })
-  })
-  return { copied: sourceItems.length, weekStart: toWeekStart }
+  const plan = ensurePlan(weekStart)
+  plan.budgetFen = budgetFen
+  return { weekStart, budgetFen }
 }
 
 // ---------- 采购清单 + 核算清单 mock（S7 重构）----------
@@ -1952,8 +1950,9 @@ function recommendHandler(config) {
       unit: row.unit,
     })),
     preferences: family.preferences,
+    // 预算：优先用本周计划单独设置的预算，未设置时继承家庭周预算（R4）
     family: {
-      weekBudgetFen: family.weekBudgetFen,
+      weekBudgetFen: plan?.budgetFen ?? family.weekBudgetFen,
       memberCount: family.memberCount,
     },
     // 计划项带 date：营养缺口按「已排餐日期的日均」计算，与统计页口径一致
@@ -2016,8 +2015,8 @@ const routes = [
   { method: 'get', path: '/plans', handler: getPlanHandler },
   { method: 'post', path: '/plans/items', handler: addPlanItemHandler },
   { method: 'put', path: '/plans/items/:id', handler: updatePlanItemHandler },
+  { method: 'put', path: '/plans/budget', handler: updatePlanBudgetHandler },
   { method: 'delete', path: '/plans/items/:id', handler: deletePlanItemHandler },
-  { method: 'post', path: '/plans/copy', handler: copyPlanHandler },
   { method: 'get', path: '/pantry', handler: getPantryHandler },
   { method: 'post', path: '/pantry', handler: createPantryHandler },
   { method: 'put', path: '/pantry/:id', handler: updatePantryHandler },

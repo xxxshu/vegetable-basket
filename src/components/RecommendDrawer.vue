@@ -79,8 +79,8 @@ function goDetail(recipe) {
 </script>
 
 <template>
-  <!-- 推荐抽屉：宽度固定，底部放权重说明 -->
-  <el-drawer v-model="visible" title="智能配菜" size="640px">
+  <!-- 推荐抽屉：桌面宽 640，手机自动限制到视口宽度 -->
+  <el-drawer v-model="visible" title="智能配菜" size="640px" class="recommend-drawer">
     <!-- 算法说明：答辩/面试时能直接解释"为什么是这些菜" -->
     <p class="recommend__intro">
       按「库存命中 ×3 + 预算 ×2 + 营养缺口 ×2 + 难度 ×1」加权打分；忌口命中一票否决。
@@ -149,6 +149,11 @@ function goDetail(recipe) {
 </template>
 
 <style scoped lang="scss">
+// 抽屉容器：手机限制到视口宽度（el-drawer 会被 teleport，用 :global 精准限定）
+:global(.recommend-drawer.el-drawer) {
+  max-width: 100vw;
+}
+
 // 算法说明：浅色底 + 小字，弱化但可读
 .recommend__intro {
   padding: $spacing-sm $spacing-md;
@@ -254,5 +259,20 @@ function goDetail(recipe) {
   font-size: $font-size-xs;
   color: $text-secondary;
   text-align: center;
+}
+
+// 手机断点：推荐项纵向排列，菜谱卡占满宽度；菜名在卡片里已展示，隐藏信息区重复标题
+@media (max-width: $bp-mobile) {
+  .recommend__item {
+    flex-direction: column;
+  }
+
+  .recommend__card {
+    width: 100%;
+  }
+
+  .recommend__title {
+    display: none;
+  }
 }
 </style>

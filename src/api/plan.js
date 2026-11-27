@@ -1,10 +1,11 @@
-// 一周计划接口（S6）：周查询、增改删、复制上周
+// 一周计划接口（S6 / R4）：本周查询、增改删、本周预算
 import request from '@/utils/request'
 
 /**
  * 查询某一周的计划
  * @param {{ weekStart: string }} params 周一日期 YYYY-MM-DD
- * @returns {Promise<{ weekStart: string, items: object[] }>} items 已 join 菜谱信息与每份成本
+ * @returns {Promise<{ weekStart: string, budgetFen: number, items: object[] }>}
+ *   items 已 join 菜谱信息与每份成本；budgetFen 为本周计划预算（未设置时继承家庭周预算）
  */
 export function getPlan(params) {
   return request.get('/plans', { params })
@@ -39,10 +40,10 @@ export function deletePlanItem(id) {
 }
 
 /**
- * 复制某一周的计划到另一周（mock 端整周复制；页面按交付物要求走"前端深拷贝 + 批量新增"）
- * @param {{ fromWeekStart: string, toWeekStart: string }} data
- * @returns {Promise<{ copied: number, weekStart: string }>}
+ * 修改本周预算（R4）：只写本周计划，不回写家庭设置
+ * @param {{ weekStart: string, budgetFen: number }} data 周起始日期 + 预算（分）
+ * @returns {Promise<{ weekStart: string, budgetFen: number }>}
  */
-export function copyPlan(data) {
-  return request.post('/plans/copy', data)
+export function updatePlanBudget(data) {
+  return request.put('/plans/budget', data)
 }
