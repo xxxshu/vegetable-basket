@@ -39,3 +39,9 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Vercel 本地项目关联信息
+.vercel
+
+# R0 构建脚本缓存（数据产物已提交，报告不提交）
+scripts/.cache/

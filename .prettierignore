@@ -1,0 +1,9 @@
+# Prettier 忽略规则
+# 说明：R0 生成的目录/详情数据是「构建产物」，由 scripts/build-catalog.mjs 统一生成；
+# 其中 details 故意使用紧凑 JSON 控制体积，交给 Prettier 展开会破坏体积优化。
+# 重新生成命令：pnpm catalog:build（新增/修改后需重新跑一次格式检查）。
+src/mock/data/catalog/
+src/mock/data/ingredients.generated.json
+
+# 构建脚本缓存（不提交）
+scripts/.cache/

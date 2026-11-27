@@ -1,0 +1,662 @@
+/**
+ * R0 数据底座 · 构建脚本入口
+ * 作用：一次性把 HowToCook（Unlicense）与 cook（MIT）的菜谱数据融合成前端可用的本地 JSON，
+ *       并下载 cook 已转码的 WebP 配图到 public/images/recipes/。
+ * 运行：node scripts/build-catalog.mjs
+ * 产物：src/mock/data/catalog/index.json、details/*.json、src/mock/data/ingredients.generated.json、
+ *       public/images/recipes/*.webp、脚本缓存报告 scripts/.cache/build-report.json
+ * 说明：只依赖 Node 内置模块，零新增依赖；脚本幂等，可重复运行。
+ */
+import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
+import { Buffer } from 'node:buffer'
+import process from 'node:process'
+import { fileURLToPath } from 'node:url'
+import { gzipSync } from 'node:zlib'
+import {
+  COOK_METHOD_MAP,
+  CONDIMENT_KEYWORDS,
+  DISH_CATEGORY_BY_DIR,
+  LICENSE_INFO,
+  PROJECT_METHODS,
+} from './lib/constants.mjs'
+import { parseAllHowToCook } from './lib/howtocook.mjs'
+import {
+  buildHowToCookIndex,
+  dishCategoryByDir,
+  guessDishCategoryForCookOnly,
+  inferMethodsFromText,
+  loadCookAliases,
+  loadCookCsv,
+  loadCookFood,
+  loadCookShelfLife,
+  loadRecipeText,
+  mapCookDifficulty,
+  mapCookMethods,
+  matchHowToCook,
+} from './lib/cook.mjs'
+import { buildDictionary } from './lib/dictionary.mjs'
+import { isPlausibleIngredientName, parseAmount } from './lib/units.mjs'
+
+const SCRIPT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
+const OUTPUT_ROOT = join(SCRIPT_ROOT, 'src', 'mock', 'data', 'catalog')
+const DETAIL_ROOT = join(OUTPUT_ROOT, 'details')
+const IMAGE_ROOT = join(SCRIPT_ROOT, 'public', 'images', 'recipes')
+const REPORT_PATH = join(SCRIPT_ROOT, 'scripts', '.cache', 'build-report.json')
+const GENERATED_INGREDIENTS_PATH = join(
+  SCRIPT_ROOT,
+  'src',
+  'mock',
+  'data',
+  'ingredients.generated.json',
+)
+
+// 菜品分类 key → 展示信息（目录映射已含 other）
+const DISH_INFO_BY_KEY = new Map(
+  Object.values(DISH_CATEGORY_BY_DIR).map((item) => [item.key, item]),
+)
+
+// 主料展示时排除的调料关键词（沿用项目常备调料口径）；例外名单是本身为主的食材
+const CONDIMENT_FILTER = CONDIMENT_KEYWORDS
+const MAIN_INGREDIENT_KEEP = ['洋葱', '蒜苗', '蒜苔', '蒜薹', '油麦菜', '油条', '油豆腐', '鱼豆腐']
+// 水与模糊词不作为「主料」展示
+const MAIN_INGREDIENT_SKIP = new Set([
+  '水',
+  '开水',
+  '清水',
+  '热水',
+  '凉水',
+  '温水',
+  '冰水',
+  '凉白开',
+  '纯净水',
+  '矿泉水',
+  '小料',
+  '配料',
+  '辅料',
+  '其他',
+  '适量',
+  '若干',
+])
+
+const warnings = []
+const stats = {
+  startedAt: new Date().toISOString(),
+  cookRows: 0,
+  cookVideoRows: 0,
+  cookTextRows: 0,
+  howToCookRecipes: 0,
+  howToCookOnly: 0,
+  cookOnly: 0,
+  both: 0,
+  matchedByTitle: 0,
+  unmatchedCookLinks: [],
+  excludedCookRows: 0,
+  totalRecipes: 0,
+  textRecipes: 0,
+  videoRecipes: 0,
+  stepsRecipes: 0,
+  structuredIngredientRecipes: 0,
+  ingredientEntries: 0,
+  structuredIngredientEntries: 0,
+  ingredientDict: { existing: 0, generated: 0, observed: 0 },
+  images: { planned: 0, downloaded: 0, skipped: 0, failed: [] },
+  files: {},
+  samples: {},
+}
+
+/** 主流程 */
+async function main() {
+  ensureDirectory(OUTPUT_ROOT)
+  ensureDirectory(DETAIL_ROOT)
+  ensureDirectory(IMAGE_ROOT)
+
+  // 1. 读取数据源
+  const cookRows = loadCookCsv()
+  const food = loadCookFood()
+  const aliases = loadCookAliases()
+  const shelfLife = loadCookShelfLife()
+  const recipeText = loadRecipeText()
+  stats.cookRows = cookRows.length
+  stats.cookVideoRows = cookRows.filter((row) => Boolean(row.bv)).length
+  stats.cookTextRows = cookRows.filter((row) => Boolean(row.link)).length
+
+  // 2. 解析 HowToCook（374 篇）
+  const htcRecipes = parseAllHowToCook()
+  stats.howToCookRecipes = htcRecipes.length
+  const htcIndex = buildHowToCookIndex(htcRecipes)
+  const htcWarnings = htcRecipes.filter((recipe) => recipe.warnings.length > 0)
+  for (const recipe of htcWarnings.slice(0, 20)) {
+    warnings.push(`HowToCook 解析告警：${recipe.relPath} → ${recipe.warnings.join('；')}`)
+  }
+
+  // 3. 用 cook 的 link 对齐 HowToCook（主键路径，菜名兜底）
+  const cookRowByDishKey = new Map()
+  const matchedCookIds = new Set()
+  for (const row of cookRows) {
+    const match = matchHowToCook(row, htcIndex)
+    if (match.recipe) {
+      cookRowByDishKey.set(match.recipe.dishKey, row)
+      matchedCookIds.add(row.id)
+      if (match.matchedBy === 'title') {
+        stats.matchedByTitle += 1
+        warnings.push(`cook 与 HowToCook 按菜名兜底对齐：${row.name} ↔ ${match.recipe.relPath}`)
+      }
+    } else if (row.link) {
+      stats.unmatchedCookLinks.push({ id: row.id, name: row.name, link: row.link })
+    }
+  }
+
+  // 4. 构建食材字典（现有 75 条 + 新生成）
+  const dictionary = buildDictionary({
+    htcRecipes,
+    cookRows,
+    cookAliases: aliases,
+    shelfLife,
+    foodGroups: food.groupByName,
+  })
+  stats.ingredientDict = {
+    existing: dictionary.stats.existingCount,
+    generated: dictionary.stats.generatedCount,
+    observed: dictionary.stats.observedNames,
+  }
+
+  // 5. 下载 cook 已转好的 WebP 配图（208 张，幂等）
+  const imageMap = await downloadRecipeImages(recipeText)
+
+  // 6. 组装统一目录（HowToCook 374 篇 + 仅 cook 645 条）
+  const records = []
+  let nextId = 10001
+  const sortedHtc = [...htcRecipes].sort((a, b) => a.dishKey.localeCompare(b.dishKey, 'zh-Hans-CN'))
+  for (const recipe of sortedHtc) {
+    const cookRow = cookRowByDishKey.get(recipe.dishKey) || null
+    records.push(buildTextRecord({ recipe, cookRow, id: nextId, imageMap, dictionary, food }))
+    nextId += 1
+  }
+  const sortedCookRows = [...cookRows].sort((a, b) => a.id - b.id)
+  for (const row of sortedCookRows) {
+    if (matchedCookIds.has(row.id)) continue
+    // 既无图文又无视频的外链行（10 条 GI 外链）不导入
+    if (!row.bv) {
+      stats.excludedCookRows += 1
+      continue
+    }
+    records.push(buildCookOnlyRecord({ row, id: nextId, dictionary, food, aliases }))
+    nextId += 1
+  }
+
+  // 7. 统计与校验
+  stats.totalRecipes = records.length
+  stats.textRecipes = records.filter((record) => record.hasText).length
+  stats.videoRecipes = records.filter((record) => record.hasVideo).length
+  stats.both = records.filter((record) => record.hasText && record.hasVideo).length
+  stats.howToCookOnly = records.filter((record) => record.hasText && !record.hasVideo).length
+  stats.cookOnly = records.filter((record) => record.hasVideo && !record.hasText).length
+  stats.stepsRecipes = records.filter((record) => record.steps.length > 0).length
+  for (const record of records) {
+    stats.ingredientEntries += record.ingredients.length
+    const structured = record.ingredients.filter(
+      (item) => item.amount !== null && item.unit !== null,
+    ).length
+    stats.structuredIngredientEntries += structured
+    if (structured > 0) stats.structuredIngredientRecipes += 1
+  }
+  validateRecords(records, cookRows, stats)
+
+  // 8. 写出产物
+  const index = records.map((record) => buildIndexItem(record))
+  writeJsonFile(join(OUTPUT_ROOT, 'index.json'), index)
+  writeDetails(records)
+  writeJsonFile(GENERATED_INGREDIENTS_PATH, dictionary.newIngredients)
+
+  stats.files = {
+    index: fileSizeInfo(join(OUTPUT_ROOT, 'index.json')),
+    details: directorySizeInfo(DETAIL_ROOT),
+    generatedIngredients: fileSizeInfo(GENERATED_INGREDIENTS_PATH),
+    images: directorySizeInfo(IMAGE_ROOT),
+  }
+  stats.samples = {
+    textWithVideo: summarizeRecord(records.find((record) => record.hasText && record.hasVideo)),
+    textOnly: summarizeRecord(records.find((record) => record.hasText && !record.hasVideo)),
+    cookOnly: summarizeRecord(records.find((record) => record.hasVideo && !record.hasText)),
+  }
+  stats.finishedAt = new Date().toISOString()
+  stats.durationMs = Date.now() - new Date(stats.startedAt).getTime()
+
+  ensureDirectory(dirname(REPORT_PATH))
+  writeJsonFile(REPORT_PATH, { stats, warnings })
+  printSummary(stats, warnings)
+}
+
+/** HowToCook 菜谱记录（含 cook 元信息与视频） */
+function buildTextRecord({ recipe, cookRow, id, imageMap, dictionary, food }) {
+  const dishCategory = dishCategoryByDir(recipe.categoryDir)
+  const cookDifficulty = mapCookDifficulty(cookRow?.difficulty)
+  const difficultyStars = recipe.difficultyStars ?? cookDifficulty.stars ?? null
+  const difficulty = difficultyStars ? bucketDifficulty(difficultyStars) : cookDifficulty.difficulty
+  const mappedMethods = cookRow ? mapCookMethods(cookRow.methods, COOK_METHOD_MAP) : []
+  const inferred = inferMethodsFromText(
+    `${recipe.title} ${recipe.description} ${dishCategory.name}`,
+  )
+  const methods = uniqueList([...mappedMethods, ...inferred]).filter((method) =>
+    PROJECT_METHODS.includes(method),
+  )
+  if (methods.length === 0) methods.push('其他')
+  const images = (cookRow ? imageMap.get(cookRow.id) || [] : []).slice()
+  const ingredients = mergeIngredientsWithCalc({ recipe, dictionary })
+  const mainIngredients = pickMainIngredients(ingredients)
+  return {
+    id,
+    title: recipe.title,
+    source: 'howtocook',
+    sourceId: recipe.relPath,
+    description: recipe.description,
+    cover: images[0] || '',
+    emoji: pickEmoji(ingredients, food, dishCategory.emoji),
+    categoryKey: dishCategory.key,
+    categoryName: dishCategory.name,
+    difficultyStars,
+    difficulty,
+    kcal: recipe.kcal,
+    timeMin: recipe.timeMin,
+    baseServings: 1,
+    methods,
+    method: methods[0],
+    tags: uniqueList(cookRow?.tags || []),
+    tools: uniqueList([...(cookRow?.tools || []), ...(recipe.tools || [])]),
+    mainIngredients,
+    ingredients,
+    steps: recipe.steps,
+    sections: recipe.sections,
+    images,
+    hasText: true,
+    hasVideo: Boolean(cookRow?.bv),
+    videoBv: cookRow?.bv || '',
+    cookId: cookRow?.id ?? null,
+    sourceInfo: cookRow
+      ? { howtocook: LICENSE_INFO.howtocook, cook: LICENSE_INFO.cook }
+      : { howtocook: LICENSE_INFO.howtocook },
+  }
+}
+
+/** 仅 cook 有的视频菜谱记录（无正文、无用量） */
+function buildCookOnlyRecord({ row, id, dictionary, food, aliases }) {
+  const categoryKey = guessDishCategoryForCookOnly(row.stuff, food.groupByName, aliases)
+  const dishCategory = DISH_INFO_BY_KEY.get(categoryKey) || DISH_INFO_BY_KEY.get('other')
+  const cookDifficulty = mapCookDifficulty(row.difficulty)
+  const mappedMethods = mapCookMethods(row.methods, COOK_METHOD_MAP)
+  const inferred = inferMethodsFromText(row.name)
+  const methods = uniqueList([...mappedMethods, ...inferred]).filter((method) =>
+    PROJECT_METHODS.includes(method),
+  )
+  if (methods.length === 0) methods.push('其他')
+  const ingredients = row.stuff.map((name) => {
+    const resolved = dictionary.resolve(name)
+    return {
+      name,
+      standardName: resolved.standardName,
+      ingredientId: resolved.ingredientId,
+      amount: null,
+      unit: null,
+      amountText: '',
+      optional: false,
+    }
+  })
+  const mainIngredients = pickMainIngredients(ingredients)
+  return {
+    id,
+    title: row.name,
+    source: 'cook',
+    sourceId: row.id,
+    description: row.stuff.length > 0 ? `主料：${row.stuff.join('、')}` : '',
+    cover: '',
+    emoji: pickEmoji(ingredients, food, dishCategory.emoji),
+    categoryKey: dishCategory.key,
+    categoryName: dishCategory.name,
+    difficultyStars: cookDifficulty.stars,
+    difficulty: cookDifficulty.difficulty,
+    kcal: null,
+    timeMin: null,
+    baseServings: 1,
+    methods,
+    method: methods[0],
+    tags: uniqueList(row.tags),
+    tools: uniqueList(row.tools),
+    mainIngredients,
+    ingredients,
+    steps: [],
+    sections: [],
+    images: [],
+    hasText: false,
+    hasVideo: true,
+    videoBv: row.bv,
+    cookId: row.id,
+    sourceInfo: { cook: LICENSE_INFO.cook },
+  }
+}
+
+/** 生成列表页用的轻量索引（不包含步骤/分节/工具，减小首屏体积） */
+function buildIndexItem(record) {
+  return {
+    id: record.id,
+    title: record.title,
+    source: record.source,
+    sourceId: record.sourceId,
+    cover: record.cover,
+    emoji: record.emoji,
+    description: truncate(record.description, 60),
+    categoryKey: record.categoryKey,
+    categoryName: record.categoryName,
+    difficultyStars: record.difficultyStars,
+    difficulty: record.difficulty,
+    kcal: record.kcal,
+    timeMin: record.timeMin,
+    baseServings: record.baseServings,
+    methods: record.methods,
+    method: record.method,
+    tags: record.tags,
+    mainIngredients: record.mainIngredients,
+    hasText: record.hasText,
+    hasVideo: record.hasVideo,
+    videoBv: record.videoBv,
+    status: 1,
+  }
+}
+
+/** 详情按菜品分类拆文件，便于前端按需动态 import */
+function writeDetails(records) {
+  const groups = new Map()
+  for (const record of records) {
+    if (!groups.has(record.categoryKey)) groups.set(record.categoryKey, {})
+    groups.get(record.categoryKey)[String(record.id)] = buildDetailItem(record)
+  }
+  for (const [key, group] of groups) {
+    // 详情按需动态加载：用紧凑 JSON（不缩进），减小传输与仓库体积
+    writeJsonFile(join(DETAIL_ROOT, `${key}.json`), group, false)
+  }
+}
+
+/** 详情对象：索引字段 + 正文/步骤/原料/出处 */
+function buildDetailItem(record) {
+  return {
+    ...buildIndexItem(record),
+    description: record.description,
+    ingredients: record.ingredients,
+    steps: record.steps,
+    sections: record.sections,
+    images: record.images,
+    tools: record.tools,
+    cookId: record.cookId,
+    sourceInfo: record.sourceInfo,
+  }
+}
+
+/** 下载 cook 的 HowToCook 配图（幂等：已存在且非空则跳过） */
+async function downloadRecipeImages(recipeText) {
+  const map = new Map() // cookId → 本地路径数组
+  const tasks = []
+  for (const [cookId, srcs] of recipeText.imagesByCookId) {
+    const localPaths = []
+    for (const src of srcs) {
+      const basename = src.split('/').pop()
+      if (!basename) continue
+      const localPath = `/images/recipes/${basename}`
+      localPaths.push(localPath)
+      tasks.push({ url: `${recipeText.imageBase}${src}`, filePath: join(IMAGE_ROOT, basename) })
+    }
+    map.set(cookId, localPaths)
+  }
+  stats.images.planned = tasks.length
+  const concurrency = 6
+  let cursor = 0
+  async function worker() {
+    while (cursor < tasks.length) {
+      const task = tasks[cursor]
+      cursor += 1
+      const result = await fetchOneImage(task)
+      if (result === 'downloaded') stats.images.downloaded += 1
+      else if (result === 'skipped') stats.images.skipped += 1
+      else stats.images.failed.push(task.url)
+    }
+  }
+  await Promise.all(Array.from({ length: concurrency }, () => worker()))
+  return map
+}
+
+/** 下载单张图片，带 2 次重试 */
+async function fetchOneImage({ url, filePath }) {
+  if (existsSync(filePath) && statSync(filePath).size > 0) return 'skipped'
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      const response = await fetch(url)
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const buffer = Buffer.from(await response.arrayBuffer())
+      if (buffer.length === 0) throw new Error('空文件')
+      writeFileSync(filePath, buffer)
+      return 'downloaded'
+    } catch (error) {
+      if (attempt === 2) {
+        warnings.push(`图片下载失败：${url}（${error.message}）`)
+        return 'failed'
+      }
+    }
+  }
+  return 'failed'
+}
+
+/** 校验产物完整性，异常直接抛出阻止生成错误数据 */
+function validateRecords(records, cookRows, stats) {
+  const ids = new Set()
+  for (const record of records) {
+    if (ids.has(record.id)) throw new Error(`id 重复：${record.id}`)
+    ids.add(record.id)
+    if (record.id <= 40) throw new Error(`id 与本地 40 道菜谱冲突：${record.id}`)
+    if (!record.hasText && !record.hasVideo)
+      throw new Error(`菜谱既无图文又无视频：${record.title}`)
+    if (record.hasText && record.steps.length === 0) {
+      warnings.push(`有正文但未解析到步骤：${record.title}`)
+    }
+    if (record.hasText && !record.ingredients.some((item) => item.name)) {
+      warnings.push(`有正文但未解析到原料：${record.title}`)
+    }
+  }
+  const textCount = records.filter((record) => record.hasText).length
+  if (textCount !== stats.howToCookRecipes) {
+    warnings.push(
+      `图文菜谱数（${textCount}）与 HowToCook 解析数（${stats.howToCookRecipes}）不一致`,
+    )
+  }
+  const videoCount = records.filter((record) => record.hasVideo).length
+  const expectedVideo =
+    cookRows.filter((row) => Boolean(row.bv)).length - stats.unmatchedCookLinks.length
+  if (videoCount < expectedVideo - 20) {
+    warnings.push(`视频菜谱数（${videoCount}）明显低于 cook 有视频行数（${expectedVideo}）`)
+  }
+}
+
+/** 从原料中挑主料：排除调料/水/模糊词，取前 5 个 */
+function pickMainIngredients(ingredients) {
+  const names = ingredients
+    .filter(
+      (item) => item.name && !MAIN_INGREDIENT_SKIP.has(item.name) && !isCondimentName(item.name),
+    )
+    .map((item) => item.name)
+  return uniqueList(names).slice(0, 5)
+}
+
+/** 合并「原料清单」与「计算章节」：以标准化食材名对齐用量，计算里独有的条目也补进来 */
+function mergeIngredientsWithCalc({ recipe, dictionary }) {
+  const calcBuckets = new Map()
+  for (const calc of recipe.calcEntries || []) {
+    if (!calc.name) continue
+    const resolved = dictionary.resolve(calc.name)
+    const standard = resolved.standardName
+    if (!calcBuckets.has(standard)) calcBuckets.set(standard, [])
+    calcBuckets.get(standard).push({ ...calc, resolved })
+  }
+
+  const used = new Set()
+  const ingredients = []
+  for (const ingredient of recipe.ingredients) {
+    const resolved = dictionary.resolve(ingredient.name)
+    const standard = resolved.standardName
+    used.add(standard)
+    const candidates = calcBuckets.get(standard) || []
+    const calc = candidates.find((item) => item.amountText) || candidates[0] || null
+    const amountText = (calc?.amountText || ingredient.amountText || '').trim()
+    const parsed = amountText ? parseAmount(amountText) : null
+    ingredients.push({
+      name: ingredient.name,
+      standardName: standard,
+      ingredientId: resolved.ingredientId,
+      amount: parsed?.amount ?? null,
+      unit: parsed?.unit ?? null,
+      amountText,
+      optional: Boolean(ingredient.optional || calc?.optional),
+    })
+  }
+
+  // 计算里出现、原料没列出的名称（如「里脊肉的用量为 300g」）
+  for (const [standard, calcs] of calcBuckets) {
+    if (used.has(standard)) continue
+    const calc = calcs.find((item) => item.amountText) || calcs[0]
+    if (!calc || !calc.name || !isPlausibleIngredientName(calc.name)) continue
+    const parsed = calc.amountText ? parseAmount(calc.amountText) : null
+    ingredients.push({
+      name: calc.name,
+      standardName: standard,
+      ingredientId: calc.resolved.ingredientId,
+      amount: parsed?.amount ?? null,
+      unit: parsed?.unit ?? null,
+      amountText: calc.amountText || '',
+      optional: Boolean(calc.optional),
+    })
+  }
+  return ingredients
+}
+
+/** 判断是否调料名（带例外名单，避免把洋葱/蒜苗当调料过滤掉） */
+function isCondimentName(name) {
+  if (MAIN_INGREDIENT_KEEP.some((keep) => name === keep)) return false
+  return CONDIMENT_FILTER.some((keyword) => name.includes(keyword))
+}
+
+/** 取主料对应的 cook emoji（只看第一个主料，取不到用菜品分类 emoji，避免被配料带偏） */
+function pickEmoji(ingredients, food, fallback) {
+  const first = ingredients.find(
+    (item) => item.name && !MAIN_INGREDIENT_SKIP.has(item.name) && !isCondimentName(item.name),
+  )
+  if (!first) return fallback
+  return food.emojiByName.get(first.name) || food.emojiByName.get(first.standardName) || fallback
+}
+
+/** 星级 → 项目 difficulty（1–3） */
+function bucketDifficulty(stars) {
+  if (stars <= 2) return 1
+  if (stars === 3) return 2
+  return 3
+}
+
+/** 去重并保持顺序 */
+function uniqueList(list) {
+  return [...new Set(list.filter(Boolean))]
+}
+
+/** 保留 1 位小数，避免报告出现超长浮点数 */
+function round(value) {
+  return Math.round(value * 10) / 10
+}
+
+/** 截断文本 */
+function truncate(text, max) {
+  const value = String(text || '')
+  return value.length > max ? `${value.slice(0, max)}…` : value
+}
+
+/** 确保目录存在 */
+function ensureDirectory(dir) {
+  if (!existsSync(dir)) mkdirSync(dir, { recursive: true })
+}
+
+/** 写 JSON（pretty 默认 2 空格缩进 + 末尾换行，便于 diff 与审查；详情用紧凑格式） */
+function writeJsonFile(filePath, value, pretty = true) {
+  const content = pretty ? `${JSON.stringify(value, null, 2)}\n` : JSON.stringify(value)
+  writeFileSync(filePath, content, 'utf8')
+}
+
+/** 单文件体积信息（大文件同时记录 gzip 体积，便于首屏预算） */
+function fileSizeInfo(filePath) {
+  const raw = readFileSync(filePath)
+  const gzip = gzipSync(raw).length
+  return { bytes: raw.length, kb: round(raw.length / 1024), gzipKb: round(gzip / 1024) }
+}
+
+/** 目录体积信息（同时给出 gzip 后总体积） */
+function directorySizeInfo(dir) {
+  let bytes = 0
+  let gzipBytes = 0
+  let files = 0
+  if (existsSync(dir)) {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const filePath = join(dir, entry.name)
+      if (entry.isFile()) {
+        const raw = readFileSync(filePath)
+        bytes += raw.length
+        gzipBytes += gzipSync(raw).length
+        files += 1
+      }
+    }
+  }
+  return {
+    bytes,
+    kb: round(bytes / 1024),
+    mb: round(bytes / 1024 / 1024),
+    gzipKb: round(gzipBytes / 1024),
+    files,
+  }
+}
+
+/** 记录摘要（用于报告样本） */
+function summarizeRecord(record) {
+  if (!record) return null
+  return {
+    id: record.id,
+    title: record.title,
+    source: record.source,
+    categoryName: record.categoryName,
+    hasText: record.hasText,
+    hasVideo: record.hasVideo,
+    steps: record.steps.length,
+    ingredients: record.ingredients.length,
+    structuredIngredients: record.ingredients.filter((item) => item.amount !== null).length,
+    images: record.images.length,
+  }
+}
+
+/** 控制台摘要 */
+function printSummary(stats, warnings) {
+  const lines = [
+    '===== R0 数据底座构建完成 =====',
+    `cook 行：${stats.cookRows}（有视频 ${stats.cookVideoRows} / 有 HowToCook 链接 ${stats.cookTextRows}）`,
+    `HowToCook：${stats.howToCookRecipes} 篇（仅图文 ${stats.howToCookOnly}）`,
+    `仅 cook（有视频无正文）：${stats.cookOnly}`,
+    `两者都有：${stats.both}`,
+    `合并总目录：${stats.totalRecipes} 条（排除无做法外链 ${stats.excludedCookRows} 条）`,
+    `原料条目：${stats.ingredientEntries}（结构化用量 ${stats.structuredIngredientEntries}，覆盖 ${stats.structuredIngredientRecipes} 道菜）`,
+    `食材字典：现有 ${stats.ingredientDict.existing} 条 + 新增 ${stats.ingredientDict.generated} 条`,
+    `图片：计划 ${stats.images.planned}，下载 ${stats.images.downloaded}，跳过 ${stats.images.skipped}，失败 ${stats.images.failed.length}`,
+    `产物：index ${stats.files.index.kb} KB（gzip ${stats.files.index.gzipKb} KB）/ details ${stats.files.details.kb} KB（gzip ${stats.files.details.gzipKb} KB，${stats.files.details.files} 个）/ 图片 ${stats.files.images.mb} MB`,
+    `耗时：${stats.durationMs} ms`,
+  ]
+  console.log(lines.join('\n'))
+  if (warnings.length > 0) {
+    console.log(`\n告警 ${warnings.length} 条（前 15 条）：`)
+    for (const item of warnings.slice(0, 15)) console.log(`- ${item}`)
+  }
+  console.log(`\n报告已写入：${REPORT_PATH}`)
+}
+
+main().catch((error) => {
+  console.error('构建失败：', error)
+  process.exitCode = 1
+})
