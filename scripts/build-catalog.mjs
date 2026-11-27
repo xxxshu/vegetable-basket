@@ -3,7 +3,7 @@
  * 作用：一次性把 HowToCook（Unlicense）与 cook（MIT）的菜谱数据融合成前端可用的本地 JSON，
  *       并下载 cook 已转码的 WebP 配图到 public/images/recipes/。
  * 运行：node scripts/build-catalog.mjs
- * 产物：src/mock/data/catalog/index.json、details/*.json、src/mock/data/ingredients.generated.json、
+ * 产物：src/mock/data/catalog/index.json、details/*.json、src/mock/data/ingredients/*.json、
  *       public/images/recipes/*.webp、脚本缓存报告 scripts/.cache/build-report.json
  * 说明：只依赖 Node 内置模块，零新增依赖；脚本幂等，可重复运行。
  */
@@ -52,14 +52,9 @@ const SCRIPT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const OUTPUT_ROOT = join(SCRIPT_ROOT, 'src', 'mock', 'data', 'catalog')
 const DETAIL_ROOT = join(OUTPUT_ROOT, 'details')
 const IMAGE_ROOT = join(SCRIPT_ROOT, 'public', 'images', 'recipes')
+// R5 数据重构：食材按品类拆到 8 个 JSON 文件（全部食材数据都在这里）
+const INGREDIENT_ROOT = join(SCRIPT_ROOT, 'src', 'mock', 'data', 'ingredients')
 const REPORT_PATH = join(SCRIPT_ROOT, 'scripts', '.cache', 'build-report.json')
-const GENERATED_INGREDIENTS_PATH = join(
-  SCRIPT_ROOT,
-  'src',
-  'mock',
-  'data',
-  'ingredients.generated.json',
-)
 
 // 菜品分类 key → 展示信息（目录映射已含 other）
 const DISH_INFO_BY_KEY = new Map(
@@ -109,7 +104,8 @@ const stats = {
   structuredIngredientRecipes: 0,
   ingredientEntries: 0,
   structuredIngredientEntries: 0,
-  ingredientDict: { existing: 0, generated: 0, observed: 0 },
+  ingredientDict: { seed: 0, generated: 0, observed: 0, categoryCounts: {} },
+  ingredientResolution: { total: 0, resolved: 0, unresolved: 0, unresolvedSamples: [] },
   images: {
     planned: 0,
     downloaded: 0,
@@ -129,6 +125,7 @@ async function main() {
   ensureDirectory(OUTPUT_ROOT)
   ensureDirectory(DETAIL_ROOT)
   ensureDirectory(IMAGE_ROOT)
+  ensureDirectory(INGREDIENT_ROOT)
 
   // 1. 读取数据源
   const cookRows = loadCookCsv()
@@ -166,18 +163,17 @@ async function main() {
     }
   }
 
-  // 4. 构建食材字典（现有 75 条 + 新生成）
+  // 4. 构建分类食材字典（种子 + 按品类生成；R5 数据重构）
   const dictionary = buildDictionary({
     htcRecipes,
     cookRows,
-    cookAliases: aliases,
     shelfLife,
-    foodGroups: food.groupByName,
   })
   stats.ingredientDict = {
-    existing: dictionary.stats.existingCount,
+    seed: dictionary.stats.seedCount,
     generated: dictionary.stats.generatedCount,
     observed: dictionary.stats.observedNames,
+    categoryCounts: dictionary.stats.categoryCounts,
   }
 
   // 5. 下载 cook 已转好的 WebP 配图（208 张，幂等）
@@ -238,18 +234,48 @@ async function main() {
     stats.structuredIngredientEntries += structured
     if (structured > 0) stats.structuredIngredientRecipes += 1
   }
+  // 7.1 全量食材解析校验：确保菜谱里的每一条食材都落到具体品类/字典条目
+  const ingredientRows = records.flatMap((record) => record.ingredients || [])
+  const unresolvedRows = ingredientRows.filter((item) => !item.ingredientId)
+  stats.ingredientResolution = {
+    total: ingredientRows.length,
+    resolved: ingredientRows.length - unresolvedRows.length,
+    unresolved: unresolvedRows.length,
+    unresolvedSamples: [...new Set(unresolvedRows.map((item) => item.name))].slice(0, 50),
+  }
+  if (unresolvedRows.length > 0) {
+    warnings.push(
+      `食材解析存在未归类条目 ${unresolvedRows.length} 条：${stats.ingredientResolution.unresolvedSamples.join('、')}`,
+    )
+  }
+  // 解析菜谱详情时可能懒创建食材条目，字典数量必须在记录全部构建完后重新统计
+  stats.ingredientDict.categoryCounts = Object.fromEntries(
+    dictionary.categories.map((category) => [category.key, category.items.length]),
+  )
+  stats.ingredientDict.generated = dictionary.categories.reduce(
+    (sum, category) => sum + category.items.filter((item) => item.source === 'generated').length,
+    0,
+  )
+
   validateRecords(records, cookRows, stats)
 
-  // 8. 写出产物
+  // 8. 写出产物（食材按品类拆成 8 个 JSON）
   const index = records.map((record) => buildIndexItem(record))
   writeJsonFile(join(OUTPUT_ROOT, 'index.json'), index)
   writeDetails(records)
-  writeJsonFile(GENERATED_INGREDIENTS_PATH, dictionary.newIngredients)
+  for (const category of dictionary.categories) {
+    writeJsonFile(join(INGREDIENT_ROOT, category.file), {
+      categoryId: category.id,
+      categoryName: category.name,
+      categoryKey: category.key,
+      items: category.items,
+    })
+  }
 
   stats.files = {
     index: fileSizeInfo(join(OUTPUT_ROOT, 'index.json')),
     details: directorySizeInfo(DETAIL_ROOT),
-    generatedIngredients: fileSizeInfo(GENERATED_INGREDIENTS_PATH),
+    ingredients: directorySizeInfo(INGREDIENT_ROOT),
     images: directorySizeInfo(IMAGE_ROOT),
   }
   stats.samples = {
@@ -330,17 +356,21 @@ function buildCookOnlyRecord({ row, id, dictionary, food, aliases }) {
     PROJECT_METHODS.includes(method),
   )
   if (methods.length === 0) methods.push('其他')
-  const ingredients = row.stuff.map((name) => {
+  const ingredients = row.stuff.flatMap((name) => {
     const resolved = dictionary.resolve(name)
-    return {
-      name,
-      standardName: resolved.standardName,
-      ingredientId: resolved.ingredientId,
-      amount: null,
-      unit: null,
-      amountText: '',
-      optional: false,
-    }
+    // 无法归类的解析残渣（工具/水量/句子）不写进菜谱食材
+    if (!resolved.standardName) return []
+    return [
+      {
+        name,
+        standardName: resolved.standardName,
+        ingredientId: resolved.ingredientId,
+        amount: null,
+        unit: null,
+        amountText: '',
+        optional: false,
+      },
+    ]
   })
   const mainIngredients = pickMainIngredients(ingredients)
   return {
@@ -629,6 +659,7 @@ function mergeIngredientsWithCalc({ recipe, dictionary }) {
     if (!calc.name) continue
     const resolved = dictionary.resolve(calc.name)
     const standard = resolved.standardName
+    if (!standard) continue
     if (!calcBuckets.has(standard)) calcBuckets.set(standard, [])
     calcBuckets.get(standard).push({ ...calc, resolved })
   }
@@ -638,6 +669,8 @@ function mergeIngredientsWithCalc({ recipe, dictionary }) {
   for (const ingredient of recipe.ingredients) {
     const resolved = dictionary.resolve(ingredient.name)
     const standard = resolved.standardName
+    // 解析不到食材（如 100°C / [可选] / 玻璃杯 等解析残渣）直接丢弃，不写进菜谱详情
+    if (!standard) continue
     used.add(standard)
     const candidates = calcBuckets.get(standard) || []
     const calc = candidates.find((item) => item.amountText) || candidates[0] || null
@@ -658,7 +691,7 @@ function mergeIngredientsWithCalc({ recipe, dictionary }) {
   for (const [standard, calcs] of calcBuckets) {
     if (used.has(standard)) continue
     const calc = calcs.find((item) => item.amountText) || calcs[0]
-    if (!calc || !calc.name || !isPlausibleIngredientName(calc.name)) continue
+    if (!calc || !calc.name || !standard || !isPlausibleIngredientName(calc.name)) continue
     const parsed = calc.amountText ? parseAmount(calc.amountText) : null
     ingredients.push({
       name: calc.name,
@@ -781,7 +814,11 @@ function printSummary(stats, warnings) {
     `两者都有：${stats.both}`,
     `合并总目录：${stats.totalRecipes} 条（排除无做法外链 ${stats.excludedCookRows} 条）`,
     `原料条目：${stats.ingredientEntries}（结构化用量 ${stats.structuredIngredientEntries}，覆盖 ${stats.structuredIngredientRecipes} 道菜）`,
-    `食材字典：现有 ${stats.ingredientDict.existing} 条 + 新增 ${stats.ingredientDict.generated} 条`,
+    `食材字典：种子 ${stats.ingredientDict.seed} 条 + 生成 ${stats.ingredientDict.generated} 条（按品类 JSON 输出）`,
+    `食材分类：${Object.entries(stats.ingredientDict.categoryCounts)
+      .map(([key, count]) => `${key} ${count}`)
+      .join(' / ')}`,
+    `食材解析：${stats.ingredientResolution.resolved} / ${stats.ingredientResolution.total} 条已归入品类（未归类 ${stats.ingredientResolution.unresolved}）`,
     `图片：计划 ${stats.images.planned}，下载 ${stats.images.downloaded}，跳过 ${stats.images.skipped}，失败 ${stats.images.failed.length}`,
     `HowToCook 本地封面：计划 ${stats.images.localPlanned}，生成 ${stats.images.localOptimized}，跳过 ${stats.images.localSkipped}，失败 ${stats.images.localFailed.length}`,
     `产物：index ${stats.files.index.kb} KB（gzip ${stats.files.index.gzipKb} KB）/ details ${stats.files.details.kb} KB（gzip ${stats.files.details.gzipKb} KB，${stats.files.details.files} 个）/ 图片 ${stats.files.images.mb} MB`,

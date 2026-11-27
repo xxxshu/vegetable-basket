@@ -1,0 +1,247 @@
+{
+  "categoryId": 4,
+  "categoryName": "蛋奶",
+  "categoryKey": "eggMilk",
+  "items": [
+    {
+      "id": 38,
+      "name": "鸡蛋",
+      "categoryId": 4,
+      "unitBase": "个",
+      "pricePerUnit": 100,
+      "aliases": ["蛋", "土鸡蛋"],
+      "shelfLifeDays": 30,
+      "source": "seed"
+    },
+    {
+      "id": 39,
+      "name": "牛奶",
+      "categoryId": 4,
+      "unitBase": "ml",
+      "pricePerUnit": 300,
+      "aliases": [],
+      "shelfLifeDays": 10,
+      "source": "seed"
+    },
+    {
+      "id": 1018,
+      "name": "黄油",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 9000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1074,
+      "name": "芝士片",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1085,
+      "name": "芝士",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 8000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1094,
+      "name": "帕马森干酪",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1107,
+      "name": "淡奶油",
+      "categoryId": 4,
+      "unitBase": "ml",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1110,
+      "name": "奶油",
+      "categoryId": 4,
+      "unitBase": "ml",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1126,
+      "name": "奶油奶酪",
+      "categoryId": 4,
+      "unitBase": "ml",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1127,
+      "name": "鸡蛋黄",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1130,
+      "name": "熟蛋黄",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1135,
+      "name": "酸奶",
+      "categoryId": 4,
+      "unitBase": "ml",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1137,
+      "name": "马斯卡彭芝士",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1145,
+      "name": "奶粉",
+      "categoryId": 4,
+      "unitBase": "ml",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1195,
+      "name": "炼乳",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1277,
+      "name": "鹌鹑蛋",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 300,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1334,
+      "name": "咸鸭蛋",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1340,
+      "name": "奶酪",
+      "categoryId": 4,
+      "unitBase": "ml",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1361,
+      "name": "摊鸡蛋皮",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1366,
+      "name": "鸡蛋清",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1409,
+      "name": "蛋清",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1451,
+      "name": "皮蛋",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1542,
+      "name": "温泉蛋",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1619,
+      "name": "煎蛋",
+      "categoryId": 4,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    }
+  ]
+}

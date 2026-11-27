@@ -1,0 +1,437 @@
+{
+  "categoryId": 3,
+  "categoryName": "水产",
+  "categoryKey": "aquatic",
+  "items": [
+    {
+      "id": 33,
+      "name": "鲈鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3000,
+      "aliases": ["海鲈鱼"],
+      "shelfLifeDays": 2,
+      "source": "seed"
+    },
+    {
+      "id": 34,
+      "name": "基围虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 6000,
+      "aliases": ["虾", "明虾"],
+      "shelfLifeDays": 2,
+      "source": "seed"
+    },
+    {
+      "id": 35,
+      "name": "扇贝",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 4000,
+      "aliases": ["带子"],
+      "shelfLifeDays": 2,
+      "source": "seed"
+    },
+    {
+      "id": 36,
+      "name": "鱿鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 4000,
+      "aliases": ["鱿鱼须"],
+      "shelfLifeDays": 2,
+      "source": "seed"
+    },
+    {
+      "id": 37,
+      "name": "紫菜",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 6000,
+      "aliases": [],
+      "shelfLifeDays": 365,
+      "source": "seed"
+    },
+    {
+      "id": 76,
+      "name": "草鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 1800,
+      "aliases": ["鲩鱼", "草鱼段"],
+      "shelfLifeDays": 2,
+      "source": "seed"
+    },
+    {
+      "id": 77,
+      "name": "鳕鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3000,
+      "aliases": [],
+      "shelfLifeDays": 2,
+      "source": "seed"
+    },
+    {
+      "id": 78,
+      "name": "带鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 2200,
+      "aliases": [],
+      "shelfLifeDays": 2,
+      "source": "seed"
+    },
+    {
+      "id": 79,
+      "name": "三文鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 5000,
+      "aliases": [],
+      "shelfLifeDays": 2,
+      "source": "seed"
+    },
+    {
+      "id": 86,
+      "name": "海参",
+      "categoryId": 3,
+      "unitBase": "个",
+      "pricePerUnit": 1500,
+      "aliases": ["泡发海参", "海参段"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 1001,
+      "name": "活虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1002,
+      "name": "鳊鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1005,
+      "name": "蛏子",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1006,
+      "name": "桂鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1009,
+      "name": "阿根廷红虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1012,
+      "name": "鲤鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1013,
+      "name": "鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 2600,
+      "aliases": [],
+      "shelfLifeDays": 2,
+      "source": "generated"
+    },
+    {
+      "id": 1016,
+      "name": "鱼头",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1017,
+      "name": "鲜虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1023,
+      "name": "螃蟹",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1025,
+      "name": "罗氏虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1027,
+      "name": "青蟹",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1029,
+      "name": "肉蟹",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1031,
+      "name": "生蚝",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1038,
+      "name": "巴沙鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1043,
+      "name": "海虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1045,
+      "name": "大虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1048,
+      "name": "黑鳕鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1049,
+      "name": "翘嘴鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1050,
+      "name": "鳝丝",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1052,
+      "name": "小龙虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1057,
+      "name": "黑虎虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1099,
+      "name": "开洋",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1232,
+      "name": "白鱔",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1270,
+      "name": "虾滑馅",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1271,
+      "name": "鱼肉馅",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1351,
+      "name": "鳜鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1374,
+      "name": "大田螺",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1557,
+      "name": "冻去皮基围虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1559,
+      "name": "冻去头去皮基围虾",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1609,
+      "name": "剑骨鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1614,
+      "name": "昂刺鱼",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1615,
+      "name": "干紫菜",
+      "categoryId": 3,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    }
+  ]
+}

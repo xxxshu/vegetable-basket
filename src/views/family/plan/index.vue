@@ -221,10 +221,10 @@ async function handleRemove(item) {
 }
 
 /**
- * 生成采购清单：跳转到采购清单页并自动触发生成（S7 接入）
+ * 打开采购清单：R5 起采购页会根据本周计划自动生成/刷新清单，不再需要 query 触发
  */
 function goShopping() {
-  router.push({ path: '/shopping', query: { generate: '1' } })
+  router.push('/shopping')
 }
 
 // 智能配菜抽屉 / 推荐详情抽屉
@@ -335,7 +335,7 @@ async function handleAutoFill() {
         <div class="plan__actions">
           <el-button type="primary" plain @click="recommendVisible = true">智能配菜</el-button>
           <el-button :loading="filling" @click="handleAutoFill">一键填入</el-button>
-          <el-button type="primary" @click="goShopping">生成采购清单</el-button>
+          <el-button type="primary" @click="goShopping">采购清单</el-button>
         </div>
       </div>
     </template>

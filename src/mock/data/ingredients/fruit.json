@@ -1,0 +1,177 @@
+{
+  "categoryId": 8,
+  "categoryName": "水果",
+  "categoryKey": "fruit",
+  "items": [
+    {
+      "id": 1011,
+      "name": "柠檬",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1063,
+      "name": "桂圆",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1098,
+      "name": "草莓",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 3000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1116,
+      "name": "红柚果肉",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1123,
+      "name": "椰子水",
+      "categoryId": 8,
+      "unitBase": "ml",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1151,
+      "name": "耙耙柑",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1154,
+      "name": "百香果",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1155,
+      "name": "橙子",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1177,
+      "name": "牛油果",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1178,
+      "name": "奇异果",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1179,
+      "name": "苹果",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1197,
+      "name": "芒果",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1198,
+      "name": "葡萄柚",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1215,
+      "name": "青柠",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1325,
+      "name": "凤梨",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1440,
+      "name": "山楂",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1604,
+      "name": "菠萝",
+      "categoryId": 8,
+      "unitBase": "g",
+      "pricePerUnit": 1500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    }
+  ]
+}

@@ -1,0 +1,1307 @@
+{
+  "categoryId": 7,
+  "categoryName": "其他",
+  "categoryKey": "other",
+  "items": [
+    {
+      "id": 68,
+      "name": "豆腐",
+      "categoryId": 7,
+      "unitBase": "个",
+      "pricePerUnit": 250,
+      "aliases": ["北豆腐", "南豆腐"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 71,
+      "name": "腐竹",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 5000,
+      "aliases": [],
+      "shelfLifeDays": 365,
+      "source": "seed"
+    },
+    {
+      "id": 72,
+      "name": "红枣",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 5000,
+      "aliases": [],
+      "shelfLifeDays": 365,
+      "source": "seed"
+    },
+    {
+      "id": 73,
+      "name": "枸杞",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 12000,
+      "aliases": [],
+      "shelfLifeDays": 365,
+      "source": "seed"
+    },
+    {
+      "id": 74,
+      "name": "可乐",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 600,
+      "aliases": [],
+      "shelfLifeDays": 180,
+      "source": "seed"
+    },
+    {
+      "id": 75,
+      "name": "花生米",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1600,
+      "aliases": ["花生"],
+      "shelfLifeDays": 180,
+      "source": "seed"
+    },
+    {
+      "id": 1003,
+      "name": "老豆腐",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1010,
+      "name": "白葡萄酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1020,
+      "name": "千张",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1022,
+      "name": "熟花生米",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1028,
+      "name": "椰浆",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1037,
+      "name": "啤酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1055,
+      "name": "漓泉啤酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1059,
+      "name": "红茶",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1071,
+      "name": "水浸金枪鱼罐头",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1076,
+      "name": "水浸金枪鱼",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1108,
+      "name": "奥利奥",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1109,
+      "name": "加糖炼乳",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1113,
+      "name": "冰淇淋底料",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1115,
+      "name": "龟苓膏粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1118,
+      "name": "腰果",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1119,
+      "name": "杏仁",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1120,
+      "name": "葡萄干",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1122,
+      "name": "椰树牌椰汁",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1124,
+      "name": "吉利丁",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1125,
+      "name": "蛋挞皮",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1129,
+      "name": "巧克力",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1132,
+      "name": "可可粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1133,
+      "name": "魔芋粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1134,
+      "name": "塔塔粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1136,
+      "name": "吉利丁片",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1139,
+      "name": "放凉浓缩咖啡",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1140,
+      "name": "朗姆酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1144,
+      "name": "棉花糖",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1146,
+      "name": "混合坚果",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1148,
+      "name": "紫薯粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1152,
+      "name": "茉莉绿茶",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1156,
+      "name": "茉莉绿茶茶叶",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1157,
+      "name": "冰粉籽",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1159,
+      "name": "咖啡液",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1160,
+      "name": "菠萝汁",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1161,
+      "name": "苏打水",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1163,
+      "name": "白朗姆",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1164,
+      "name": "蓝橙力娇酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1165,
+      "name": "柠檬汁",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1166,
+      "name": "橙汁",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1167,
+      "name": "金酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1168,
+      "name": "苏打气泡水",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1169,
+      "name": "汤力水气泡水",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1170,
+      "name": "安琪甜酒曲",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1171,
+      "name": "波旁威士忌",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1172,
+      "name": "可口可乐",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1173,
+      "name": "威士忌",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1174,
+      "name": "袋泡红茶",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1176,
+      "name": "果蜜",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1180,
+      "name": "瓶装椰汁",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1182,
+      "name": "瓶装椰子汁",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1183,
+      "name": "坚果碎",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1184,
+      "name": "酸梅晶固体饮料",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1186,
+      "name": "乌枣",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1187,
+      "name": "乌梅",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1188,
+      "name": "山楂片",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1194,
+      "name": "茶粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1196,
+      "name": "奇亚籽",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1199,
+      "name": "椰奶",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1200,
+      "name": "丝芒果干",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1201,
+      "name": "丝柳橙干",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1206,
+      "name": "龙舌兰酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1207,
+      "name": "伏特加",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1208,
+      "name": "白朗姆酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1209,
+      "name": "橙味甜酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1211,
+      "name": "甘露咖啡酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1212,
+      "name": "爱尔兰百利甜酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1213,
+      "name": "蓝天原味伏特加",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1214,
+      "name": "冰镇苏打水",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1218,
+      "name": "金色朗姆酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1243,
+      "name": "甘竹牌鲮鱼罐头",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1244,
+      "name": "鲮鱼罐头",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1253,
+      "name": "熟花生",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1257,
+      "name": "生花生",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1260,
+      "name": "罐头菠萝片",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1268,
+      "name": "酒糟",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1314,
+      "name": "当归",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1331,
+      "name": "干豆腐",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1333,
+      "name": "内脂豆腐",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1362,
+      "name": "鸡汤",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1377,
+      "name": "桂林三花酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1384,
+      "name": "豆干",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 900,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1386,
+      "name": "香干",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1402,
+      "name": "酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1403,
+      "name": "高度白酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1416,
+      "name": "花雕酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1417,
+      "name": "白酒",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1424,
+      "name": "地瓜粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1426,
+      "name": "网购蛋挞液",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1428,
+      "name": "面筋",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1435,
+      "name": "麦芽粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1438,
+      "name": "香草",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1446,
+      "name": "半成品薯条",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1447,
+      "name": "西洋参",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1448,
+      "name": "石斛",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1449,
+      "name": "玉竹",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1450,
+      "name": "麦冬",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1456,
+      "name": "莲子",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1461,
+      "name": "栗子",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1462,
+      "name": "去壳核桃",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1463,
+      "name": "蔬菜高汤",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1464,
+      "name": "牛肉高汤",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1465,
+      "name": "番茄罐头",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1470,
+      "name": "板栗",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1479,
+      "name": "去心莲子",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1501,
+      "name": "雪碧",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1510,
+      "name": "谷朊粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1511,
+      "name": "酵头",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1512,
+      "name": "面团",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1513,
+      "name": "奶制品",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1521,
+      "name": "醪糟",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1525,
+      "name": "鹰嘴豆粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1548,
+      "name": "蕨根粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1552,
+      "name": "皮冻",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1553,
+      "name": "复配食品增稠剂",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1554,
+      "name": "高汤",
+      "categoryId": 7,
+      "unitBase": "ml",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1558,
+      "name": "午餐肉罐头",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1568,
+      "name": "红茶包",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1570,
+      "name": "石榴粉",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1577,
+      "name": "白豆腐",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1583,
+      "name": "话梅",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1585,
+      "name": "日本豆腐",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1591,
+      "name": "内酯豆腐",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1597,
+      "name": "熟松子仁",
+      "categoryId": 7,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    }
+  ]
+}

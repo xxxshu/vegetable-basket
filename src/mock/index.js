@@ -16,8 +16,15 @@ import { recommendRecipes } from '@/utils/recommend'
 import { canMerge, normalize, toDisplay } from '@/utils/unit'
 
 import categories from './data/categories.json'
-import ingredientsGenerated from './data/ingredients.generated.json'
-import ingredientsSeed from './data/ingredients.json'
+// R5 数据重构：全部食材按品类拆分到 8 个 JSON 文件（先分类后查找）
+import ingredientsAquatic from './data/ingredients/aquatic.json'
+import ingredientsCondiment from './data/ingredients/condiment.json'
+import ingredientsEggMilk from './data/ingredients/egg-milk.json'
+import ingredientsFruit from './data/ingredients/fruit.json'
+import ingredientsMeat from './data/ingredients/meat.json'
+import ingredientsOther from './data/ingredients/other.json'
+import ingredientsStaple from './data/ingredients/staple.json'
+import ingredientsVegetable from './data/ingredients/vegetable.json'
 import users from './data/users.json'
 import {
   getAllImportedSummaries,
@@ -27,9 +34,19 @@ import {
   toImportedRecipeDetail,
 } from './catalog'
 
-// R1：食材字典 = 现有 75 条 + R0 生成 858 条（id 1001+）。
-// 管理端新增/编辑/删除仍操作这个数组；生成条目默认允许编辑（R7 再收口只读标记）。
-const ingredients = [...ingredientsSeed, ...ingredientsGenerated]
+// R5：食材字典按「蔬菜/肉禽/水产/蛋奶/主食/调味/水果/其他」分文件存放；
+// 菜谱构建时已先分类再匹配，前端 Mock 只需合并品类文件并保留品类 id。
+const ingredientGroups = [
+  ingredientsVegetable,
+  ingredientsMeat,
+  ingredientsAquatic,
+  ingredientsEggMilk,
+  ingredientsStaple,
+  ingredientsCondiment,
+  ingredientsFruit,
+  ingredientsOther,
+]
+const ingredients = ingredientGroups.flatMap((group) => group.items)
 
 // R3：自建的 40 道示范菜谱已从数据集中移除（验收意见：移除所有自建菜谱）；
 // 此数组只保留「管理端新增的菜谱」，初始为空。导入目录统一从 ./catalog.js 获取。
@@ -1267,6 +1284,8 @@ async function buildShoppingInput(weekStart) {
   const addRecipeToMap = (recipe) => {
     if (!recipe) return
     recipeMap[recipe.id] = {
+      // R5：聚合需要菜谱标题，按需购买组展示"食材来自哪些菜"
+      title: recipe.title,
       baseServings: recipe.baseServings,
       ingredients: recipe.ingredients.map((row) => ({
         ingredientId: row.ingredientId,
@@ -1303,11 +1322,6 @@ async function buildShoppingInput(weekStart) {
       .map((item) => ({ id: item.id, name: item.name })),
     // 常备调料 / 忌口来自家庭设置（S9）：设置默认值等于 S7 的 DEFAULT_PANTRY + 空忌口
     defaultPantry: family.defaultPantry,
-    stock: pantryItems.map((row) => ({
-      ingredientId: row.ingredientId,
-      amount: row.amount,
-      unit: row.unit,
-    })),
     preferences: family.preferences,
   }
 }
@@ -1317,23 +1331,32 @@ async function buildShoppingAggregation(weekStart) {
   return aggregateShoppingList(await buildShoppingInput(weekStart))
 }
 
-/** 把聚合结果加上清单项 id / 建议分量，变成可存储、可编辑的采购清单 */
+/** 生成计划指纹：用于判断采购清单是否需要随计划变化自动重新生成 */
+function buildPlanSignature(weekItems) {
+  return weekItems
+    .map((item) => `${item.date}|${item.mealType}|${item.recipeId}|${item.servings}`)
+    .sort()
+    .join(';')
+}
+
+/** 把聚合结果加上清单项 id，变成可存储、可编辑的采购清单 */
 async function createShoppingList(weekStart) {
-  const aggregation = await buildShoppingAggregation(weekStart)
+  // R5：自动生成需要「计划指纹」判断计划是否变化（变化才重新生成，避免覆盖用户手动改过的分量）
+  const input = await buildShoppingInput(weekStart)
+  const aggregation = aggregateShoppingList(input)
   return {
     id: shoppingSeedId++,
     familyId: 1,
     weekStart,
     status: 'draft',
+    // 计划指纹：日期/餐次/菜谱/份数排序后拼接，前端用同一算法判断是否需要自动刷新清单
+    planSignature: buildPlanSignature(input.weekItems),
     createdAt: formatDate(new Date()),
     groups: aggregation.groups.map((group) => ({
       ...group,
       items: group.items.map((item) => ({
         ...item,
         id: shoppingItemSeedId++,
-        // 建议采购量 = 聚合结果（已扣库存），作为表单默认值，用户可自由修改
-        suggestedAmount: item.amount,
-        suggestedDisplay: item.display,
         source: 'plan',
         note: '',
       })),
@@ -1343,8 +1366,6 @@ async function createShoppingList(weekStart) {
       items: aggregation.unmergeableGroup.items.map((item) => ({
         ...item,
         id: shoppingItemSeedId++,
-        suggestedAmount: item.amount,
-        suggestedDisplay: item.display,
         source: 'plan',
         note: '',
       })),
@@ -1513,9 +1534,7 @@ function addShoppingItemHandler(config) {
   )
   if (existing) {
     existing.amount += normalized.amount
-    existing.suggestedAmount += normalized.amount
     existing.display = toDisplay(existing.amount, existing.unit)
-    existing.suggestedDisplay = toDisplay(existing.suggestedAmount, existing.unit)
     existing.priceFen += priceFen
     existing.source = 'manual'
   } else {
@@ -1527,10 +1546,7 @@ function addShoppingItemHandler(config) {
       amount: normalized.amount,
       unit: normalized.unit,
       display: toDisplay(normalized.amount, normalized.unit),
-      suggestedAmount: normalized.amount,
-      suggestedDisplay: toDisplay(normalized.amount, normalized.unit),
       priceFen,
-      stockShort: false,
       source: 'manual',
       note: String(body.note || ''),
     })
@@ -1598,12 +1614,15 @@ function createShoppingAccountHandler(config) {
         id: shoppingAccountItemSeedId++,
         ingredientId: item.ingredientId,
         name: item.name,
-        amount: item.amount,
+        // 调味类按需购买：核算时金额可改，但不强制记录分量
+        amount: item.isUnknownAmount ? 0 : item.amount,
         unit: item.unit,
-        display: toDisplay(item.amount, item.unit),
+        display: item.isUnknownAmount ? '按需购买' : toDisplay(item.amount, item.unit),
         priceFen: item.priceFen,
         source: 'list',
-        note: item.note || '',
+        note: item.note || (item.isUnknownAmount ? '按需购买' : ''),
+        // 来源菜谱：核算清单与采购清单保持同一来源备注
+        sources: item.sources || [],
       })
     })
   })
@@ -1612,12 +1631,13 @@ function createShoppingAccountHandler(config) {
       id: shoppingAccountItemSeedId++,
       ingredientId: item.ingredientId,
       name: item.name,
-      amount: item.amount,
+      amount: item.isUnknownAmount ? 0 : item.amount,
       unit: item.unit,
-      display: toDisplay(item.amount, item.unit),
+      display: item.isUnknownAmount ? '按需购买' : toDisplay(item.amount, item.unit),
       priceFen: 0,
       source: 'list',
-      note: '按需购买',
+      note: item.isUnknownAmount ? '按需购买' : item.note || '按需购买',
+      sources: item.sources || [],
     })
   })
 

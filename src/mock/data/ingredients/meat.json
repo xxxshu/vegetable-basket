@@ -1,0 +1,857 @@
+{
+  "categoryId": 2,
+  "categoryName": "肉禽",
+  "categoryKey": "meat",
+  "items": [
+    {
+      "id": 25,
+      "name": "猪五花",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": ["五花肉"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 26,
+      "name": "猪肉末",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3000,
+      "aliases": ["肉馅", "猪绞肉"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 27,
+      "name": "里脊肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3800,
+      "aliases": ["猪里脊"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 28,
+      "name": "鸡胸肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 2000,
+      "aliases": [],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 29,
+      "name": "鸡翅中",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 4000,
+      "aliases": ["鸡翅", "翅中"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 30,
+      "name": "牛腩",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 5500,
+      "aliases": ["牛肋肉"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 31,
+      "name": "排骨",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 4000,
+      "aliases": ["猪排骨"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 32,
+      "name": "羊肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 7000,
+      "aliases": ["羊腿肉"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 1068,
+      "name": "培根",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 6000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1075,
+      "name": "火腿片",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1081,
+      "name": "火腿",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 5000,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1087,
+      "name": "培根片",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1092,
+      "name": "意式猪肉香肠",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1093,
+      "name": "辣香肠",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1219,
+      "name": "手枪腿鸡腿",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1222,
+      "name": "牛肉末",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1223,
+      "name": "牛肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 7000,
+      "aliases": [],
+      "shelfLifeDays": 3,
+      "source": "generated"
+    },
+    {
+      "id": 1230,
+      "name": "肋排",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1234,
+      "name": "鸡腿",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 2600,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1235,
+      "name": "爪猪前肘",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1240,
+      "name": "鸡肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 2200,
+      "aliases": [],
+      "shelfLifeDays": 2,
+      "source": "generated"
+    },
+    {
+      "id": 1245,
+      "name": "碎牛肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1247,
+      "name": "带皮五花肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1251,
+      "name": "鸡腿肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1252,
+      "name": "手枪腿",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1259,
+      "name": "梅头猪肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1265,
+      "name": "农村玉米鸡",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1269,
+      "name": "猪肉馅",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1273,
+      "name": "腊肠",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 6000,
+      "aliases": [],
+      "shelfLifeDays": 30,
+      "source": "generated"
+    },
+    {
+      "id": 1278,
+      "name": "猪五花肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1279,
+      "name": "猪蹄",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1280,
+      "name": "猪前肘",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1284,
+      "name": "猪瘦肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1285,
+      "name": "猪肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3000,
+      "aliases": [],
+      "shelfLifeDays": 3,
+      "source": "generated"
+    },
+    {
+      "id": 1291,
+      "name": "牛蛙肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1296,
+      "name": "牛蛙肉块",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1297,
+      "name": "羊排",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1300,
+      "name": "鸡",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1303,
+      "name": "牛腱子肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1305,
+      "name": "瘦肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1306,
+      "name": "大排",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1311,
+      "name": "肥牛卷",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1317,
+      "name": "猪通脊肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1321,
+      "name": "兔肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1329,
+      "name": "牛腱子",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1330,
+      "name": "无骨肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1341,
+      "name": "牛排",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1348,
+      "name": "鸭肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 2400,
+      "aliases": [],
+      "shelfLifeDays": 2,
+      "source": "generated"
+    },
+    {
+      "id": 1349,
+      "name": "黔式腊肠",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1354,
+      "name": "血肠",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1359,
+      "name": "带皮猪五花肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1365,
+      "name": "猪里脊肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1372,
+      "name": "五花肉薄片",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1379,
+      "name": "鸡全翅",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1381,
+      "name": "鸡爪",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1387,
+      "name": "大鸡腿",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1390,
+      "name": "鸭子",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1394,
+      "name": "牛里脊",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1395,
+      "name": "生鸡肝",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1396,
+      "name": "去皮猪肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1399,
+      "name": "鲜仔鸭肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1400,
+      "name": "鲜鸭血",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1404,
+      "name": "带皮羊排肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1405,
+      "name": "带皮羊排",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1406,
+      "name": "猪肉片",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1408,
+      "name": "肉末",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1410,
+      "name": "羊腩",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1413,
+      "name": "猪皮",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1452,
+      "name": "乳鸽",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1467,
+      "name": "红肠",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1472,
+      "name": "前腿肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1482,
+      "name": "火腿肠",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1488,
+      "name": "肥牛片",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1489,
+      "name": "肥牛",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1515,
+      "name": "腊肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1546,
+      "name": "瘦肉末",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1547,
+      "name": "肥肉末",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1556,
+      "name": "咸肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1561,
+      "name": "肉沫",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1596,
+      "name": "午餐肉",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 3,
+      "source": "generated"
+    },
+    {
+      "id": 1603,
+      "name": "香肠",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 7,
+      "source": "generated"
+    },
+    {
+      "id": 1610,
+      "name": "牛肉所需要",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1612,
+      "name": "火枪腿",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1613,
+      "name": "牛柳",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1620,
+      "name": "肉丁",
+      "categoryId": 2,
+      "unitBase": "g",
+      "pricePerUnit": 3500,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    }
+  ]
+}

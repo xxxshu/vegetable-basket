@@ -10,6 +10,7 @@ import { computed, onMounted, reactive, ref } from 'vue'
 import { getIngredients } from '@/api/dict'
 import { getFamily, updateFamily } from '@/api/family'
 import PageContainer from '@/components/PageContainer.vue'
+import { DEFAULT_PANTRY } from '@/utils/constants'
 
 // 页面加载 / 保存状态：分别控制骨架屏与按钮 loading
 const loading = ref(false)
@@ -23,13 +24,38 @@ const form = reactive({
   defaultPantry: [],
 })
 
-// 食材字典名称：忌口 / 常备调料多选的选项来源
-const ingredientNames = ref([])
+// 食材字典：忌口/常备调料下拉的原始数据（含品类与别名）
+const ingredientList = ref([])
 
-// 下拉选项：食材名称 + 当前已选值（兼容 DEFAULT_PANTRY 里的「油/盐/糖」等别名，保证标签能正常回显）
-const ingredientOptions = computed(() => [
-  ...new Set([...ingredientNames.value, ...form.preferences, ...form.defaultPantry]),
+// 过滤脏食材名：数据源里偶有「2cm / 小料 / 香叶两片」等解析残渣，不能出现在设置下拉里
+const INVALID_OPTION_RE = /\d|[a-zA-Z]|小料|适量|少许|若干|两片|一片|左右|厘米|cm/
+function isCleanOptionName(name) {
+  const text = String(name || '').trim()
+  return Boolean(text) && text.length <= 8 && !INVALID_OPTION_RE.test(text)
+}
+
+// 把食材的「名称 + 别名」转成去重后的下拉选项
+function toOptionNames(items, includeAliases = true) {
+  const names = new Set()
+  items.forEach((item) => {
+    if (isCleanOptionName(item.name)) names.add(item.name)
+    if (includeAliases) {
+      ;(item.aliases || []).forEach((alias) => {
+        if (isCleanOptionName(alias)) names.add(alias)
+      })
+    }
+  })
+  return [...names]
+}
+
+// 忌口下拉：所有合法食材名称（含别名，便于按「虾」这类别名选择）
+const preferenceOptions = computed(() => [
+  ...new Set([...toOptionNames(ingredientList.value), ...form.preferences, ...form.defaultPantry]),
 ])
+
+// 常备调料下拉（用户验收意见）：只展示常用调料选项 + 当前已选值；
+// 不再把食材字典全部丢进来（生成字典里会有「2cm / 小料 / 香叶两片」等脏数据）
+const pantryOptions = computed(() => [...new Set([...DEFAULT_PANTRY, ...form.defaultPantry])])
 
 const formRef = ref(null)
 
@@ -41,19 +67,19 @@ const rules = {
 
 /**
  * 加载家庭设置与食材字典
- * 副作用：更新 loading / form / ingredientNames
+ * 副作用：更新 loading / form / ingredientList
  */
 async function loadSettings() {
   loading.value = true
   try {
-    const [family, ingredientList] = await Promise.all([getFamily(), getIngredients()])
+    const [family, ingredientListData] = await Promise.all([getFamily(), getIngredients()])
     // 元展示：分 / 100（40000 分 → 400 元）
     form.memberCount = family.memberCount
     form.weekBudgetYuan = family.weekBudgetFen / 100
     // 复制一份数组，避免直接改到接口返回对象
     form.preferences = [...family.preferences]
     form.defaultPantry = [...family.defaultPantry]
-    ingredientNames.value = ingredientList.map((item) => item.name)
+    ingredientList.value = ingredientListData
   } finally {
     loading.value = false
   }
@@ -138,7 +164,7 @@ async function handleSave() {
           placeholder="选择或输入忌口食材（如：虾）"
           class="settings__select"
         >
-          <el-option v-for="name in ingredientOptions" :key="name" :label="name" :value="name" />
+          <el-option v-for="name in preferenceOptions" :key="name" :label="name" :value="name" />
         </el-select>
         <p class="settings__help">
           生成采购清单时会过滤掉忌口食材；支持输入别名（如「虾」= 基围虾，聚合时自动归一）
@@ -158,10 +184,11 @@ async function handleSave() {
           placeholder="默认不写进采购清单的调料"
           class="settings__select"
         >
-          <el-option v-for="name in ingredientOptions" :key="name" :label="name" :value="name" />
+          <el-option v-for="name in pantryOptions" :key="name" :label="name" :value="name" />
         </el-select>
         <p class="settings__help">
-          默认已包含油 / 盐 / 糖 / 生抽等；这些调料不会出现在采购清单里，避免清单被调料占满
+          默认已包含油 / 盐 / 糖 /
+          生抽等；下拉只展示常用调料，其他调料可直接输入。这些调料不会出现在采购清单里。
         </p>
       </el-form-item>
 

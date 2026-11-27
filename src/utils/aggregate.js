@@ -3,15 +3,22 @@
 //   ① 收集：遍历计划 → 菜谱食材 → × 份数
 //   ② 归一：别名 → 标准食材
 //   ③ 合并：按「食材 + 基准单位」用 Map 累加
-//   ④ 换算：g/kg、ml/L 归一到最小单位；不可换算单位单独处理
+//   ④ 换算：g/kg、ml/L 归一到最小单位；计数单位（个/根/把/片…）按品类单独成行
 //   ⑤ 过滤：排除常备调料、忌口食材
-//   ⑥ 抵扣：减库存，不足记 0 并标记 stockShort
-//   ⑦ 分组：按食材品类分组、组内数量降序
-//   ⑧ 计价：数量 × 均价（全程整数克/毫升 + 整数分，避免浮点误差）
+//   ⑥ 分组：按食材品类分组、组内数量降序
+//   ⑦ 计价：数量 × 均价（全程整数克/毫升 + 整数分，避免浮点误差）
+// R5：不再做库存抵扣/建议采购量/库存不足提示（用户验收要求移除相关逻辑）
 import { canMerge, getBaseUnit, normalize, toDisplay } from '@/utils/unit'
 
-// 不可换算分组的展示名（根/把/片/只 等无法与 g/ml 换算的用量放这里）
-export const UNMERGEABLE_GROUP_NAME = '不可换算（按需购买）'
+// 无结构化用量分组的展示名（菜谱没有提供数量的食材放这里）
+export const UNMERGEABLE_GROUP_NAME = '未提供用量（按需购买）'
+
+// 水及水类调味料：不进入采购清单（R5 验收意见）
+const WATER_NAME_REGEX =
+  /^(自来水|白开水|凉白开|温开水|清水|开水|热水|温水|凉水|冷水|冰水|饮用水|纯净水|矿泉水|水)$/
+
+// 调味类食材（品类 id=6）：一律按需购买，不识别具体用量
+const CONDIMENT_CATEGORY_ID = 6
 
 /** 数字展示：保留两位再去掉末尾 0（1.20 → 1.2） */
 function formatNumber(value) {
@@ -73,7 +80,6 @@ function calcItemPriceFen(ingredient, amount, unit) {
  * @param {object} input.ingredientMap id → { id, name, aliases, unitBase, pricePerUnit, categoryId }
  * @param {Array<{ id:number|string, name:string }>} [input.categories] 食材品类（决定分组顺序与名称）
  * @param {string[]} [input.defaultPantry] 家庭常备调料名（可用别名，如 油/盐/糖）
- * @param {Array<{ ingredientId:number|string, amount:number, unit:string }>} [input.stock] 库存
  * @param {string[]} [input.preferences] 忌口食材名（可用别名）
  * @returns {{
  *   groups: Array<{ categoryId:number|string, categoryName:string, items:Array<object> }>,
@@ -87,7 +93,6 @@ export function aggregateShoppingList({
   ingredientMap = {},
   categories = [],
   defaultPantry = [],
-  stock = [],
   preferences = [],
 } = {}) {
   const { byName, byId } = buildIngredientIndex(ingredientMap)
@@ -96,31 +101,45 @@ export function aggregateShoppingList({
   const pantryIds = resolveNameSet(defaultPantry, byName)
   const preferenceIds = resolveNameSet(preferences, byName)
 
-  // ===== ⑥ 抵扣所需：库存按「食材 + 基准单位」汇总 =====
-  const stockMap = new Map()
-  stock.forEach((row) => {
-    const ingredient = byId.get(Number(row.ingredientId))
-    if (!ingredient) return
-    // 库存单位与食材基准单位可换算时才抵扣（例如 kg → g）
-    if (!canMerge(row.unit, ingredient.unitBase)) return
-    const normalized = normalize(row.amount, row.unit)
-    const key = `${ingredient.id}__${ingredient.unitBase}`
-    const current = stockMap.get(key) || 0
-    stockMap.set(key, current + normalized.amount)
-  })
-
   // ===== ① 收集 + ② 归一 + ③ 合并（重量/体积） =====
   // key = 食材id + 基准单位 → 需要购买的数量（整数最小单位）
   const mergedMap = new Map()
-  // 不可换算的用量：key = 食材id → { ingredient, parts: [{ amount, unit }] }
+  // 不可换算/无用量：key = 食材id + 单位 → { ingredient, amount, unit, isUnknownAmount, recipes:Set }
+  // R5：无用量（amount 为空）进「按需购买」组；有明确数量但单位不可换算（个/根/把…）按品类单独成行
   const unmergeableMap = new Map()
   // 参与聚合的菜谱 id（用于 summary.recipeCount）
   const recipeIds = new Set()
+
+  // 把一条不可换算/无用量记录并入 Map（同食材同单位合并数量，来源菜谱去重）
+  // forceCategory=true：仍放回该食材所属品类分组，但按需购买、不显示数量（调味类）
+  const addUnmergeablePart = (
+    ingredient,
+    amount,
+    unit,
+    recipeTitle,
+    isUnknownAmount,
+    forceCategory = false,
+  ) => {
+    const key = `${ingredient.id}__${isUnknownAmount ? 'unknown' : unit}`
+    const current = unmergeableMap.get(key) || {
+      ingredient,
+      amount: 0,
+      unit,
+      isUnknownAmount,
+      forceCategory,
+      recipes: new Set(),
+    }
+    current.amount += amount
+    if (recipeTitle) current.recipes.add(recipeTitle)
+    unmergeableMap.set(key, current)
+  }
 
   weekItems.forEach((weekItem) => {
     const recipe = recipeMap[weekItem.recipeId]
     if (!recipe) return
     recipeIds.add(Number(weekItem.recipeId))
+    // 来源菜谱名：用于采购清单展示"这道食材来自哪些菜"
+    const recipeTitle = recipe.title || ''
 
     // 份数比例：计划份数 / 配方默认份数；保留乘法后再四舍五入成整数
     const servings = Number(weekItem.servings) || 0
@@ -133,9 +152,33 @@ export function aggregateShoppingList({
         ? byId.get(Number(row.ingredientId))
         : byName.get(row.name)
       if (!ingredient) return
+      const ingredientId = Number(ingredient.id)
+
+      // ⑤ 过滤：常备调料 / 忌口 不出现在采购清单里
+      if (pantryIds.has(ingredientId) || preferenceIds.has(ingredientId)) return
+      // 水（自来水/开水/热水等）一律不采购
+      if (WATER_NAME_REGEX.test(ingredient.name)) return
+      // R5：调味类食材一律按需购买，不识别份量；仍归入「调味」品类组
+      if (Number(ingredient.categoryId) === CONDIMENT_CATEGORY_ID) {
+        addUnmergeablePart(ingredient, 0, '', recipeTitle, true, true)
+        return
+      }
 
       // × 份数：先算再多四舍五入到整数（用量一律整数克/毫升，避免浮点误差）
-      const rawAmount = Math.round((Number(row.amount) || 0) * ratio)
+      const amountValue = Number(row.amount)
+      const hasAmount =
+        row.amount !== null &&
+        row.amount !== undefined &&
+        Number.isFinite(amountValue) &&
+        amountValue > 0
+      // R5：没有结构化用量的菜谱，食材仍要出现在「按需购买」组（不丢弃、不参与计价）
+      if (!hasAmount) {
+        // 显式 0 视为无效用量直接跳过；空值/文字用量进入按需购买
+        if (row.amount !== null && row.amount !== undefined) return
+        addUnmergeablePart(ingredient, 0, '', recipeTitle, true)
+        return
+      }
+      const rawAmount = Math.round(amountValue * ratio)
       if (rawAmount <= 0) return
 
       // ④ 换算：单位与食材基准单位可换算 → 归一到基准单位参与合并
@@ -143,20 +186,24 @@ export function aggregateShoppingList({
         const normalized = normalize(rawAmount, row.unit)
         const baseUnit = getBaseUnit(row.unit)
         const key = `${ingredient.id}__${baseUnit}`
-        const current = mergedMap.get(key) || { ingredient, unit: baseUnit, amount: 0 }
+        const current = mergedMap.get(key) || {
+          ingredient,
+          unit: baseUnit,
+          amount: 0,
+          recipes: new Set(),
+        }
         current.amount += normalized.amount
+        if (recipeTitle) current.recipes.add(recipeTitle)
         mergedMap.set(key, current)
         return
       }
 
-      // 不可换算单位（如 生姜 3 片 / 大葱 1 根）：单独收集，最后放到"不可换算"分组
-      const current = unmergeableMap.get(ingredient.id) || { ingredient, parts: [] }
-      current.parts.push({ amount: rawAmount, unit: row.unit })
-      unmergeableMap.set(ingredient.id, current)
+      // 不可换算单位（如 生姜 3 片 / 大葱 1 根）：先记录，后面按食材品类单独成行
+      addUnmergeablePart(ingredient, rawAmount, row.unit, recipeTitle, false)
     })
   })
 
-  // ===== ⑤ 过滤 + ⑥ 抵扣 + ⑧ 计价 =====
+  // ===== ⑤ 过滤 + ⑦ 计价 =====
   const categoryMap = new Map(categories.map((category) => [Number(category.id), category]))
   const groupedItems = new Map() // categoryId → items[]
 
@@ -167,28 +214,20 @@ export function aggregateShoppingList({
     // ⑤ 过滤：常备调料 / 忌口 不出现在采购清单里
     if (pantryIds.has(ingredientId) || preferenceIds.has(ingredientId)) return
 
-    // ⑥ 抵扣库存：部分抵扣后剩余数量，并标记「库存不足」
-    const stockKey = `${ingredientId}__${merged.unit}`
-    const availableStock = stockMap.get(stockKey) || 0
-    const deducted = Math.min(availableStock, merged.amount)
-    const amount = merged.amount - deducted
-    // 库存已经覆盖：本周不需要买，直接不出现
-    if (amount <= 0) return
-    stockMap.set(stockKey, availableStock - deducted)
-
-    // ⑧ 计价：整数数量 × 均价；价格同样用整数分
-    const priceFen = calcItemPriceFen(ingredient, amount, merged.unit)
+    // ⑦ 计价：整数数量 × 均价；价格同样用整数分
+    const priceFen = calcItemPriceFen(ingredient, merged.amount, merged.unit)
     const categoryId = Number(ingredient.categoryId)
     const items = groupedItems.get(categoryId) || []
     items.push({
       key: `${ingredientId}__${merged.unit}`,
       ingredientId,
       name: ingredient.name,
-      amount,
+      amount: merged.amount,
       unit: merged.unit,
-      display: toDisplay(amount, merged.unit),
+      display: toDisplay(merged.amount, merged.unit),
       priceFen,
-      stockShort: deducted > 0,
+      // 来源菜谱：可购买分类同样备注来源（R5 验收意见）
+      sources: [...merged.recipes],
     })
     groupedItems.set(categoryId, items)
   })
@@ -207,26 +246,87 @@ export function aggregateShoppingList({
   // 分组顺序跟随品类字典顺序（id 小在前）
   groups.sort((a, b) => Number(a.categoryId) - Number(b.categoryId))
 
-  // 不可换算分组：按「食材 + 单位」逐行成组（根 / 把 / 片 等各占一行），便于用户逐行修改分量
+  // 不可换算/无用量：有明确数量的计数单位按品类单独成行；没有用量的进「按需购买」组
   const unmergeableItems = []
   unmergeableMap.forEach((entry) => {
     const ingredientId = Number(entry.ingredient.id)
     // 常备调料 / 忌口同样要过滤掉
     if (pantryIds.has(ingredientId) || preferenceIds.has(ingredientId)) return
-    entry.parts.forEach((part) => {
-      unmergeableItems.push({
+
+    // 有数量但单位与基准单位不可换算（如 洋葱 1 个）→ 放回对应食材品类，保留数量
+    if (!entry.isUnknownAmount) {
+      const categoryId = Number(entry.ingredient.categoryId)
+      let group = groups.find((item) => Number(item.categoryId) === categoryId)
+      if (!group) {
+        group = {
+          categoryId,
+          categoryName: categoryMap.get(categoryId)?.name || '其他',
+          items: [],
+        }
+        groups.push(group)
+      }
+      group.items.push({
+        key: `${ingredientId}__${entry.unit}`,
         ingredientId,
         name: entry.ingredient.name,
-        amount: part.amount,
-        unit: part.unit,
-        display: `${part.amount} ${part.unit}`,
-        // 不可换算无法按均价准确计价 → 标 0 并提示"按需购买"
+        amount: entry.amount,
+        unit: entry.unit,
+        display: `${entry.amount} ${entry.unit}`,
+        // 计数单位无法按 g/ml 均价准确计价 → 金额按 0 计
         priceFen: 0,
-        note: '按需购买',
+        // 来源菜谱：分类食材行也要展示来源
+        sources: [...entry.recipes],
       })
+      return
+    }
+
+    // 调味类：按需购买，但仍归入「调味」品类组
+    if (entry.forceCategory) {
+      const categoryId = Number(entry.ingredient.categoryId)
+      let group = groups.find((item) => Number(item.categoryId) === categoryId)
+      if (!group) {
+        group = {
+          categoryId,
+          categoryName: categoryMap.get(categoryId)?.name || '其他',
+          items: [],
+        }
+        groups.push(group)
+      }
+      group.items.push({
+        key: `${ingredientId}__condiment`,
+        ingredientId,
+        name: entry.ingredient.name,
+        amount: 0,
+        unit: '',
+        display: '按需购买',
+        note: '按需购买',
+        isUnknownAmount: true,
+        priceFen: 0,
+        sources: [...entry.recipes],
+      })
+      return
+    }
+
+    unmergeableItems.push({
+      ingredientId,
+      name: entry.ingredient.name,
+      amount: 0,
+      unit: '',
+      display: '按需购买',
+      // 无用量无法按均价计价 → 标 0 并提示"按需购买"
+      priceFen: 0,
+      note: '按需购买',
+      // R5：来源菜谱（可能多道菜共用同一食材），用于按需购买组展示
+      isUnknownAmount: true,
+      sources: [...entry.recipes],
     })
   })
-  unmergeableItems.sort((a, b) => a.name.localeCompare(b.name) || a.unit.localeCompare(b.unit))
+  // 新增的计数单位条目也要参与组内排序；分组顺序仍按品类 id
+  groups.forEach((group) => {
+    group.items.sort((a, b) => b.amount - a.amount || a.name.localeCompare(b.name))
+  })
+  groups.sort((a, b) => Number(a.categoryId) - Number(b.categoryId))
+  unmergeableItems.sort((a, b) => a.name.localeCompare(b.name))
 
   // ===== 汇总 =====
   const mergedItemCount = groups.reduce((sum, group) => sum + group.items.length, 0)

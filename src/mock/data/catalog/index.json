@@ -141,9 +141,7 @@
     "tags": [],
     "mainIngredients": [
       "桂鱼",
-      "小米辣",
-      "蒸笼",
-      "这里以"
+      "小米辣"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -511,8 +509,7 @@
     "method": "蒸",
     "tags": [],
     "mainIngredients": [
-      "生蚝",
-      "饮用水"
+      "生蚝"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -577,7 +574,6 @@
     ],
     "mainIngredients": [
       "巴沙鱼",
-      "蔬菜",
       "豆豉"
     ],
     "hasText": true,
@@ -694,8 +690,7 @@
     "method": "其他",
     "tags": [],
     "mainIngredients": [
-      "黑鳕鱼",
-      "密封袋"
+      "黑鳕鱼"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1145,9 +1140,7 @@
     "mainIngredients": [
       "牛奶",
       "燕麦",
-      "鸡蛋",
-      "🥛",
-      "🍳"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1177,10 +1170,10 @@
     "tags": [],
     "mainIngredients": [
       "普通面粉",
-      "冷水",
       "鸡蛋",
       "生菜",
-      "火腿"
+      "火腿",
+      "芝士片"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1193,7 +1186,7 @@
     "source": "howtocook",
     "sourceId": "breakfast/水煮玉米.md",
     "cover": "",
-    "emoji": "🍳",
+    "emoji": "🌽",
     "description": "水煮玉米是一道家常快手菜，口感清甜软糯。新鲜玉米带皮煮制，保留原香，加入盐和糖更能提味。它富含膳食纤维、维生素与碳水化合…",
     "categoryKey": "breakfast",
     "categoryName": "早餐",
@@ -1209,7 +1202,7 @@
     "tags": [],
     "mainIngredients": [
       "新鲜玉米",
-      "煮玉米的时候"
+      "带皮玉米"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1298,8 +1291,7 @@
     "method": "炖煮",
     "tags": [],
     "mainIngredients": [
-      "鸡蛋",
-      "秒表"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1328,8 +1320,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "新鲜吐司",
-      "吐司两片"
+      "新鲜吐司"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1342,7 +1333,7 @@
     "source": "howtocook",
     "sourceId": "breakfast/完美水煮蛋.md",
     "cover": "",
-    "emoji": "🍳",
+    "emoji": "🥚",
     "description": "这是一道通过科学家研发的循环水煮法制成的鸡蛋，蛋黄绵密细腻，蛋白均匀凝固，口感层次分明。它保留了更多营养素，多酚含量比传…",
     "categoryKey": "breakfast",
     "categoryName": "早餐",
@@ -1357,11 +1348,7 @@
     "method": "炖煮",
     "tags": [],
     "mainIngredients": [
-      "新鲜鸡蛋",
-      "定时器",
-      "鸡蛋",
-      "100°C",
-      "30°C"
+      "新鲜鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1390,10 +1377,7 @@
     "tags": [],
     "mainIngredients": [
       "面粉",
-      "鸡蛋",
-      "鸡蛋🥚",
-      "面粉🍚",
-      "咖啡粉☕"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1422,8 +1406,7 @@
     "method": "其他",
     "tags": [],
     "mainIngredients": [
-      "鸡蛋",
-      "饮用水"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1480,8 +1463,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "鸡蛋",
-      "杯子"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1513,8 +1495,7 @@
       "鸡蛋",
       "燕麦",
       "牛奶",
-      "纯干燕麦片",
-      "蔬菜碎叶"
+      "纯干燕麦片"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1545,9 +1526,9 @@
     "mainIngredients": [
       "意式猪肉香肠",
       "辣香肠",
-      "百味来",
       "鸡蛋",
-      "甜椒"
+      "甜椒",
+      "洋葱"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1576,9 +1557,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "冷冻花卷",
-      "圆碟子",
-      "蒸架"
+      "冷冻花卷"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1591,7 +1570,7 @@
     "source": "howtocook",
     "sourceId": "breakfast/蒸水蛋.md",
     "cover": "",
-    "emoji": "🍳",
+    "emoji": "🥚",
     "description": "这是一道以滑嫩如布丁的口感和清雅鲜美的风味见长的家常菜，南北通吃，北方常亲切地称其为“鸡蛋糕儿”。鸡蛋富含优质蛋白和卵磷…",
     "categoryKey": "breakfast",
     "categoryName": "早餐",
@@ -1607,8 +1586,7 @@
     "method": "蒸",
     "tags": [],
     "mainIngredients": [
-      "新鲜鸡蛋",
-      "鸡蛋"
+      "新鲜鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1722,8 +1700,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "西红柿",
-      "开水约"
+      "西红柿"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -1750,9 +1727,7 @@
     ],
     "method": "主食",
     "tags": [],
-    "mainIngredients": [
-      "蘸料碟"
-    ],
+    "mainIngredients": [],
     "hasText": true,
     "hasVideo": false,
     "videoBv": "",
@@ -1920,8 +1895,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "原味奥利奥",
-      "奥利奥"
+      "原味奥利奥"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2007,8 +1981,7 @@
     "method": "凉拌",
     "tags": [],
     "mainIngredients": [
-      "龟苓膏粉",
-      "冷水"
+      "龟苓膏粉"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2100,7 +2073,9 @@
     "method": "其他",
     "tags": [],
     "mainIngredients": [
-      "过滤网"
+      "椰树牌椰汁",
+      "椰子水",
+      "吉利丁"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2130,8 +2105,7 @@
     "mainIngredients": [
       "蛋挞皮",
       "鸡蛋",
-      "牛奶",
-      "克数称"
+      "牛奶"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2205,7 +2179,7 @@
     "source": "howtocook",
     "sourceId": "dessert/魔芋蛋糕/魔芋蛋糕.md",
     "cover": "",
-    "emoji": "🍰",
+    "emoji": "🥚",
     "description": "魔芋蛋糕是一款低热量、无麸质的甜点，用赤藓糖醇代替白砂糖，口感轻盈湿润，带有可可香气，尤其适合减脂人群。它富含膳食纤维和…",
     "categoryKey": "dessert",
     "categoryName": "甜品",
@@ -2221,11 +2195,10 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "烘焙纸",
-      "[可选]",
       "鸡蛋",
       "可可粉",
-      "魔芋粉"
+      "魔芋粉",
+      "塔塔粉"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2256,8 +2229,7 @@
     "mainIngredients": [
       "鸡蛋",
       "牛奶",
-      "低筋面粉",
-      "[可选]"
+      "低筋面粉"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2270,7 +2242,7 @@
     "source": "howtocook",
     "sourceId": "dessert/酸奶意式奶冻/酸奶意式奶冻.md",
     "cover": "/images/recipes/htc-a6637c16478a.jpg",
-    "emoji": "🍰",
+    "emoji": "🥛",
     "description": "一道改良自意大利经典的甜品，融入原味酸奶后口感更为清爽顺滑，甜而不腻，适合作为餐后小点搭配水果或果酱。奶制品带来丰富的钙…",
     "categoryKey": "dessert",
     "categoryName": "甜品",
@@ -2472,8 +2444,7 @@
       "牛奶",
       "低筋面粉或普通面粉",
       "面包糠",
-      "鸡蛋",
-      "大约"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2501,11 +2472,8 @@
     "method": "凉拌",
     "tags": [],
     "mainIngredients": [
-      "原料",
       "耙耙柑",
-      "茉莉绿茶",
-      "冰块",
-      "1"
+      "茉莉绿茶"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2533,11 +2501,10 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "原料",
       "百香果",
       "橙子",
       "茉莉绿茶茶叶/苏打气泡水二选一",
-      "冰块"
+      "薄荷叶或其他绿叶"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2566,9 +2533,7 @@
     "tags": [],
     "mainIngredients": [
       "冰粉籽",
-      "过滤豆浆渣的纱布",
-      "薄荷汁",
-      "遇水发光冰块"
+      "薄荷汁"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2598,9 +2563,9 @@
     "mainIngredients": [
       "咖啡液",
       "菠萝汁",
-      "冰块",
       "苏打水",
-      "牛奶"
+      "牛奶",
+      "朗姆酒"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2628,8 +2593,7 @@
     "method": "其他",
     "tags": [],
     "mainIngredients": [
-      "冬瓜",
-      "过滤网"
+      "冬瓜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2657,11 +2621,11 @@
     "method": "凉拌",
     "tags": [],
     "mainIngredients": [
-      "NFC",
       "苏打水",
       "白朗姆",
       "蓝橙力娇酒",
-      "柠檬汁"
+      "柠檬汁",
+      "柠檬"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2691,9 +2655,7 @@
     "mainIngredients": [
       "金酒",
       "苏打气泡水",
-      "柠檬",
-      "冰块",
-      "新鲜绿叶"
+      "柠檬"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2723,9 +2685,7 @@
     "mainIngredients": [
       "金酒",
       "汤力水气泡水",
-      "柠檬",
-      "冰块",
-      "新鲜绿叶"
+      "柠檬"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2754,8 +2714,7 @@
     "tags": [],
     "mainIngredients": [
       "糯米",
-      "安琪甜酒曲",
-      "本菜谱为"
+      "安琪甜酒曲"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2785,9 +2744,8 @@
     "mainIngredients": [
       "波旁威士忌",
       "可口可乐",
-      "冰块",
       "柠檬",
-      "手动压汁器"
+      "威士忌"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2816,8 +2774,7 @@
     "tags": [],
     "mainIngredients": [
       "袋泡红茶",
-      "全脂奶粉或淡奶",
-      "奶粉"
+      "全脂奶粉或淡奶"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2845,11 +2802,8 @@
     "method": "其他",
     "tags": [],
     "mainIngredients": [
-      "原料",
       "柠檬",
-      "果蜜",
-      "冰",
-      "雪克杯"
+      "果蜜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -2862,7 +2816,7 @@
     "source": "howtocook",
     "sourceId": "drink/牛油果拉西.md",
     "cover": "",
-    "emoji": "🥤",
+    "emoji": "🥛",
     "description": "这是一款融合了印度传统酸奶饮品“拉西”的创新饮品，口感绵密顺滑、清甜不腻，特别适合作为早餐或午后提神饮品。牛油果富含单不…",
     "categoryKey": "drink",
     "categoryName": "饮品",
@@ -2908,11 +2862,9 @@
     "method": "其他",
     "tags": [],
     "mainIngredients": [
-      "原料",
       "奇异果",
       "苹果",
-      "菠菜叶",
-      "饮用水"
+      "菠菜叶"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3004,8 +2956,7 @@
     "method": "汤羹",
     "tags": [],
     "mainIngredients": [
-      "酸梅晶固体饮料",
-      "饮用水"
+      "酸梅晶固体饮料"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3035,9 +2986,7 @@
     "mainIngredients": [
       "茶粉",
       "炼乳",
-      "牛奶",
-      "克称",
-      "港式奶茶过滤袋"
+      "牛奶"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3050,7 +2999,7 @@
     "source": "howtocook",
     "sourceId": "drink/杨枝甘露.md",
     "cover": "",
-    "emoji": "🥤",
+    "emoji": "🥛",
     "description": "这是一道改良版的经典港式甜品，用奇亚籽代替西谷米，口感滑嫩又带有籽粒的细微嚼劲，芒果的香甜与葡萄柚的微酸交织，椰奶增添浓…",
     "categoryKey": "drink",
     "categoryName": "饮品",
@@ -3065,11 +3014,11 @@
     "method": "其他",
     "tags": [],
     "mainIngredients": [
-      "杯子",
       "牛奶",
-      "冰块",
       "奇亚籽",
-      "芒果"
+      "芒果",
+      "葡萄柚",
+      "椰奶"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3163,8 +3112,7 @@
     "mainIngredients": [
       "甘露咖啡酒",
       "爱尔兰百利甜酒",
-      "蓝天原味伏特加",
-      "利口酒杯"
+      "蓝天原味伏特加"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3192,11 +3140,11 @@
     "method": "其他",
     "tags": [],
     "mainIngredients": [
-      "打碎的冰块",
       "冰镇苏打水",
-      "压汁器",
-      "海波杯",
-      "研杵"
+      "青柠",
+      "五珠薄荷叶",
+      "金色朗姆酒",
+      "蓝天原味伏特加"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3224,7 +3172,6 @@
     "method": "烤",
     "tags": [],
     "mainIngredients": [
-      "铝箔纸",
       "手枪腿鸡腿",
       "新奥尔良烤翅调料"
     ],
@@ -3324,7 +3271,8 @@
       "五花肉",
       "白菜",
       "土豆干粉条",
-      "十三香"
+      "十三香",
+      "大白菜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3398,7 +3346,7 @@
     "source": "howtocook",
     "sourceId": "meat_dish/葱烧鸡腿.md",
     "cover": "",
-    "emoji": "🐤",
+    "emoji": "🍖",
     "description": "葱烧鸡腿是一道只靠鸡腿和大葱两种核心食材就能完成的下饭家常菜。鸡腿肉外焦里嫩，葱香浓郁，做法简单，全程一口锅，新手也能一…",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -3443,11 +3391,8 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "带脚",
       "爪猪前肘",
-      "红豆腐乳",
-      "小斧头",
-      "消毒纱布"
+      "红豆腐乳"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3647,7 +3592,7 @@
     "source": "howtocook",
     "sourceId": "meat_dish/干煸仔鸡/干煸仔鸡.md",
     "cover": "/images/recipes/70bf5cffba891981.webp",
-    "emoji": "🐤",
+    "emoji": "🍖",
     "description": "这是一道源自北大食堂、甜辣风味的创新川菜，鸡肉先腌后炸，外酥里嫩，土豆香糯，青椒脆爽，裹满红亮的甜辣酱汁，咸甜微辣十分开…",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -3796,8 +3741,7 @@
       "农村玉米鸡",
       "土豆",
       "蒜苗",
-      "酒糟",
-      "鸡三到"
+      "酒糟"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3828,9 +3772,7 @@
     "mainIngredients": [
       "猪肉馅",
       "虾滑馅",
-      "鱼肉馅",
-      "混合馅",
-      "18"
+      "鱼肉馅"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3859,9 +3801,7 @@
     "tags": [],
     "mainIngredients": [
       "荷兰豆",
-      "腊肠",
-      "荷兰豆大约",
-      "腊肠约"
+      "腊肠"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -3893,7 +3833,7 @@
       "洋葱",
       "菜椒",
       "黑椒",
-      "牛肉量"
+      "黑椒腌料"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -4038,7 +3978,6 @@
     "tags": [],
     "mainIngredients": [
       "带皮五花肉",
-      "干小米椒🌶",
       "五花肉"
     ],
     "hasText": true,
@@ -4114,7 +4053,7 @@
     "source": "howtocook",
     "sourceId": "meat_dish/黄焖鸡.md",
     "cover": "",
-    "emoji": "🐤",
+    "emoji": "🍖",
     "description": "黄焖鸡是一道以鸡腿、香菇、青椒为主料的家常菜，汤汁浓郁，鸡肉滑嫩，咸鲜微甜，十分下饭。富含优质蛋白质和菌菇多糖等营养。炒…",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -4301,7 +4240,7 @@
     "source": "howtocook",
     "sourceId": "meat_dish/煎烤羊排/煎烤羊排.md",
     "cover": "",
-    "emoji": "🐑",
+    "emoji": "🍖",
     "description": "一道外酥里嫩、香气浓郁的料理，先以香料炖煮再煎出金黄脆壳，风味浓郁不腻，是家常宴客两相宜的硬菜。羊肉富含优质蛋白和铁、锌…",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -4543,7 +4482,7 @@
     "source": "howtocook",
     "sourceId": "meat_dish/咖喱肥牛/咖喱肥牛.md",
     "cover": "/images/recipes/831781cf825117cb.webp",
-    "emoji": "🍖",
+    "emoji": "🥛",
     "description": "咖喱肥牛是一道浓郁下饭的家常菜，咖喱的辛香与肥牛的脂香融合，搭配土豆、胡萝卜等蔬菜，口感绵软醇厚。富含蛋白质、维生素和钙…",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -4684,8 +4623,8 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "花生",
-      "鸡"
+      "鸡",
+      "花生"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -4718,9 +4657,7 @@
     "mainIngredients": [
       "青椒",
       "猪瘦肉",
-      "豆豉",
-      "青椒的数量",
-      "肉量"
+      "豆豉"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -4815,8 +4752,7 @@
       "兔肉",
       "山奈",
       "白蔻",
-      "小茴香",
-      "山奈量"
+      "小茴香"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -4878,8 +4814,7 @@
       "凉菜"
     ],
     "mainIngredients": [
-      "鸡胸肉",
-      "凉白开水"
+      "鸡胸肉"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -4910,8 +4845,7 @@
       "卤料包",
       "南腐乳",
       "洋葱",
-      "牛腱子",
-      "滤网"
+      "牛腱子"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -4924,7 +4858,7 @@
     "source": "howtocook",
     "sourceId": "meat_dish/萝卜炖羊排.md",
     "cover": "",
-    "emoji": "🐑",
+    "emoji": "🍖",
     "description": "这道汤菜清鲜不腻，羊肉软烂入味，萝卜饱吸汤汁后甘甜绵糯，是北方冬季常见的家常暖身菜。羊肉富含优质蛋白和铁，萝卜含有维生素…",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -4974,8 +4908,7 @@
       "青菜",
       "无骨肉",
       "干豆腐",
-      "北京麻辣方便面",
-      "此数值大约是"
+      "北京麻辣方便面"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -5010,7 +4943,7 @@
       "咸鸭蛋",
       "五花肉",
       "小米椒",
-      "20-"
+      "小米辣"
     ],
     "hasText": true,
     "hasVideo": true,
@@ -5103,9 +5036,9 @@
     "mainIngredients": [
       "通心粉",
       "奶酪",
-      "肉类",
       "洋葱",
-      "面粉"
+      "面粉",
+      "牛奶"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -5134,11 +5067,11 @@
     "method": "炸煎",
     "tags": [],
     "mainIngredients": [
-      "锡箔纸",
-      "汤匙",
       "牛排",
       "香料",
-      "配菜"
+      "口蘑",
+      "小土豆",
+      "小番茄"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -5414,8 +5347,7 @@
       "猪里脊",
       "蒜苔",
       "鸡蛋",
-      "木耳",
-      "其他调料"
+      "木耳"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -5511,8 +5443,7 @@
     "mainIngredients": [
       "牛肉",
       "豆芽",
-      "鸡蛋",
-      "这是"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": true,
@@ -5826,8 +5757,7 @@
     "tags": [],
     "mainIngredients": [
       "西红柿",
-      "牛腩",
-      "2cm"
+      "牛腩"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -5859,8 +5789,7 @@
       "牛肉",
       "土豆",
       "西红柿",
-      "洋葱",
-      "调味品"
+      "洋葱"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -5955,9 +5884,7 @@
     "mainIngredients": [
       "猪里脊",
       "香干",
-      "青椒",
-      "青椒的数量",
-      "肉量"
+      "青椒"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -6063,7 +5990,7 @@
     "source": "howtocook",
     "sourceId": "meat_dish/湘祁米夫鸭/湘祁米夫鸭.md",
     "cover": "/images/recipes/htc-776f9e82527b.jpg",
-    "emoji": "🦆",
+    "emoji": "🍖",
     "description": "湖南两祁地区传统特色菜，鸭肉煸炒后裹上混合米粉蒸制，口感软糯，咸香入味，回味悠长。鸭肉富含优质蛋白质和 B 族维生素，搭…",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -6082,7 +6009,6 @@
       "鸭子",
       "糯米粉",
       "粘米粉",
-      "蒸肉粉",
       "五花肉"
     ],
     "hasText": true,
@@ -6188,7 +6114,7 @@
     "source": "howtocook",
     "sourceId": "meat_dish/小米辣炒肉.md",
     "cover": "",
-    "emoji": "🌶️",
+    "emoji": "🍖",
     "description": "小米辣炒肉香辣过瘾，是一道典型的西南风味下饭菜，猪肉的鲜嫩搭配小米辣的爽辣，令人食欲大开。猪肉富含蛋白质和脂肪，辣椒提供…",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -6270,8 +6196,8 @@
     "tags": [],
     "mainIngredients": [
       "鸡肉",
+      "火枪腿的鸡肉",
       "土豆",
-      "菜椒甜椒各",
       "干线椒"
     ],
     "hasText": true,
@@ -6336,7 +6262,6 @@
       "带皮羊排肉",
       "青椒",
       "甜椒",
-      "1",
       "带皮羊排"
     ],
     "hasText": true,
@@ -6526,8 +6451,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "猪皮",
-      "主料:猪皮"
+      "猪皮"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -6557,8 +6481,7 @@
     "mainIngredients": [
       "猪五花肉或猪肉排骨",
       "东北酸菜",
-      "大料",
-      "按照"
+      "大料"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -6621,7 +6544,6 @@
       "牛柳或牛肩肉",
       "青椒",
       "小米椒",
-      "捣药罐",
       "牛肉"
     ],
     "hasText": true,
@@ -6652,8 +6574,7 @@
     "tags": [],
     "mainIngredients": [
       "猪五花肉",
-      "小薄饼",
-      "炭火或燃气"
+      "小薄饼"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -6712,7 +6633,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "2"
+      "半成品意大利面"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -6753,7 +6674,7 @@
     "source": "howtocook",
     "sourceId": "semi-finished/空气炸锅羊排/空气炸锅羊排.md",
     "cover": "/images/recipes/htc-6de70361e62c.jpg",
-    "emoji": "🐑",
+    "emoji": "🥟",
     "description": "这道菜做法超级懒人，用空气炸锅能逼出多余油脂，成品外焦里嫩、蒜香浓郁，风味主要取决于羊排本身品质。羊肉富含优质蛋白和铁、…",
     "categoryKey": "semi-finished",
     "categoryName": "半成品",
@@ -6797,8 +6718,7 @@
     "tags": [],
     "mainIngredients": [
       "网购蛋挞液",
-      "蛋挞皮",
-      "蛋挞液约"
+      "蛋挞皮"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -6891,8 +6811,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "未过期",
-      "一般"
+      "速冻馄饨"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -6920,8 +6839,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "未过期",
-      "一般"
+      "速冻水饺"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -6977,8 +6895,7 @@
     "method": "炸煎",
     "tags": [],
     "mainIngredients": [
-      "作为主食",
-      "作为小食"
+      "半成品薯条"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -7040,9 +6957,7 @@
     "method": "汤羹",
     "tags": [],
     "mainIngredients": [
-      "白萝卜",
-      "擦丝器",
-      "饮用水"
+      "白萝卜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -7235,7 +7150,6 @@
     "tags": [],
     "mainIngredients": [
       "乳鸽",
-      "菌菇",
       "玉米"
     ],
     "hasText": true,
@@ -7265,11 +7179,11 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "饮用水",
       "大米",
       "糯米",
       "花生",
-      "红豆"
+      "红豆",
+      "红枣"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -7333,8 +7247,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "米",
-      "一般"
+      "米"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -7437,8 +7350,7 @@
       "排骨",
       "山药",
       "胡萝卜",
-      "玉米",
-      "饮用水"
+      "玉米"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -7451,7 +7363,7 @@
     "source": "howtocook",
     "sourceId": "soup/皮蛋瘦肉粥.md",
     "cover": "",
-    "emoji": "🍲",
+    "emoji": "🥚",
     "description": "皮蛋瘦肉粥是广东经典的家常粥品，粥底绵密顺滑，皮蛋的醇香与瘦肉的鲜嫩融合，口感温润鲜美。它富含碳水化合物和优质蛋白质，搭…",
     "categoryKey": "soup",
     "categoryName": "汤羹",
@@ -7468,7 +7380,6 @@
     "method": "炖煮",
     "tags": [],
     "mainIngredients": [
-      "饮用水",
       "皮蛋",
       "瘦肉",
       "大米",
@@ -7540,10 +7451,10 @@
     ],
     "mainIngredients": [
       "前腿肉",
+      "鸡蛋的鸡蛋清",
       "木耳",
       "黄花",
-      "泡好的粉丝",
-      "鸡粉"
+      "泡好的粉丝"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -7618,7 +7529,7 @@
     "source": "howtocook",
     "sourceId": "soup/羊肉汤/羊肉汤.md",
     "cover": "/images/recipes/d313dfe5e7348082.webp",
-    "emoji": "🍲",
+    "emoji": "🐑",
     "description": "羊肉汤是一道家常暖身汤品，汤色乳白，肉质鲜嫩，带有大葱和白胡椒的清香与微辛。富含蛋白质、钙、铁等营养成分，有温补脾胃、抵…",
     "categoryKey": "soup",
     "categoryName": "汤羹",
@@ -7636,8 +7547,7 @@
       "汤"
     ],
     "mainIngredients": [
-      "羊肉或羊杂",
-      "羊肉"
+      "羊肉或羊杂"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -7765,7 +7675,8 @@
     "mainIngredients": [
       "鸡蛋",
       "紫菜",
-      "虾仁"
+      "虾仁",
+      "的干紫菜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -7810,7 +7721,7 @@
     "source": "howtocook",
     "sourceId": "staple/炒河粉.md",
     "cover": "",
-    "emoji": "🍚",
+    "emoji": "🍜",
     "description": "炒河粉是一道流行于广东地区的经典小吃，讲究镬气十足、干香爽滑，河粉软韧透亮，搭配肉丝、豆芽和黄瓜丝，口感层次丰富。主要提…",
     "categoryKey": "staple",
     "categoryName": "主食",
@@ -7828,9 +7739,7 @@
     "mainIngredients": [
       "炒河粉",
       "猪肉/牛肉",
-      "河粉",
-      "黄瓜丝",
-      "河粉料可按"
+      "黄瓜丝"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -7919,9 +7828,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "年糕/白粿",
-      "调味料",
-      "年糕"
+      "年糕/白粿"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -8027,7 +7934,7 @@
     "source": "howtocook",
     "sourceId": "staple/蛋炒饭.md",
     "cover": "",
-    "emoji": "🍚",
+    "emoji": "🥚",
     "description": "一道家常蛋炒饭，金黄的蛋丝裹着粒粒分明的米饭，搭配火腿、胡萝卜和黄瓜，口感丰富，咸香适口。鸡蛋提供优质蛋白，胡萝卜增添维…",
     "categoryKey": "staple",
     "categoryName": "主食",
@@ -8043,7 +7950,6 @@
     "method": "炒",
     "tags": [],
     "mainIngredients": [
-      "冷饭",
       "鸡蛋",
       "火腿",
       "黄瓜",
@@ -8060,7 +7966,7 @@
     "source": "howtocook",
     "sourceId": "staple/电饭煲三文鱼炊饭/电饭煲三文鱼炊饭.md",
     "cover": "/images/recipes/9915bc185429d27e.webp",
-    "emoji": "🐟",
+    "emoji": "🍚",
     "description": "这是一道融合日式炊饭做法的家常料理，米饭吸饱牛油和三文鱼的香气，口感浓郁鲜香。三文鱼提供优质蛋白和不饱和脂肪酸，搭配菌菇…",
     "categoryKey": "staple",
     "categoryName": "主食",
@@ -8112,10 +8018,8 @@
     "tags": [],
     "mainIngredients": [
       "鲜面条",
-      "肉",
       "豆角",
-      "十三香",
-      "下面的量是仅仅"
+      "十三香"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -8180,8 +8084,7 @@
       "挂面",
       "五花肉",
       "蒜薹",
-      "蒸篦子",
-      "下面的量是仅仅"
+      "十三香"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -8281,7 +8184,7 @@
       "鸡蛋",
       "谷朊粉",
       "香草精",
-      "布"
+      "酵头"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -8531,9 +8434,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "面",
-      "老干妈",
-      "面量"
+      "老干妈"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -8595,9 +8496,7 @@
     "method": "主食",
     "tags": [],
     "mainIngredients": [
-      "面粉",
-      "电饼铛",
-      "冷水"
+      "面粉"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -8643,7 +8542,7 @@
     "source": "howtocook",
     "sourceId": "staple/凉粉/凉粉.md",
     "cover": "/images/recipes/htc-2b58281b529d.jpg",
-    "emoji": "🌶️",
+    "emoji": "🍚",
     "description": "凉粉是一道源自四川的传统小吃，口感冰凉爽滑，酸辣开胃，很适合夏天消暑。主要原料是豌豆淀粉，富含碳水化合物，能为身体快速补…",
     "categoryKey": "staple",
     "categoryName": "主食",
@@ -8787,8 +8686,6 @@
     "tags": [],
     "mainIngredients": [
       "江南米或北方大米",
-      "一般",
-      "江南米",
       "北方大米"
     ],
     "hasText": true,
@@ -8849,7 +8746,6 @@
     "tags": [],
     "mainIngredients": [
       "中筋面粉",
-      "披萨石",
       "面粉"
     ],
     "hasText": true,
@@ -8882,7 +8778,6 @@
       "热干面特有的碱水面",
       "酸豆角",
       "肉末",
-      "肉汤汁",
       "萝卜干"
     ],
     "hasText": true,
@@ -8950,7 +8845,7 @@
       "土豆",
       "胡萝卜",
       "洋葱",
-      "肉"
+      "花椰菜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9012,7 +8907,6 @@
     "mainIngredients": [
       "鲜面条",
       "青菜",
-      "男生一般",
       "豆芽"
     ],
     "hasText": true,
@@ -9043,8 +8937,7 @@
     "tags": [],
     "mainIngredients": [
       "面粉",
-      "十三香",
-      "菜谱食材为"
+      "十三香"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9074,10 +8967,9 @@
     "tags": [],
     "mainIngredients": [
       "面粉",
-      "冷水",
-      "-单人",
       "瘦肉末",
-      "肥肉末"
+      "肥肉末",
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9134,12 +9026,7 @@
     ],
     "method": "主食",
     "tags": [],
-    "mainIngredients": [
-      "牛羊鱼虾等肉类",
-      "鸡蛋鸭蛋鹅蛋鸵鸟蛋等蛋类",
-      "豆块豆筋豆腐皮等豆制品类",
-      "冷水"
-    ],
+    "mainIngredients": [],
     "hasText": true,
     "hasVideo": false,
     "videoBv": "",
@@ -9201,7 +9088,6 @@
     "method": "其他",
     "tags": [],
     "mainIngredients": [
-      "原料",
       "米",
       "腊肠",
       "鸡蛋",
@@ -9238,8 +9124,7 @@
       "挂面或者鲜面条也行",
       "西红柿",
       "鸡蛋",
-      "青椒",
-      "挂面"
+      "青椒"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9252,7 +9137,7 @@
     "source": "howtocook",
     "sourceId": "staple/鲜肉烧卖.md",
     "cover": "",
-    "emoji": "🥟",
+    "emoji": "🍚",
     "description": "这是一道江南风味的精致点心，皮薄如纸，馅料饱满多汁，咬开时肉香、笋鲜与皮冻融化后的汤汁交融，咸中带甜，口感软嫩弹牙。猪肉…",
     "categoryKey": "staple",
     "categoryName": "主食",
@@ -9269,11 +9154,11 @@
     "method": "蒸",
     "tags": [],
     "mainIngredients": [
-      "烧卖皮",
       "猪肉末",
       "高汤或浓汤宝",
       "冬笋",
-      "皮冻"
+      "皮冻",
+      "香菇"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9318,7 +9203,7 @@
     "source": "howtocook",
     "sourceId": "staple/扬州炒饭/扬州炒饭.md",
     "cover": "/images/recipes/07298958f870952d.webp",
-    "emoji": "🍚",
+    "emoji": "🥚",
     "description": "这是一道配料丰富的升级版炒饭，米饭粒粒分明，鸡蛋嫩滑，搭配虾仁、午餐肉和蔬菜丁，口感层次鲜明，属于淮扬菜系中的经典主食。…",
     "categoryKey": "staple",
     "categoryName": "主食",
@@ -9334,11 +9219,11 @@
     "method": "炒",
     "tags": [],
     "mainIngredients": [
-      "冷饭",
       "鸡蛋",
       "冷冻去皮基围虾",
       "午餐肉罐头",
-      "青豆"
+      "青豆",
+      "胡萝卜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9498,8 +9383,7 @@
     "tags": [],
     "mainIngredients": [
       "肉丁/肉末",
-      "面条",
-      "菜码"
+      "面条"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9512,7 +9396,7 @@
     "source": "howtocook",
     "sourceId": "staple/照烧鸡腿饭.md",
     "cover": "",
-    "emoji": "🐤",
+    "emoji": "🍚",
     "description": "照烧鸡腿饭是一道甜咸适口的下饭菜，鸡腿煎得焦香后融入浓郁酱汁，口感嫩滑入味。鸡腿肉富含优质蛋白，搭配西兰花和胡萝卜能补充…",
     "categoryKey": "staple",
     "categoryName": "主食",
@@ -9598,7 +9482,6 @@
     "mainIngredients": [
       "面粉",
       "肉沫",
-      "风味调料",
       "鸡蛋",
       "胡萝卜"
     ],
@@ -9642,7 +9525,7 @@
     "source": "howtocook",
     "sourceId": "staple/煮泡面加蛋.md",
     "cover": "",
-    "emoji": "🍜",
+    "emoji": "🍚",
     "description": "煮泡面加蛋是一道便捷的快手主食，口感顺滑，汤味浓郁，适合随时填饱肚子。主要提供碳水化合物和蛋白质，能快速补充能量。做法极…",
     "categoryKey": "staple",
     "categoryName": "主食",
@@ -9660,8 +9543,7 @@
     "tags": [],
     "mainIngredients": [
       "泡面",
-      "鸡蛋",
-      "单人"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9720,9 +9602,7 @@
     ],
     "mainIngredients": [
       "新鲜菜心",
-      "小米辣",
-      "如下的量",
-      "调"
+      "小米辣"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9845,8 +9725,7 @@
     "mainIngredients": [
       "茄子",
       "虾皮",
-      "肉末",
-      "茄子数量"
+      "肉末"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9876,8 +9755,7 @@
       "家常菜"
     ],
     "mainIngredients": [
-      "青菜",
-      "饮用水"
+      "青菜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9907,9 +9785,7 @@
     "tags": [],
     "mainIngredients": [
       "土豆",
-      "胡萝卜",
-      "李大厨牌子的炒菜料",
-      "李大厨牌子的肉香味"
+      "胡萝卜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -9937,8 +9813,7 @@
     "method": "炸煎",
     "tags": [],
     "mainIngredients": [
-      "白豆腐",
-      "白豆腐的数量"
+      "白豆腐"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -10309,8 +10184,7 @@
     "method": "汤羹",
     "tags": [],
     "mainIngredients": [
-      "鸡蛋",
-      "蒸箱"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -10339,9 +10213,7 @@
     "method": "汤羹",
     "tags": [],
     "mainIngredients": [
-      "鸡蛋",
-      "搅拌器",
-      "沸水"
+      "鸡蛋"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -10402,10 +10274,7 @@
     "tags": [],
     "mainIngredients": [
       "茄子",
-      "土豆",
-      "肉",
-      "茄子的数量",
-      "土豆数量"
+      "土豆"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -10452,7 +10321,7 @@
     "source": "howtocook",
     "sourceId": "vegetable_dish/椒盐玉米/椒盐玉米.md",
     "cover": "/images/recipes/f771ec3fe8e2f197.webp",
-    "emoji": "🌽",
+    "emoji": "🥬",
     "description": "一道外酥里嫩、咸香扑鼻的风味小食，有着川菜馆里常见的干香口感，咬开是玉米自带的清甜。玉米提供丰富的碳水化合物与膳食纤维，…",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -10591,7 +10460,6 @@
     "tags": [],
     "mainIngredients": [
       "茄子",
-      "按照",
       "小米椒"
     ],
     "hasText": true,
@@ -10987,8 +10855,7 @@
       "次日便当"
     ],
     "mainIngredients": [
-      "花菜",
-      "饮用水"
+      "花菜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -11016,8 +10883,7 @@
     "method": "蒸",
     "tags": [],
     "mainIngredients": [
-      "南瓜",
-      "饮用水"
+      "南瓜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -11140,9 +11006,7 @@
     ],
     "method": "炖煮",
     "tags": [],
-    "mainIngredients": [
-      "叶菜类蔬菜"
-    ],
+    "mainIngredients": [],
     "hasText": true,
     "hasVideo": false,
     "videoBv": "",
@@ -11154,7 +11018,7 @@
     "source": "howtocook",
     "sourceId": "vegetable_dish/松仁玉米.md",
     "cover": "",
-    "emoji": "🌽",
+    "emoji": "🥬",
     "description": "松仁玉米是一道口感清甜脆嫩的家常快手菜，松仁香酥、玉米甜润，属于广受欢迎的北方家常风味。玉米和松仁搭配，能提供丰富的膳食…",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -11295,8 +11159,7 @@
     "method": "炒",
     "tags": [],
     "mainIngredients": [
-      "空心菜",
-      "新鲜空心菜"
+      "空心菜"
     ],
     "hasText": true,
     "hasVideo": false,
@@ -11495,7 +11358,7 @@
     "source": "howtocook",
     "sourceId": "vegetable_dish/小炒藕丁/小炒藕丁.md",
     "cover": "/images/recipes/htc-1264632450b2.jpg",
-    "emoji": "🌶️",
+    "emoji": "🥬",
     "description": "小炒藕丁是一道快手家常素菜，藕丁脆嫩爽口，咸鲜中带着微微辣意，非常下饭。莲藕富含膳食纤维和维生素，有助于清热润燥。制作简…",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -11732,8 +11595,7 @@
     ],
     "mainIngredients": [
       "鸡肉",
-      "洋葱",
-      "菌菇"
+      "洋葱"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -11865,7 +11727,6 @@
     "mainIngredients": [
       "鸡肉",
       "洋葱",
-      "菌菇",
       "米"
     ],
     "hasText": false,
@@ -11934,7 +11795,6 @@
     ],
     "mainIngredients": [
       "腊肠",
-      "菌菇",
       "洋葱",
       "米",
       "土豆"
@@ -14767,7 +14627,7 @@
     "source": "cook",
     "sourceId": 101,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🌼",
     "description": "主料：菌菇、花菜、胡萝卜、西葫芦、包菜、土豆、芹菜、莴笋",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -14785,11 +14645,11 @@
       "杂烩"
     ],
     "mainIngredients": [
-      "菌菇",
       "花菜",
       "胡萝卜",
       "西葫芦",
-      "包菜"
+      "包菜",
+      "土豆"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -15433,7 +15293,7 @@
     "source": "cook",
     "sourceId": 123,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🦐",
     "description": "主料：菌菇、虾",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -15448,7 +15308,6 @@
     "method": "炸煎",
     "tags": [],
     "mainIngredients": [
-      "菌菇",
       "虾"
     ],
     "hasText": false,
@@ -15478,7 +15337,6 @@
     "tags": [],
     "mainIngredients": [
       "包菜",
-      "菌菇",
       "鸡肉"
     ],
     "hasText": false,
@@ -15608,7 +15466,7 @@
     "source": "cook",
     "sourceId": 129,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🥬",
     "description": "主料：菌菇",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -15623,9 +15481,7 @@
     ],
     "method": "炸煎",
     "tags": [],
-    "mainIngredients": [
-      "菌菇"
-    ],
+    "mainIngredients": [],
     "hasText": false,
     "hasVideo": true,
     "videoBv": "BV1Jq4y147oM",
@@ -16201,8 +16057,7 @@
     "method": "炸煎",
     "tags": [],
     "mainIngredients": [
-      "包菜",
-      "菌菇"
+      "包菜"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -16348,8 +16203,7 @@
     "mainIngredients": [
       "花菜",
       "豆腐",
-      "鸡肉",
-      "菌菇"
+      "鸡肉"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -16362,7 +16216,7 @@
     "source": "cook",
     "sourceId": 155,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🥬",
     "description": "主料：菌菇",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -16376,9 +16230,7 @@
     ],
     "method": "炸煎",
     "tags": [],
-    "mainIngredients": [
-      "菌菇"
-    ],
+    "mainIngredients": [],
     "hasText": false,
     "hasVideo": true,
     "videoBv": "BV1x4411V7at",
@@ -16522,8 +16374,8 @@
       "豆腐",
       "洋葱",
       "茄子",
-      "菌菇",
-      "鸡蛋"
+      "鸡蛋",
+      "米"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -16881,7 +16733,6 @@
     "mainIngredients": [
       "鸡肉",
       "胡萝卜",
-      "菌菇",
       "米"
     ],
     "hasText": false,
@@ -17112,7 +16963,7 @@
     "source": "cook",
     "sourceId": 180,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🐮",
     "description": "主料：菌菇、牛肉、方便面、虾、鸡肉、猪肉、午餐肉、莴笋、豆腐、土豆",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -17129,11 +16980,11 @@
       "杂烩"
     ],
     "mainIngredients": [
-      "菌菇",
       "牛肉",
       "方便面",
       "虾",
-      "鸡肉"
+      "鸡肉",
+      "猪肉"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -17757,7 +17608,7 @@
     "source": "cook",
     "sourceId": 201,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🥬",
     "description": "主料：菌菇",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -17771,9 +17622,7 @@
     ],
     "method": "其他",
     "tags": [],
-    "mainIngredients": [
-      "菌菇"
-    ],
+    "mainIngredients": [],
     "hasText": false,
     "hasVideo": true,
     "videoBv": "BV1Nq4y1i72u",
@@ -18448,7 +18297,7 @@
     "source": "cook",
     "sourceId": 226,
     "cover": "",
-    "emoji": "🦴",
+    "emoji": "🍖",
     "description": "主料：骨头",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -18464,9 +18313,7 @@
     "tags": [
       "单一食材"
     ],
-    "mainIngredients": [
-      "骨头"
-    ],
+    "mainIngredients": [],
     "hasText": false,
     "hasVideo": true,
     "videoBv": "BV1Ai4y187KE",
@@ -18538,7 +18385,7 @@
     "source": "cook",
     "sourceId": 229,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🥚",
     "description": "主料：菌菇、鸡蛋",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -18555,7 +18402,6 @@
       "单一食材"
     ],
     "mainIngredients": [
-      "菌菇",
       "鸡蛋"
     ],
     "hasText": false,
@@ -18723,7 +18569,7 @@
     "source": "cook",
     "sourceId": 235,
     "cover": "",
-    "emoji": "🦴",
+    "emoji": "🍖",
     "description": "主料：骨头",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -18739,9 +18585,7 @@
     "tags": [
       "单一食材"
     ],
-    "mainIngredients": [
-      "骨头"
-    ],
+    "mainIngredients": [],
     "hasText": false,
     "hasVideo": true,
     "videoBv": "BV1n4j36GEzn",
@@ -19020,8 +18864,7 @@
     ],
     "mainIngredients": [
       "牛肉",
-      "洋葱",
-      "菌菇"
+      "洋葱"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -19066,7 +18909,7 @@
     "source": "cook",
     "sourceId": 247,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🐮",
     "description": "主料：菌菇、牛肉",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -19083,7 +18926,6 @@
       "荤素搭配"
     ],
     "mainIngredients": [
-      "菌菇",
       "牛肉"
     ],
     "hasText": false,
@@ -19754,7 +19596,7 @@
     "source": "cook",
     "sourceId": 272,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🥕",
     "description": "主料：菌菇、胡萝卜、包菜",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -19771,7 +19613,6 @@
       "快手菜"
     ],
     "mainIngredients": [
-      "菌菇",
       "胡萝卜",
       "包菜"
     ],
@@ -19786,7 +19627,7 @@
     "source": "cook",
     "sourceId": 273,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🐤",
     "description": "主料：菌菇、鸡肉",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -19803,7 +19644,6 @@
       "快手菜"
     ],
     "mainIngredients": [
-      "菌菇",
       "鸡肉"
     ],
     "hasText": false,
@@ -20625,7 +20465,7 @@
     "source": "cook",
     "sourceId": 300,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🥬",
     "description": "主料：菌菇",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -20643,9 +20483,7 @@
     "tags": [
       "汤"
     ],
-    "mainIngredients": [
-      "菌菇"
-    ],
+    "mainIngredients": [],
     "hasText": false,
     "hasVideo": true,
     "videoBv": "BV1e64y1h776",
@@ -20657,7 +20495,7 @@
     "source": "cook",
     "sourceId": 301,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🧅",
     "description": "主料：菌菇、洋葱、芹菜",
     "categoryKey": "vegetable",
     "categoryName": "素菜",
@@ -20675,7 +20513,6 @@
       "汤"
     ],
     "mainIngredients": [
-      "菌菇",
       "洋葱",
       "芹菜"
     ],
@@ -21664,7 +21501,7 @@
     "source": "cook",
     "sourceId": 336,
     "cover": "",
-    "emoji": "🦴",
+    "emoji": "🍚",
     "description": "主料：骨头、米",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -21681,7 +21518,6 @@
       "下饭"
     ],
     "mainIngredients": [
-      "骨头",
       "米"
     ],
     "hasText": false,
@@ -21996,9 +21832,9 @@
     "mainIngredients": [
       "番茄",
       "胡萝卜",
-      "菌菇",
       "洋葱",
-      "豆腐"
+      "豆腐",
+      "面食"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -22011,7 +21847,7 @@
     "source": "cook",
     "sourceId": 347,
     "cover": "",
-    "emoji": "🦴",
+    "emoji": "🥔",
     "description": "主料：骨头、土豆、胡萝卜、花菜、白萝卜、西葫芦、芹菜、菌菇、豆腐、包菜、白菜、午餐肉、鸡肉、猪肉、虾、牛肉、面食、方便面",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -22030,11 +21866,11 @@
       "汤"
     ],
     "mainIngredients": [
-      "骨头",
       "土豆",
       "胡萝卜",
       "花菜",
-      "白萝卜"
+      "白萝卜",
+      "西葫芦"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -22066,7 +21902,6 @@
     "mainIngredients": [
       "鸡肉",
       "洋葱",
-      "菌菇",
       "胡萝卜",
       "土豆"
     ],
@@ -22645,8 +22480,7 @@
     "method": "炒",
     "tags": [],
     "mainIngredients": [
-      "白菜",
-      "菌菇"
+      "白菜"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -22795,7 +22629,6 @@
     "tags": [],
     "mainIngredients": [
       "白菜",
-      "菌菇",
       "胡萝卜",
       "香肠"
     ],
@@ -22827,8 +22660,7 @@
     "mainIngredients": [
       "白菜",
       "猪肉",
-      "胡萝卜",
-      "菌菇"
+      "胡萝卜"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -22920,8 +22752,7 @@
     "method": "汤羹",
     "tags": [],
     "mainIngredients": [
-      "白萝卜",
-      "骨头"
+      "白萝卜"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -22963,7 +22794,7 @@
     "source": "cook",
     "sourceId": 377,
     "cover": "",
-    "emoji": "🦴",
+    "emoji": "🥣",
     "description": "主料：骨头、白萝卜",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -22981,7 +22812,6 @@
       "汤"
     ],
     "mainIngredients": [
-      "骨头",
       "白萝卜"
     ],
     "hasText": false,
@@ -23042,8 +22872,7 @@
       "汤"
     ],
     "mainIngredients": [
-      "白萝卜",
-      "骨头"
+      "白萝卜"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -23557,7 +23386,7 @@
     "source": "cook",
     "sourceId": 399,
     "cover": "",
-    "emoji": "🍄",
+    "emoji": "🐷",
     "description": "主料：菌菇、猪肉",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -23573,7 +23402,6 @@
     "method": "炒",
     "tags": [],
     "mainIngredients": [
-      "菌菇",
       "猪肉"
     ],
     "hasText": false,
@@ -23665,8 +23493,7 @@
     "tags": [],
     "mainIngredients": [
       "鸡肉",
-      "洋葱",
-      "菌菇"
+      "洋葱"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -24206,8 +24033,7 @@
       "汤"
     ],
     "mainIngredients": [
-      "番茄",
-      "骨头"
+      "番茄"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -24530,7 +24356,7 @@
     "source": "cook",
     "sourceId": 435,
     "cover": "",
-    "emoji": "🦴",
+    "emoji": "🐷",
     "description": "主料：骨头、猪肉",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -24545,7 +24371,6 @@
     "method": "炖煮",
     "tags": [],
     "mainIngredients": [
-      "骨头",
       "猪肉"
     ],
     "hasText": false,
@@ -24618,7 +24443,7 @@
     "source": "cook",
     "sourceId": 438,
     "cover": "",
-    "emoji": "🦴",
+    "emoji": "🍖",
     "description": "主料：骨头",
     "categoryKey": "meat",
     "categoryName": "肉菜",
@@ -24632,9 +24457,7 @@
     ],
     "method": "炖煮",
     "tags": [],
-    "mainIngredients": [
-      "骨头"
-    ],
+    "mainIngredients": [],
     "hasText": false,
     "hasVideo": true,
     "videoBv": "BV1hg4y1i7Ss",
@@ -25235,7 +25058,6 @@
     "tags": [],
     "mainIngredients": [
       "鸡肉",
-      "菌菇",
       "土豆",
       "胡萝卜"
     ],
@@ -26049,8 +25871,7 @@
     "method": "炖煮",
     "tags": [],
     "mainIngredients": [
-      "白萝卜",
-      "骨头"
+      "白萝卜"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -28019,8 +27840,7 @@
       "汤"
     ],
     "mainIngredients": [
-      "白菜",
-      "菌菇"
+      "白菜"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -28254,8 +28074,7 @@
     "method": "凉拌",
     "tags": [],
     "mainIngredients": [
-      "洋葱",
-      "菌菇"
+      "洋葱"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -30417,8 +30236,7 @@
       "汤"
     ],
     "mainIngredients": [
-      "苦瓜",
-      "骨头"
+      "苦瓜"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -30905,8 +30723,7 @@
       "汤"
     ],
     "mainIngredients": [
-      "冬瓜",
-      "骨头"
+      "冬瓜"
     ],
     "hasText": false,
     "hasVideo": true,
@@ -31121,8 +30938,7 @@
       "家常菜"
     ],
     "mainIngredients": [
-      "青菜",
-      "菌菇"
+      "青菜"
     ],
     "hasText": false,
     "hasVideo": true,

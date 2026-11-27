@@ -1,0 +1,1137 @@
+{
+  "categoryId": 1,
+  "categoryName": "蔬菜",
+  "categoryKey": "vegetable",
+  "items": [
+    {
+      "id": 1,
+      "name": "番茄",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": ["西红柿"],
+      "shelfLifeDays": 7,
+      "source": "seed"
+    },
+    {
+      "id": 2,
+      "name": "土豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 400,
+      "aliases": ["马铃薯"],
+      "shelfLifeDays": 30,
+      "source": "seed"
+    },
+    {
+      "id": 3,
+      "name": "黄瓜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 500,
+      "aliases": ["青瓜"],
+      "shelfLifeDays": 7,
+      "source": "seed"
+    },
+    {
+      "id": 4,
+      "name": "青椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 600,
+      "aliases": ["柿子椒", "灯笼椒", "甜椒", "彩椒", "菜椒"],
+      "shelfLifeDays": 10,
+      "source": "seed"
+    },
+    {
+      "id": 5,
+      "name": "尖椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": ["辣椒"],
+      "shelfLifeDays": 7,
+      "source": "seed"
+    },
+    {
+      "id": 6,
+      "name": "西兰花",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 900,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "seed"
+    },
+    {
+      "id": 7,
+      "name": "茄子",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 500,
+      "aliases": ["紫茄"],
+      "shelfLifeDays": 7,
+      "source": "seed"
+    },
+    {
+      "id": 8,
+      "name": "四季豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 800,
+      "aliases": ["豆角", "芸豆"],
+      "shelfLifeDays": 5,
+      "source": "seed"
+    },
+    {
+      "id": 9,
+      "name": "包菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 300,
+      "aliases": ["卷心菜", "圆白菜"],
+      "shelfLifeDays": 15,
+      "source": "seed"
+    },
+    {
+      "id": 10,
+      "name": "白萝卜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 300,
+      "aliases": ["萝卜"],
+      "shelfLifeDays": 20,
+      "source": "seed"
+    },
+    {
+      "id": 11,
+      "name": "胡萝卜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 400,
+      "aliases": ["红萝卜"],
+      "shelfLifeDays": 20,
+      "source": "seed"
+    },
+    {
+      "id": 12,
+      "name": "洋葱",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 400,
+      "aliases": ["圆葱"],
+      "shelfLifeDays": 30,
+      "source": "seed"
+    },
+    {
+      "id": 13,
+      "name": "韭菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 600,
+      "aliases": [],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 14,
+      "name": "冬瓜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 300,
+      "aliases": [],
+      "shelfLifeDays": 10,
+      "source": "seed"
+    },
+    {
+      "id": 15,
+      "name": "香菇",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 1600,
+      "aliases": ["冬菇"],
+      "shelfLifeDays": 7,
+      "source": "seed"
+    },
+    {
+      "id": 16,
+      "name": "金针菇",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": ["金菇"],
+      "shelfLifeDays": 7,
+      "source": "seed"
+    },
+    {
+      "id": 17,
+      "name": "菠菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 800,
+      "aliases": [],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 18,
+      "name": "南瓜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 400,
+      "aliases": [],
+      "shelfLifeDays": 15,
+      "source": "seed"
+    },
+    {
+      "id": 19,
+      "name": "苦瓜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": ["凉瓜"],
+      "shelfLifeDays": 7,
+      "source": "seed"
+    },
+    {
+      "id": 20,
+      "name": "莲藕",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 800,
+      "aliases": ["藕"],
+      "shelfLifeDays": 10,
+      "source": "seed"
+    },
+    {
+      "id": 21,
+      "name": "芹菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 600,
+      "aliases": ["西芹", "芹菜段", "芹菜丝"],
+      "shelfLifeDays": 7,
+      "source": "seed"
+    },
+    {
+      "id": 22,
+      "name": "青菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 500,
+      "aliases": ["上海青", "油菜"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 23,
+      "name": "小米椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 3000,
+      "aliases": ["朝天椒"],
+      "shelfLifeDays": 15,
+      "source": "seed"
+    },
+    {
+      "id": 24,
+      "name": "香菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 800,
+      "aliases": ["芫荽"],
+      "shelfLifeDays": 3,
+      "source": "seed"
+    },
+    {
+      "id": 70,
+      "name": "木耳",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 8000,
+      "aliases": ["黑木耳"],
+      "shelfLifeDays": 365,
+      "source": "seed"
+    },
+    {
+      "id": 87,
+      "name": "蟹味菇",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": ["海鲜菇"],
+      "shelfLifeDays": 5,
+      "source": "seed"
+    },
+    {
+      "id": 1007,
+      "name": "小米辣",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1015,
+      "name": "美人椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1021,
+      "name": "绿豆芽",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1033,
+      "name": "红椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1053,
+      "name": "子弹头辣椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1058,
+      "name": "茴香",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1080,
+      "name": "生菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 3,
+      "source": "generated"
+    },
+    {
+      "id": 1082,
+      "name": "玉米",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 800,
+      "aliases": [],
+      "shelfLifeDays": 3,
+      "source": "generated"
+    },
+    {
+      "id": 1083,
+      "name": "带皮玉米",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1095,
+      "name": "欧芹",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1114,
+      "name": "荔浦芋头",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1224,
+      "name": "螺丝椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1227,
+      "name": "白菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 300,
+      "aliases": [],
+      "shelfLifeDays": 14,
+      "source": "generated"
+    },
+    {
+      "id": 1229,
+      "name": "大白菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1241,
+      "name": "虫草花",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1242,
+      "name": "油麦菜",
+      "categoryId": 1,
+      "unitBase": "ml",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1256,
+      "name": "莴笋",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 7,
+      "source": "generated"
+    },
+    {
+      "id": 1267,
+      "name": "蒜苗",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1272,
+      "name": "荷兰豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1290,
+      "name": "青红椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1294,
+      "name": "青红辣椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1301,
+      "name": "美人辣",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1304,
+      "name": "茭白",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1316,
+      "name": "白芸豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1326,
+      "name": "鲜香菇",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1338,
+      "name": "梅菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1344,
+      "name": "口蘑",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1345,
+      "name": "小土豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1346,
+      "name": "小番茄",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1350,
+      "name": "娃娃菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1352,
+      "name": "红辣椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1355,
+      "name": "酸菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1356,
+      "name": "蒜苔",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1360,
+      "name": "商芝",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1364,
+      "name": "豆芽",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 300,
+      "aliases": [],
+      "shelfLifeDays": 2,
+      "source": "generated"
+    },
+    {
+      "id": 1367,
+      "name": "凤尾",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1378,
+      "name": "酸笋",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1385,
+      "name": "香芹",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1388,
+      "name": "干香菇",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1414,
+      "name": "东北酸菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1453,
+      "name": "红豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1457,
+      "name": "绿豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1458,
+      "name": "黄豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1459,
+      "name": "豌豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1460,
+      "name": "红腰豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1468,
+      "name": "白蘑菇",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1469,
+      "name": "山药",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1471,
+      "name": "小南瓜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1475,
+      "name": "黄花",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1478,
+      "name": "银耳",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1480,
+      "name": "胡箩卜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1492,
+      "name": "玉米粒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1493,
+      "name": "青豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1498,
+      "name": "蘑菇",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 1200,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1499,
+      "name": "西葫芦",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 7,
+      "source": "generated"
+    },
+    {
+      "id": 1502,
+      "name": "蒜薹",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1503,
+      "name": "红芸豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1504,
+      "name": "青辣椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1505,
+      "name": "干红芸豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1506,
+      "name": "冻青豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1507,
+      "name": "冻玉米粒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1539,
+      "name": "酸豆角",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1541,
+      "name": "萝卜干",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1544,
+      "name": "花椰菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1551,
+      "name": "冬笋",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1562,
+      "name": "白洋葱",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1567,
+      "name": "鹰嘴豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1569,
+      "name": "干鹰嘴豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1576,
+      "name": "菜心",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1578,
+      "name": "花菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 7,
+      "source": "generated"
+    },
+    {
+      "id": 1579,
+      "name": "白玉菇",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1580,
+      "name": "西蓝花",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1581,
+      "name": "青茄子",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1582,
+      "name": "毛豆",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1584,
+      "name": "红尖椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1587,
+      "name": "线椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1588,
+      "name": "橄榄菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1589,
+      "name": "长条青椒",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1590,
+      "name": "干木耳",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1593,
+      "name": "大白菜嫩叶",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1594,
+      "name": "闽星茶树菇",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1598,
+      "name": "空心菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 2,
+      "source": "generated"
+    },
+    {
+      "id": 1599,
+      "name": "莴笋叶",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1600,
+      "name": "瓠瓜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1601,
+      "name": "黄洋葱",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1605,
+      "name": "黄花菜",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    },
+    {
+      "id": 1608,
+      "name": "白菜心",
+      "categoryId": 1,
+      "unitBase": "g",
+      "pricePerUnit": 700,
+      "aliases": [],
+      "shelfLifeDays": 5,
+      "source": "generated"
+    }
+  ]
+}

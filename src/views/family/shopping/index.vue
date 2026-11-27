@@ -9,41 +9,38 @@
 -->
 <script setup>
 import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRouter } from 'vue-router'
+import { Delete } from '@element-plus/icons-vue'
 
-import { getCategories, getIngredients } from '@/api/dict'
-import { getFamily } from '@/api/family'
-import { getPantry } from '@/api/pantry'
+import { getIngredients } from '@/api/dict'
 import { getPlan } from '@/api/plan'
-import { getRecipeDetail } from '@/api/recipe'
 import EmptyState from '@/components/EmptyState.vue'
 import PageContainer from '@/components/PageContainer.vue'
 import { useShoppingStore } from '@/stores'
-import { aggregateShoppingList } from '@/utils/aggregate'
 import { UNITS } from '@/utils/constants'
-import { addDays, formatWeekRange, getWeekStart } from '@/utils/date'
+import { formatWeekRange, getWeekStart } from '@/utils/date'
 import { exportElementToPdf } from '@/utils/exportPdf'
 import { formatMoney } from '@/utils/format'
 
 const router = useRouter()
-const route = useRoute()
 const shoppingStore = useShoppingStore()
 
 // 当前 Tab：purchase=采购清单，account=核算清单
 const activeTab = ref('purchase')
 
-// 当前查看的周（周一日期）与展示文案
-const weekStart = ref(getWeekStart(new Date()))
-const rangeText = computed(() => formatWeekRange(weekStart.value))
-const isCurrentWeek = computed(() => weekStart.value === getWeekStart(new Date()))
+// 本周起始日（R5：采购/核算只做本周，不再支持周切换）
+const weekStart = getWeekStart(new Date())
+// 周范围文案
+const rangeText = formatWeekRange(weekStart)
+// 本周计划预算（R4 的 plans.budgetFen；未设置时继承家庭预算）
+const planBudgetFen = ref(null)
 
-// 前端预览相关：本周计划条数、加载态、聚合输入、聚合结果（computed 实时预览）
+// 计划信息：条目数 / 计划指纹 / 加载态（R5 自动生成采购清单用）
 const planItemCount = ref(0)
-const previewLoading = ref(false)
-const previewInput = ref(null)
-const preview = computed(() =>
-  previewInput.value ? aggregateShoppingList(previewInput.value) : null,
-)
+const planSignature = ref('')
+const planLoading = ref(false)
+// 自动生成中：控制骨架屏与避免重复请求
+const autoGenerating = ref(false)
 
 // 采购清单 / 核算清单（store 里的 ref，模板直接使用）
 const purchaseList = computed(() => shoppingStore.purchaseList)
@@ -92,93 +89,62 @@ function handlePreviewEdit() {
   previewVisible.value = false
 }
 
+/** 生成计划指纹：与 mock 的 buildPlanSignature 保持完全一致 */
+function buildPlanSignature(items) {
+  return items
+    .map((item) => `${item.date}|${item.mealType}|${item.recipeId}|${item.servings}`)
+    .sort()
+    .join(';')
+}
+
 /**
- * 拉取并组装「前端聚合」所需的输入数据：
- * 计划项 → 菜谱配方（详情接口）→ 食材字典 / 品类 / 库存
- * 副作用：更新 planItemCount / previewInput / previewLoading
+ * 只拉取本周计划信息（R5 删除前端预聚合：清单统一由后端聚合接口生成）
+ * 副作用：更新 planItemCount / planBudgetFen / planSignature / planLoading
  */
-async function loadPreview() {
-  previewLoading.value = true
-  previewInput.value = null
-  planItemCount.value = 0
+async function loadPlanInfo() {
+  planLoading.value = true
   try {
-    const plan = await getPlan({ weekStart: weekStart.value })
+    const plan = await getPlan({ weekStart })
     planItemCount.value = plan.items.length
-    if (plan.items.length === 0) return
-
-    // 字典、库存、家庭设置并行请求：库存用于抵扣，家庭设置提供忌口与常备调料
-    const [ingredientList, categoryList, stockList, familySetting] = await Promise.all([
-      getIngredients(),
-      getCategories({ type: 'ingredient' }),
-      getPantry(),
-      getFamily(),
-    ])
-
-    // 计划里涉及的菜谱去重后批量拿详情（详情里有配方行）
-    const recipeIds = [...new Set(plan.items.map((item) => item.recipeId))]
-    const detailResults = await Promise.allSettled(recipeIds.map((id) => getRecipeDetail(id)))
-    const recipeMap = {}
-    detailResults.forEach((result, index) => {
-      if (result.status !== 'fulfilled') return
-      const detail = result.value
-      recipeMap[recipeIds[index]] = {
-        baseServings: detail.baseServings,
-        ingredients: detail.ingredients.map((row) => ({
-          ingredientId: row.ingredientId,
-          amount: row.amount,
-          unit: row.unit,
-        })),
-      }
-    })
-
-    // 食材字典转成 id → 食材 的 Map（聚合引擎要求）
-    const ingredientMap = {}
-    ingredientList.forEach((ingredient) => {
-      ingredientMap[ingredient.id] = {
-        id: ingredient.id,
-        name: ingredient.name,
-        aliases: ingredient.aliases,
-        unitBase: ingredient.unitBase,
-        pricePerUnit: ingredient.pricePerUnit,
-        categoryId: ingredient.categoryId,
-      }
-    })
-
-    previewInput.value = {
-      weekItems: plan.items.map((item) => ({
-        recipeId: item.recipeId,
-        servings: item.servings,
-      })),
-      recipeMap,
-      ingredientMap,
-      categories: categoryList.map((item) => ({ id: item.id, name: item.name })),
-      // 常备调料 / 忌口来自家庭设置（S9）：与 mock 后端生成清单时读取的是同一份设置
-      defaultPantry: familySetting.defaultPantry,
-      stock: stockList.map((row) => ({
-        ingredientId: row.ingredientId,
-        amount: row.amount,
-        unit: row.unit,
-      })),
-      preferences: familySetting.preferences,
-    }
+    planBudgetFen.value = plan.budgetFen ?? null
+    planSignature.value = buildPlanSignature(plan.items)
   } catch {
-    // 预览失败不阻塞清单展示，只是没有预览数据
-    previewInput.value = null
+    planItemCount.value = 0
+    planSignature.value = ''
   } finally {
-    previewLoading.value = false
+    planLoading.value = false
   }
 }
 
-/** 同时刷新前端预览、采购清单与核算清单 */
-async function loadAll() {
-  await Promise.all([loadPreview(), shoppingStore.fetchAll(weekStart.value)])
+/**
+ * 自动生成/刷新采购清单（R5）：
+ * - 没有清单且本周有排餐 → 自动生成；
+ * - 草稿清单与当前计划指纹不一致 → 自动按最新计划重建；
+ * - 已确认清单不再重建（避免破坏已锁定/已核算数据）。
+ */
+async function autoGenerateIfNeeded() {
+  if (autoGenerating.value || planItemCount.value === 0) return
+  const list = shoppingStore.purchaseList
+  if (list) {
+    if (list.status !== 'draft') return
+    if (list.planSignature === planSignature.value) return
+  }
+  autoGenerating.value = true
+  try {
+    await shoppingStore.generate(weekStart)
+    activeTab.value = 'purchase'
+  } catch {
+    // 失败提示由请求层统一弹出，页面保留空态/骨架
+  } finally {
+    autoGenerating.value = false
+  }
 }
 
-// 周切换：回到采购清单 Tab 并重新加载
-watch(weekStart, () => {
-  activeTab.value = 'purchase'
-  loadAll()
-})
+/** 同时刷新计划信息、采购清单与核算清单 */
+async function loadAll() {
+  await Promise.all([loadPlanInfo(), shoppingStore.fetchAll(weekStart)])
+  await autoGenerateIfNeeded()
+}
 
 // 切到核算 Tab 时：若采购清单已确认但核算清单还没生成，自动带出核算草稿
 watch(activeTab, async (tab) => {
@@ -186,7 +152,7 @@ watch(activeTab, async (tab) => {
   if (shoppingStore.isPurchaseConfirmed && !shoppingStore.account) await ensureAccount()
 })
 
-// 首次进入：加载数据 + 手动添加的食材选项 + 处理从一周计划页跳转的自动生成
+// 首次进入：加载数据 + 手动添加的食材选项（采购清单由计划自动生成，无需手动点按钮）
 onMounted(async () => {
   await loadAll()
   try {
@@ -199,21 +165,7 @@ onMounted(async () => {
   } catch {
     ingredientOptions.value = []
   }
-  if (route.query.generate === '1') {
-    if (planItemCount.value > 0 && !shoppingStore.purchaseList) await handleGenerate()
-    router.replace({ path: '/shopping' })
-  }
 })
-
-/** 切换上一周 / 下一周 */
-function changeWeek(offset) {
-  weekStart.value = addDays(weekStart.value, offset * 7)
-}
-
-/** 回到本周 */
-function goCurrentWeek() {
-  weekStart.value = getWeekStart(new Date())
-}
 
 /** 去一周计划页排菜 */
 function goPlan() {
@@ -234,41 +186,6 @@ async function ensureAccount() {
 async function goAccount() {
   activeTab.value = 'account'
   await ensureAccount()
-}
-
-/**
- * 前端预览与后端生成结果对照（开发期一致性校验）
- * @param {object} serverList 生成接口返回的清单
- */
-function comparePreviewWithServer(serverList) {
-  if (!preview.value || !serverList?.summary) return
-  const front = preview.value.summary
-  const server = serverList.summary
-  const isConsistent =
-    front.itemCount === server.itemCount &&
-    front.estAmountFen === server.estAmountFen &&
-    front.groupCount === server.groupCount
-  if (isConsistent) {
-    console.info('[采购清单] 前端预览与后端生成结果一致：', front)
-  } else {
-    console.warn('[采购清单] 前后端聚合结果不一致：', { front, server })
-  }
-}
-
-/** 生成 / 重新生成清单：调接口 → 与前端预览对照 → 提示 */
-async function handleGenerate() {
-  if (planItemCount.value === 0) {
-    ElMessage.warning('本周还没有排餐，请先去一周计划页安排')
-    return
-  }
-  try {
-    const generated = await shoppingStore.generate(weekStart.value)
-    comparePreviewWithServer(generated)
-    activeTab.value = 'purchase'
-    ElMessage.success('已生成本周采购清单')
-  } catch {
-    // 失败提示由请求层统一弹出
-  }
 }
 
 /**
@@ -455,18 +372,23 @@ function fenToYuan(fen) {
  */
 function buildListText() {
   if (!purchaseList.value) return ''
-  const lines = ['家庭菜篮子 · 采购清单', `周期：${rangeText.value}`, '']
+  const lines = ['家庭菜篮子 · 采购清单', `周期：${rangeText}`, '']
   purchaseList.value.groups.forEach((group) => {
     lines.push(`【${group.categoryName}】`)
     group.items.forEach((item) => {
-      lines.push(`  ${item.name}  ${item.display}`)
+      // 分类食材同样把来源菜谱写入复制文本
+      const sourceText = item.sources?.length ? `（来源：${item.sources.join('、')}）` : ''
+      lines.push(`  ${item.name}  ${item.display}${sourceText}`)
     })
   })
   const unmergeable = purchaseList.value.unmergeableGroup
   if (unmergeable.items.length) {
     lines.push(`【${unmergeable.categoryName}】`)
     unmergeable.items.forEach((item) => {
-      lines.push(`  ${item.name}  ${item.display}  按需购买`)
+      // R5：按需购买组把来源菜谱一起写进复制文本，便于对照是哪道菜缺用量
+      const sourceText = item.sources?.length ? `（来源：${item.sources.join('、')}）` : ''
+      const displayText = item.isUnknownAmount ? '按需购买' : `${item.display}  按需购买`
+      lines.push(`  ${item.name}  ${displayText}${sourceText}`)
     })
   }
   lines.push('', `共 ${shoppingStore.purchaseItemCount} 项`)
@@ -511,7 +433,7 @@ async function handleExportPdf() {
   exporting.value = true
   try {
     await nextTick()
-    await exportElementToPdf(printRef.value, `采购清单-${weekStart.value}.pdf`)
+    await exportElementToPdf(printRef.value, `采购清单-${weekStart}.pdf`)
     ElMessage.success('PDF 已导出')
   } catch (error) {
     console.warn('[采购清单] PDF 导出失败：', error)
@@ -543,61 +465,53 @@ const printRows = computed(() => {
 </script>
 
 <template>
-  <!-- 页面容器：右上角放周切换 -->
+  <!-- 页面容器：仅本周（R5 删除周切换） -->
   <PageContainer title="采购清单">
     <template #extra>
-      <el-button @click="changeWeek(-1)">上周</el-button>
-      <span class="shopping__range">{{ rangeText }}</span>
-      <el-button @click="changeWeek(1)">下周</el-button>
-      <el-button v-if="!isCurrentWeek" plain @click="goCurrentWeek">回到本周</el-button>
+      <div class="shopping__extra">
+        <span class="shopping__range">{{ rangeText }}</span>
+        <span v-if="planBudgetFen !== null" class="shopping__budget">
+          本周预算 {{ formatMoney(planBudgetFen) }}
+        </span>
+      </div>
     </template>
 
     <!-- 双 Tab：采购清单 / 核算清单 -->
     <el-tabs v-model="activeTab" class="shopping__tabs">
       <!-- ================= 采购清单 Tab ================= -->
       <el-tab-pane label="采购清单" name="purchase">
-        <!-- 加载中 -->
-        <div v-if="previewLoading || shoppingStore.loading" class="shopping__loading">
+        <!-- 加载中：计划信息 + 自动生成清单 -->
+        <div
+          v-if="planLoading || autoGenerating || shoppingStore.loading"
+          class="shopping__loading"
+        >
           <el-skeleton animated :rows="6" />
         </div>
 
         <!-- 本周没排餐且未生成清单：引导去排计划 -->
         <EmptyState
           v-else-if="!purchaseList && planItemCount === 0"
-          description="本周还没有排餐，先去一周计划排好菜再生成采购清单吧"
+          description="本周还没有排餐，先去一周计划排好菜，采购清单会自动生成"
           action-text="去排计划"
           @action="goPlan"
         />
 
-        <!-- 有排餐但还没生成清单：展示前端预览 + 生成按钮 -->
-        <div v-else-if="!purchaseList" class="shopping__preview">
-          <h3 class="shopping__preview-title">本周计划已就绪，清单还未生成</h3>
-          <p v-if="preview" class="shopping__preview-text">
-            前端实时预览：共 {{ preview.summary.itemCount }} 项、覆盖
-            {{ preview.summary.recipeCount }} 道菜，预估金额
-            <strong>{{ formatMoney(preview.summary.estAmountFen) }}</strong>
-          </p>
-          <p class="shopping__preview-hint">
-            生成后按库存给出建议采购量，可逐项修改分量；生成时还会与前端预览做一致性对照（控制台日志）
-          </p>
-          <el-button type="primary" @click="handleGenerate">生成采购清单</el-button>
-        </div>
+        <!-- 有排餐但清单生成失败：给一个重试入口（正常会自动生成，不会看到这个空态） -->
+        <EmptyState
+          v-else-if="!purchaseList"
+          description="采购清单生成失败，请稍后重试"
+          action-text="重新加载"
+          @action="loadAll"
+        />
 
         <!-- 清单主体 -->
         <template v-else>
-          <!-- 状态提示：草稿可改 / 已确认只读 -->
+          <!-- 仅已确认状态提示（草稿状态不显示提示条，R5 验收意见） -->
           <el-alert
             v-if="isPurchaseConfirmed"
             type="success"
             :closable="false"
             title="采购清单已确认（已锁定）：可切到「核算清单」录入实际购买情况"
-            class="shopping__alert"
-          />
-          <el-alert
-            v-else
-            type="info"
-            :closable="false"
-            title="清单为草稿：分量可改、可增删食材；确认清单后将锁定"
             class="shopping__alert"
           />
 
@@ -613,53 +527,67 @@ const printRows = computed(() => {
                 <span class="shopping__group-count">{{ group.items.length }} 项</span>
               </header>
               <div v-for="item in group.items" :key="item.id" class="shopping__row">
-                <span class="shopping__name">{{ item.name }}</span>
-                <!-- 草稿：分量是表单，可自由修改；已确认：只读展示 -->
-                <el-input-number
-                  v-if="!isPurchaseConfirmed"
-                  :model-value="item.amount"
-                  :min="1"
-                  :max="100000"
-                  size="small"
-                  class="shopping__amount-input"
-                  @change="(value, oldValue) => handlePurchaseAmountChange(item, value, oldValue)"
-                />
-                <span v-else class="shopping__amount-text">{{ item.display }}</span>
-                <span v-if="!isPurchaseConfirmed" class="shopping__unit">{{ item.unit }}</span>
-                <!-- 建议采购量：来自计划聚合（已扣库存），只做提示；确认后无需再提示 -->
-                <span
-                  v-if="item.suggestedDisplay && !isPurchaseConfirmed"
-                  class="shopping__suggest"
-                >
-                  建议 {{ item.suggestedDisplay }}
-                </span>
-                <el-tag v-if="item.stockShort" type="warning" size="small" effect="plain">
-                  库存不足
-                </el-tag>
-                <el-tag v-if="item.source === 'manual'" type="info" size="small" effect="plain">
-                  手动
-                </el-tag>
-                <el-button
-                  v-if="!isPurchaseConfirmed"
-                  link
-                  type="danger"
-                  size="small"
-                  class="shopping__remove"
-                  @click="handleRemovePurchaseItem(item)"
-                >
-                  删除
-                </el-button>
+                <!-- 左侧：食材名 + 来源菜谱（分类食材同样备注来源） -->
+                <div class="shopping__name-group">
+                  <span class="shopping__name">{{ item.name }}</span>
+                  <em v-if="item.sources && item.sources.length" class="shopping__source">
+                    来源：{{ item.sources.join('\n') }}
+                  </em>
+                </div>
+                <!-- 右侧：第一行数量表单/单位，第二行建议与状态标签（换行显示） -->
+                <div class="shopping__qty-group">
+                  <div class="shopping__qty-line">
+                    <!-- 调味类按需购买：不识别用量，显示文字提示 -->
+                    <span v-if="item.isUnknownAmount" class="shopping__need">按需购买</span>
+                    <el-input-number
+                      v-else-if="!isPurchaseConfirmed"
+                      :model-value="item.amount"
+                      :min="1"
+                      :max="100000"
+                      size="small"
+                      class="shopping__amount-input"
+                      @change="
+                        (value, oldValue) => handlePurchaseAmountChange(item, value, oldValue)
+                      "
+                    />
+                    <span v-else class="shopping__amount-text">{{ item.display }}</span>
+                    <span class="shopping__unit">
+                      {{ isPurchaseConfirmed || item.isUnknownAmount ? '' : item.unit }}
+                    </span>
+                  </div>
+                  <div
+                    v-if="!isPurchaseConfirmed && item.source === 'manual'"
+                    class="shopping__meta-line"
+                  >
+                    <el-tag type="info" size="small" effect="plain">手动</el-tag>
+                  </div>
+                </div>
+                <div class="shopping__row-actions">
+                  <el-button
+                    v-if="!isPurchaseConfirmed"
+                    type="danger"
+                    plain
+                    circle
+                    title="删除"
+                    aria-label="删除"
+                    :icon="Delete"
+                    @click="handleRemovePurchaseItem(item)"
+                  />
+                </div>
               </div>
             </section>
 
-            <!-- 不可换算分组：根/把/片等单独一行，分量也可改 -->
+            <!-- 不可换算/无用量分组：左侧名称+来源，右侧按需购买/分量表单换行 + 删除按钮 -->
             <section v-if="purchaseList.unmergeableGroup.items.length > 0" class="shopping__group">
               <header class="shopping__group-head">
                 <h3 class="shopping__group-title">
                   {{ purchaseList.unmergeableGroup.categoryName }}
                 </h3>
                 <span class="shopping__group-hint">
-                  根 / 把 / 片等无法换算为克/毫升，按需购买
+                  根 / 把 / 片等不可换算或菜谱未提供用量，按需购买、不计价
+                </span>
+                <span class="shopping__group-count">
+                  {{ purchaseList.unmergeableGroup.items.length }} 项
                 </span>
               </header>
               <div
@@ -667,36 +595,50 @@ const printRows = computed(() => {
                 :key="item.id"
                 class="shopping__row"
               >
-                <span class="shopping__name">{{ item.name }}</span>
-                <el-input-number
-                  v-if="!isPurchaseConfirmed"
-                  :model-value="item.amount"
-                  :min="1"
-                  :max="100000"
-                  size="small"
-                  class="shopping__amount-input"
-                  @change="(value, oldValue) => handlePurchaseAmountChange(item, value, oldValue)"
-                />
-                <span v-else class="shopping__amount-text">{{ item.display }}</span>
-                <span v-if="!isPurchaseConfirmed" class="shopping__unit">{{ item.unit }}</span>
-                <span class="shopping__note">按需购买</span>
-                <el-button
-                  v-if="!isPurchaseConfirmed"
-                  link
-                  type="danger"
-                  size="small"
-                  class="shopping__remove"
-                  @click="handleRemovePurchaseItem(item)"
-                >
-                  删除
-                </el-button>
+                <!-- 左侧：食材名称 + 来源菜谱（多处来源按行展示） -->
+                <span class="shopping__name">
+                  {{ item.name }}
+                  <em v-if="item.sources && item.sources.length" class="shopping__source">
+                    来源：{{ item.sources.join('\n') }}
+                  </em>
+                </span>
+                <!-- 右侧：有数量的显示表单，无用量统一显示「按需购买」 -->
+                <div class="shopping__qty-group">
+                  <div class="shopping__qty-line">
+                    <span v-if="isPurchaseConfirmed" class="shopping__amount-text">
+                      {{ item.display }}
+                    </span>
+                    <span v-else-if="item.isUnknownAmount" class="shopping__need">按需购买</span>
+                    <el-input-number
+                      v-else
+                      :model-value="item.amount"
+                      :min="1"
+                      :max="100000"
+                      size="small"
+                      class="shopping__amount-input"
+                      @change="
+                        (value, oldValue) => handlePurchaseAmountChange(item, value, oldValue)
+                      "
+                    />
+                    <span class="shopping__unit">
+                      {{ isPurchaseConfirmed || item.isUnknownAmount ? '' : item.unit }}
+                    </span>
+                  </div>
+                </div>
+                <div class="shopping__row-actions">
+                  <el-button
+                    v-if="!isPurchaseConfirmed"
+                    type="danger"
+                    plain
+                    circle
+                    title="删除"
+                    aria-label="删除"
+                    :icon="Delete"
+                    @click="handleRemovePurchaseItem(item)"
+                  />
+                </div>
               </div>
             </section>
-          </div>
-
-          <!-- 草稿状态可重新生成 -->
-          <div v-if="!isPurchaseConfirmed" class="shopping__regenerate">
-            <el-button @click="handleGenerate">重新生成清单</el-button>
           </div>
         </template>
       </el-tab-pane>
@@ -761,15 +703,20 @@ const printRows = computed(() => {
               class="shopping__row"
               :class="isAccountDone ? 'shopping__row--account-done' : 'shopping__row--account'"
             >
-              <span class="shopping__name">
-                {{ item.name }}
-                <em v-if="item.note" class="shopping__note">{{ item.note }}</em>
-              </span>
+              <div class="shopping__name-group">
+                <span class="shopping__name">
+                  {{ item.name }}
+                  <em v-if="item.note" class="shopping__note">{{ item.note }}</em>
+                </span>
+                <em v-if="item.sources && item.sources.length" class="shopping__source">
+                  来源：{{ item.sources.join('\n') }}
+                </em>
+              </div>
 
-              <!-- 分量表单：输入框后跟单位（g/ml/个…），与金额区分 -->
+              <!-- 分量表单：输入框后跟单位（g/ml/个…）；按需购买项只显示文字 -->
               <div class="shopping__field">
                 <el-input-number
-                  v-if="!isAccountDone"
+                  v-if="!isAccountDone && item.note !== '按需购买'"
                   v-model="item.amount"
                   :min="1"
                   :max="100000"
@@ -778,7 +725,12 @@ const printRows = computed(() => {
                   @change="(value, oldValue) => handleAccountAmountChange(item, oldValue)"
                 />
                 <span v-else class="shopping__amount-text">{{ item.display }}</span>
-                <span v-if="!isAccountDone" class="shopping__field-unit">{{ item.unit }}</span>
+                <span
+                  v-if="!isAccountDone && item.note !== '按需购买'"
+                  class="shopping__field-unit"
+                >
+                  {{ item.unit }}
+                </span>
               </div>
 
               <!-- 金额表单：输入框后跟"元"，内部仍按分存储 -->
@@ -803,13 +755,14 @@ const printRows = computed(() => {
                 </el-tag>
                 <el-button
                   v-if="!isAccountDone"
-                  link
                   type="danger"
-                  size="small"
+                  plain
+                  circle
+                  title="删除"
+                  aria-label="删除"
+                  :icon="Delete"
                   @click="handleRemoveAccountItem(item)"
-                >
-                  删除
-                </el-button>
+                />
               </div>
             </div>
           </section>
@@ -907,7 +860,7 @@ const printRows = computed(() => {
           <div v-for="item in group.items" :key="item.id" class="shopping__preview-dialog-row">
             <span class="shopping__preview-dialog-name">{{ item.name }}</span>
             <span class="shopping__preview-dialog-amount">{{ item.display }}</span>
-            <!-- 预览只展示食材与分量；库存不足等提示只在采购清单里展示 -->
+            <!-- 预览只展示食材与分量与手动标记 -->
             <el-tag v-if="item.source === 'manual'" type="info" size="small" effect="plain">
               手动
             </el-tag>
@@ -987,10 +940,24 @@ const printRows = computed(() => {
 </template>
 
 <style scoped lang="scss">
+// 页头：本周范围 + 本周预算
+.shopping__extra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
 // 周范围文字
 .shopping__range {
   font-size: $font-size-base;
   color: $text-regular;
+}
+
+// 本周预算：来自本周计划（R4），弱化展示
+.shopping__budget {
+  font-size: $font-size-sm;
+  color: $color-primary-dark;
 }
 
 // Tab 内容与底部固定栏留出间距，避免最后一行被固定栏盖住
@@ -1006,39 +973,6 @@ const printRows = computed(() => {
 // 加载容器：给骨架屏留内边距
 .shopping__loading {
   padding: $spacing-lg;
-}
-
-// 预览面板：未生成清单时展示前端聚合结果
-.shopping__preview {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-md;
-  align-items: flex-start;
-  padding: $spacing-xl;
-  background-color: $bg-page;
-  border-radius: $radius-md;
-}
-
-// 预览标题
-.shopping__preview-title {
-  font-size: $font-size-lg;
-  color: $text-primary;
-}
-
-// 预览数字
-.shopping__preview-text {
-  font-size: $font-size-base;
-  color: $text-regular;
-
-  strong {
-    color: $color-primary-dark;
-  }
-}
-
-// 预览说明：弱化文字
-.shopping__preview-hint {
-  font-size: $font-size-xs;
-  color: $text-secondary;
 }
 
 // 分组容器
@@ -1083,12 +1017,13 @@ const printRows = computed(() => {
   color: $color-accent;
 }
 
-// 清单项：一行展示名称/分量表单/单位/建议量/金额/标签/操作
+// 清单项：左侧食材名；右侧「数量表单 + 建议/库存标签」纵向两行；删除按钮贴右
 .shopping__row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(160px, 1fr) auto 36px;
+  gap: $spacing-md;
   align-items: center;
-  gap: $spacing-sm;
-  padding: $spacing-xs 0;
+  padding: $spacing-sm 0;
   font-size: $font-size-sm;
   border-bottom: 1px solid rgba($border-color-light, 0.6);
 
@@ -1097,9 +1032,57 @@ const printRows = computed(() => {
   }
 }
 
-// 食材名：固定宽度，保证分量列对齐
+// 右侧数量区：第一行表单/单位，第二行建议与标签
+.shopping__qty-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  min-width: 190px;
+}
+
+// 数量表单行
+.shopping__qty-line {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-xs;
+}
+
+// 建议/库存提示行（换行显示）
+.shopping__meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: $spacing-xs;
+}
+
+// 无用量「按需购买」：右侧文字提示
+.shopping__need {
+  font-size: $font-size-sm;
+  color: $text-secondary;
+  white-space: nowrap;
+}
+
+// 删除按钮列：贴右
+.shopping__row-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+// 食材名 + 来源菜谱：一个单元格内纵向排列，避免来源被当成独立网格列
+.shopping__name-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+// 食材名：占剩余宽度
 .shopping__name {
-  min-width: 96px;
+  min-width: 0;
   color: $text-primary;
 }
 
@@ -1117,12 +1100,6 @@ const printRows = computed(() => {
 // 单位文字
 .shopping__unit {
   min-width: 32px;
-  color: $text-secondary;
-}
-
-// 建议采购量提示
-.shopping__suggest {
-  font-size: $font-size-xs;
   color: $text-secondary;
 }
 
@@ -1201,16 +1178,14 @@ const printRows = computed(() => {
   color: $text-secondary;
 }
 
-// 删除按钮：推到最右侧
-.shopping__remove {
-  margin-left: auto;
-}
-
-// 重新生成按钮容器
-.shopping__regenerate {
-  display: flex;
-  justify-content: flex-end;
-  margin-top: $spacing-md;
+// 按需购买的来源菜谱：显示在食材名下方，多处来源按行展示
+.shopping__source {
+  display: block;
+  margin-top: 2px;
+  font-size: $font-size-xs;
+  font-style: normal;
+  color: $text-secondary;
+  white-space: pre-line;
 }
 
 // 固定底部栏：白底 + 顶部阴影
@@ -1379,5 +1354,104 @@ const printRows = computed(() => {
 .shopping__preview-dialog-amount {
   min-width: 96px;
   color: $text-primary;
+}
+
+// 手机断点（R5）：分组单列、行内换行、固定底部栏避开底部 Tab
+@media (max-width: $bp-mobile) {
+  // Tab 内容多留底部空间：固定合计栏 + 底部导航
+  .shopping__tabs {
+    padding-bottom: 170px;
+  }
+
+  .shopping__group {
+    padding: $spacing-md;
+  }
+
+  .shopping__group-head {
+    flex-wrap: wrap;
+  }
+
+  // 采购行：第一行食材名/来源，第二行右侧数量与删除按钮，建议/标签在数量下方换行
+  .shopping__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 36px;
+    align-items: center;
+    gap: $spacing-xs;
+    padding: $spacing-sm 0;
+  }
+
+  .shopping__name {
+    grid-column: 1 / -1;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  // 数量区：第一行表单+单位，第二行建议/标签，整体靠右
+  .shopping__qty-group {
+    grid-column: 1;
+    min-width: 0;
+    width: 100%;
+  }
+
+  .shopping__qty-line {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .shopping__meta-line {
+    justify-content: flex-end;
+  }
+
+  .shopping__row-actions {
+    grid-column: 2;
+    flex-shrink: 0;
+  }
+
+  // 核算表单/采购数量输入框统一窄宽
+  .shopping__amount-input,
+  .shopping__price-input {
+    width: 100px;
+  }
+
+  // 核算表头在手机上无意义：直接隐藏，行内按字段换行
+  .shopping__table-head {
+    display: none;
+  }
+
+  .shopping__row--account,
+  .shopping__row--account-done {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: $spacing-xs;
+    padding: $spacing-sm 0;
+  }
+
+  .shopping__field {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .shopping__actions {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+  }
+
+  // 固定合计栏：抬到底部 Tab 之上，左右留 16px
+  .shopping__footer-fixed {
+    right: $spacing-md;
+    left: $spacing-md;
+    bottom: calc(#{$bottom-tab-height} + env(safe-area-inset-bottom));
+  }
+
+  .shopping__footer {
+    gap: $spacing-sm;
+    padding: $spacing-sm $spacing-md;
+  }
+
+  .shopping__footer-actions {
+    width: 100%;
+    margin-left: 0;
+  }
 }
 </style>

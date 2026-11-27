@@ -147,6 +147,11 @@ export function extractIngredientName(item) {
   let text = cleanInline(item)
   if (!text) return ''
   if (/^(注|备注|提示|说明|小贴士|建议|提前|准备)/.test(text)) return ''
+  // 原料清单偶有「数量在前」的写法：1 袋 半成品意大利面 / 未过期的一袋速冻水饺
+  // 先去掉状态词和开头的数量+单位，否则 findAmountStartIndex 会从 0 开始导致名称为空
+  text = text
+    .replace(/^(未过期的|未开封的|解冻的|新鲜的|袋装的)\s*/, '')
+    .replace(new RegExp(`^(?:${AMOUNT_START_REGEX.source})\\s*`), '')
   // 截掉用量/等号之后的内容
   const amountIndex = findAmountStartIndex(text)
   let candidate = amountIndex >= 0 ? text.slice(0, amountIndex) : text
@@ -177,13 +182,13 @@ export function isPlausibleIngredientName(name) {
   if (value.length > 10) return false
   if (/[。！？；：，、/\\*()（）[\]【】]/.test(value)) return false
   if (
-    /(或|如果|基于|建议|通常|用量|热量|份量|成正比|拳头|牌子|准备|放入|觉得|含有|特有|二选一|混合|制成|左右|以上|以下)/.test(
+    /(或|如果|基于|建议|通常|用量|热量|份量|成正比|拳头|牌子|准备|放入|觉得|含有|特有|二选一|制成|左右|以上|以下)/.test(
       value,
     )
   )
     return false
   if (/等.+类/.test(value)) return false
-  if (/^(淹|果酱|鉴于|食材|其中|根据|所有|每|各种|两种|三种)/.test(value)) return false
+  if (/^(淹|鉴于|食材|其中|根据|所有|每|各种|两种|三种)/.test(value)) return false
   if (value.endsWith('的')) return false
   return true
 }
