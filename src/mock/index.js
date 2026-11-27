@@ -10,7 +10,7 @@ import { AxiosError } from 'axios'
 
 import { aggregateShoppingList } from '@/utils/aggregate'
 import { DEFAULT_PANTRY, NUTRITION_RECOMMEND } from '@/utils/constants'
-import { addDays, formatDate, getWeekStart, getWeekdayLabel, parseDate } from '@/utils/date'
+import { addDays, formatDate, getWeekStart, parseDate } from '@/utils/date'
 import { deepClone } from '@/utils/deepClone'
 import { recommendRecipes } from '@/utils/recommend'
 import { canMerge, normalize, toDisplay } from '@/utils/unit'
@@ -18,7 +18,6 @@ import { canMerge, normalize, toDisplay } from '@/utils/unit'
 import categories from './data/categories.json'
 import ingredientsGenerated from './data/ingredients.generated.json'
 import ingredientsSeed from './data/ingredients.json'
-import recipes from './data/recipes.json'
 import users from './data/users.json'
 import {
   getAllImportedSummaries,
@@ -31,6 +30,10 @@ import {
 // R1：食材字典 = 现有 75 条 + R0 生成 858 条（id 1001+）。
 // 管理端新增/编辑/删除仍操作这个数组；生成条目默认允许编辑（R7 再收口只读标记）。
 const ingredients = [...ingredientsSeed, ...ingredientsGenerated]
+
+// R3：自建的 40 道示范菜谱已从数据集中移除（验收意见：移除所有自建菜谱）；
+// 此数组只保留「管理端新增的菜谱」，初始为空。导入目录统一从 ./catalog.js 获取。
+const recipes = []
 
 // 食材索引：按 id / 名称 / 别名查找（导入菜谱的食材行可能只有名称，没有 ingredientId）
 const ingredientById = new Map(ingredients.map((item) => [item.id, item]))
@@ -71,6 +74,7 @@ function findIngredient(row) {
 
 // 本地菜谱摘要：在原有 toRecipeSummary 字段基础上补充来源/只读标记与主料（R1 导入数据接入用）
 function toLocalRecipeSummary(recipe) {
+  const dishCategory = getLocalDishCategory(recipe.categoryId)
   return {
     ...toRecipeSummary(recipe),
     source: 'local',
@@ -79,6 +83,10 @@ function toLocalRecipeSummary(recipe) {
     hasText: true,
     hasVideo: false,
     videoBv: '',
+    // 菜品分类（R3 菜谱页筛选/展示统一口径；本地菜谱按食材品类近似映射）
+    dishCategoryId: dishCategory?.id ?? null,
+    dishCategoryKey: dishCategory?.key || 'other',
+    dishCategoryName: dishCategory?.name || '其他',
     // 主料名（非可选、排除调料）：供「现有食材可做」判断与 R3 卡片展示，口径与导入菜谱一致
     mainIngredients: (recipe.ingredients || [])
       .filter((row) => !row.optional)
@@ -101,11 +109,25 @@ function getAllRecipeSummaries() {
   return [...recipes.map(toLocalRecipeSummary), ...getAllImportedSummaries()]
 }
 
-/** 是否存在该菜谱（收藏等校验用） */
-function recipeExists(recipeId) {
-  return (
-    recipes.some((item) => item.id === Number(recipeId)) || Boolean(getImportedSummary(recipeId))
-  )
+// 菜品分类（categories.type='dish'）按 key 建索引；本地菜谱没有菜品分类，按食材品类近似映射
+const dishCategoryByKey = new Map(
+  categories.filter((item) => item.type === 'dish').map((item) => [item.key, item]),
+)
+const DISH_KEY_BY_ING_CATEGORY_ID = {
+  1: 'vegetable', // 蔬菜 → 素菜
+  2: 'meat', // 肉禽 → 肉菜
+  3: 'aquatic', // 水产 → 水产
+  4: 'vegetable', // 蛋奶 → 素菜（本地 40 道里蛋类菜多为家常素菜，近似归类）
+  5: 'staple', // 主食 → 主食
+  6: 'condiment', // 调味 → 调料
+  7: 'other', // 其他 → 其他
+  8: 'vegetable', // 水果 → 素菜
+}
+
+/** 本地菜谱按食材品类近似映射菜品分类（R3 菜谱页统一按菜品分类筛选） */
+function getLocalDishCategory(categoryId) {
+  const dish = dishCategoryByKey.get(DISH_KEY_BY_ING_CATEGORY_ID[Number(categoryId)] || 'other')
+  return dish || dishCategoryByKey.get('other')
 }
 
 // 模拟 token 前缀：mock 环境没有真服务端 session，用 "mock-token-用户名" 让刷新页面后仍能找回用户
@@ -255,6 +277,10 @@ function getRecipeListHandler(config) {
   const stockOnly = toBooleanParam(params.stockOnly)
   const hasVideoFilter =
     params.hasVideo === undefined || params.hasVideo === '' ? null : toBooleanParam(params.hasVideo)
+  const dishCategoryId =
+    params.dishCategoryId === undefined || params.dishCategoryId === ''
+      ? null
+      : Number(params.dishCategoryId)
 
   // 数据范围：家庭用户只看已上架（status=1）；管理员默认看全部，可用 status 参数再筛
   const currentUser = getCurrentMockUser(config)
@@ -278,8 +304,11 @@ function getRecipeListHandler(config) {
   // 烹饪方式：精确匹配（如"炒"）；导入菜谱映射不到的归「其他」
   if (method) list = list.filter((recipe) => recipe.method === method)
 
-  // 品类 / 难度：数字精确匹配
+  // 品类 / 难度：数字精确匹配（categoryId=食材品类；dishCategoryId=菜品分类，R3 菜谱页用）
   if (categoryId !== null) list = list.filter((recipe) => recipe.categoryId === categoryId)
+  if (dishCategoryId !== null) {
+    list = list.filter((recipe) => recipe.dishCategoryId === dishCategoryId)
+  }
   if (difficulty !== null) list = list.filter((recipe) => recipe.difficulty === difficulty)
 
   // 视频可用 / 现有食材可做（R3 的 Switch 会用到；R1 先提供接口能力）
@@ -298,10 +327,7 @@ function getRecipeListHandler(config) {
   return { list: pageList, total, page, pageSize }
 }
 
-// ---------- 菜谱详情 / 收藏 handler（S4）----------
-
-// mock 内存里的收藏集合：让接口"看起来可用"；真正的收藏状态以 Pinia 持久化为准
-const favoriteRecipeIds = new Set()
+// ---------- 菜谱详情 handler（S4；收藏功能已在 R3 验收整改中移除）----------
 
 // 详情：本地菜谱返回完整配方（食材 join 名称/基准单位）；导入菜谱按分类懒加载详情 chunk
 async function getRecipeDetailHandler(config, routeParams) {
@@ -322,6 +348,7 @@ async function getRecipeDetailHandler(config, routeParams) {
   if (!recipe || (!isAdmin && recipe.status !== 1)) httpError(404, '菜谱不存在或已下架')
 
   const categoryName = categories.find((item) => item.id === recipe.categoryId)?.name || ''
+  const localDishCategory = getLocalDishCategory(recipe.categoryId)
   const detailIngredients = recipe.ingredients.map((row) => {
     const ingredient = ingredients.find((item) => item.id === row.ingredientId)
     return {
@@ -333,7 +360,15 @@ async function getRecipeDetailHandler(config, routeParams) {
   return {
     ...recipe,
     categoryName,
+    // R3：本地菜谱也补上菜品分类，保证列表卡片与详情抽屉展示口径一致
+    dishCategoryId: localDishCategory?.id ?? null,
+    dishCategoryKey: localDishCategory?.key || 'other',
+    dishCategoryName: localDishCategory?.name || '其他',
     ingredients: detailIngredients,
+    // 本地菜谱没有原始 Markdown 分节/配图（R3 抽屉用 steps 兜底渲染文图做法）
+    sections: [],
+    images: [],
+    tools: [],
     source: 'local',
     readOnly: false,
     hasText: true,
@@ -342,15 +377,7 @@ async function getRecipeDetailHandler(config, routeParams) {
   }
 }
 
-// 切换收藏：返回最新收藏状态（前端再把结果写进 recipe store）
-function toggleFavoriteHandler(config, routeParams) {
-  const recipeId = Number(routeParams.id)
-  if (!recipeExists(recipeId)) httpError(404, '菜谱不存在')
-
-  if (favoriteRecipeIds.has(recipeId)) favoriteRecipeIds.delete(recipeId)
-  else favoriteRecipeIds.add(recipeId)
-  return { favorite: favoriteRecipeIds.has(recipeId) }
-}
+// ---------- 菜谱详情 handler（S4；收藏功能已在 R3 验收整改中移除）----------
 
 // ---------- 字典接口 handler（S5 建立，S9 扩展管理端增删改）----------
 
@@ -863,26 +890,29 @@ function toPlanItemResponse(item) {
 }
 
 // 种子上周计划：让「复制上周」一进页面就能验收（日期相对"今天"动态生成）
+// R3：自建菜谱已移除，上周种子改用导入目录里的真实菜谱（按标题查找 id，找不到则跳过）
 function seedLastWeekPlan() {
   const currentWeekStart = getWeekStart(new Date())
   const lastWeekStart = addDays(currentWeekStart, -7)
   const plan = ensurePlan(lastWeekStart)
   const seedItems = [
-    { offset: 0, mealType: 'breakfast', recipeId: 10, servings: 2 }, // 小米粥
-    { offset: 0, mealType: 'dinner', recipeId: 2, servings: 3 }, // 红烧肉
-    { offset: 1, mealType: 'lunch', recipeId: 1, servings: 2 }, // 番茄炒蛋
-    { offset: 2, mealType: 'dinner', recipeId: 4, servings: 2 }, // 清蒸鲈鱼
-    { offset: 3, mealType: 'lunch', recipeId: 3, servings: 3 }, // 宫保鸡丁
-    { offset: 4, mealType: 'dinner', recipeId: 8, servings: 2 }, // 鱼香肉丝
+    { offset: 0, mealType: 'breakfast', title: '小米粥' },
+    { offset: 0, mealType: 'dinner', title: '红烧鱼' },
+    { offset: 1, mealType: 'lunch', title: '西红柿炒鸡蛋' },
+    { offset: 2, mealType: 'dinner', title: '清蒸鲈鱼' },
+    { offset: 3, mealType: 'lunch', title: '宫保鸡丁' },
+    { offset: 4, mealType: 'dinner', title: '水煮肉片' },
   ]
   seedItems.forEach((item, index) => {
+    const recipe = getAllImportedSummaries().find((row) => row.title === item.title)
+    if (!recipe) return
     planItems.push({
       id: planItemSeedId++,
       planId: plan.id,
       date: addDays(lastWeekStart, item.offset),
       mealType: item.mealType,
-      recipeId: item.recipeId,
-      servings: item.servings,
+      recipeId: recipe.id,
+      servings: 2,
       sort: index,
     })
   })
@@ -1755,101 +1785,6 @@ function isDateInWeek(date, weekStart) {
   return date >= weekStart && date <= addDays(weekStart, 6)
 }
 
-// 工作台概览：本周计划 / 支出 / 采购状态 / 待采购 Top5 / 临期库存 / 按天摘要
-async function getStatsOverviewHandler(config) {
-  const weekStart = String(config.params?.weekStart || getWeekStart(new Date()))
-  const plan = plans.find((item) => item.weekStart === weekStart)
-  const items = plan ? planItems.filter((item) => item.planId === plan.id) : []
-  // 导入菜谱先补详情，计划预估金额才能算准
-  await ensurePlanningRecipes(items.map((item) => item.recipeId))
-
-  // 卡片 1：已排餐数（本周 7 天 × 3 餐，mealTotal 固定 21 供页面显示分母）
-  const mealPlanned = items.length
-
-  // 卡片 2：本周计划预估金额 = Σ（每份成本 × 份数），全程整数分；成本未知按 0 计
-  const planEstimateFen = items.reduce((sum, item) => {
-    const recipe = findPlanningRecipeSync(item.recipeId)
-    const costFen = calcRecipeCostFenByServing(recipe)
-    return sum + (costFen ?? 0) * item.servings
-  }, 0)
-
-  // 卡片 3：本周已确认核算的实际支出（没有确认核算就是 0）
-  const actualExpenseFen = expenses
-    .filter((row) => isDateInWeek(row.date, weekStart))
-    .reduce((sum, row) => sum + row.amountFen, 0)
-
-  // 采购 / 核算状态：给工作台展示"下一步该做什么"（none → draft → confirmed → account-draft → done）
-  const list = shoppingLists.find((item) => item.weekStart === weekStart)
-  const account = shoppingAccounts.find((item) => item.weekStart === weekStart)
-  let shoppingStatus = 'none'
-  if (list) shoppingStatus = list.status === 'confirmed' ? 'confirmed' : 'draft'
-  if (account) shoppingStatus = account.status === 'done' ? 'done' : 'account-draft'
-
-  // 待采购 Top5：有采购清单时按预估金额降序取前 5；
-  // 沿用采购清单页口径：只展示食材与分量，不展示金额（priceFen 仅用于排序）
-  const topPending = []
-  if (list) {
-    const rows = []
-    list.groups.forEach((group) => rows.push(...group.items))
-    rows.push(...list.unmergeableGroup.items)
-    rows.sort((a, b) => b.priceFen - a.priceFen)
-    rows.slice(0, 5).forEach((item) => topPending.push({ name: item.name, display: item.display }))
-  }
-
-  // 临期库存：到期日在「今天 ~ 今天 + 3 天」之间（含今天）；库存记录由库存页维护
-  const today = formatDate(new Date())
-  const expiringItems = pantryItems
-    .filter((item) => item.expireAt >= today && item.expireAt <= addDays(today, 3))
-    .map((item) => {
-      const ingredient = ingredients.find((row) => row.id === item.ingredientId)
-      return {
-        ingredientId: item.ingredientId,
-        name: ingredient ? ingredient.name : '未知食材',
-        display: toDisplay(item.amount, item.unit),
-        expireAt: item.expireAt,
-        // 剩余天数：两个 00:00 的本地日期相减，除以一天的毫秒数；用 Math.round 规避夏令时误差
-        daysLeft: Math.round((parseDate(item.expireAt) - parseDate(today)) / 86400000),
-      }
-    })
-
-  // 本周计划摘要：固定返回 7 天，工作台按天展示；meals 只带餐次 + 菜名，点击整行跳一周计划
-  const days = Array.from({ length: 7 }, (_, index) => {
-    const date = addDays(weekStart, index)
-    const dayItems = items.filter((item) => item.date === date)
-    // 同一天内按 早餐 → 午餐 → 晚餐 排序，和一周计划页保持一致
-    dayItems.sort(
-      (a, b) => (MEAL_ORDER[a.mealType] ?? 0) - (MEAL_ORDER[b.mealType] ?? 0) || a.id - b.id,
-    )
-    return {
-      date,
-      weekday: getWeekdayLabel(date),
-      mealCount: dayItems.length,
-      meals: dayItems.map((item) => ({
-        mealType: item.mealType,
-        title: findRecipeSummary(item.recipeId)?.title || '菜谱已删除',
-      })),
-    }
-  })
-
-  return {
-    weekStart,
-    mealPlanned,
-    mealTotal: 21,
-    planEstimateFen,
-    actualExpenseFen,
-    // 周预算来自家庭设置（S9 接入）：工作台预算卡 / 剩余预算都读这个字段
-    budgetFen: family.weekBudgetFen,
-    shoppingStatus,
-    pendingShoppingCount: list ? list.summary.itemCount : 0,
-    topPending,
-    expiringCount: expiringItems.length,
-    expiringItems,
-    days,
-    // R1：菜谱总数含本地 + 导入（工作台卡片展示"全库菜谱数"）
-    recipeCount: getAllRecipeSummaries().filter((row) => row.status === 1).length,
-  }
-}
-
 // 支出趋势：按周汇总 expenses（金额单位：分）；budget 取家庭设置周预算（S9 接入）
 function getExpenseTrendHandler(config) {
   const weeks = normalizeWeeks(config.params?.weeks ?? 8)
@@ -2070,7 +2005,6 @@ const routes = [
   { method: 'put', path: '/recipes/:id', handler: updateRecipeHandler },
   { method: 'delete', path: '/recipes/:id', handler: deleteRecipeHandler },
   { method: 'put', path: '/recipes/:id/status', handler: updateRecipeStatusHandler },
-  { method: 'post', path: '/recipes/:id/favorite', handler: toggleFavoriteHandler },
   { method: 'get', path: '/categories', handler: getCategoriesHandler },
   { method: 'post', path: '/categories', handler: createCategoryHandler },
   { method: 'put', path: '/categories/:id', handler: updateCategoryHandler },
@@ -2112,8 +2046,7 @@ const routes = [
   // S9 家庭设置：成员数 / 周预算 / 忌口 / 常备调料
   { method: 'get', path: '/family', handler: getFamilyHandler },
   { method: 'put', path: '/family', handler: updateFamilyHandler },
-  // S8 数据统计：5 个只读统计接口
-  { method: 'get', path: '/stats/overview', handler: getStatsOverviewHandler },
+  // S8 数据统计：只读统计接口（工作台概览随 R3 删除工作台一并移除）
   { method: 'get', path: '/stats/expense-trend', handler: getExpenseTrendHandler },
   { method: 'get', path: '/stats/nutrition', handler: getNutritionHandler },
   { method: 'get', path: '/stats/category-share', handler: getCategoryShareHandler },

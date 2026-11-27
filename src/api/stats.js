@@ -1,16 +1,7 @@
-// 数据统计接口（S8）
+// 数据统计接口（S8；R3 删除工作台后只保留统计页使用的 4 个接口）
 // 数据来源：支出（S7 确认核算写入的 expenses）+ 一周计划 + 菜谱营养（每份）。
 // 统计口径见各函数注释；金额一律「分」，由页面用 utils/format.js 转成元展示。
 import request from '@/utils/request'
-
-/**
- * 工作台概览：本周已排餐数、预估金额、实际支出、采购状态、待采购 Top5、临期库存、按天摘要
- * @param {{ weekStart?: string }} params 周一日期 YYYY-MM-DD（缺省为本周）
- * @returns {Promise<object>} 概览数据
- */
-export function getStatsOverview(params) {
-  return request.get('/stats/overview', { params })
-}
 
 /**
  * 支出趋势：按周汇总的支出金额（金额单位：分）

@@ -3,7 +3,7 @@
 //        过滤后的路由表再 → toMenuTree → S3 的 AppMenu 渲染菜单
 
 /**
- * 把父子路径拼成绝对路径：父 '/' + 子 'dashboard' → '/dashboard'
+ * 把父子路径拼成绝对路径：父 '/' + 子 'recipes' → '/recipes'
  * @param {string} parentPath 父级绝对路径
  * @param {string} path 当前路由的 path
  * @returns {string} 绝对路径
@@ -125,10 +125,11 @@ export function isKnownRoutePath(routes, path) {
 }
 
 /**
- * 登录后的默认首页：管理员进管理端，家庭用户进工作台
+ * 登录后的默认首页：管理员进管理端，家庭用户进菜谱页
+ * （R3 移除工作台后，家庭端首页改为「菜谱」）
  * @param {string} role 当前角色
  * @returns {string} 首页路径
  */
 export function getHomePathByRole(role) {
-  return role === 'admin' ? '/admin/recipes' : '/dashboard'
+  return role === 'admin' ? '/admin/recipes' : '/recipes'
 }

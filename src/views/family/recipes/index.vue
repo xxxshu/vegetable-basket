@@ -1,33 +1,41 @@
 <!--
-  菜谱库（前台，S4）：
-  - 搜索筛选：通用 SearchForm（关键词防抖 300ms + 烹饪方式 + 品类 + 难度 + 排序 + 重置）
-  - 卡片网格 4 列 + 分页 + 骨架屏 + 空态/错误重试
-  - 收藏状态来自 recipe store（持久化）
+  菜谱列表（R3 重构 + keep-alive 状态保留）
+  - 数据源：HowToCook + cook 导入目录（共 1019 道）
+  - 筛选：关键词（防抖）/ 菜品分类 / 难度 / 排序 + Switch「现有食材可做」
+  - 卡片：图片或 emoji、菜名、难度/热量/耗时/视频标记；点击弹出底部详情抽屉
+  - 详情：RecipeDetailDrawer（文图做法独立页 / 视频做法 / 加入计划）
+  - 本页被 keep-alive 缓存：从文图做法页返回时保留筛选、页码、当前抽屉
 -->
 <script setup>
-import { onMounted, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, nextTick, onActivated, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 
-import { getRecipeList, toggleFavorite } from '@/api/recipe'
+import { getCategories } from '@/api/dict'
+import { getRecipeList } from '@/api/recipe'
 import EmptyState from '@/components/EmptyState.vue'
 import PageContainer from '@/components/PageContainer.vue'
 import RecipeCard from '@/components/RecipeCard.vue'
+import RecipeDetailDrawer from '@/components/RecipeDetailDrawer.vue'
 import SearchForm from '@/components/SearchForm.vue'
 import { useDebounce } from '@/composables/useDebounce'
-import { useRecipeStore } from '@/stores'
-import { DIFFICULTY, ING_CATEGORIES, METHODS } from '@/utils/constants'
+import { DIFFICULTY, METHODS } from '@/utils/constants'
 
+// 组件名用于 keep-alive 缓存：从文图做法页返回时保留筛选/页码/详情抽屉状态
+defineOptions({ name: 'RecipeListPage' })
+
+const route = useRoute()
 const router = useRouter()
-const recipeStore = useRecipeStore()
 
 // 筛选条件：ref 对象便于 SearchForm 通过 v-model 整体同步
 const filters = ref({
   keyword: '',
   method: '',
-  categoryId: '',
+  dishCategoryId: '',
   difficulty: '',
   sort: 'default',
 })
+// 「现有食材可做」开关：开启后只请求主料都在库存里的菜谱（mock 参数 stockOnly）
+const stockOnly = ref(false)
 
 // 排序选项：与 mock 的 sort 契约一致
 const sortOptions = [
@@ -37,13 +45,15 @@ const sortOptions = [
   { label: '热量从低到高', value: 'calories-asc' },
   { label: '热量从高到低', value: 'calories-desc' },
 ]
-// 下拉选项：复用全局字典常量；品类 id = 下标 + 1（与 mock categories.json 的 id 一致）
+// 烹饪方式选项：来自全局常量（R1 起含「其他」）
 const methodOptions = METHODS.map((name) => ({ label: name, value: name }))
+// 难度选项
 const difficultyOptions = DIFFICULTY.map((name, index) => ({ label: name, value: index + 1 }))
-const categoryOptions = ING_CATEGORIES.map((name, index) => ({ label: name, value: index + 1 }))
+// 菜品分类选项：来自接口（type='dish'），异步加载
+const dishCategoryOptions = ref([])
 
-// 搜索表单配置（SearchForm 消费）：结构与开发文档 6.3 的搜索区一致
-const filterFields = [
+// 搜索表单配置：菜品分类选项异步就绪后自动更新
+const filterFields = computed(() => [
   {
     type: 'input',
     label: '关键词',
@@ -52,10 +62,16 @@ const filterFields = [
     width: '220px',
   },
   { type: 'select', label: '烹饪方式', prop: 'method', options: methodOptions, width: '130px' },
-  { type: 'select', label: '品类', prop: 'categoryId', options: categoryOptions, width: '120px' },
+  {
+    type: 'select',
+    label: '菜品分类',
+    prop: 'dishCategoryId',
+    options: dishCategoryOptions.value,
+    width: '120px',
+  },
   { type: 'select', label: '难度', prop: 'difficulty', options: difficultyOptions, width: '110px' },
   { type: 'select', label: '排序', prop: 'sort', options: sortOptions, width: '150px' },
-]
+])
 
 // 列表数据与加载状态
 const list = ref([])
@@ -65,9 +81,17 @@ const pageSize = ref(12)
 const loading = ref(false)
 const loadFailed = ref(false)
 
+// 详情抽屉：当前查看的菜谱 id
+const drawerVisible = ref(false)
+const activeRecipeId = ref(null)
+// 从文图页返回时要自动恢复的抽屉菜谱 id（跳转前先关抽屉，避免 body 滚动锁带到文图页）
+const pendingTextRecipeId = ref(null)
+// 进入文图页前的页面滚动位置：keep-alive 只保留组件状态，window.scrollY 需要手动记录/恢复
+let savedListScrollTop = 0
+
 /**
  * 拉取当前条件下的菜谱列表
- * 副作用：更新 list/total/loading/loadFailed
+ * 副作用：更新 list / total / loading / loadFailed
  */
 async function fetchList() {
   loading.value = true
@@ -75,6 +99,7 @@ async function fetchList() {
   try {
     const data = await getRecipeList({
       ...filters.value,
+      stockOnly: stockOnly.value ? 1 : '',
       page: page.value,
       pageSize: pageSize.value,
     })
@@ -90,6 +115,16 @@ async function fetchList() {
   }
 }
 
+/** 加载菜品分类字典（失败不阻塞列表，筛选下拉为空即可） */
+async function loadDishCategories() {
+  try {
+    const categories = await getCategories({ type: 'dish' })
+    dishCategoryOptions.value = categories.map((item) => ({ label: item.name, value: item.id }))
+  } catch {
+    dishCategoryOptions.value = []
+  }
+}
+
 // 关键词防抖 300ms：连续输入只发最后一次请求（手写防抖见 composables/useDebounce.js）
 const { run: runSearch, cancel: cancelSearch } = useDebounce(() => {
   page.value = 1
@@ -99,7 +134,7 @@ const { run: runSearch, cancel: cancelSearch } = useDebounce(() => {
 /**
  * 监听筛选条件变化：
  * - 只有关键词变化 → 走防抖（避免每敲一个字就请求）
- * - 其它条件变化 / 多个条件同时变化 → 立即重置到第 1 页并请求（并取消未执行的防抖）
+ * - 其它条件变化 → 立即重置到第 1 页并请求（并取消未执行的防抖）
  */
 watch(
   () => ({ ...filters.value }),
@@ -107,7 +142,7 @@ watch(
     const onlyKeywordChanged =
       next.keyword !== prev.keyword &&
       next.method === prev.method &&
-      next.categoryId === prev.categoryId &&
+      next.dishCategoryId === prev.dishCategoryId &&
       next.difficulty === prev.difficulty &&
       next.sort === prev.sort
 
@@ -121,6 +156,13 @@ watch(
   },
 )
 
+// 切换「现有食材可做」：取消未执行防抖，回到第 1 页重新请求
+watch(stockOnly, () => {
+  cancelSearch()
+  page.value = 1
+  fetchList()
+})
+
 /** 回车立即搜索：取消防抖计时器，立刻按当前条件请求 */
 function handleSearchNow() {
   cancelSearch()
@@ -129,15 +171,16 @@ function handleSearchNow() {
 }
 
 /**
- * 清空全部筛选条件：回到默认值，由上面的 watch 统一处理"回到第 1 页 + 重新请求"
- * （先取消防抖，避免关键词的防抖计时器再补一次请求）
+ * 清空全部筛选条件：回到默认值并关闭「现有食材可做」
+ * （由 watch 统一处理"回到第 1 页 + 重新请求"）
  */
 function handleClearFilters() {
   cancelSearch()
+  stockOnly.value = false
   filters.value = {
     keyword: '',
     method: '',
-    categoryId: '',
+    dishCategoryId: '',
     difficulty: '',
     sort: 'default',
   }
@@ -156,34 +199,56 @@ function handleSizeChange() {
 }
 
 /**
- * 切换收藏：先调接口，成功后再写 recipe store（失败时状态不变，错误提示由拦截器弹出）
+ * 打开菜谱详情抽屉（替代原来的 /recipes/:id 路由页）
  * @param {object} recipe 菜谱摘要
  */
-async function handleToggleFavorite(recipe) {
-  const nextFavorite = !recipeStore.isFavorite(recipe.id)
-  try {
-    await toggleFavorite(recipe.id)
-    recipeStore.setFavorite(recipe.id, nextFavorite)
-  } catch {
-    // 请求失败：不修改收藏状态（提示已由请求层统一弹出）
-  }
+function openDetail(recipe) {
+  activeRecipeId.value = recipe.id
+  drawerVisible.value = true
 }
 
 /**
- * 进入菜谱详情
- * @param {object} recipe 菜谱摘要
+ * 详情抽屉点击「文图做法」：关闭抽屉（解除 body 滚动锁）→ 记录待恢复菜谱/滚动位置 → 跳转文图页
+ * @param {number|string} recipeId 菜谱 id
  */
-function goDetail(recipe) {
-  router.push(`/recipes/${recipe.id}`)
+function handleOpenText(recipeId) {
+  // 先记录当前滚动位置：文图页返回后要回到用户刚才浏览的位置
+  savedListScrollTop = window.scrollY
+  pendingTextRecipeId.value = recipeId
+  drawerVisible.value = false
+  router.push({ name: 'RecipeText', params: { id: recipeId } })
 }
 
-// 首次进入页面：加载第 1 页数据
-onMounted(fetchList)
+// 离开文图页去其他页面（而不是返回菜谱）时，取消“返回后自动打开抽屉”，避免误弹
+watch(
+  () => route.name,
+  (name) => {
+    if (name !== 'RecipeText' && name !== 'Recipes') pendingTextRecipeId.value = null
+  },
+)
+
+// 从文图页返回菜谱页（keep-alive 激活）时：恢复列表状态 + 自动打开原菜谱抽屉 + 恢复滚动位置
+onActivated(() => {
+  if (!pendingTextRecipeId.value) return
+  activeRecipeId.value = pendingTextRecipeId.value
+  drawerVisible.value = true
+  pendingTextRecipeId.value = null
+  // 等 DOM 与抽屉状态恢复后再滚动，否则会被后续渲染重置到顶部
+  nextTick(() => {
+    window.scrollTo({ top: savedListScrollTop, behavior: 'auto' })
+  })
+})
+
+// 首次进入页面：先加载菜品分类，再拉列表（keep-alive 缓存后不会重复执行）
+onMounted(async () => {
+  await loadDishCategories()
+  fetchList()
+})
 </script>
 
 <template>
   <!-- 页面容器：标题 + 右上角统计，内容区放搜索和卡片 -->
-  <PageContainer title="菜谱库">
+  <PageContainer title="菜谱">
     <template #extra>
       <span class="recipes__count">共 {{ total }} 道菜谱</span>
     </template>
@@ -196,6 +261,12 @@ onMounted(fetchList)
       @search="handleSearchNow"
       @reset="cancelSearch"
     />
+
+    <!-- 现有食材可做开关：开启后只显示库存里主料齐全的菜谱 -->
+    <div class="recipes__stock">
+      <el-switch v-model="stockOnly" active-text="现有食材可做" />
+      <span class="recipes__stock-hint">开启后只显示主料都能在库存中找到的菜谱</span>
+    </div>
 
     <!-- 错误态：请求失败，提供重新加载 -->
     <EmptyState
@@ -229,16 +300,9 @@ onMounted(fetchList)
       </div>
     </div>
 
-    <!-- 卡片网格：4 列（窄屏自适应） -->
+    <!-- 卡片网格：桌面 4 列，手机 2 列；点击打开详情抽屉 -->
     <div v-else class="recipes__grid">
-      <RecipeCard
-        v-for="recipe in list"
-        :key="recipe.id"
-        :recipe="recipe"
-        :favorite="recipeStore.isFavorite(recipe.id)"
-        @click="goDetail"
-        @toggle-favorite="handleToggleFavorite"
-      />
+      <RecipeCard v-for="recipe in list" :key="recipe.id" :recipe="recipe" @click="openDetail" />
     </div>
 
     <!-- 分页：有数据时才显示 -->
@@ -254,6 +318,13 @@ onMounted(fetchList)
         @size-change="handleSizeChange"
       />
     </div>
+
+    <!-- 菜谱详情抽屉：文图做法跳独立页，返回时由 keep-alive 恢复页码与抽屉 -->
+    <RecipeDetailDrawer
+      v-model="drawerVisible"
+      :recipe-id="activeRecipeId"
+      @open-text="handleOpenText"
+    />
   </PageContainer>
 </template>
 
@@ -264,7 +335,22 @@ onMounted(fetchList)
   color: $text-secondary;
 }
 
-// 卡片网格：4 列等宽，窄屏自动减少列数
+// 现有食材可做开关行：开关 + 一句说明
+.recipes__stock {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm 0;
+}
+
+// 开关说明：小字弱化
+.recipes__stock-hint {
+  font-size: $font-size-xs;
+  color: $text-secondary;
+}
+
+// 卡片网格：4 列等宽，窄屏自动减少列数（手机 2 列）
 .recipes__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -278,8 +364,8 @@ onMounted(fetchList)
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  @media (max-width: 600px) {
-    grid-template-columns: 1fr;
+  @media (max-width: $bp-mobile) {
+    gap: $spacing-sm;
   }
 }
 
@@ -297,7 +383,7 @@ onMounted(fetchList)
   height: 150px;
 }
 
-// 骨架信息区留白
+// 骨架文字区
 .recipes__skeleton-body {
   display: flex;
   flex-direction: column;
@@ -305,10 +391,10 @@ onMounted(fetchList)
   padding: $spacing-md;
 }
 
-// 分页：居中展示
+// 分页：居中，和卡片留出间距
 .recipes__pagination {
   display: flex;
   justify-content: center;
-  margin-top: $spacing-lg;
+  padding-top: $spacing-lg;
 }
 </style>

@@ -7,7 +7,7 @@
  * 不引任何 Markdown 解析库（零新增依赖、构建期执行）。
  */
 import { readdirSync, readFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { dirname, join, relative } from 'node:path'
 import { HOWTOCOOK_DISHES_ROOT, TOOL_KEYWORDS } from './constants.mjs'
 import {
   baseIngredientName,
@@ -95,6 +95,7 @@ export function parseHowToCookRecipe(file) {
 
   return {
     relPath: file.relPath,
+    dir: dirname(file.absPath),
     dishKey: file.dishKey,
     categoryDir: file.categoryDir,
     title,
@@ -213,8 +214,12 @@ function parseSections(lines) {
       index += 1
     }
     const paragraph = cleanInline(paragraphLines.join(' '))
-    if (paragraph) currentSection.blocks.push({ type: 'paragraph', text: paragraph })
-    else index += 1
+    // HowToCook 每篇结尾固定语（“如果您遵循本指南…”）对用户没有价值，R3 起不进入展示数据
+    if (paragraph && !/如果您遵循本指南/.test(paragraph)) {
+      currentSection.blocks.push({ type: 'paragraph', text: paragraph })
+    } else if (!paragraph) {
+      index += 1
+    }
   }
 
   return sections
@@ -390,14 +395,16 @@ function parseTimeMinutes(description) {
   return null
 }
 
-/** 收集正文中的图片引用（仅用于报告；R0 不打包 HowToCook 原图） */
+/** 收集正文中的图片引用（仅用于 R0R3 的封面补齐；按行解析以支持文件名里的括号） */
 function collectImages(raw) {
   const images = []
-  const regex = /!\[[^\]]*\]\(([^)]+)\)/g
-  let match
-  while ((match = regex.exec(raw)) !== null) {
+  for (const line of raw.split('\n')) {
+    // 整行图片语法：![alt](path)；路径可能包含中文/括号/空格
+    const match = line.trim().match(/^!\[[^\]]*\]\((.+)\)\s*$/)
+    if (!match) continue
     const src = match[1].trim()
-    if (src && !/^https?:/i.test(src)) images.push(src)
+    if (!src || /^https?:/i.test(src)) continue
+    images.push(src)
   }
   return images
 }

@@ -11,9 +11,10 @@ const AdminLayout = () => import('@/layouts/AdminLayout.vue')
 const LoginPage = () => import('@/views/login/index.vue')
 const NotFoundPage = () => import('@/views/NotFoundPage.vue')
 // 临时演示页：S3 用于验收公共组件，S5 起公共组件已在真实页面使用，演示页已删除
-// S4 菜谱库：列表 + 详情
+// S4 菜谱库：列表（R3 起详情改为底部抽屉，不再单独注册 /recipes/:id 路由）
 const RecipeList = () => import('@/views/family/recipes/index.vue')
-const RecipeDetail = () => import('@/views/family/recipes/detail.vue')
+// R3 验收整改：文图做法改为独立页面（抽屉只保留入口）
+const RecipeText = () => import('@/views/family/recipes/text.vue')
 // S5 管理端菜谱：列表 + 新增/编辑
 const AdminRecipeList = () => import('@/views/admin/recipes/index.vue')
 const AdminRecipeEdit = () => import('@/views/admin/recipes/edit.vue')
@@ -21,9 +22,8 @@ const AdminRecipeEdit = () => import('@/views/admin/recipes/edit.vue')
 const MealPlan = () => import('@/views/family/plan/index.vue')
 // S7 采购清单
 const ShoppingList = () => import('@/views/family/shopping/index.vue')
-// S8 数据统计 + 工作台
+// S8 数据统计（工作台已在 R3 删除）
 const StatsBoard = () => import('@/views/family/stats/index.vue')
-const Dashboard = () => import('@/views/family/dashboard/index.vue')
 // S9 食材库存 + 家庭设置 + 管理端字典
 const Pantry = () => import('@/views/family/pantry/index.vue')
 const FamilySettings = () => import('@/views/family/settings/index.vue')
@@ -46,27 +46,21 @@ export const asyncRoutes = [
     path: '/',
     name: 'FamilyRoot',
     component: FamilyLayout,
-    redirect: '/dashboard',
+    redirect: '/recipes',
     meta: { roles: ['family', 'admin'] },
     children: [
-      {
-        path: 'dashboard',
-        name: 'Dashboard',
-        component: Dashboard,
-        meta: { title: '工作台', icon: 'Odometer', roles: ['family', 'admin'] },
-      },
       {
         path: 'recipes',
         name: 'Recipes',
         component: RecipeList,
-        meta: { title: '菜谱库', icon: 'Dish', roles: ['family', 'admin'] },
+        meta: { title: '菜谱', icon: 'Dish', roles: ['family', 'admin'] },
       },
       {
-        // 详情页不出现在菜单里，只能从列表点进来
-        path: 'recipes/:id',
-        name: 'RecipeDetail',
-        component: RecipeDetail,
-        meta: { title: '菜谱详情', roles: ['family', 'admin'], hidden: true },
+        // 文图做法独立页面：不在菜单展示，从详情抽屉进入
+        path: 'recipes/:id/text',
+        name: 'RecipeText',
+        component: RecipeText,
+        meta: { title: '文图做法', roles: ['family', 'admin'], hidden: true },
       },
       {
         path: 'plan',

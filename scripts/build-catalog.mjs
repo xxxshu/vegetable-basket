@@ -7,8 +7,18 @@
  *       public/images/recipes/*.webp、脚本缓存报告 scripts/.cache/build-report.json
  * 说明：只依赖 Node 内置模块，零新增依赖；脚本幂等，可重复运行。
  */
-import { existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
-import { dirname, join } from 'node:path'
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs'
+import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
+import { basename, dirname, extname, join, resolve } from 'node:path'
 import { Buffer } from 'node:buffer'
 import process from 'node:process'
 import { fileURLToPath } from 'node:url'
@@ -100,7 +110,16 @@ const stats = {
   ingredientEntries: 0,
   structuredIngredientEntries: 0,
   ingredientDict: { existing: 0, generated: 0, observed: 0 },
-  images: { planned: 0, downloaded: 0, skipped: 0, failed: [] },
+  images: {
+    planned: 0,
+    downloaded: 0,
+    skipped: 0,
+    failed: [],
+    localPlanned: 0,
+    localOptimized: 0,
+    localSkipped: 0,
+    localFailed: [],
+  },
   files: {},
   samples: {},
 }
@@ -164,13 +183,31 @@ async function main() {
   // 5. 下载 cook 已转好的 WebP 配图（208 张，幂等）
   const imageMap = await downloadRecipeImages(recipeText)
 
+  // 5.1 补齐 HowToCook 独有配图：cook 没有收录的 142 篇里，有原图的优先压成本地 JPEG 当封面
+  //     （R3 验收：朱雀汤等菜谱的图片此前缺失，只有 emoji）
+  const howToCookCoverMap = optimizeHowToCookCovers({
+    htcRecipes,
+    cookRowByDishKey,
+    imageMap,
+  })
+
   // 6. 组装统一目录（HowToCook 374 篇 + 仅 cook 645 条）
   const records = []
   let nextId = 10001
   const sortedHtc = [...htcRecipes].sort((a, b) => a.dishKey.localeCompare(b.dishKey, 'zh-Hans-CN'))
   for (const recipe of sortedHtc) {
     const cookRow = cookRowByDishKey.get(recipe.dishKey) || null
-    records.push(buildTextRecord({ recipe, cookRow, id: nextId, imageMap, dictionary, food }))
+    records.push(
+      buildTextRecord({
+        recipe,
+        cookRow,
+        id: nextId,
+        imageMap,
+        howToCookCoverMap,
+        dictionary,
+        food,
+      }),
+    )
     nextId += 1
   }
   const sortedCookRows = [...cookRows].sort((a, b) => a.id - b.id)
@@ -229,7 +266,7 @@ async function main() {
 }
 
 /** HowToCook 菜谱记录（含 cook 元信息与视频） */
-function buildTextRecord({ recipe, cookRow, id, imageMap, dictionary, food }) {
+function buildTextRecord({ recipe, cookRow, id, imageMap, howToCookCoverMap, dictionary, food }) {
   const dishCategory = dishCategoryByDir(recipe.categoryDir)
   const cookDifficulty = mapCookDifficulty(cookRow?.difficulty)
   const difficultyStars = recipe.difficultyStars ?? cookDifficulty.stars ?? null
@@ -242,7 +279,10 @@ function buildTextRecord({ recipe, cookRow, id, imageMap, dictionary, food }) {
     PROJECT_METHODS.includes(method),
   )
   if (methods.length === 0) methods.push('其他')
-  const images = (cookRow ? imageMap.get(cookRow.id) || [] : []).slice()
+  const cookImages = cookRow ? imageMap.get(cookRow.id) || [] : []
+  // cook 没收录配图时，用 HowToCook 原图压缩出的本地封面兜底（R3 起）
+  const localCover = howToCookCoverMap.get(recipe.dishKey) || ''
+  const images = cookImages.length > 0 ? cookImages.slice() : localCover ? [localCover] : []
   const ingredients = mergeIngredientsWithCalc({ recipe, dictionary })
   const mainIngredients = pickMainIngredients(ingredients)
   return {
@@ -442,6 +482,104 @@ async function fetchOneImage({ url, filePath }) {
     }
   }
   return 'failed'
+}
+
+/**
+ * 用 HowToCook 原图补齐 cook 没有收录的配图（R3）：
+ * - 只处理「有 Markdown 正文但 cook 没配图」的菜谱（约 67 篇），取第一张本地图片作封面；
+ * - 调用 Windows 内置 .NET（System.Drawing）压到 900px 宽 JPEG，避免仓库塞进 100MB 原图；
+ * - 幂等：目标文件已存在会跳过；压缩失败则回退 emoji（不阻塞构建）。
+ * @param {{ htcRecipes: object[], cookRowByDishKey: Map, imageMap: Map }} input
+ * @returns {Map<string, string>} dishKey → 本地封面路径
+ */
+function optimizeHowToCookCovers({ htcRecipes, cookRowByDishKey, imageMap }) {
+  const coverByDishKey = new Map()
+  const jobs = []
+  const cacheDir = join(SCRIPT_ROOT, 'scripts', '.cache')
+  ensureDirectory(cacheDir)
+  const jobsFile = join(cacheDir, 'htc-image-jobs.json')
+
+  for (const recipe of htcRecipes) {
+    const cookRow = cookRowByDishKey.get(recipe.dishKey)
+    const cookImages = cookRow ? imageMap.get(cookRow.id) || [] : []
+    if (cookImages.length > 0) continue
+    const firstImage = (recipe.images || []).find((src) => !/^https?:/i.test(src))
+    if (!firstImage || !recipe.dir) continue
+    const srcPath = resolve(recipe.dir, firstImage)
+    if (!existsSync(srcPath)) {
+      warnings.push(`HowToCook 配图不存在：${recipe.relPath} → ${firstImage}`)
+      continue
+    }
+    const hash = createHash('sha1')
+      .update(`${recipe.relPath}|${firstImage}`)
+      .digest('hex')
+      .slice(0, 12)
+    const filename = `htc-${hash}.jpg`
+    jobs.push({
+      src: srcPath,
+      dest: join(IMAGE_ROOT, filename),
+      maxWidth: 900,
+      dishKey: recipe.dishKey,
+    })
+    coverByDishKey.set(recipe.dishKey, `/images/recipes/${filename}`)
+  }
+
+  stats.images.localPlanned = jobs.length
+  if (jobs.length === 0) return coverByDishKey
+
+  writeFileSync(jobsFile, `${JSON.stringify(jobs, null, 2)}\n`, 'utf8')
+  const scriptPath = join(SCRIPT_ROOT, 'scripts', 'lib', 'optimize-images.ps1')
+  const result = spawnSync(
+    'powershell.exe',
+    ['-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', scriptPath, jobsFile],
+    { encoding: 'utf8' },
+  )
+
+  if (result.error || result.status !== 0) {
+    warnings.push(
+      `HowToCook 配图压缩失败（回退 emoji）：${result.error?.message || result.stderr || '未知错误'}`,
+    )
+    stats.images.localFailed = jobs.map((job) => job.src)
+    coverByDishKey.clear()
+    return coverByDishKey
+  }
+
+  try {
+    const lines = String(result.stdout || '')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+    const parsed = JSON.parse(lines[lines.length - 1])
+    stats.images.localOptimized = Number(parsed.ok) || 0
+    stats.images.localSkipped = Number(parsed.skip) || 0
+    stats.images.localFailed = parsed.failed || []
+  } catch {
+    warnings.push('HowToCook 配图压缩结果解析失败（按已生成文件继续）')
+  }
+
+  // 压缩失败/文件缺失的封面移除，避免产物指向不存在的图片；
+  // 个别特殊编码（如 16bit PNG）无法用 .NET 转码时，直接复制原图兜底（体积通常很小）
+  const failedSources = new Set(
+    (stats.images.localFailed || []).map((item) => String(item).replace(/^convert-failed:\s*/, '')),
+  )
+  for (const job of jobs) {
+    if (!failedSources.has(job.src)) continue
+    try {
+      const copyName = `${basename(job.dest, '.jpg')}${extname(job.src)}`
+      copyFileSync(job.src, join(IMAGE_ROOT, copyName))
+      coverByDishKey.set(job.dishKey, `/images/recipes/${copyName}`)
+      stats.images.localFailed = stats.images.localFailed.filter(
+        (item) => !String(item).includes(job.src),
+      )
+    } catch {
+      // 复制也失败就保持 emoji 兜底
+    }
+  }
+  for (const [dishKey, publicPath] of coverByDishKey) {
+    const filePath = join(SCRIPT_ROOT, 'public', publicPath.replace(/^\//, ''))
+    if (!existsSync(filePath)) coverByDishKey.delete(dishKey)
+  }
+  return coverByDishKey
 }
 
 /** 校验产物完整性，异常直接抛出阻止生成错误数据 */
@@ -645,6 +783,7 @@ function printSummary(stats, warnings) {
     `原料条目：${stats.ingredientEntries}（结构化用量 ${stats.structuredIngredientEntries}，覆盖 ${stats.structuredIngredientRecipes} 道菜）`,
     `食材字典：现有 ${stats.ingredientDict.existing} 条 + 新增 ${stats.ingredientDict.generated} 条`,
     `图片：计划 ${stats.images.planned}，下载 ${stats.images.downloaded}，跳过 ${stats.images.skipped}，失败 ${stats.images.failed.length}`,
+    `HowToCook 本地封面：计划 ${stats.images.localPlanned}，生成 ${stats.images.localOptimized}，跳过 ${stats.images.localSkipped}，失败 ${stats.images.localFailed.length}`,
     `产物：index ${stats.files.index.kb} KB（gzip ${stats.files.index.gzipKb} KB）/ details ${stats.files.details.kb} KB（gzip ${stats.files.details.gzipKb} KB，${stats.files.details.files} 个）/ 图片 ${stats.files.images.mb} MB`,
     `耗时：${stats.durationMs} ms`,
   ]

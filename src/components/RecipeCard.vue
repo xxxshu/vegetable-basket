@@ -1,65 +1,45 @@
 <!--
-  菜谱卡片（S4）：列表页与后续 S6 选菜抽屉复用。
-  - 封面：mock 阶段 cover 为空，用「菜名首字 + 主色渐变」占位；有图时显示图片
-  - 信息：菜名 / 简介 / 难度 / 热量 / 耗时 / 品类 + 烹饪方式标签
-  - 收藏：点击按钮切换收藏（阻止冒泡，避免触发卡片跳详情）
+  菜谱卡片（S4；R3 起用于菜谱列表/选菜/推荐）
+  - 封面：有图显示图片，无图用 emoji 或「菜名首字 + 主色渐变」占位
+  - 信息：菜名 / 简介 / 难度星级 / 热量 / 耗时 / 菜品分类 + 烹饪方式标签
+  - 收藏功能已在 R3 验收整改中整体移除
 -->
 <script setup>
 import { computed } from 'vue'
-import { Star, StarFilled, Timer } from '@element-plus/icons-vue'
+import { Timer } from '@element-plus/icons-vue'
 
 const props = defineProps({
   // 列表接口返回的菜谱摘要
   recipe: { type: Object, required: true },
-  // 当前是否已收藏（由父组件从 recipe store 传入）
-  favorite: { type: Boolean, default: false },
-  // 是否显示收藏按钮（选菜抽屉等非收藏场景传 false）
-  showFavorite: { type: Boolean, default: true },
 })
 
-const emit = defineEmits(['click', 'toggle-favorite'])
+const emit = defineEmits(['click'])
 
-// 封面占位文字：取菜名第一个字（无封面图时展示）
-const coverText = computed(() => props.recipe.title?.slice(0, 1) || '菜')
-// 难度文案：接口 difficulty 1/2/3 对应 简单/普通/困难
-const difficultyText = computed(
-  () => ['简单', '普通', '困难'][props.recipe.difficulty - 1] || '未知',
+// 封面占位文字/emoji：没有封面图时优先用接口给的 emoji（导入菜谱），否则用菜名首字
+const coverText = computed(() => props.recipe.emoji || props.recipe.title?.slice(0, 1) || '菜')
+// 分类文案：导入菜谱有菜品分类（dishCategoryName）时优先展示，本地菜谱退回食材品类
+const categoryText = computed(
+  () => props.recipe.dishCategoryName || props.recipe.categoryName || '未分类',
 )
-// 难度标签颜色：简单绿 / 普通橙 / 困难红
-const difficultyType = computed(
-  () => ['success', 'warning', 'danger'][props.recipe.difficulty - 1] || 'info',
-)
-
-/**
- * 点击收藏按钮：把菜谱交给父组件处理（父组件负责调接口 + 更新 store）
- */
-function handleToggleFavorite() {
-  emit('toggle-favorite', props.recipe)
-}
+// 难度星级：导入菜谱有 difficultyStars(1-5)；管理端新建菜谱用 difficulty(1-3) 近似映射
+const difficultyStars = computed(() => {
+  const stars = Number(props.recipe.difficultyStars)
+  if (stars >= 1 && stars <= 5) return stars
+  return [2, 3, 4][(Number(props.recipe.difficulty) || 1) - 1] || 2
+})
+const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
 </script>
 
 <template>
   <!-- 整张卡片可点击：进入菜谱详情 -->
   <article class="recipe-card" @click="emit('click', recipe)">
-    <!-- 封面区：有图显示图片，无图用渐变占位 + 菜名首字 -->
+    <!-- 封面区：有图显示图片，无图用渐变占位 + emoji/菜名首字 -->
     <div class="recipe-card__cover">
       <img v-if="recipe.cover" class="recipe-card__img" :src="recipe.cover" :alt="recipe.title" />
       <span v-else class="recipe-card__cover-placeholder">{{ coverText }}</span>
 
-      <!-- 收藏按钮：绝对定位在封面右上角，点击时阻止冒泡（选菜抽屉等场景可不显示） -->
-      <button
-        v-if="showFavorite"
-        class="recipe-card__favorite"
-        :class="{ 'is-active': favorite }"
-        type="button"
-        :title="favorite ? '取消收藏' : '收藏'"
-        @click.stop="handleToggleFavorite"
-      >
-        <el-icon>
-          <StarFilled v-if="favorite" />
-          <Star v-else />
-        </el-icon>
-      </button>
+      <!-- 视频标记：有 B 站视频的导入菜谱在封面左上角提示 -->
+      <span v-if="recipe.hasVideo" class="recipe-card__badge">视频</span>
     </div>
 
     <!-- 信息区：菜名 / 简介 / 元信息 / 标签 -->
@@ -69,9 +49,11 @@ function handleToggleFavorite() {
 
       <!-- 难度 + 热量 + 耗时（导入菜谱可能缺热量/耗时，缺失时显示"未知"而不是 0） -->
       <div class="recipe-card__meta">
-        <el-tag :type="difficultyType" size="small" effect="plain">{{ difficultyText }}</el-tag>
+        <el-tag size="small" effect="plain" class="recipe-card__difficulty">
+          难度 {{ difficultyStarsText }}
+        </el-tag>
         <span class="recipe-card__meta-item">
-          {{ recipe.calories ? `${recipe.calories} kcal/份` : '热量未知' }}
+          {{ recipe.calories ? `${recipe.calories} kcal` : '热量未知' }}
         </span>
         <span class="recipe-card__meta-item">
           <el-icon><Timer /></el-icon>
@@ -79,10 +61,17 @@ function handleToggleFavorite() {
         </span>
       </div>
 
-      <!-- 标签：品类 + 烹饪方式 -->
+      <!-- 标签：菜品分类 + 烹饪方式（同名时只显示一次） -->
       <div class="recipe-card__tags">
-        <el-tag size="small" type="info" effect="plain">{{ recipe.categoryName }}</el-tag>
-        <el-tag size="small" type="success" effect="plain">{{ recipe.method }}</el-tag>
+        <el-tag size="small" type="info" effect="plain">{{ categoryText }}</el-tag>
+        <el-tag
+          v-if="recipe.method && recipe.method !== categoryText"
+          size="small"
+          type="success"
+          effect="plain"
+        >
+          {{ recipe.method }}
+        </el-tag>
       </div>
     </div>
   </article>
@@ -141,26 +130,19 @@ function handleToggleFavorite() {
   );
 }
 
-// 收藏按钮：圆形半透明底，收藏后变金色
-.recipe-card__favorite {
+// 收藏按钮样式已在 R3 验收整改中移除（收藏功能整体删除）
+
+// 视频标记：封面左上角小标签（导入菜谱有 B 站视频时展示）
+.recipe-card__badge {
   position: absolute;
   top: $spacing-sm;
-  right: $spacing-sm;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  height: 30px;
-  font-size: 16px;
+  left: $spacing-sm;
+  padding: 2px $spacing-sm;
+  font-size: $font-size-xs;
+  line-height: 1.4;
   color: $bg-white;
-  cursor: pointer;
-  background-color: rgba(0, 0, 0, 0.28);
-  border: none;
-  border-radius: 50%;
-
-  &.is-active {
-    color: #f7ba2a;
-  }
+  background-color: rgba(0, 0, 0, 0.45);
+  border-radius: $radius-sm;
 }
 
 // 信息区：内容纵向排列
@@ -209,10 +191,42 @@ function handleToggleFavorite() {
   color: $text-secondary;
 }
 
+// 难度标签：星级用暖色，区别于分类/做法标签
+.recipe-card__difficulty {
+  color: $color-accent;
+  border-color: rgba($color-accent, 0.4);
+}
+
 // 标签行：品类 + 烹饪方式
 .recipe-card__tags {
   display: flex;
   gap: $spacing-xs;
   margin-top: $spacing-xs;
+}
+
+// 手机断点：2 列卡片变窄后降低封面高度、收紧内边距，避免内容挤成一团
+@media (max-width: $bp-mobile) {
+  .recipe-card__cover {
+    height: 110px;
+  }
+
+  .recipe-card__body {
+    gap: 2px;
+    padding: $spacing-sm;
+  }
+
+  .recipe-card__title {
+    font-size: $font-size-base;
+  }
+
+  .recipe-card__meta {
+    gap: $spacing-xs;
+    margin-top: 2px;
+  }
+
+  .recipe-card__tags {
+    gap: 2px;
+    margin-top: 2px;
+  }
 }
 </style>

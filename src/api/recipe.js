@@ -20,15 +20,6 @@ export function getRecipeDetail(id) {
   return request.get(`/recipes/${id}`)
 }
 
-/**
- * 切换收藏状态（收藏/取消收藏由后端决定当前状态）
- * @param {number|string} id 菜谱 id
- * @returns {Promise<{ favorite: boolean }>} 最新收藏状态
- */
-export function toggleFavorite(id) {
-  return request.post(`/recipes/${id}/favorite`)
-}
-
 // ---------- 管理端 CRUD（S5）----------
 
 /**

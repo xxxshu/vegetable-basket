@@ -16,6 +16,10 @@ import { useUserStore } from '@/stores'
 const router = useRouter()
 const userStore = useUserStore()
 
+// 需要缓存的路由页组件名：菜谱列表在跳转文图做法页后要保留筛选/页码/抽屉状态
+// （组件内用 defineOptions({ name: 'RecipeListPage' }) 声明，keep-alive 按名字匹配）
+const KEEP_ALIVE_PAGES = ['RecipeListPage']
+
 // 昵称：优先昵称，兜底用户名
 const nickname = computed(
   () => userStore.userInfo?.nickname || userStore.userInfo?.username || '未登录',
@@ -26,7 +30,7 @@ const avatarText = computed(() => nickname.value.slice(0, 1))
 const roleText = computed(() => (userStore.role === 'admin' ? '管理员' : '家庭用户'))
 
 /**
- * 点击 logo 回到角色首页：'/' 会按角色重定向（家庭 → 工作台，管理 → 管理端）
+ * 点击 logo 回到角色首页：'/' 会按角色重定向（家庭 → 菜谱，管理 → 管理端）
  */
 function goHome() {
   router.replace('/')
@@ -98,9 +102,13 @@ async function handleLogout() {
       </el-dropdown>
     </el-header>
 
-    <!-- 内容区：路由页面渲染在这里 -->
+    <!-- 内容区：路由页面渲染在这里；菜谱列表页用 keep-alive 缓存，返回时保留页码/筛选/抽屉 -->
     <el-main class="family-layout__main">
-      <router-view />
+      <router-view v-slot="{ Component }">
+        <keep-alive :include="KEEP_ALIVE_PAGES">
+          <component :is="Component" />
+        </keep-alive>
+      </router-view>
     </el-main>
 
     <!-- 移动端底部导航：桌面/平板隐藏（R2） -->

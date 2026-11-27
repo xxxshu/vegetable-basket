@@ -6,15 +6,12 @@
   - 算法本体在 utils/recommend.js（纯函数），本组件只负责展示与交互
 -->
 <script setup>
-import { computed, reactive, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
+import { computed, ref, watch } from 'vue'
 
-import { addPlanItem, getPlan } from '@/api/plan'
 import { getRecommendations } from '@/api/recommend'
+import AddPlanItemDialog from '@/components/AddPlanItemDialog.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import RecipeCard from '@/components/RecipeCard.vue'
-import { MEAL_LABEL } from '@/utils/constants'
-import { getWeekDates, getWeekdayLabel, getWeekStart } from '@/utils/date'
 import { formatMoney } from '@/utils/format'
 
 const props = defineProps({
@@ -22,7 +19,7 @@ const props = defineProps({
   modelValue: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['update:modelValue', 'added'])
+const emit = defineEmits(['update:modelValue', 'added', 'view-detail'])
 
 // 抽屉 v-model：内部关闭时通知父组件
 const visible = computed({
@@ -30,71 +27,25 @@ const visible = computed({
   set: (value) => emit('update:modelValue', value),
 })
 
-const router = useRouter()
-
 // 推荐列表 / 加载状态
 const loading = ref(false)
 const list = ref([])
-// 当前查看的周（周一日期）：推荐与"加入计划"都落到本周
-const weekStart = ref(getWeekStart(new Date()))
-// 本周已排计划项：用于算"第一个空餐次"与加入后的本地同步
-const planItems = ref([])
 
-// 加入计划弹窗状态
+// 加入计划：共享弹窗（R3 从本组件抽取到 AddPlanItemDialog）
 const addVisible = ref(false)
-const submitting = ref(false)
-// 当前要加入的推荐项（含 recipe / score / reasons）
-const current = ref(null)
-// 加入计划表单：默认本周第一个空餐次
-const form = reactive({ date: '', mealType: 'dinner', servings: 2 })
-
-// 餐次选项：从常量 MEAL_LABEL 生成 [{value,label}]，避免模板里再写映射
-const MEAL_OPTIONS = Object.entries(MEAL_LABEL).map(([value, label]) => ({ value, label }))
-// 一周固定 7 天 × 3 餐（用于找空餐次）
-const PLAN_MEAL_TYPES = ['breakfast', 'lunch', 'dinner']
-
-// 本周 7 天：[{ date, weekday }]，用于日期下拉
-const weekDays = computed(() =>
-  getWeekDates(weekStart.value).map((date) => ({ date, weekday: getWeekdayLabel(date) })),
-)
-
-// 本周所有"空餐次"（某天某餐还没有任何菜），按日期 + 早/中/晚顺序
-const emptySlots = computed(() => {
-  const used = new Set(planItems.value.map((item) => `${item.date}_${item.mealType}`))
-  const slots = []
-  weekDays.value.forEach((day) => {
-    PLAN_MEAL_TYPES.forEach((mealType) => {
-      if (!used.has(`${day.date}_${mealType}`)) slots.push({ date: day.date, mealType })
-    })
-  })
-  return slots
-})
-
-// 默认落点：本周第一个空餐次；整周排满时退回周一晚餐（用户仍可手动改）
-const defaultSlot = computed(
-  () => emptySlots.value[0] || { date: weekDays.value[0]?.date || '', mealType: 'dinner' },
-)
+const selectedRecipe = ref(null)
 
 /**
- * 加载推荐与本周计划
- * 副作用：更新 loading / list / planItems / weekStart
- * 说明：两个请求互不依赖（推荐要读计划里的营养缺口，但由 mock 内部读取，
- * 前端只额外拉计划用于"空餐次"判断）
+ * 加载推荐结果
+ * 副作用：更新 loading / list
  */
 async function loadRecommendations() {
   loading.value = true
   try {
-    weekStart.value = getWeekStart(new Date())
-    const [recommendations, plan] = await Promise.all([
-      getRecommendations({ weekStart: weekStart.value }),
-      getPlan({ weekStart: weekStart.value }),
-    ])
-    list.value = recommendations
-    planItems.value = plan.items
+    list.value = await getRecommendations()
   } catch {
     // 失败提示由请求层统一弹出，这里只保证不残留旧数据
     list.value = []
-    planItems.value = []
   } finally {
     loading.value = false
   }
@@ -110,53 +61,20 @@ watch(
 
 /**
  * 打开「加入计划」弹窗
- * @param {object} item 当前推荐项
+ * @param {object} recipe 推荐菜谱摘要
  */
-function openAddDialog(item) {
-  current.value = item
-  form.date = defaultSlot.value.date
-  form.mealType = defaultSlot.value.mealType
-  form.servings = 2
+function openAddDialog(recipe) {
+  selectedRecipe.value = recipe
   addVisible.value = true
 }
 
 /**
- * 确认加入计划
- * 副作用：调 addPlanItem 成功后关闭弹窗、本地同步 planItems、通知父组件刷新工作台
+ * 查看推荐菜谱详情：交给父页面处理（R4 计划页会用 RecipeDetailDrawer 承接）
+ * @param {object} recipe 菜谱摘要
  */
-async function handleAdd() {
-  if (!current.value) return
-  submitting.value = true
-  try {
-    const addedItem = await addPlanItem({
-      weekStart: weekStart.value,
-      date: form.date,
-      mealType: form.mealType,
-      recipeId: current.value.recipe.id,
-      servings: form.servings,
-    })
-    // 本地同步：下一道菜默认落到下一个空餐次（不重新请求，交互更顺）
-    planItems.value = [...planItems.value, addedItem]
-    ElMessage.success(
-      `已把「${current.value.recipe.title}」加入 ${form.date.slice(5)} ${MEAL_LABEL[form.mealType]}`,
-    )
-    addVisible.value = false
-    // 通知工作台刷新概览（已排餐数 / 预估金额等）
-    emit('added')
-  } catch {
-    // 失败提示由请求层统一弹出
-  } finally {
-    submitting.value = false
-  }
-}
-
-/**
- * 查看推荐菜谱详情：先关闭抽屉再跳转，避免返回时抽屉还开着
- * @param {number} id 菜谱 id
- */
-function goDetail(id) {
+function goDetail(recipe) {
   visible.value = false
-  router.push(`/recipes/${id}`)
+  emit('view-detail', recipe)
 }
 </script>
 
@@ -175,14 +93,9 @@ function goDetail(id) {
         <!-- 排名徽标：Top7 序号 -->
         <span class="recommend__rank">{{ index + 1 }}</span>
 
-        <!-- 菜谱卡：复用 S4 的 RecipeCard（隐藏收藏按钮） -->
+        <!-- 菜谱卡：复用 S4 的 RecipeCard（R3 起卡片不再带收藏按钮） -->
         <div class="recommend__card">
-          <RecipeCard
-            :recipe="item.recipe"
-            :favorite="false"
-            :show-favorite="false"
-            @click="goDetail(item.recipe.id)"
-          />
+          <RecipeCard :recipe="item.recipe" @click="goDetail(item.recipe)" />
         </div>
 
         <!-- 推荐信息：分数 / 理由 / 成本 / 操作 -->
@@ -208,8 +121,8 @@ function goDetail(id) {
           </p>
 
           <div class="recommend__actions">
-            <el-button size="small" @click="goDetail(item.recipe.id)">查看详情</el-button>
-            <el-button size="small" type="primary" @click="openAddDialog(item)">
+            <el-button size="small" @click="goDetail(item.recipe)">查看详情</el-button>
+            <el-button size="small" type="primary" @click="openAddDialog(item.recipe)">
               加入计划
             </el-button>
           </div>
@@ -231,41 +144,8 @@ function goDetail(id) {
     </template>
   </el-drawer>
 
-  <!-- 加入计划弹窗：默认本周第一个空餐次，可手动调整 -->
-  <el-dialog v-model="addVisible" title="加入本周计划" width="460px" append-to-body>
-    <p class="recommend__selected">已选：{{ current?.recipe.title }}</p>
-    <el-form label-width="72px">
-      <el-form-item label="日期">
-        <el-select v-model="form.date" class="recommend__field">
-          <el-option
-            v-for="day in weekDays"
-            :key="day.date"
-            :label="`${day.weekday} ${day.date.slice(5)}`"
-            :value="day.date"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="餐次">
-        <el-select v-model="form.mealType" class="recommend__field">
-          <el-option
-            v-for="option in MEAL_OPTIONS"
-            :key="option.value"
-            :label="option.label"
-            :value="option.value"
-          />
-        </el-select>
-      </el-form-item>
-      <el-form-item label="份数">
-        <el-input-number v-model="form.servings" :min="1" :max="10" />
-      </el-form-item>
-    </el-form>
-    <p class="recommend__hint">默认填入本周第一个空餐次；加入后可在「一周计划」继续调整。</p>
-
-    <template #footer>
-      <el-button @click="addVisible = false">取消</el-button>
-      <el-button type="primary" :loading="submitting" @click="handleAdd">确定加入</el-button>
-    </template>
-  </el-dialog>
+  <!-- 加入计划弹窗：R3 起复用共享组件 AddPlanItemDialog -->
+  <AddPlanItemDialog v-model="addVisible" :recipe="selectedRecipe" @added="emit('added')" />
 </template>
 
 <style scoped lang="scss">
@@ -374,23 +254,5 @@ function goDetail(id) {
   font-size: $font-size-xs;
   color: $text-secondary;
   text-align: center;
-}
-
-// 弹窗里"已选菜谱"
-.recommend__selected {
-  margin-bottom: $spacing-md;
-  font-size: $font-size-base;
-  color: $text-primary;
-}
-
-// 弹窗下拉：占满一行
-.recommend__field {
-  width: 100%;
-}
-
-// 弹窗底部提示：小字弱化
-.recommend__hint {
-  font-size: $font-size-xs;
-  color: $text-secondary;
 }
 </style>

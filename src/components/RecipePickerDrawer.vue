@@ -116,7 +116,7 @@ watch(
     <!-- 搜索区 -->
     <el-input v-model="keyword" class="picker__search" placeholder="搜索菜名 / 简介" clearable />
 
-    <!-- 菜谱卡片列表：复用 RecipeCard，选菜场景隐藏收藏按钮 -->
+    <!-- 菜谱卡片列表：复用 RecipeCard（R3 起卡片不再带收藏按钮） -->
     <div v-loading="loading" class="picker__grid">
       <div
         v-for="recipe in list"
@@ -125,7 +125,7 @@ watch(
         :class="{ 'is-selected': selectedRecipe?.id === recipe.id }"
         @click="selectRecipe(recipe)"
       >
-        <RecipeCard :recipe="recipe" :favorite="false" :show-favorite="false" />
+        <RecipeCard :recipe="recipe" />
       </div>
     </div>
 
