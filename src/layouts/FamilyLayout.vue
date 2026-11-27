@@ -9,6 +9,7 @@ import { useRouter } from 'vue-router'
 import { ArrowDown, Food, SwitchButton } from '@element-plus/icons-vue'
 
 import AppMenu from '@/components/AppMenu.vue'
+import BottomTabBar from '@/components/BottomTabBar.vue'
 import { resetDynamicRoutes } from '@/router/guard'
 import { useUserStore } from '@/stores'
 
@@ -101,6 +102,9 @@ async function handleLogout() {
     <el-main class="family-layout__main">
       <router-view />
     </el-main>
+
+    <!-- 移动端底部导航：桌面/平板隐藏（R2） -->
+    <BottomTabBar />
   </el-container>
 </template>
 
@@ -181,6 +185,35 @@ async function handleLogout() {
 .family-layout__main {
   padding: $spacing-lg;
   background-color: $bg-page;
+}
+
+// 手机断点（≤768px）：隐藏顶部菜单，收窄页头，内容区为底部 Tab 预留空间
+@media (max-width: $bp-mobile) {
+  .family-layout__header {
+    gap: $spacing-sm;
+    padding: 0 $spacing-md;
+  }
+
+  // 顶部菜单由底部 Tab 替代
+  .family-layout__menu {
+    display: none;
+  }
+
+  // 品牌文字缩小，给头像留空间
+  .family-layout__brand-text {
+    font-size: $font-size-base;
+  }
+
+  // 昵称在手机上隐藏（只留头像），点击头像仍可退出登录
+  .family-layout__nickname {
+    display: none;
+  }
+
+  // 内容区：左右收窄到 16px，底部预留「底部 Tab 高度 + iOS 安全区」
+  .family-layout__main {
+    padding: $spacing-md;
+    padding-bottom: calc(#{$bottom-tab-height} + #{$spacing-md} + env(safe-area-inset-bottom));
+  }
 }
 
 // 顶部菜单样式微调：去掉默认底边线，选中项用主色下划线

@@ -63,4 +63,26 @@ defineProps({
   border-radius: $radius-md;
   box-shadow: $shadow-card;
 }
+
+// 手机断点（≤768px）：标题行允许换行，操作区另起一行；内容卡片收窄内边距
+@media (max-width: $bp-mobile) {
+  .page-container__header {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: $spacing-sm;
+  }
+
+  .page-container__title {
+    font-size: $font-size-md;
+  }
+
+  // 操作按钮组在手机上独占一行，避免和标题挤在一起
+  .page-container__extra {
+    width: 100%;
+  }
+
+  .page-container__body {
+    padding: $spacing-md;
+  }
+}
 </style>

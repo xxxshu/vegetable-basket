@@ -67,3 +67,19 @@ img {
 button {
   font-family: inherit;
 }
+
+// ---------- 5. 移动端通用适配（R2） ----------
+// 分页组件在 375px 屏会横向溢出：允许换行并隐藏"共 N 条 / 每页 N 条"，
+// 只保留上一页 / 页码 / 下一页（各页面仍可通过页面标题区展示总数）。
+@media (max-width: $bp-mobile) {
+  .el-pagination {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: $spacing-sm;
+  }
+
+  .el-pagination__total,
+  .el-pagination__sizes {
+    display: none;
+  }
+}
