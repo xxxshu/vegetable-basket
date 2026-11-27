@@ -4,6 +4,7 @@ import request from '@/utils/request'
 /**
  * 查询菜谱列表（分页 + 筛选 + 排序）
  * @param {object} params 查询参数：keyword / method / categoryId / difficulty / sort / page / pageSize
+ *   以及 R1 新增：stockOnly（1=只看现有食材可做）、hasVideo（1=只看有视频的菜谱）
  * @returns {Promise<{ list: object[], total: number, page: number, pageSize: number }>}
  */
 export function getRecipeList(params) {

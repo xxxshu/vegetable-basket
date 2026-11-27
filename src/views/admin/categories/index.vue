@@ -18,10 +18,11 @@ const tableRef = ref(null)
 // 查询条件：名称关键词 + 分类类型
 const filters = ref({ keyword: '', type: '' })
 
-// 类型下拉选项：与后端 CATEGORY_TYPES 约定一致
+// 类型下拉选项：与后端 CATEGORY_TYPES 约定一致（R1 新增 dish，用于导入菜谱的菜品分类）
 const TYPE_OPTIONS = [
   { label: '食材品类', value: 'ingredient' },
   { label: '烹饪方式', value: 'method' },
+  { label: '菜品分类', value: 'dish' },
 ]
 
 // 搜索项配置

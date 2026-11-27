@@ -149,6 +149,9 @@ function calcBudgetScore(recipe, family) {
   // 没有设置预算：该维度统一得 0 分（不因为"没预算"乱加分）
   if (perMealBudgetFen <= 0) return 0
 
+  // R1：导入菜谱的成本未知（null）→ 给中性分 0.5，避免"成本 0 = 满分"把未知成本的菜推上来
+  if (recipe.costPerServingFen === null || recipe.costPerServingFen === undefined) return 0.5
+
   const costFen = Number(recipe.costPerServingFen) || 0
   return clamp(1 - costFen / (perMealBudgetFen * 2), 0, 1)
 }
@@ -346,7 +349,7 @@ export function recommendRecipes({
   return scored.slice(0, limit).map((item) => ({
     recipe: toRecipeSummary(item.recipe),
     score: round2(item.score),
-    costPerServingFen: Number(item.recipe.costPerServingFen) || 0,
+    costPerServingFen: item.recipe.costPerServingFen ?? null,
     scoreDetail: {
       stockHits: item.stockHits.count,
       budget: round2(item.budgetScore),

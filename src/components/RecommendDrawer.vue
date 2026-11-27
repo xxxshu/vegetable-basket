@@ -198,7 +198,12 @@ function goDetail(id) {
           </ul>
 
           <p class="recommend__meta">
-            每份成本约 {{ formatMoney(item.costPerServingFen) }} · 库存命中
+            {{
+              item.costPerServingFen === null || item.costPerServingFen === undefined
+                ? '成本未知'
+                : '每份成本约 ' + formatMoney(item.costPerServingFen)
+            }}
+            · 库存命中
             {{ item.scoreDetail.stockHits }} 种
           </p>
 

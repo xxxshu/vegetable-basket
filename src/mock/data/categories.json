@@ -42,6 +42,12 @@
     "sort": 7
   },
   {
+    "id": 8,
+    "name": "水果",
+    "type": "ingredient",
+    "sort": 8
+  },
+  {
     "id": 101,
     "name": "炒",
     "type": "method",
@@ -88,5 +94,88 @@
     "name": "主食",
     "type": "method",
     "sort": 8
+  },
+  {
+    "id": 109,
+    "name": "其他",
+    "type": "method",
+    "sort": 9
+  },
+  {
+    "id": 201,
+    "name": "肉菜",
+    "type": "dish",
+    "sort": 1,
+    "key": "meat"
+  },
+  {
+    "id": 202,
+    "name": "素菜",
+    "type": "dish",
+    "sort": 2,
+    "key": "vegetable"
+  },
+  {
+    "id": 203,
+    "name": "水产",
+    "type": "dish",
+    "sort": 3,
+    "key": "aquatic"
+  },
+  {
+    "id": 204,
+    "name": "主食",
+    "type": "dish",
+    "sort": 4,
+    "key": "staple"
+  },
+  {
+    "id": 205,
+    "name": "汤羹",
+    "type": "dish",
+    "sort": 5,
+    "key": "soup"
+  },
+  {
+    "id": 206,
+    "name": "早餐",
+    "type": "dish",
+    "sort": 6,
+    "key": "breakfast"
+  },
+  {
+    "id": 207,
+    "name": "饮品",
+    "type": "dish",
+    "sort": 7,
+    "key": "drink"
+  },
+  {
+    "id": 208,
+    "name": "甜品",
+    "type": "dish",
+    "sort": 8,
+    "key": "dessert"
+  },
+  {
+    "id": 209,
+    "name": "调料",
+    "type": "dish",
+    "sort": 9,
+    "key": "condiment"
+  },
+  {
+    "id": 210,
+    "name": "半成品",
+    "type": "dish",
+    "sort": 10,
+    "key": "semi-finished"
+  },
+  {
+    "id": 211,
+    "name": "其他",
+    "type": "dish",
+    "sort": 11,
+    "key": "other"
   }
 ]

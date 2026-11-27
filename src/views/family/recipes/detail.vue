@@ -42,6 +42,12 @@ const difficultyType = computed(
 const coverText = computed(() => detail.value?.title?.slice(0, 1) || '菜')
 // 是否已收藏：以 recipe store 的持久化状态为准
 const favorite = computed(() => (detail.value ? recipeStore.isFavorite(detail.value.id) : false))
+// 是否存在营养数据：导入菜谱只有 kcal，没有蛋白/脂肪/碳水/纤维 → 详情页显示"暂无营养数据"
+const hasNutrition = computed(() => {
+  const data = detail.value
+  if (!data) return false
+  return ['protein', 'fat', 'carb', 'fiber'].some((key) => Number(data[key]) > 0)
+})
 
 /**
  * 拉取菜谱详情
@@ -167,22 +173,24 @@ watch(
       <!-- 信息条：热量 / 耗时 / 份数 / 三大营养素 -->
       <section class="detail__stats">
         <div class="detail__stat">
-          <span class="detail__stat-value">{{ detail.calories }}</span>
+          <span class="detail__stat-value">{{ detail.calories || '—' }}</span>
           <span class="detail__stat-label">kcal / 份</span>
         </div>
         <div class="detail__stat">
           <el-icon><Timer /></el-icon>
-          <span class="detail__stat-value">{{ detail.timeMin }}</span>
+          <span class="detail__stat-value">{{ detail.timeMin || '—' }}</span>
           <span class="detail__stat-label">分钟</span>
         </div>
         <div class="detail__stat">
           <span class="detail__stat-value">{{ detail.baseServings }}</span>
           <span class="detail__stat-label">份</span>
         </div>
-        <div class="detail__stat detail__stat--nutrition">
+        <!-- 营养条：导入菜谱没有蛋白质/脂肪等数据时显示占位文案，避免展示 0g 误导 -->
+        <div v-if="hasNutrition" class="detail__stat detail__stat--nutrition">
           蛋白质 {{ detail.protein }}g · 脂肪 {{ detail.fat }}g · 碳水 {{ detail.carb }}g · 膳食纤维
           {{ detail.fiber }}g
         </div>
+        <div v-else class="detail__stat detail__stat--nutrition">该菜谱暂未提供营养数据</div>
       </section>
 
       <!-- 两列布局：左侧食材清单，右侧步骤时间线 -->
@@ -202,7 +210,14 @@ watch(
                 @change="toggleIngredient(row.id)"
               >
                 <span class="detail__ingredient-name">{{ row.name }}</span>
-                <span class="detail__ingredient-amount">{{ row.amount }} {{ row.unit }}</span>
+                <!-- 导入菜谱的用量可能是"按需"（原文字段），本地菜谱则是精确 amount + unit -->
+                <span class="detail__ingredient-amount">
+                  {{
+                    row.amount !== null && row.amount !== undefined
+                      ? `${row.amount} ${row.unit}`
+                      : row.amountText || '按需购买'
+                  }}
+                </span>
                 <el-tag v-if="row.optional" size="small" type="info" effect="plain">可选</el-tag>
               </el-checkbox>
             </li>
@@ -216,7 +231,7 @@ watch(
             <el-timeline-item
               v-for="step in detail.steps"
               :key="step.id"
-              :timestamp="`第 ${step.order} 步 · 约 ${step.durationMin} 分钟`"
+              :timestamp="`第 ${step.order} 步${step.durationMin ? ` · 约 ${step.durationMin} 分钟` : ''}`"
               placement="top"
               type="primary"
             >

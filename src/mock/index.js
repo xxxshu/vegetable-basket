@@ -16,9 +16,97 @@ import { recommendRecipes } from '@/utils/recommend'
 import { canMerge, normalize, toDisplay } from '@/utils/unit'
 
 import categories from './data/categories.json'
-import ingredients from './data/ingredients.json'
+import ingredientsGenerated from './data/ingredients.generated.json'
+import ingredientsSeed from './data/ingredients.json'
 import recipes from './data/recipes.json'
 import users from './data/users.json'
+import {
+  getAllImportedSummaries,
+  getImportedSummary,
+  isImportedRecipeId,
+  loadImportedDetail,
+  toImportedRecipeDetail,
+} from './catalog'
+
+// R1：食材字典 = 现有 75 条 + R0 生成 858 条（id 1001+）。
+// 管理端新增/编辑/删除仍操作这个数组；生成条目默认允许编辑（R7 再收口只读标记）。
+const ingredients = [...ingredientsSeed, ...ingredientsGenerated]
+
+// 食材索引：按 id / 名称 / 别名查找（导入菜谱的食材行可能只有名称，没有 ingredientId）
+const ingredientById = new Map(ingredients.map((item) => [item.id, item]))
+const ingredientByName = new Map()
+const standardNameByAlias = new Map() // 任意名称/别名 → 标准食材名
+function rebuildIngredientIndex() {
+  ingredientById.clear()
+  ingredientByName.clear()
+  standardNameByAlias.clear()
+  ingredients.forEach((item) => {
+    ingredientById.set(item.id, item)
+    ingredientByName.set(item.name, item)
+    standardNameByAlias.set(item.name, item.name)
+    ;(item.aliases || []).forEach((alias) => standardNameByAlias.set(alias, item.name))
+  })
+}
+rebuildIngredientIndex()
+
+/** 把任意食材名/别名归一成标准名（找不到原样返回） */
+function normalizeIngredientName(name) {
+  return standardNameByAlias.get(String(name || '').trim()) || String(name || '').trim()
+}
+
+/** 按 id / 名称 / 别名查食材（导入菜谱的食材行可能缺少 ingredientId） */
+function findIngredient(row) {
+  if (!row) return null
+  if (row.ingredientId) {
+    const byId = ingredientById.get(Number(row.ingredientId))
+    if (byId) return byId
+  }
+  return (
+    ingredientByName.get(row.name) ||
+    ingredientByName.get(row.standardName) ||
+    ingredientByName.get(normalizeIngredientName(row.name)) ||
+    null
+  )
+}
+
+// 本地菜谱摘要：在原有 toRecipeSummary 字段基础上补充来源/只读标记与主料（R1 导入数据接入用）
+function toLocalRecipeSummary(recipe) {
+  return {
+    ...toRecipeSummary(recipe),
+    source: 'local',
+    readOnly: false,
+    difficultyStars: null,
+    hasText: true,
+    hasVideo: false,
+    videoBv: '',
+    // 主料名（非可选、排除调料）：供「现有食材可做」判断与 R3 卡片展示，口径与导入菜谱一致
+    mainIngredients: (recipe.ingredients || [])
+      .filter((row) => !row.optional)
+      .map((row) => ingredientById.get(Number(row.ingredientId))?.name)
+      .filter(Boolean)
+      .slice(0, 5),
+  }
+}
+
+/** 按 id 取菜谱摘要（本地 40 道 + 导入 1019 条），找不到返回 null */
+function findRecipeSummary(id) {
+  const recipeId = Number(id)
+  const local = recipes.find((item) => item.id === recipeId)
+  if (local) return toLocalRecipeSummary(local)
+  return getImportedSummary(recipeId)
+}
+
+/** 全部菜谱摘要（列表接口 / 统计分布用）：本地 + 导入 */
+function getAllRecipeSummaries() {
+  return [...recipes.map(toLocalRecipeSummary), ...getAllImportedSummaries()]
+}
+
+/** 是否存在该菜谱（收藏等校验用） */
+function recipeExists(recipeId) {
+  return (
+    recipes.some((item) => item.id === Number(recipeId)) || Boolean(getImportedSummary(recipeId))
+  )
+}
 
 // 模拟 token 前缀：mock 环境没有真服务端 session，用 "mock-token-用户名" 让刷新页面后仍能找回用户
 const MOCK_TOKEN_PREFIX = 'mock-token-'
@@ -89,12 +177,46 @@ function getCurrentMockUser(config) {
   const username = token.slice(MOCK_TOKEN_PREFIX.length)
   return users.find((item) => item.username === username) || null
 }
+// 数值兜底：导入菜谱的 timeMin/calories 可能为 0（缺数据），排序时不能出现 NaN
+function numeric(value) {
+  return Number(value) || 0
+}
 const SORTERS = {
   default: (a, b) => a.id - b.id,
-  'time-asc': (a, b) => a.timeMin - b.timeMin,
-  'time-desc': (a, b) => b.timeMin - a.timeMin,
-  'calories-asc': (a, b) => a.calories - b.calories,
-  'calories-desc': (a, b) => b.calories - a.calories,
+  'time-asc': (a, b) => numeric(a.timeMin) - numeric(b.timeMin),
+  'time-desc': (a, b) => numeric(b.timeMin) - numeric(a.timeMin),
+  'calories-asc': (a, b) => numeric(a.calories) - numeric(b.calories),
+  'calories-desc': (a, b) => numeric(b.calories) - numeric(a.calories),
+}
+
+/** 把查询参数里的布尔值统一成 true/false（URL 参数是字符串） */
+function toBooleanParam(value) {
+  return value === true || value === 1 || value === '1' || value === 'true'
+}
+
+/** 当前库存里有货的食材名集合（含别名），供「现有食材可做」筛选 */
+function getPantryNameSet() {
+  const names = new Set()
+  pantryItems.forEach((row) => {
+    if (numeric(row.amount) <= 0) return
+    const ingredient = ingredientById.get(Number(row.ingredientId))
+    if (!ingredient) return
+    names.add(ingredient.name)
+    ;(ingredient.aliases || []).forEach((alias) => names.add(alias))
+  })
+  return names
+}
+
+/** 「现有食材可做」：菜谱主料全部能在当前库存中找到 */
+function filterRecipesByStock(list) {
+  const pantryNames = getPantryNameSet()
+  return list.filter((recipe) => {
+    const required = (recipe.mainIngredients || [])
+      .map((name) => normalizeIngredientName(name))
+      .filter(Boolean)
+    if (required.length === 0) return false
+    return required.every((name) => pantryNames.has(name))
+  })
 }
 
 // 列表只返回卡片需要的字段：完整配方与步骤由 GET /recipes/:id 提供（S4）
@@ -118,6 +240,7 @@ function toRecipeSummary(recipe) {
 }
 
 // 菜谱列表 handler：模拟后端完成「只取上架 + 关键词/方式/品类/难度筛选 + 排序 + 分页」
+// R1 起数据源 = 本地 40 道 + 导入 1019 条；新增 stockOnly（现有食材可做）/ hasVideo 过滤参数
 function getRecipeListHandler(config) {
   const params = config.params || {}
   // URL 查询参数都是字符串，这里统一转成数字后再比较
@@ -129,16 +252,18 @@ function getRecipeListHandler(config) {
     params.categoryId === undefined || params.categoryId === '' ? null : Number(params.categoryId)
   const difficulty =
     params.difficulty === undefined || params.difficulty === '' ? null : Number(params.difficulty)
+  const stockOnly = toBooleanParam(params.stockOnly)
+  const hasVideoFilter =
+    params.hasVideo === undefined || params.hasVideo === '' ? null : toBooleanParam(params.hasVideo)
 
   // 数据范围：家庭用户只看已上架（status=1）；管理员默认看全部，可用 status 参数再筛
   const currentUser = getCurrentMockUser(config)
   const isAdmin = currentUser?.role === 'admin'
   const statusParam =
     params.status === undefined || params.status === '' ? null : Number(params.status)
-  let list = recipes.filter((recipe) => {
-    if (statusParam !== null) return recipe.status === statusParam
-    return isAdmin ? true : recipe.status === 1
-  })
+  let list = getAllRecipeSummaries()
+  if (statusParam !== null) list = list.filter((recipe) => recipe.status === statusParam)
+  else if (!isAdmin) list = list.filter((recipe) => recipe.status === 1)
 
   // 关键词：标题或简介包含即命中（转小写比较，兼容英文关键词）
   if (keyword) {
@@ -150,12 +275,18 @@ function getRecipeListHandler(config) {
     )
   }
 
-  // 烹饪方式：精确匹配（如"炒"）
+  // 烹饪方式：精确匹配（如"炒"）；导入菜谱映射不到的归「其他」
   if (method) list = list.filter((recipe) => recipe.method === method)
 
   // 品类 / 难度：数字精确匹配
   if (categoryId !== null) list = list.filter((recipe) => recipe.categoryId === categoryId)
   if (difficulty !== null) list = list.filter((recipe) => recipe.difficulty === difficulty)
+
+  // 视频可用 / 现有食材可做（R3 的 Switch 会用到；R1 先提供接口能力）
+  if (hasVideoFilter !== null) {
+    list = list.filter((recipe) => Boolean(recipe.hasVideo) === hasVideoFilter)
+  }
+  if (stockOnly) list = filterRecipesByStock(list)
 
   // 排序：未知 sort 值回退默认按 id 升序，避免脏参数导致列表乱序
   list = [...list].sort(SORTERS[params.sort] || SORTERS.default)
@@ -163,7 +294,7 @@ function getRecipeListHandler(config) {
   // 分页：先算 total 再截取当前页；返回给前端的是"卡片摘要"而非完整配方
   const total = list.length
   const start = (page - 1) * pageSize
-  const pageList = list.slice(start, start + pageSize).map(toRecipeSummary)
+  const pageList = list.slice(start, start + pageSize)
   return { list: pageList, total, page, pageSize }
 }
 
@@ -172,9 +303,20 @@ function getRecipeListHandler(config) {
 // mock 内存里的收藏集合：让接口"看起来可用"；真正的收藏状态以 Pinia 持久化为准
 const favoriteRecipeIds = new Set()
 
-// 详情：返回完整配方（食材 join 出名称与基准单位），家庭用户看不到下架菜谱
-function getRecipeDetailHandler(config, routeParams) {
-  const recipe = recipes.find((item) => item.id === Number(routeParams.id))
+// 详情：本地菜谱返回完整配方（食材 join 名称/基准单位）；导入菜谱按分类懒加载详情 chunk
+async function getRecipeDetailHandler(config, routeParams) {
+  const recipeId = Number(routeParams.id)
+
+  // 导入菜谱：index 摘要 + 懒加载详情，映射成旧页面认识的完整菜谱结构
+  if (isImportedRecipeId(recipeId)) {
+    const summary = getImportedSummary(recipeId)
+    if (!summary) httpError(404, '菜谱不存在或已下架')
+    const record = await loadImportedDetail(recipeId)
+    if (!record) httpError(404, '菜谱详情加载失败')
+    return toImportedRecipeDetail(record, summary)
+  }
+
+  const recipe = recipes.find((item) => item.id === recipeId)
   const isAdmin = getCurrentMockUser(config)?.role === 'admin'
   // 管理员需要编辑下架菜谱，允许查看；家庭用户只看上架菜谱
   if (!recipe || (!isAdmin && recipe.status !== 1)) httpError(404, '菜谱不存在或已下架')
@@ -188,13 +330,22 @@ function getRecipeDetailHandler(config, routeParams) {
       unitBase: ingredient?.unitBase || '',
     }
   })
-  return { ...recipe, categoryName, ingredients: detailIngredients }
+  return {
+    ...recipe,
+    categoryName,
+    ingredients: detailIngredients,
+    source: 'local',
+    readOnly: false,
+    hasText: true,
+    hasVideo: false,
+    videoBv: '',
+  }
 }
 
 // 切换收藏：返回最新收藏状态（前端再把结果写进 recipe store）
 function toggleFavoriteHandler(config, routeParams) {
   const recipeId = Number(routeParams.id)
-  if (!recipes.some((item) => item.id === recipeId)) httpError(404, '菜谱不存在')
+  if (!recipeExists(recipeId)) httpError(404, '菜谱不存在')
 
   if (favoriteRecipeIds.has(recipeId)) favoriteRecipeIds.delete(recipeId)
   else favoriteRecipeIds.add(recipeId)
@@ -203,8 +354,8 @@ function toggleFavoriteHandler(config, routeParams) {
 
 // ---------- 字典接口 handler（S5 建立，S9 扩展管理端增删改）----------
 
-// 分类类型：ingredient=食材品类（菜谱分类/采购分组）、method=烹饪方式（菜谱做法）
-const CATEGORY_TYPES = ['ingredient', 'method']
+// 分类类型：ingredient=食材品类（菜谱分类/采购分组）、method=烹饪方式、dish=菜品分类（R1 起）
+const CATEGORY_TYPES = ['ingredient', 'method', 'dish']
 
 /**
  * 分类查询：
@@ -232,10 +383,10 @@ function ensureCategoryNameUnique(name, type, excludeId) {
   if (duplicated) businessError(400, `分类「${name}」已存在`)
 }
 
-// 生成分类 id：食材品类走 1-99 段、烹饪方式走 101+ 段，保持与种子数据风格一致
+// 生成分类 id：食材品类 1-99 段、烹饪方式 101+ 段、菜品分类 201+ 段
 function nextCategoryId(type) {
   const sameType = categories.filter((item) => item.type === type)
-  const floor = type === 'method' ? 100 : 0
+  const floor = type === 'method' ? 100 : type === 'dish' ? 200 : 0
   return sameType.reduce((max, item) => Math.max(max, item.id), floor) + 1
 }
 
@@ -275,6 +426,16 @@ function updateCategoryHandler(config, routeParams) {
     recipes.forEach((recipe) => {
       if (recipe.method === item.name) recipe.method = name
     })
+    // R1：导入菜谱的摘要分类名也要同步，否则列表筛选/展示会与实际数据对不上
+    getAllImportedSummaries().forEach((summary) => {
+      if (summary.method === item.name) summary.method = name
+    })
+  }
+  // 菜品分类改名：同步导入菜谱摘要上的分类名（R3 卡片展示用）
+  if (item.type === 'dish' && name !== item.name) {
+    getAllImportedSummaries().forEach((summary) => {
+      if (summary.dishCategoryId === item.id) summary.dishCategoryName = name
+    })
   }
   item.name = name
   if (body.sort !== undefined) item.sort = Math.max(0, Math.round(Number(body.sort) || 0))
@@ -289,9 +450,17 @@ function deleteCategoryHandler(config, routeParams) {
   if (item.type === 'method') {
     const used = recipes.some((recipe) => recipe.method === item.name)
     if (used) businessError(400, '该烹饪方式已被菜谱使用，不能删除')
+  } else if (item.type === 'dish') {
+    // 菜品分类被导入菜谱引用时不允许删除（导入数据只读，分类应保持稳定）
+    const usedByImported = getAllImportedSummaries().some(
+      (summary) => summary.dishCategoryId === item.id,
+    )
+    if (usedByImported) businessError(400, '该菜品分类已被导入菜谱使用，不能删除')
   } else {
     const usedByIngredient = ingredients.some((row) => row.categoryId === item.id)
-    const usedByRecipe = recipes.some((row) => row.categoryId === item.id)
+    const usedByRecipe =
+      recipes.some((row) => row.categoryId === item.id) ||
+      getAllImportedSummaries().some((summary) => summary.categoryId === item.id)
     if (usedByIngredient || usedByRecipe) businessError(400, '该品类下还有食材或菜谱，不能删除')
   }
 
@@ -388,6 +557,7 @@ function createIngredientHandler(config) {
   const payload = normalizeIngredientPayload(parseBody(config))
   const item = { id: nextId(ingredients), ...payload }
   ingredients.push(item)
+  rebuildIngredientIndex()
   return item
 }
 
@@ -396,6 +566,7 @@ function updateIngredientHandler(config, routeParams) {
   const item = ingredients.find((row) => row.id === Number(routeParams.id))
   if (!item) httpError(404, '食材不存在')
   Object.assign(item, normalizeIngredientPayload(parseBody(config), item))
+  rebuildIngredientIndex()
   return item
 }
 
@@ -421,6 +592,7 @@ function deleteIngredientHandler(config, routeParams) {
   if (usedByShopping || usedByAccount) businessError(400, '该食材已被采购/核算清单使用，不能删除')
 
   ingredients.splice(ingredients.indexOf(item), 1)
+  rebuildIngredientIndex()
   return { id: item.id }
 }
 
@@ -540,6 +712,10 @@ function createRecipeHandler(config) {
 
 // 更新菜谱：替换内存数组里的那一条（配方行/步骤行重新生成）
 function updateRecipeHandler(config, routeParams) {
+  // R1：导入菜谱只读——数据来自构建脚本，管理端不允许改（R7 会在 UI 上禁用按钮）
+  if (isImportedRecipeId(routeParams.id)) {
+    businessError(403, '导入菜谱为只读，请在 R0 数据构建脚本中维护')
+  }
   const index = recipes.findIndex((item) => item.id === Number(routeParams.id))
   if (index < 0) httpError(404, '菜谱不存在')
   const payload = normalizeRecipePayload(parseBody(config))
@@ -550,6 +726,9 @@ function updateRecipeHandler(config, routeParams) {
 
 // 删除菜谱：从内存数组移除
 function deleteRecipeHandler(config, routeParams) {
+  if (isImportedRecipeId(routeParams.id)) {
+    businessError(403, '导入菜谱为只读，不能删除')
+  }
   const index = recipes.findIndex((item) => item.id === Number(routeParams.id))
   if (index < 0) httpError(404, '菜谱不存在')
   const [removed] = recipes.splice(index, 1)
@@ -558,6 +737,9 @@ function deleteRecipeHandler(config, routeParams) {
 
 // 更新上下架状态
 function updateRecipeStatusHandler(config, routeParams) {
+  if (isImportedRecipeId(routeParams.id)) {
+    businessError(403, '导入菜谱为只读，不能修改上下架状态')
+  }
   const recipe = recipes.find((item) => item.id === Number(routeParams.id))
   if (!recipe) httpError(404, '菜谱不存在')
   const body = parseBody(config)
@@ -586,44 +768,95 @@ function ensurePlan(weekStart) {
   return plan
 }
 
+// 规划/统计用的导入菜谱详情缓存（id → 完整菜谱），避免同一个详情 chunk 被重复动态 import
+const planningRecipeCache = new Map()
+
+/**
+ * 取「可用于计算」的完整菜谱：本地菜谱直接返回；导入菜谱懒加载详情并缓存。
+ * @param {number|string} recipeId 菜谱 id
+ * @returns {Promise<object|null>}
+ */
+async function ensurePlanningRecipe(recipeId) {
+  const id = Number(recipeId)
+  const local = recipes.find((item) => item.id === id)
+  if (local) return local
+  if (!isImportedRecipeId(id)) return null
+  if (planningRecipeCache.has(id)) return planningRecipeCache.get(id)
+  const summary = getImportedSummary(id)
+  if (!summary) return null
+  const record = await loadImportedDetail(id)
+  if (!record) return null
+  const detail = toImportedRecipeDetail(record, summary)
+  planningRecipeCache.set(id, detail)
+  return detail
+}
+
+/** 批量确保导入菜谱详情已加载（计划/采购/统计在计算前调用） */
+async function ensurePlanningRecipes(recipeIds) {
+  const unique = [...new Set((recipeIds || []).map(Number))]
+  for (const id of unique) await ensurePlanningRecipe(id)
+}
+
+/** 同步取已缓存的完整菜谱（本地 + 已加载的导入详情）；未加载返回 null */
+function findPlanningRecipeSync(recipeId) {
+  const id = Number(recipeId)
+  return recipes.find((item) => item.id === id) || planningRecipeCache.get(id) || null
+}
+
 // 计算某道菜「每份」的预估成本（分）：
 // 食材用量 × 每计价单位价格；g/ml 的 pricePerUnit 是"每 1000 单位"价格，需要 /1000
+// R1：导入菜谱的食材可能只有名称、用量可能缺失（按需购买）→ 跳过无用量/不可换算的食材；
+// 一行都算不出来时返回 null，调用方按「成本未知」处理，避免把 0 当成免费菜。
 function calcRecipeCostFenByServing(recipe) {
-  const totalFen = recipe.ingredients.reduce((sum, row) => {
-    const ingredient = ingredients.find((item) => item.id === row.ingredientId)
-    if (!ingredient) return sum
-    const amount = Number(row.amount) || 0
-    const isWeightOrVolume = ingredient.unitBase === 'g' || ingredient.unitBase === 'ml'
-    const cost = isWeightOrVolume
-      ? (ingredient.pricePerUnit * amount) / 1000
-      : ingredient.pricePerUnit * amount
-    return sum + cost
-  }, 0)
-  // 换算成"每份"成本：基础成本 / 默认份数
+  if (!recipe) return null
+  let totalFen = 0
+  let pricedCount = 0
+  recipe.ingredients.forEach((row) => {
+    const ingredient = findIngredient(row)
+    if (!ingredient) return
+    const amount = Number(row.amount)
+    if (!(amount > 0)) return
+    if (!canMerge(row.unit, ingredient.unitBase)) return
+    const normalized = normalize(amount, row.unit)
+    const price = Number(ingredient.pricePerUnit) || 0
+    if (ingredient.unitBase === 'g' || ingredient.unitBase === 'ml') {
+      totalFen += (price * normalized.amount) / 1000
+    } else {
+      totalFen += price * normalized.amount
+    }
+    pricedCount += 1
+  })
+  if (pricedCount === 0) return null
   return Math.round(totalFen / (recipe.baseServings || 1))
 }
 
 // 计划项返回给前端：join 菜谱摘要 + 每份成本（右栏汇总用）
 function toPlanItemResponse(item) {
-  const recipe = recipes.find((row) => row.id === item.recipeId)
+  const fullRecipe = findPlanningRecipeSync(item.recipeId)
+  const summary = findRecipeSummary(item.recipeId)
+  const costFen = calcRecipeCostFenByServing(fullRecipe)
   return {
     id: item.id,
     date: item.date,
     mealType: item.mealType,
     recipeId: item.recipeId,
     servings: item.servings,
-    // 每份成本（分）：右栏金额 = Σ unitCostFen × servings
-    unitCostFen: recipe ? calcRecipeCostFenByServing(recipe) : 0,
-    recipe: recipe
+    // 每份成本（分）：成本未知时为 0（R4 会在计划页显示"成本未知"覆盖率）
+    unitCostFen: costFen ?? 0,
+    costKnown: costFen !== null,
+    recipe: summary
       ? {
-          id: recipe.id,
-          title: recipe.title,
-          cover: recipe.cover,
-          calories: recipe.calories,
-          method: recipe.method,
-          difficulty: recipe.difficulty,
-          timeMin: recipe.timeMin,
-          baseServings: recipe.baseServings,
+          id: summary.id,
+          title: summary.title,
+          cover: summary.cover,
+          calories: summary.calories,
+          method: summary.method,
+          difficulty: summary.difficulty,
+          timeMin: summary.timeMin,
+          baseServings: summary.baseServings,
+          source: summary.source,
+          hasVideo: summary.hasVideo,
+          hasText: summary.hasText,
         }
       : { id: item.recipeId, title: '菜谱已删除', cover: '', calories: 0 },
   }
@@ -656,11 +889,12 @@ function seedLastWeekPlan() {
 }
 seedLastWeekPlan()
 
-// 查询某一周计划：按日期 + 餐次排序返回
-function getPlanHandler(config) {
+// 查询某一周计划：按日期 + 餐次排序返回（导入菜谱先补详情，保证每份成本可算）
+async function getPlanHandler(config) {
   const weekStart = String(config.params?.weekStart || getWeekStart(new Date()))
   const plan = plans.find((item) => item.weekStart === weekStart)
   const items = plan ? planItems.filter((item) => item.planId === plan.id) : []
+  await ensurePlanningRecipes(items.map((item) => item.recipeId))
   const sorted = [...items].sort(
     (a, b) =>
       a.date.localeCompare(b.date) ||
@@ -671,15 +905,15 @@ function getPlanHandler(config) {
 }
 
 // 添加计划项：定位到某一周 + 某一天 + 某一餐
-function addPlanItemHandler(config) {
+async function addPlanItemHandler(config) {
   const body = parseBody(config)
   const weekStart = String(body.weekStart || '').trim()
   if (!weekStart) businessError(400, '缺少周起始日期')
   if (!body.date || !body.mealType || !body.recipeId) businessError(400, '计划项参数不完整')
   if (!['breakfast', 'lunch', 'dinner'].includes(body.mealType)) businessError(400, '餐次不合法')
 
-  const recipe = recipes.find((item) => item.id === Number(body.recipeId))
-  if (!recipe) httpError(404, '菜谱不存在')
+  const summary = findRecipeSummary(body.recipeId)
+  if (!summary) httpError(404, '菜谱不存在')
 
   const plan = ensurePlan(weekStart)
   const item = {
@@ -687,23 +921,26 @@ function addPlanItemHandler(config) {
     planId: plan.id,
     date: String(body.date),
     mealType: body.mealType,
-    recipeId: recipe.id,
+    recipeId: Number(body.recipeId),
     // 份数限制在 1-10，和前端 el-input-number 保持一致
     servings: Math.max(1, Math.min(10, Number(body.servings) || 1)),
     sort: planItems.filter((row) => row.planId === plan.id).length,
   }
   planItems.push(item)
+  // 导入菜谱：先把详情加载进缓存，返回的每份成本才不会是未知
+  await ensurePlanningRecipe(item.recipeId)
   return toPlanItemResponse(item)
 }
 
-// 修改计划项（S6 主要改份数）
-function updatePlanItemHandler(config, routeParams) {
+// 修改计划项（S6 主要改份数；导入菜谱同样先补详情）
+async function updatePlanItemHandler(config, routeParams) {
   const item = planItems.find((row) => row.id === Number(routeParams.id))
   if (!item) httpError(404, '计划项不存在')
   const body = parseBody(config)
   if (body.servings !== undefined) {
     item.servings = Math.max(1, Math.min(10, Number(body.servings) || 1))
   }
+  await ensurePlanningRecipe(item.recipeId)
   return toPlanItemResponse(item)
 }
 
@@ -835,24 +1072,40 @@ function updateFamilyHandler(config) {
 const UNMERGEABLE_GROUP_NAME = '不可换算（按需购买）'
 
 // 种子库存：让「建议采购量」一进页面就能看到库存抵扣效果（土豆/番茄部分抵扣、鸡蛋完全覆盖）
+// R1：扩到 17 条常见食材，既能演示「现有食材可做」筛选，也保留几项临期（≤3 天）给工作台/库存页
 function seedPantry() {
   const today = formatDate(new Date())
   const seed = [
-    { name: '土豆', amount: 400, unit: 'g' },
-    { name: '番茄', amount: 150, unit: 'g' },
-    { name: '鸡蛋', amount: 2, unit: '个' },
+    { name: '番茄', amount: 600, unit: 'g', expireInDays: 5 },
+    { name: '土豆', amount: 800, unit: 'g', expireInDays: 20 },
+    { name: '鸡蛋', amount: 6, unit: '个', expireInDays: 25 },
+    { name: '黄瓜', amount: 300, unit: 'g', expireInDays: 2 },
+    { name: '青椒', amount: 200, unit: 'g', expireInDays: 6 },
+    { name: '洋葱', amount: 300, unit: 'g', expireInDays: 15 },
+    { name: '猪五花', amount: 500, unit: 'g', expireInDays: 3 },
+    { name: '里脊肉', amount: 400, unit: 'g', expireInDays: 2 },
+    { name: '鲈鱼', amount: 500, unit: 'g', expireInDays: 2 },
+    { name: '大米', amount: 2000, unit: 'g', expireInDays: 150 },
+    { name: '食用油', amount: 750, unit: 'ml', expireInDays: 200 },
+    { name: '盐', amount: 500, unit: 'g', expireInDays: 300 },
+    { name: '生抽', amount: 300, unit: 'ml', expireInDays: 200 },
+    { name: '大葱', amount: 100, unit: 'g', expireInDays: 8 },
+    { name: '生姜', amount: 150, unit: 'g', expireInDays: 25 },
+    { name: '大蒜', amount: 100, unit: 'g', expireInDays: 25 },
+    { name: '豆腐', amount: 2, unit: '个', expireInDays: 2 },
   ]
   seed.forEach((row) => {
-    const ingredient = ingredients.find((item) => item.name === row.name)
+    const ingredient = ingredientByName.get(row.name)
     if (!ingredient) return
+    // 购买日设为昨天（避免"今天刚买"的不真实感），到期日 = 今天 + 指定天数
     pantryItems.push({
       id: pantrySeedId++,
       familyId: 1,
       ingredientId: ingredient.id,
       amount: row.amount,
       unit: row.unit,
-      boughtAt: today,
-      expireAt: addDays(today, ingredient.shelfLifeDays || 7),
+      boughtAt: addDays(today, -1),
+      expireAt: addDays(today, row.expireInDays ?? ingredient.shelfLifeDays ?? 7),
     })
   })
 }
@@ -964,7 +1217,8 @@ function deletePantryHandler(config, routeParams) {
 }
 
 // 组装聚合引擎的输入：mock 端从"后端数据"直接构建（前端则通过接口拼装，两边都喂给同一个纯函数）
-function buildShoppingInput(weekStart) {
+// R1：计划里可能有导入菜谱 → 先确保它们的详情已加载，再放进 recipeMap
+async function buildShoppingInput(weekStart) {
   const plan = plans.find((item) => item.weekStart === weekStart)
   const weekItems = plan
     ? planItems
@@ -977,16 +1231,27 @@ function buildShoppingInput(weekStart) {
         }))
     : []
 
+  // 导入菜谱详情按需加载（本地菜谱不触发）
+  await ensurePlanningRecipes(weekItems.map((item) => item.recipeId))
+
+  // 聚合只关心"配方行 + 基础份数"，这里把本地菜谱和计划中用到的导入菜谱都放进 map
   const recipeMap = {}
-  recipes.forEach((recipe) => {
+  const addRecipeToMap = (recipe) => {
+    if (!recipe) return
     recipeMap[recipe.id] = {
       baseServings: recipe.baseServings,
       ingredients: recipe.ingredients.map((row) => ({
         ingredientId: row.ingredientId,
+        name: row.name,
+        standardName: row.standardName,
         amount: row.amount,
         unit: row.unit,
       })),
     }
+  }
+  recipes.forEach(addRecipeToMap)
+  weekItems.forEach((item) => {
+    if (!recipeMap[item.recipeId]) addRecipeToMap(findPlanningRecipeSync(item.recipeId))
   })
 
   const ingredientMap = {}
@@ -1020,13 +1285,13 @@ function buildShoppingInput(weekStart) {
 }
 
 // ===== 8 步聚合：mock 的 generate 内部同样调用聚合纯函数，返回"后端结果"供前端对照 =====
-function buildShoppingAggregation(weekStart) {
-  return aggregateShoppingList(buildShoppingInput(weekStart))
+async function buildShoppingAggregation(weekStart) {
+  return aggregateShoppingList(await buildShoppingInput(weekStart))
 }
 
 /** 把聚合结果加上清单项 id / 建议分量，变成可存储、可编辑的采购清单 */
-function createShoppingList(weekStart) {
-  const aggregation = buildShoppingAggregation(weekStart)
+async function createShoppingList(weekStart) {
+  const aggregation = await buildShoppingAggregation(weekStart)
   return {
     id: shoppingSeedId++,
     familyId: 1,
@@ -1117,7 +1382,7 @@ function getShoppingHandler(config) {
 }
 
 // 生成/重新生成某周采购清单（已确认的清单不允许重新生成）
-function generateShoppingHandler(config) {
+async function generateShoppingHandler(config) {
   const body = parseBody(config)
   const weekStart = String(body.weekStart || getWeekStart(new Date()))
   const plan = plans.find((item) => item.weekStart === weekStart)
@@ -1129,7 +1394,7 @@ function generateShoppingHandler(config) {
     businessError(400, '采购清单已确认，不能重新生成')
   }
 
-  const list = createShoppingList(weekStart)
+  const list = await createShoppingList(weekStart)
   if (existing) shoppingLists.splice(shoppingLists.indexOf(existing), 1, list)
   else shoppingLists.push(list)
   return list
@@ -1491,18 +1756,21 @@ function isDateInWeek(date, weekStart) {
 }
 
 // 工作台概览：本周计划 / 支出 / 采购状态 / 待采购 Top5 / 临期库存 / 按天摘要
-function getStatsOverviewHandler(config) {
+async function getStatsOverviewHandler(config) {
   const weekStart = String(config.params?.weekStart || getWeekStart(new Date()))
   const plan = plans.find((item) => item.weekStart === weekStart)
   const items = plan ? planItems.filter((item) => item.planId === plan.id) : []
+  // 导入菜谱先补详情，计划预估金额才能算准
+  await ensurePlanningRecipes(items.map((item) => item.recipeId))
 
   // 卡片 1：已排餐数（本周 7 天 × 3 餐，mealTotal 固定 21 供页面显示分母）
   const mealPlanned = items.length
 
-  // 卡片 2：本周计划预估金额 = Σ（每份成本 × 份数），全程整数分
+  // 卡片 2：本周计划预估金额 = Σ（每份成本 × 份数），全程整数分；成本未知按 0 计
   const planEstimateFen = items.reduce((sum, item) => {
-    const recipe = recipes.find((row) => row.id === item.recipeId)
-    return sum + (recipe ? calcRecipeCostFenByServing(recipe) * item.servings : 0)
+    const recipe = findPlanningRecipeSync(item.recipeId)
+    const costFen = calcRecipeCostFenByServing(recipe)
+    return sum + (costFen ?? 0) * item.servings
   }, 0)
 
   // 卡片 3：本周已确认核算的实际支出（没有确认核算就是 0）
@@ -1558,7 +1826,7 @@ function getStatsOverviewHandler(config) {
       mealCount: dayItems.length,
       meals: dayItems.map((item) => ({
         mealType: item.mealType,
-        title: recipes.find((row) => row.id === item.recipeId)?.title || '菜谱已删除',
+        title: findRecipeSummary(item.recipeId)?.title || '菜谱已删除',
       })),
     }
   })
@@ -1577,7 +1845,8 @@ function getStatsOverviewHandler(config) {
     expiringCount: expiringItems.length,
     expiringItems,
     days,
-    recipeCount: recipes.filter((row) => row.status === 1).length,
+    // R1：菜谱总数含本地 + 导入（工作台卡片展示"全库菜谱数"）
+    recipeCount: getAllRecipeSummaries().filter((row) => row.status === 1).length,
   }
 }
 
@@ -1608,12 +1877,15 @@ function getNutritionHandler(config) {
   // 只统计"排过餐的日期"：范围内可能只有 1 周有数据，用范围总天数做分母会把均值拉得很低
   const mealDates = new Set()
   items.forEach((item) => {
-    const recipe = recipes.find((row) => row.id === item.recipeId)
-    if (!recipe) return
+    // R1：导入菜谱也要计入"已排餐日期"（营养为 0，R7 统计页会标注覆盖率）
+    const summary = findRecipeSummary(item.recipeId)
+    if (!summary) return
     mealDates.add(item.date)
+    const localRecipe = recipes.find((row) => row.id === item.recipeId)
+    if (!localRecipe) return
     // 菜谱营养字段按「每份」存，× 份数才是一餐的总摄入
     NUTRITION_KEYS.forEach((key) => {
-      totals[key] += (Number(recipe[key]) || 0) * (Number(item.servings) || 0)
+      totals[key] += (Number(localRecipe[key]) || 0) * (Number(item.servings) || 0)
     })
   })
 
@@ -1631,7 +1903,7 @@ function getNutritionHandler(config) {
 
 // 品类占比：食材品类维度的金额（单位：分）
 // 口径：优先用范围内已确认核算的实际金额；没有核算数据时回退为计划聚合的预估金额
-function getCategoryShareHandler(config) {
+async function getCategoryShareHandler(config) {
   const weeks = normalizeWeeks(config.params?.weeks)
   const weekStarts = getRecentWeekStarts(weeks)
   const categoryAmount = new Map()
@@ -1654,8 +1926,8 @@ function getCategoryShareHandler(config) {
 
   // 2) 回退：按计划预估金额（复用 S7 的 8 步聚合纯函数，不重复实现计价逻辑）
   if (doneAccounts.length === 0) {
-    weekStarts.forEach((weekStart) => {
-      const aggregation = buildShoppingAggregation(weekStart)
+    for (const weekStart of weekStarts) {
+      const aggregation = await buildShoppingAggregation(weekStart)
       aggregation.groups.forEach((group) => {
         const amount = group.items.reduce((sum, item) => sum + item.priceFen, 0)
         if (amount > 0)
@@ -1664,7 +1936,7 @@ function getCategoryShareHandler(config) {
             (categoryAmount.get(group.categoryName) || 0) + amount,
           )
       })
-    })
+    }
   }
 
   return [...categoryAmount.entries()]
@@ -1673,9 +1945,10 @@ function getCategoryShareHandler(config) {
 }
 
 // 菜谱分布：上架菜谱按烹饪方式统计数量（全库口径，不随时间范围变化）
+// R1：数据源含导入菜谱 → 分布图能体现 1019 道全库的构成（本地 + HowToCook/cook）
 function getRecipeDistributionHandler() {
   const counter = new Map()
-  recipes
+  getAllRecipeSummaries()
     .filter((recipe) => recipe.status === 1)
     .forEach((recipe) => counter.set(recipe.method, (counter.get(recipe.method) || 0) + 1))
   return [...counter.entries()]
@@ -1685,19 +1958,42 @@ function getRecipeDistributionHandler() {
 
 // ---------- 智能配菜推荐 mock（S10）----------
 
-// 组装推荐输入：全部菜谱（含下架，供本周计划营养统计）+ 库存 + 家庭设置 + 本周计划
+// 组装推荐输入：全部菜谱（本地 + 导入摘要）+ 库存 + 家庭设置 + 本周计划
+// R1 说明：导入菜谱不加载详情（1019 条太重），用摘要里的主料名映射成 ingredientId，
+// 营养字段为 0、成本标记为 null（recommend.js 对未知成本给中性分），保证推荐仍可用。
 function recommendHandler(config) {
   const body = parseBody(config)
   const weekStart = String(body.weekStart || getWeekStart(new Date()))
   const plan = plans.find((item) => item.weekStart === weekStart)
   const planItemRows = plan ? planItems.filter((item) => item.planId === plan.id) : []
 
-  // 菜谱补上品类名与每份成本：成本复用 S6 的算法，保证推荐里的「每份成本」与计划预估一致
-  const recipeList = recipes.map((recipe) => ({
+  // 本地 40 道：完整数据（营养/成本都可算）
+  const localRecipes = recipes.map((recipe) => ({
     ...recipe,
     categoryName: categories.find((category) => category.id === recipe.categoryId)?.name || '',
     costPerServingFen: calcRecipeCostFenByServing(recipe),
   }))
+
+  // 导入菜谱：只用摘要 + 主料名映射出的 ingredientId（不加载 2.6MB 详情）
+  const importedRecipes = getAllImportedSummaries().map((summary) => ({
+    ...summary,
+    ingredients: (summary.mainIngredients || [])
+      .map((name) => {
+        const ingredient = ingredientByName.get(normalizeIngredientName(name))
+        return ingredient
+          ? { ingredientId: ingredient.id, name: ingredient.name, amount: null, unit: '' }
+          : null
+      })
+      .filter(Boolean),
+    costPerServingFen: null,
+    protein: 0,
+    fat: 0,
+    carb: 0,
+    fiber: 0,
+    sodium: 0,
+  }))
+
+  const recipeList = [...localRecipes, ...importedRecipes]
 
   const ingredientMap = {}
   ingredients.forEach((ingredient) => {
@@ -1925,7 +2221,8 @@ export default async function mockAdapter(config) {
   // 4. 正常处理：handler 内抛错按错误类型区分处理，保证页面拿到统一的结构
   try {
     // 第二个参数是路径参数（如 { id: '3' }），静态路由时为空对象
-    const data = matched.route.handler(config, matched.params)
+    // R1 起支持 async handler：导入菜谱详情需要动态 import，adapter 统一 await
+    const data = await matched.route.handler(config, matched.params)
     // 关键：返回前深拷贝，模拟真实 HTTP 的"序列化边界"。
     // 否则 mock 内存对象会和页面状态共享引用——页面改数据、mock 也同步变，
     // 会导致「后端接口已经改过值，前端再赋同样值不触发响应式」这类假象（采购清单勾选就踩过）。

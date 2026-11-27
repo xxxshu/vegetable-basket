@@ -67,13 +67,15 @@ function handleToggleFavorite() {
       <h3 class="recipe-card__title">{{ recipe.title }}</h3>
       <p class="recipe-card__desc">{{ recipe.description }}</p>
 
-      <!-- 难度 + 热量 + 耗时 -->
+      <!-- 难度 + 热量 + 耗时（导入菜谱可能缺热量/耗时，缺失时显示"未知"而不是 0） -->
       <div class="recipe-card__meta">
         <el-tag :type="difficultyType" size="small" effect="plain">{{ difficultyText }}</el-tag>
-        <span class="recipe-card__meta-item">{{ recipe.calories }} kcal/份</span>
+        <span class="recipe-card__meta-item">
+          {{ recipe.calories ? `${recipe.calories} kcal/份` : '热量未知' }}
+        </span>
         <span class="recipe-card__meta-item">
           <el-icon><Timer /></el-icon>
-          {{ recipe.timeMin }} 分钟
+          {{ recipe.timeMin ? `${recipe.timeMin} 分钟` : '耗时未知' }}
         </span>
       </div>
 

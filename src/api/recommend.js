@@ -9,7 +9,7 @@ import request from '@/utils/request'
  * @returns {Promise<Array<{
  *   recipe: { id, title, cover, description, categoryName, method, difficulty, calories, timeMin, baseServings },
  *   score: number,
- *   costPerServingFen: number,
+ *   costPerServingFen: number|null,
  *   scoreDetail: { stockHits: number, budget: number, nutrition: number, difficulty: number },
  *   stockHitNames: string[],
  *   reasons: string[],
