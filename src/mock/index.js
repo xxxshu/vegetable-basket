@@ -12,6 +12,8 @@ import { aggregateShoppingList } from '@/utils/aggregate'
 import { DEFAULT_PANTRY, NUTRITION_RECOMMEND } from '@/utils/constants'
 import { addDays, formatDate, getWeekStart, parseDate } from '@/utils/date'
 import { deepClone } from '@/utils/deepClone'
+// R6：冰箱支持自由名称，保存时按名称自动归入 7 个非调味品类（调味类直接拒绝，不纳入冰箱）
+import { classifyFoodName, FOOD_CATEGORY_ID } from '@/utils/foodCategory'
 import { recommendRecipes } from '@/utils/recommend'
 import { canMerge, normalize, toDisplay } from '@/utils/unit'
 
@@ -233,15 +235,25 @@ function toBooleanParam(value) {
   return value === true || value === 1 || value === '1' || value === 'true'
 }
 
-/** 当前库存里有货的食材名集合（含别名），供「现有食材可做」筛选 */
+/**
+ * 当前库存里有货的食材名集合（含别名），供「现有食材可做」筛选
+ * R6：库存允许自由名称 —— 能匹配字典的条目继续按标准名/别名入集合；
+ *     字典外的自由名称只有名字本身能参与匹配（菜谱主料都是标准名，通常匹配不上，属于预期）
+ */
 function getPantryNameSet() {
   const names = new Set()
   pantryItems.forEach((row) => {
+    // 数量为 0 的库存视为没货，不参与「现有食材可做」
     if (numeric(row.amount) <= 0) return
-    const ingredient = ingredientById.get(Number(row.ingredientId))
-    if (!ingredient) return
-    names.add(ingredient.name)
-    ;(ingredient.aliases || []).forEach((alias) => names.add(alias))
+    const ingredient = row.ingredientId ? ingredientById.get(Number(row.ingredientId)) : null
+    // 字典匹配到的条目：加入标准名与别名，保证与菜谱主料同一口径
+    if (ingredient) {
+      names.add(ingredient.name)
+      ;(ingredient.aliases || []).forEach((alias) => names.add(alias))
+    }
+    // 自由名称条目：把用户输入的名字也加入集合（规范化后仍找不到就保留原样）
+    const rawName = String(row.name || '').trim()
+    if (rawName) names.add(normalizeIngredientName(rawName))
   })
   return names
 }
@@ -1116,8 +1128,9 @@ function updateFamilyHandler(config) {
 
 const UNMERGEABLE_GROUP_NAME = '不可换算（按需购买）'
 
-// 种子库存：让「建议采购量」一进页面就能看到库存抵扣效果（土豆/番茄部分抵扣、鸡蛋完全覆盖）
-// R1：扩到 17 条常见食材，既能演示「现有食材可做」筛选，也保留几项临期（≤3 天）给工作台/库存页
+// 种子库存：R6 起冰箱只做「家里有什么」的记录，不再参与采购抵扣；
+// R6 整改后不管理调味类，种子覆盖 7 个非调味品类（水果/蔬菜/肉禽/蛋奶/水产/主食/其他），
+// 其中几项保持临期（≤3 天）用于验收「按临期」视图。
 function seedPantry() {
   const today = formatDate(new Date())
   const seed = [
@@ -1131,13 +1144,9 @@ function seedPantry() {
     { name: '里脊肉', amount: 400, unit: 'g', expireInDays: 2 },
     { name: '鲈鱼', amount: 500, unit: 'g', expireInDays: 2 },
     { name: '大米', amount: 2000, unit: 'g', expireInDays: 150 },
-    { name: '食用油', amount: 750, unit: 'ml', expireInDays: 200 },
-    { name: '盐', amount: 500, unit: 'g', expireInDays: 300 },
-    { name: '生抽', amount: 300, unit: 'ml', expireInDays: 200 },
-    { name: '大葱', amount: 100, unit: 'g', expireInDays: 8 },
-    { name: '生姜', amount: 150, unit: 'g', expireInDays: 25 },
-    { name: '大蒜', amount: 100, unit: 'g', expireInDays: 25 },
     { name: '豆腐', amount: 2, unit: '个', expireInDays: 2 },
+    { name: '苹果', amount: 3, unit: '个', expireInDays: 5 },
+    { name: '橙子', amount: 4, unit: '个', expireInDays: 4 },
   ]
   seed.forEach((row) => {
     const ingredient = ingredientByName.get(row.name)
@@ -1146,7 +1155,10 @@ function seedPantry() {
     pantryItems.push({
       id: pantrySeedId++,
       familyId: 1,
+      // R6：库存行同时存 ingredientId / name / categoryId，自由名称条目没有 ingredientId
       ingredientId: ingredient.id,
+      name: ingredient.name,
+      categoryId: ingredient.categoryId,
       amount: row.amount,
       unit: row.unit,
       boughtAt: addDays(today, -1),
@@ -1156,17 +1168,25 @@ function seedPantry() {
 }
 seedPantry()
 
-// 把库存行 join 上食材名称 / 品类 / 保质期，并算出"剩余天数"（负数表示已过期）
+/**
+ * 把库存行 join 上食材名称 / 品类 / 保质期，并算出"剩余天数"（负数表示已过期）
+ * R6：库存行自带 name / categoryId（支持字典外的自由名称）；
+ *     只有 ingredientId 的老数据再从食材字典补名称与品类
+ */
 function toPantryRow(item) {
-  const ingredient = ingredients.find((row) => row.id === item.ingredientId)
-  const category = categories.find((row) => row.id === ingredient?.categoryId)
+  const ingredient = item.ingredientId ? ingredientById.get(Number(item.ingredientId)) : null
+  // 品类优先用库存行自己存的（自由名称保存时已归类），兜底「其他」
+  const categoryId = item.categoryId ?? ingredient?.categoryId ?? FOOD_CATEGORY_ID.other
+  const category = categories.find((row) => row.id === categoryId)
   const today = formatDate(new Date())
+  // 名称优先用库存行自己存的：自由名称不能被字典结果覆盖成「未知食材」
+  const name = item.name || ingredient?.name || '未知食材'
   return {
     id: item.id,
     familyId: item.familyId,
-    ingredientId: item.ingredientId,
-    name: ingredient ? ingredient.name : '未知食材',
-    categoryId: ingredient?.categoryId ?? null,
+    ingredientId: item.ingredientId ?? null,
+    name,
+    categoryId,
     categoryName: category?.name || '其他',
     unitBase: ingredient?.unitBase || item.unit,
     shelfLifeDays: ingredient?.shelfLifeDays ?? 0,
@@ -1181,34 +1201,50 @@ function toPantryRow(item) {
 }
 
 /**
- * 校验并整理库存表单（新增 / 编辑共用）
- * 规则：食材必须存在；数量 > 0；单位必须能换算成食材基准单位（保证聚合抵扣可用）；
- * 数量统一归一成整数最小单位（g/ml/个）；到期日缺省按「购买日 + 食材保质期」计算。
+ * 校验并整理库存表单（新增 / 编辑共用，R6 起支持字典外的自由名称）
+ * 规则：
+ * - 名称必填（≤20 字）：先按食材字典/别名精确匹配品类；匹配不到再用关键词规则兜底；都认不出归「其他」
+ * - 数量 > 0 的整数；单位只允许 g / ml / 个（与手动添加下拉一致）
+ * - 购买日期缺省今天；到期日期缺省「购买日期 + 食材保质期（字典外默认 7 天）」
  * @param {object} body 请求体
  * @param {object} [currentItem] 编辑时的原记录（新增时为空）
- * @returns {{ ingredientId:number, amount:number, unit:string, boughtAt:string, expireAt:string }}
+ * @returns {{ ingredientId:number|null, name:string, categoryId:number, amount:number, unit:string, boughtAt:string, expireAt:string }}
  */
 function normalizePantryPayload(body, currentItem) {
-  const ingredientId = Number(body.ingredientId ?? currentItem?.ingredientId)
-  const ingredient = ingredients.find((row) => row.id === ingredientId)
-  if (!ingredient) httpError(404, '食材不存在')
+  // 名称必填：库存卡片按名称展示，空名称没有记录意义
+  const name = String(body.name ?? currentItem?.name ?? '').trim()
+  if (!name) businessError(400, '请输入食材名称')
+  if (name.length > 20) businessError(400, '食材名称不能超过 20 个字')
 
+  // 字典/别名精确匹配：命中就沿用字典品类，并记下 ingredientId（供「现有食材可做」筛选）
+  const ingredient = findIngredient({ name })
+  // 字典匹配不到时用关键词兜底；仍识别不了会返回「其他」，保证库存能落卡
+  const categoryId = ingredient?.categoryId ?? classifyFoodName(name)
+  // R6 整改：调味类不纳入冰箱管理（油/盐/葱姜蒜等常备调料在家庭设置里维护），直接拒绝保存
+  if (categoryId === FOOD_CATEGORY_ID.condiment) {
+    businessError(400, '调味类食材不纳入冰箱管理')
+  }
+
+  // 数量必须是正整数，避免出现 0 或小数库存
   const rawAmount = body.amount === undefined ? currentItem?.amount : body.amount
   const amount = Math.round(Number(rawAmount) || 0)
   if (amount <= 0) businessError(400, '数量必须大于 0')
 
-  const rawUnit = body.unit ?? currentItem?.unit ?? ingredient.unitBase
-  if (!canMerge(rawUnit, ingredient.unitBase)) businessError(400, '单位与食材基准单位不可换算')
-  const normalized = normalize(amount, rawUnit)
+  // 单位只支持手动添加下拉里的 g / ml / 个（库存不再参与采购换算，不做单位归一）
+  const unit = String(body.unit ?? currentItem?.unit ?? 'g')
+  if (!['g', 'ml', '个'].includes(unit)) businessError(400, '单位仅支持 g / ml / 个')
 
   const boughtAt = String(body.boughtAt ?? currentItem?.boughtAt ?? formatDate(new Date()))
+  // 到期日缺省：优先用字典保质期，字典外自由名称默认 7 天
   const expireAt = String(
-    body.expireAt ?? currentItem?.expireAt ?? addDays(boughtAt, ingredient.shelfLifeDays || 7),
+    body.expireAt ?? currentItem?.expireAt ?? addDays(boughtAt, ingredient?.shelfLifeDays || 7),
   )
   return {
-    ingredientId: ingredient.id,
-    amount: normalized.amount,
-    unit: normalized.unit,
+    ingredientId: ingredient?.id ?? null,
+    name,
+    categoryId,
+    amount,
+    unit,
     boughtAt,
     expireAt,
   }
@@ -1216,8 +1252,8 @@ function normalizePantryPayload(body, currentItem) {
 
 /**
  * 库存查询：
- * - 不传 page → 返回数组（S7 采购聚合抵扣用，保持旧结构）
- * - 传 page → 返回分页对象（S9 库存页 ProTable 用）
+ * - 不传 page → 返回数组（R6 冰箱页分类/临期面板一次取全量）
+ * - 传 page → 返回分页对象（保留给管理端/后续翻页场景）
  * 支持 keyword（食材名）与 categoryId 过滤；按到期日升序（临期/过期优先展示）。
  */
 function getPantryHandler(config) {
@@ -1226,7 +1262,10 @@ function getPantryHandler(config) {
   const categoryId =
     params.categoryId === undefined || params.categoryId === '' ? null : Number(params.categoryId)
 
-  let rows = pantryItems.map(toPantryRow)
+  // 调味类不纳入冰箱：即便有历史数据也不返回，避免油/盐混进冰箱列表
+  let rows = pantryItems
+    .map(toPantryRow)
+    .filter((row) => row.categoryId !== FOOD_CATEGORY_ID.condiment)
   if (keyword) rows = rows.filter((row) => row.name.includes(keyword))
   if (categoryId !== null) rows = rows.filter((row) => row.categoryId === categoryId)
 
@@ -1237,7 +1276,7 @@ function getPantryHandler(config) {
   return rows
 }
 
-// 新增库存：同一食材不同批次分行记录（各自有购买日/到期日）
+// 新增库存：同一食材不同批次分行记录（各自有购买日/到期日）；R6 支持字典外自由名称
 function createPantryHandler(config) {
   const payload = normalizePantryPayload(parseBody(config))
   const item = { id: pantrySeedId++, familyId: 1, ...payload }
@@ -1245,7 +1284,7 @@ function createPantryHandler(config) {
   return toPantryRow(item)
 }
 
-// 编辑库存：只允许改数量 / 单位 / 购买日 / 到期日（食材不变）
+// 编辑库存：名称 / 数量 / 单位 / 购买日 / 到期日都可改；名称变化会重新归类
 function updatePantryHandler(config, routeParams) {
   const item = pantryItems.find((row) => row.id === Number(routeParams.id))
   if (!item) httpError(404, '库存记录不存在')
@@ -1964,11 +2003,14 @@ function recommendHandler(config) {
     recipes: recipeList,
     ingredientMap,
     // 库存：推荐只判断「有没有库存」（数量 > 0 即命中），单位不影响命中判断
-    pantryStock: pantryItems.map((row) => ({
-      ingredientId: row.ingredientId,
-      amount: row.amount,
-      unit: row.unit,
-    })),
+    // R6：字典外的自由名称条目没有 ingredientId，无法与推荐算法的主料 id 对上，不参与库存判断
+    pantryStock: pantryItems
+      .filter((row) => row.ingredientId)
+      .map((row) => ({
+        ingredientId: row.ingredientId,
+        amount: row.amount,
+        unit: row.unit,
+      })),
     preferences: family.preferences,
     // 预算：优先用本周计划单独设置的预算，未设置时继承家庭周预算（R4）
     family: {

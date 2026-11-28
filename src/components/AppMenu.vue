@@ -11,6 +11,7 @@ import {
   Calendar,
   Dish,
   Grid,
+  Refrigerator,
   Setting,
   ShoppingCart,
   TrendCharts,
@@ -33,7 +34,8 @@ const route = useRoute()
 const userStore = useUserStore()
 
 // 图标名 → 组件 的映射：路由 meta.icon 里存的是字符串，渲染时再转成真实图标组件
-const MENU_ICONS = { Box, Calendar, Dish, Grid, Setting, ShoppingCart, TrendCharts }
+// R6 整改新增 Refrigerator：家庭端「冰箱」入口
+const MENU_ICONS = { Box, Calendar, Dish, Grid, Refrigerator, Setting, ShoppingCart, TrendCharts }
 
 // 菜单数据：完整路由表 → 按角色过滤 → 只取当前布局的子树 → 转菜单树（纯函数，不发请求）
 const menus = computed(() => {

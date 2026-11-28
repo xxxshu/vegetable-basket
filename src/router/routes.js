@@ -78,7 +78,8 @@ export const asyncRoutes = [
         path: 'pantry',
         name: 'Pantry',
         component: Pantry,
-        meta: { title: '食材库存', icon: 'Box', roles: ['family'] },
+        // R6 整改：页面更名「冰箱」，菜单/Tab 图标统一用冰箱图标
+        meta: { title: '冰箱', icon: 'Refrigerator', roles: ['family'] },
       },
       {
         path: 'stats',

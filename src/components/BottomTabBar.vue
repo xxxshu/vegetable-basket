@@ -1,13 +1,13 @@
 <!--
   家庭端移动端底部导航（R2）
   - 只在手机（≤$bp-mobile）显示；桌面/平板隐藏，沿用顶部导航
-  - 5 个入口：菜谱 / 计划 / 采购 / 库存 / 我的（“我的”暂指向家庭设置，R7 再收敛为个人页）
+  - 5 个入口：菜谱 / 计划 / 采购 / 冰箱 / 我的（“我的”暂指向家庭设置，R7 再收敛为个人页）
   - 用 router-link 导航，当前路由高亮；底部预留 iOS 安全区
 -->
 <script setup>
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
-import { Box, Calendar, Dish, ShoppingCart, User } from '@element-plus/icons-vue'
+import { Calendar, Dish, Refrigerator, ShoppingCart, User } from '@element-plus/icons-vue'
 
 import { useUserStore } from '@/stores'
 
@@ -15,11 +15,12 @@ const route = useRoute()
 const userStore = useUserStore()
 
 // Tab 配置：path 与路由表保持一致；roles 控制不同角色能看到哪些入口
+// R6 整改：原「库存」更名「冰箱」并换用冰箱图标
 const tabs = [
   { path: '/recipes', label: '菜谱', icon: Dish, roles: ['family', 'admin'] },
   { path: '/plan', label: '计划', icon: Calendar, roles: ['family'] },
   { path: '/shopping', label: '采购', icon: ShoppingCart, roles: ['family'] },
-  { path: '/pantry', label: '库存', icon: Box, roles: ['family'] },
+  { path: '/pantry', label: '冰箱', icon: Refrigerator, roles: ['family'] },
   { path: '/settings', label: '我的', icon: User, roles: ['family'] },
 ]
 
