@@ -1,0 +1,51 @@
+{
+  "reason": "既无封面也无视频做法，用户确认从菜谱目录中移除",
+  "updatedAt": "2026-11-29",
+  "items": [
+    {
+      "id": 10012,
+      "title": "酱炖蟹",
+      "sourceId": "aquatic/酱炖蟹.md"
+    },
+    {
+      "id": 10023,
+      "title": "微波葱姜黑鳕鱼",
+      "sourceId": "aquatic/微波葱姜黑鳕鱼.md"
+    },
+    {
+      "id": 10044,
+      "title": "吐司果酱",
+      "sourceId": "breakfast/吐司果酱.md"
+    },
+    {
+      "id": 10051,
+      "title": "意式香肠北非蛋",
+      "sourceId": "breakfast/意式香肠北非蛋.md"
+    },
+    {
+      "id": 10095,
+      "title": "牛油果拉西",
+      "sourceId": "drink/牛油果拉西.md"
+    },
+    {
+      "id": 10264,
+      "title": "红芸豆拌饭",
+      "sourceId": "staple/红芸豆拌饭.md"
+    },
+    {
+      "id": 10277,
+      "title": "利提巧卡",
+      "sourceId": "staple/利提巧卡.md"
+    },
+    {
+      "id": 10309,
+      "title": "煮泡面加蛋",
+      "sourceId": "staple/煮泡面加蛋.md"
+    },
+    {
+      "id": 10371,
+      "title": "印度葫芦丸子",
+      "sourceId": "vegetable_dish/印度葫芦丸子.md"
+    }
+  ]
+}

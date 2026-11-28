@@ -54,6 +54,7 @@ TITLE_SYNONYMS = [
     ("马铃薯", "土豆"),
     ("洋芋", "土豆"),
     ("土司", "吐司"),
+    ("尖椒", "辣椒"),
     ("鸡蛋", "蛋"),
     ("鸡子", "蛋"),
 ]
@@ -86,6 +87,23 @@ STYLE_PREFIXES = [
     "M记同款",
     "KFC同款",
     "麦当劳同款",
+    "干煎",
+    "香煎",
+    "煎烤",
+    "盐煎",
+    "完美",
+    "无厨师机",
+    "现腌",
+    "微波",
+    "湖南家常",
+    "徽派",
+    "韩国",
+    "简易",
+    "基础",
+    "半成品",
+    "脆口",
+    "中式",
+    "家常",
     # 口味/做法前缀：不影响菜名核心（酸辣土豆丝 → 土豆丝）
     "酸辣",
     "香辣",
@@ -158,6 +176,10 @@ def is_safe_title_match(recipe_title: str, video_title: str) -> bool:
             continue
         # 2 字：完整一致，或去掉了风格前缀后的核心菜名（如「电饭煲版蛋糕」→「蛋糕」）
         if any(recipe_variant == video_variant for video_variant in video_variants):
+            return True
+        if recipe_variant == recipe_full and any(
+            recipe_variant in video_variant for video_variant in video_variants
+        ):
             return True
         if recipe_variant != recipe_full and any(
             recipe_variant in video_variant for video_variant in video_variants

@@ -56,6 +56,15 @@ const IMAGE_ROOT = join(SCRIPT_ROOT, 'public', 'images', 'recipes')
 const INGREDIENT_ROOT = join(SCRIPT_ROOT, 'src', 'mock', 'data', 'ingredients')
 // B 站视频封面映射：由 scripts/fetch_bilibili_covers.py 生成，按菜谱 id 精确对应
 const BILIBILI_COVER_MAP_PATH = join(SCRIPT_ROOT, 'scripts', 'data', 'bilibili-covers.json')
+// B 站搜索补全映射：由 scripts/fetch_bilibili_recipe_videos.py 生成（缺封面/缺视频的菜谱）
+const BILIBILI_SEARCH_BINDINGS_PATH = join(
+  SCRIPT_ROOT,
+  'scripts',
+  'data',
+  'bilibili-search-bindings.json',
+)
+// 既无封面也无视频做法、用户确认从目录移除的菜谱
+const RECIPE_EXCLUSIONS_PATH = join(SCRIPT_ROOT, 'scripts', 'data', 'recipe-exclusions.json')
 const REPORT_PATH = join(SCRIPT_ROOT, 'scripts', '.cache', 'build-report.json')
 
 // 菜品分类 key → 展示信息（目录映射已含 other）
@@ -109,6 +118,8 @@ const stats = {
   ingredientDict: { seed: 0, generated: 0, observed: 0, categoryCounts: {} },
   ingredientResolution: { total: 0, resolved: 0, unresolved: 0, unresolvedSamples: [] },
   bilibiliCovers: { mapSize: 0, applied: 0, missingFiles: [] },
+  bilibiliSearchBindings: { mapSize: 0, videoApplied: 0, coverApplied: 0, missingFiles: [] },
+  excludedRecipes: 0,
   images: {
     planned: 0,
     downloaded: 0,
@@ -128,6 +139,30 @@ function loadBilibiliCoverMap() {
   if (!existsSync(BILIBILI_COVER_MAP_PATH)) return new Map()
   try {
     const payload = JSON.parse(readFileSync(BILIBILI_COVER_MAP_PATH, 'utf8').replace(/^\uFEFF/, ''))
+    return new Map(Object.entries(payload.items || {}))
+  } catch {
+    return new Map()
+  }
+}
+
+/** 读取用户确认移除的菜谱 sourceId（文件不存在时不影响构建） */
+function loadExcludedRecipeSourceIds() {
+  if (!existsSync(RECIPE_EXCLUSIONS_PATH)) return new Set()
+  try {
+    const payload = JSON.parse(readFileSync(RECIPE_EXCLUSIONS_PATH, 'utf8').replace(/^\uFEFF/, ''))
+    return new Set((payload.items || []).map((item) => item.sourceId).filter(Boolean))
+  } catch {
+    return new Set()
+  }
+}
+
+/** 读取 Python 脚本生成的 B 站搜索补全映射（文件不存在时不影响构建） */
+function loadBilibiliSearchBindings() {
+  if (!existsSync(BILIBILI_SEARCH_BINDINGS_PATH)) return new Map()
+  try {
+    const payload = JSON.parse(
+      readFileSync(BILIBILI_SEARCH_BINDINGS_PATH, 'utf8').replace(/^\uFEFF/, ''),
+    )
     return new Map(Object.entries(payload.items || {}))
   } catch {
     return new Map()
@@ -232,6 +267,16 @@ async function main() {
     nextId += 1
   }
 
+  // 6.1 用户确认移除「既无封面也无视频」的菜谱。
+  // 注意在 id 分配完成后再过滤，保证其余菜谱 id 与已有计划/清单引用不变。
+  const excludedSourceIds = loadExcludedRecipeSourceIds()
+  for (let index = records.length - 1; index >= 0; index -= 1) {
+    if (excludedSourceIds.has(records[index].sourceId)) {
+      records.splice(index, 1)
+      stats.excludedRecipes += 1
+    }
+  }
+
   // 7. 统计与校验
   stats.totalRecipes = records.length
   stats.textRecipes = records.filter((record) => record.hasText).length
@@ -289,6 +334,40 @@ async function main() {
   if (stats.bilibiliCovers.missingFiles.length > 0) {
     warnings.push(
       `B 站封面映射文件缺失 ${stats.bilibiliCovers.missingFiles.length} 个：${stats.bilibiliCovers.missingFiles.slice(0, 5).join('、')}`,
+    )
+  }
+
+  // 7.3 B 站搜索补全：缺视频/缺封面的菜谱按「搜索热度 + 相关性」选最佳视频
+  const searchBindings = loadBilibiliSearchBindings()
+  stats.bilibiliSearchBindings.mapSize = searchBindings.size
+  for (const record of records) {
+    const binding = searchBindings.get(String(record.id))
+    if (!binding) continue
+    // 缺视频时补视频；原本视频不可用时 replaceVideo=true，允许替换
+    if (binding.videoBv && (!record.videoBv || binding.replaceVideo)) {
+      record.videoBv = binding.videoBv
+      record.hasVideo = true
+      record.videoTitle = binding.videoTitle || record.videoTitle || ''
+      stats.bilibiliSearchBindings.videoApplied += 1
+    }
+    // 本次补全的菜谱：B 站视频封面优先于原 HowToCook 封面，replaceCover=true 时覆盖
+    if (binding.cover && (!record.cover || binding.replaceCover)) {
+      const coverAbsPath = join(SCRIPT_ROOT, 'public', binding.cover.replace(/^\//, ''))
+      if (!existsSync(coverAbsPath)) {
+        stats.bilibiliSearchBindings.missingFiles.push(binding.cover)
+        continue
+      }
+      record.cover = binding.cover
+      record.images = [binding.cover]
+      stats.bilibiliSearchBindings.coverApplied += 1
+    }
+    if (Number.isFinite(Number(binding.heatScore))) {
+      record.heatScore = Number(binding.heatScore)
+    }
+  }
+  if (stats.bilibiliSearchBindings.missingFiles.length > 0) {
+    warnings.push(
+      `B 站搜索封面文件缺失 ${stats.bilibiliSearchBindings.missingFiles.length} 个：${stats.bilibiliSearchBindings.missingFiles.slice(0, 5).join('、')}`,
     )
   }
 
@@ -464,6 +543,9 @@ function buildIndexItem(record) {
     hasText: record.hasText,
     hasVideo: record.hasVideo,
     videoBv: record.videoBv,
+    videoTitle: record.videoTitle || '',
+    // B 站搜索补全的综合热度分（播放×0.3 + 点赞×0.5 + 收藏×1.0）
+    heatScore: Number.isFinite(Number(record.heatScore)) ? Number(record.heatScore) : null,
     status: 1,
   }
 }
@@ -664,9 +746,10 @@ function validateRecords(records, cookRows, stats) {
     }
   }
   const textCount = records.filter((record) => record.hasText).length
-  if (textCount !== stats.howToCookRecipes) {
+  const expectedTextCount = stats.howToCookRecipes - stats.excludedRecipes
+  if (textCount !== expectedTextCount) {
     warnings.push(
-      `图文菜谱数（${textCount}）与 HowToCook 解析数（${stats.howToCookRecipes}）不一致`,
+      `图文菜谱数（${textCount}）与 HowToCook 解析数（${expectedTextCount}，已扣除用户移除 ${stats.excludedRecipes}）不一致`,
     )
   }
   const videoCount = records.filter((record) => record.hasVideo).length
@@ -847,7 +930,7 @@ function printSummary(stats, warnings) {
     `HowToCook：${stats.howToCookRecipes} 篇（仅图文 ${stats.howToCookOnly}）`,
     `仅 cook（有视频无正文）：${stats.cookOnly}`,
     `两者都有：${stats.both}`,
-    `合并总目录：${stats.totalRecipes} 条（排除无做法外链 ${stats.excludedCookRows} 条）`,
+    `合并总目录：${stats.totalRecipes} 条（排除无做法外链 ${stats.excludedCookRows} 条，用户移除 ${stats.excludedRecipes} 条）`,
     `原料条目：${stats.ingredientEntries}（结构化用量 ${stats.structuredIngredientEntries}，覆盖 ${stats.structuredIngredientRecipes} 道菜）`,
     `食材字典：种子 ${stats.ingredientDict.seed} 条 + 生成 ${stats.ingredientDict.generated} 条（按品类 JSON 输出）`,
     `食材分类：${Object.entries(stats.ingredientDict.categoryCounts)
@@ -855,6 +938,7 @@ function printSummary(stats, warnings) {
       .join(' / ')}`,
     `食材解析：${stats.ingredientResolution.resolved} / ${stats.ingredientResolution.total} 条已归入品类（未归类 ${stats.ingredientResolution.unresolved}）`,
     `B 站封面：映射 ${stats.bilibiliCovers.mapSize} 条，应用 ${stats.bilibiliCovers.applied} 条${stats.bilibiliCovers.missingFiles.length > 0 ? `，缺失文件 ${stats.bilibiliCovers.missingFiles.length}` : ''}`,
+    `B 站搜索补全：映射 ${stats.bilibiliSearchBindings.mapSize} 条，补视频 ${stats.bilibiliSearchBindings.videoApplied} 条、补封面 ${stats.bilibiliSearchBindings.coverApplied} 条`,
     `图片：计划 ${stats.images.planned}，下载 ${stats.images.downloaded}，跳过 ${stats.images.skipped}，失败 ${stats.images.failed.length}`,
     `HowToCook 本地封面：计划 ${stats.images.localPlanned}，生成 ${stats.images.localOptimized}，跳过 ${stats.images.localSkipped}，失败 ${stats.images.localFailed.length}`,
     `产物：index ${stats.files.index.kb} KB（gzip ${stats.files.index.gzipKb} KB）/ details ${stats.files.details.kb} KB（gzip ${stats.files.details.gzipKb} KB，${stats.files.details.files} 个）/ 图片 ${stats.files.images.mb} MB`,

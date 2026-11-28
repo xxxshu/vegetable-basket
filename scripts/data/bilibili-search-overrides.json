@@ -1,0 +1,101 @@
+{
+  "source": "用户人工确认的修正视频",
+  "items": {
+    "10014": {
+      "title": "咖喱炒蟹",
+      "videoBv": "BV1a841197ks",
+      "reason": "用户指定：5分钟学会泰国咖喱蟹，标题/主料匹配且收藏热度高"
+    },
+    "10025": {
+      "title": "响油鳝丝",
+      "videoBv": "BV1RK421b7by",
+      "reason": "用户指定：本帮响油鳝丝，排除多菜混合/吃播候选"
+    },
+    "10030": {
+      "title": "蛋煎糍粑",
+      "videoBv": "BV1TT4y1D7Kv",
+      "reason": "用户指定：香煎糍粑，排除探店 vlog 候选"
+    },
+    "10037": {
+      "title": "美式炒蛋",
+      "videoBv": "BV1n7411m7yF",
+      "reason": "用户指定：完美美式炒蛋，排除日常 vlog 候选"
+    },
+    "10043": {
+      "title": "溏心蛋",
+      "videoBv": "BV1CFmdB2EKA",
+      "reason": "用户指定：溏心蛋做法教程，标题直接匹配"
+    },
+    "10035": {
+      "title": "金枪鱼酱三明治",
+      "videoBv": "BV1zd4y1x7rr",
+      "reason": "用户指定视频"
+    },
+    "10267": {
+      "title": "茄子肉煎饼",
+      "videoBv": "BV1f64y1d7ty",
+      "reason": "用户指定视频"
+    },
+    "10057": {
+      "title": "山西炒西红柿酱",
+      "videoBv": "BV1Jt4y1A7G3",
+      "reason": "用户指定视频"
+    },
+    "10069": {
+      "title": "胡萝卜甜糕",
+      "videoBv": "BV1xP4y1V7wg",
+      "reason": "用户指定视频"
+    },
+    "10117": {
+      "title": "番茄红酱",
+      "videoBv": "BV1C8pe6FEsS",
+      "reason": "用户指定视频"
+    },
+    "10152": {
+      "title": "空气炸锅脆皮现腌炸鸡",
+      "videoBv": "BV1wW9zBUEC5",
+      "reason": "用户指定视频"
+    },
+    "10177": {
+      "title": "商芝肉",
+      "videoBv": "BV1NP4y127SW",
+      "coverBv": "BV1iC4y1r7AW",
+      "reason": "用户指定：视频与封面分别使用两个 BV"
+    },
+    "10186": {
+      "title": "甜辣烤全翅",
+      "videoBv": "BV1FoDWBFErh",
+      "reason": "用户指定视频"
+    },
+    "10228": {
+      "title": "白萝卜丝清汤",
+      "videoBv": "BV1EN4y1q7XV",
+      "reason": "用户指定视频"
+    },
+    "10252": {
+      "title": "炒河粉",
+      "videoBv": "BV1JLtu6wECR",
+      "reason": "用户指定视频"
+    },
+    "10302": {
+      "title": "印度焖饭",
+      "videoBv": "BV1NCchzEE8t",
+      "reason": "用户指定视频"
+    },
+    "10330": {
+      "title": "蒸箱鸡蛋羹",
+      "videoBv": "BV13c41137Sj",
+      "reason": "用户指定视频"
+    },
+    "10354": {
+      "title": "陕北熬豆角",
+      "videoBv": "BV16d4y137Pb",
+      "reason": "用户指定视频"
+    },
+    "10357": {
+      "title": "水油焖蔬菜",
+      "videoBv": "BV1YkBQBFEKR",
+      "reason": "用户指定视频"
+    }
+  }
+}

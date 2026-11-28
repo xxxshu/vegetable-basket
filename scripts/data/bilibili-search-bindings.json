@@ -1,0 +1,5045 @@
+{
+  "generatedAt": "2026-11-29T00:56:09+0800",
+  "items": {
+    "10001": {
+      "videoBv": "BV1zH4y1s7Ln",
+      "videoTitle": "你真的会做白灼虾？原来过程还要加东西？",
+      "heatScore": 167834,
+      "videoStats": {
+        "play": 2120723,
+        "like": 124086,
+        "favorite": 105791
+      },
+      "searchQuery": "白灼虾 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1zH4y1s7Ln.webp",
+      "revalidateStrategy": "search:白灼虾 做法"
+    },
+    "10002": {
+      "videoBv": "BV17b411x7oX",
+      "videoTitle": "怎么用最简单的方法，把一条鳊鱼+一块豆腐做出一锅白白的汤",
+      "heatScore": 26,
+      "videoStats": {
+        "play": 1933,
+        "like": 21,
+        "favorite": 15
+      },
+      "searchQuery": "鳊鱼炖豆腐",
+      "relevance": "ingredients:鳊鱼/豆腐",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV17b411x7oX.webp",
+      "replaceCover": true
+    },
+    "10003": {
+      "videoBv": "BV1Vx411i7Rb",
+      "videoTitle": "【子聂料理】一个人的午饭。蛏抱蛋的制作方法",
+      "heatScore": 8,
+      "videoStats": {
+        "play": 408,
+        "like": 1,
+        "favorite": 7
+      },
+      "searchQuery": "蛏抱蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Vx411i7Rb.webp",
+      "revalidateStrategy": "search:蛏抱蛋 做法"
+    },
+    "10004": {
+      "videoBv": "BV1wMsVzQE4h",
+      "videoTitle": "海参入味三部曲！最传统的鲁菜做法~葱烧海参",
+      "heatScore": 20736,
+      "videoStats": {
+        "play": 762439,
+        "like": 19345,
+        "favorite": 11063
+      },
+      "searchQuery": "葱烧海参 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1wMsVzQE4h.webp",
+      "revalidateStrategy": "search:葱烧海参 做法"
+    },
+    "10005": {
+      "videoBv": "BV1Ta4y1T7Q8",
+      "videoTitle": "酒店里的招牌菜，葱油桂鱼家常做法",
+      "heatScore": 20,
+      "videoStats": {
+        "play": 680,
+        "like": 29,
+        "favorite": 5
+      },
+      "searchQuery": "葱油桂鱼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ta4y1T7Q8.webp",
+      "revalidateStrategy": "search:葱油桂鱼 做法"
+    },
+    "10007": {
+      "videoBv": "BV1C34y1H7iM",
+      "videoTitle": "鲜嫩烂入味的红烧鲤鱼，好吃不腥不粘锅，做法家常，简单易学！",
+      "heatScore": 1392,
+      "videoStats": {
+        "play": 40601,
+        "like": 711,
+        "favorite": 1036
+      },
+      "searchQuery": "红烧鲤鱼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1C34y1H7iM.webp",
+      "revalidateStrategy": "search:红烧鲤鱼 做法"
+    },
+    "10009": {
+      "videoBv": "BV12V4y1d7Er",
+      "videoTitle": "这才是红烧鱼头的正确做法，老厨教你炖鱼配方，味道比饭店还正宗",
+      "heatScore": 2362,
+      "videoStats": {
+        "play": 68065,
+        "like": 2743,
+        "favorite": 990
+      },
+      "searchQuery": "红烧鱼头 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV12V4y1d7Er.webp",
+      "revalidateStrategy": "search:红烧鱼头 做法"
+    },
+    "10010": {
+      "videoBv": "BV1H54y1x7xr",
+      "videoTitle": "黄油煎虾",
+      "heatScore": 376,
+      "videoStats": {
+        "play": 40107,
+        "like": 681,
+        "favorite": 36
+      },
+      "searchQuery": "黄油煎虾 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1H54y1x7xr.webp",
+      "revalidateStrategy": "search:黄油煎虾 做法"
+    },
+    "10013": {
+      "videoBv": "BV1SoySBYEwF",
+      "videoTitle": "解锁罗氏虾的神仙吃法！黄油芥末奶香浓郁，虾头还有膏，真的一口沦陷！",
+      "heatScore": 9434,
+      "videoStats": {
+        "play": 113234,
+        "like": 4691,
+        "favorite": 7088
+      },
+      "searchQuery": "芥末黄油罗氏虾 做法",
+      "relevance": "ingredients:罗氏虾/芥末",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1SoySBYEwF.webp",
+      "revalidateStrategy": "search:芥末黄油罗氏虾 做法"
+    },
+    "10014": {
+      "videoBv": "BV1a841197ks",
+      "videoTitle": "5分钟学会泰国咖喱蟹！蟹香椰香咖喱香，好吃到舔手指~丨咖喱炒蟹",
+      "heatScore": 12982,
+      "videoStats": {
+        "play": 370575,
+        "like": 16445,
+        "favorite": 4760
+      },
+      "searchQuery": "咖喱炒蟹 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1a841197ks.webp",
+      "revalidateStrategy": "user-override"
+    },
+    "10015": {
+      "videoBv": "BV18y2xB3E2E",
+      "videoTitle": "两只萌萌宠睁开眼就开始干架 不过不会急眼的 晚上做饭大补鲤鱼炖白菜豆腐 给俩只萌萌宠香坏啦",
+      "heatScore": 2,
+      "videoStats": {
+        "play": 115,
+        "like": 4,
+        "favorite": 0
+      },
+      "searchQuery": "鲤鱼炖白菜",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV18y2xB3E2E.webp",
+      "replaceCover": true
+    },
+    "10017": {
+      "videoBv": "BV1fQ4y1G7gQ",
+      "videoTitle": "清蒸乳山生蚝，潮汕特色做法，够力尚",
+      "heatScore": 206,
+      "videoStats": {
+        "play": 7178,
+        "like": 189,
+        "favorite": 112
+      },
+      "searchQuery": "清蒸生蚝 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1fQ4y1G7gQ.webp",
+      "revalidateStrategy": "search:清蒸生蚝 做法"
+    },
+    "10018": {
+      "videoBv": "BV1kJ411j7Zd",
+      "videoTitle": "98一份的肉蟹煲，我用5元材料就在家做出来了",
+      "heatScore": 64693,
+      "videoStats": {
+        "play": 3276967,
+        "like": 98006,
+        "favorite": 15690
+      },
+      "searchQuery": "肉蟹煲 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1kJ411j7Zd.webp",
+      "revalidateStrategy": "search:肉蟹煲 做法"
+    },
+    "10020": {
+      "videoBv": "BV1DR4y1p7j4",
+      "videoTitle": "厨师长教你：“蒜蓉粉丝开背虾”的快捷做法，虾鲜味美，老少皆宜",
+      "heatScore": 76380,
+      "videoStats": {
+        "play": 1597165,
+        "like": 87040,
+        "favorite": 32860
+      },
+      "searchQuery": "蒜蓉虾 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1DR4y1p7j4.webp",
+      "revalidateStrategy": "search:蒜蓉虾 做法"
+    },
+    "10021": {
+      "videoBv": "BV1vr421T7rc",
+      "videoTitle": "爽口弹牙的蒜香黄油虾做法，蒜香浓郁鲜香入味，好吃又下饭",
+      "heatScore": 4128,
+      "videoStats": {
+        "play": 79312,
+        "like": 3093,
+        "favorite": 2582
+      },
+      "searchQuery": "蒜香黄油虾 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1vr421T7rc.webp",
+      "revalidateStrategy": "search:蒜香黄油虾 做法"
+    },
+    "10022": {
+      "videoBv": "BV1iT411V7FJ",
+      "videoTitle": "厨师长教你：“糖醋鲤鱼”的“跃龙门”做法，外酥里嫩，酸甜适口",
+      "heatScore": 38917,
+      "videoStats": {
+        "play": 1210298,
+        "like": 63390,
+        "favorite": 7222
+      },
+      "searchQuery": "糖醋鲤鱼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1iT411V7FJ.webp",
+      "revalidateStrategy": "search:糖醋鲤鱼 做法"
+    },
+    "10024": {
+      "videoBv": "BV1W54y1b7bB",
+      "videoTitle": "香煎翘嘴鱼，家常做法和技巧，吃不腻的家常菜",
+      "heatScore": 531,
+      "videoStats": {
+        "play": 24187,
+        "like": 288,
+        "favorite": 387
+      },
+      "searchQuery": "香煎翘嘴鱼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1W54y1b7bB.webp",
+      "revalidateStrategy": "search:香煎翘嘴鱼 做法"
+    },
+    "10025": {
+      "videoBv": "BV1RK421b7by",
+      "videoTitle": "浓油赤酱！超下饭经典家常菜🤩|本帮响油鳝丝",
+      "heatScore": 3807,
+      "videoStats": {
+        "play": 56315,
+        "like": 2476,
+        "favorite": 2569
+      },
+      "searchQuery": "响油鳝丝 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1RK421b7by.webp",
+      "revalidateStrategy": "user-override"
+    },
+    "10026": {
+      "videoBv": "BV1X64y1R7Cj",
+      "videoTitle": "厨师长教你：\"蒜蓉小龙虾\"的家常做法，蒜香浓郁，唇齿留香",
+      "heatScore": 125963,
+      "videoStats": {
+        "play": 3683740,
+        "like": 137982,
+        "favorite": 56972
+      },
+      "searchQuery": "小龙虾 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1X64y1R7Cj.webp",
+      "revalidateStrategy": "search:小龙虾 做法"
+    },
+    "10027": {
+      "videoBv": "BV1Ag411P7VN",
+      "videoTitle": "大师破解正宗阳朔啤酒鱼做法！足不出户在家就能吃到啦！",
+      "heatScore": 62,
+      "videoStats": {
+        "play": 1567,
+        "like": 25,
+        "favorite": 49
+      },
+      "searchQuery": "阳朔啤酒鱼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ag411P7VN.webp",
+      "revalidateStrategy": "search:阳朔啤酒鱼 做法"
+    },
+    "10030": {
+      "videoBv": "BV1TT4y1D7Kv",
+      "videoTitle": "这个香煎糍粑真的比红糖糍粑还好吃啊",
+      "heatScore": 62,
+      "videoStats": {
+        "play": 6036,
+        "like": 78,
+        "favorite": 23
+      },
+      "searchQuery": "蛋煎糍粑 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1TT4y1D7Kv.webp",
+      "revalidateStrategy": "user-override"
+    },
+    "10031": {
+      "videoBv": "BV1XP4y1t7c2",
+      "videoTitle": "莲子红枣桂圆汤口感好喝，做法简单，营养效果杠杠的",
+      "heatScore": 204,
+      "videoStats": {
+        "play": 10922,
+        "like": 107,
+        "favorite": 150
+      },
+      "searchQuery": "桂圆红枣粥 做法",
+      "relevance": "ingredients:红枣/桂圆",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1XP4y1t7c2.webp",
+      "revalidateStrategy": "search:桂圆红枣粥 做法"
+    },
+    "10033": {
+      "videoBv": "BV1t24y1C7VD",
+      "videoTitle": "鸡蛋三明治的做法，日本便利店三明治不动的C位。",
+      "heatScore": 64966,
+      "videoStats": {
+        "play": 850020,
+        "like": 25836,
+        "favorite": 52048
+      },
+      "searchQuery": "鸡蛋三明治 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1t24y1C7VD.webp",
+      "revalidateStrategy": "search:鸡蛋三明治 做法"
+    },
+    "10037": {
+      "videoBv": "BV1n7411m7yF",
+      "videoTitle": "〈零失败〉完美美式炒蛋",
+      "heatScore": 874,
+      "videoStats": {
+        "play": 41605,
+        "like": 380,
+        "favorite": 684
+      },
+      "searchQuery": "美式炒蛋 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1n7411m7yF.webp",
+      "revalidateStrategy": "user-override"
+    },
+    "10038": {
+      "videoBv": "BV1rh4y187Hm",
+      "videoTitle": "一勺紫薯一勺燕麦一勺牛奶，竟然能做出美味的蛋糕，做法超简单",
+      "heatScore": 803,
+      "videoStats": {
+        "play": 11349,
+        "like": 266,
+        "favorite": 670
+      },
+      "searchQuery": "牛奶燕麦 做法",
+      "relevance": "ingredients:牛奶/燕麦",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1rh4y187Hm.webp",
+      "revalidateStrategy": "search:牛奶燕麦 做法"
+    },
+    "10039": {
+      "videoBv": "BV1344y1y7b2",
+      "videoTitle": "葱油饼，手抓饼，想要层次分明，和面很关键，筋道柔软不发硬",
+      "heatScore": 27122,
+      "videoStats": {
+        "play": 464069,
+        "like": 10386,
+        "favorite": 21929
+      },
+      "searchQuery": "手抓饼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1344y1y7b2.webp",
+      "revalidateStrategy": "search:手抓饼 做法"
+    },
+    "10040": {
+      "videoBv": "BV12N4y1u7qW",
+      "videoTitle": "水煮玉米，不能直接加水煮，分享正确方法，煮出的玉米软糯又香甜",
+      "heatScore": 757,
+      "videoStats": {
+        "play": 48474,
+        "like": 602,
+        "favorite": 456
+      },
+      "searchQuery": "水煮玉米 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV12N4y1u7qW.webp",
+      "revalidateStrategy": "search:水煮玉米 做法"
+    },
+    "10042": {
+      "videoBv": "BV1EQ4y1d7YC",
+      "videoTitle": "蛋滑滑，肉多多，蒸太阳蛋！太阳：嗯？！",
+      "heatScore": 4511,
+      "videoStats": {
+        "play": 51018,
+        "like": 2950,
+        "favorite": 3036
+      },
+      "searchQuery": "太阳蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1EQ4y1d7YC.webp",
+      "revalidateStrategy": "search:太阳蛋 做法"
+    },
+    "10043": {
+      "videoBv": "BV1CFmdB2EKA",
+      "videoTitle": "溏心蛋做法教程",
+      "heatScore": 6402,
+      "videoStats": {
+        "play": 237105,
+        "like": 8048,
+        "favorite": 2378
+      },
+      "searchQuery": "溏心蛋 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1CFmdB2EKA.webp",
+      "revalidateStrategy": "user-override"
+    },
+    "10046": {
+      "videoBv": "BV187411g7We",
+      "videoTitle": "电饭煲蛋糕？对不起，没有电饭煲也能做面包",
+      "heatScore": 6110,
+      "videoStats": {
+        "play": 126140,
+        "like": 11079,
+        "favorite": 570
+      },
+      "searchQuery": "微波炉蛋糕 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV187411g7We.webp",
+      "revalidateStrategy": "search:微波炉蛋糕 做法"
+    },
+    "10047": {
+      "videoBv": "BV1Ss411z74C",
+      "videoTitle": "【一锅大叔】【小窍门】微波炉一分钟荷包蛋",
+      "heatScore": 84,
+      "videoStats": {
+        "play": 7198,
+        "like": 23,
+        "favorite": 72
+      },
+      "searchQuery": "微波炉荷包蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ss411z74C.webp",
+      "revalidateStrategy": "search:微波炉荷包蛋 做法"
+    },
+    "10048": {
+      "videoBv": "BV1ZS4y1x7GZ",
+      "videoTitle": "绝对无气泡的微波炉蒸蛋教程，学不会来打我",
+      "heatScore": 7376,
+      "videoStats": {
+        "play": 241553,
+        "like": 4809,
+        "favorite": 4972
+      },
+      "searchQuery": "微波炉蒸蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ZS4y1x7GZ.webp",
+      "revalidateStrategy": "search:微波炉蒸蛋 做法"
+    },
+    "10049": {
+      "videoBv": "BV1KLWDeuEDa",
+      "videoTitle": "【这就是和食】温泉蛋｜日本最常用的零失败温泉蛋做法！简单完美！",
+      "heatScore": 10784,
+      "videoStats": {
+        "play": 126465,
+        "like": 7424,
+        "favorite": 7072
+      },
+      "searchQuery": "温泉蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1KLWDeuEDa.webp",
+      "revalidateStrategy": "search:温泉蛋 做法"
+    },
+    "10050": {
+      "videoBv": "BV1ZDA8z6Exe",
+      "videoTitle": "早晨早起几分钟，就能搞定全家人爱吃的燕麦鸡蛋饼，营养丰富做法还特别简单",
+      "heatScore": 428,
+      "videoStats": {
+        "play": 6220,
+        "like": 516,
+        "favorite": 170
+      },
+      "searchQuery": "燕麦鸡蛋饼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ZDA8z6Exe.webp",
+      "revalidateStrategy": "search:燕麦鸡蛋饼 做法"
+    },
+    "10052": {
+      "videoBv": "BV1n7411R7Je",
+      "videoTitle": "老师傅教你蒸花卷：三种手法都教你，口感蓬松柔软，蒸出来红红火火有食欲",
+      "heatScore": 22175,
+      "videoStats": {
+        "play": 476899,
+        "like": 19888,
+        "favorite": 12231
+      },
+      "searchQuery": "蒸花卷 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1n7411R7Je.webp",
+      "revalidateStrategy": "search:蒸花卷 做法"
+    },
+    "10053": {
+      "videoBv": "BV18z4y1c7yk",
+      "videoTitle": "吃了几十年，未必做得出的完美蒸水蛋？",
+      "heatScore": 105896,
+      "videoStats": {
+        "play": 752177,
+        "like": 99992,
+        "favorite": 55900
+      },
+      "searchQuery": "蒸水蛋",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV18z4y1c7yk.webp",
+      "revalidateStrategy": "search:蒸水蛋"
+    },
+    "10054": {
+      "videoBv": "BV1iD4y1M7NA",
+      "videoTitle": "这是仙女吃的甜品吧！渐变草莓慕斯！附草莓酱做法",
+      "heatScore": 904,
+      "videoStats": {
+        "play": 5632,
+        "like": 401,
+        "favorite": 704
+      },
+      "searchQuery": "草莓酱 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1iD4y1M7NA.webp",
+      "revalidateStrategy": "search:草莓酱 做法"
+    },
+    "10056": {
+      "videoBv": "BV1VJ411v77t",
+      "videoTitle": "懒人版黄焖鸡，不炒糖色，不用一滴油，步骤简单，味道不输饭店",
+      "heatScore": 76,
+      "videoStats": {
+        "play": 1483,
+        "like": 57,
+        "favorite": 48
+      },
+      "searchQuery": "简易版炒糖色 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1VJ411v77t.webp",
+      "revalidateStrategy": "search:简易版炒糖色 做法"
+    },
+    "10058": {
+      "videoBv": "BV135s7e9ETY",
+      "videoTitle": "【这就是日式西餐】和风蒜香酱油意面｜意面还能这样做！简单好吃到怀疑人生！",
+      "heatScore": 2312,
+      "videoStats": {
+        "play": 31683,
+        "like": 1417,
+        "favorite": 1604
+      },
+      "searchQuery": "蒜香酱油 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV135s7e9ETY.webp",
+      "revalidateStrategy": "search:蒜香酱油 做法"
+    },
+    "10059": {
+      "videoBv": "BV1iK4y1R77C",
+      "videoTitle": "厨师长教你：“糖醋藕片”的做法，酸甜酥脆，内附三种糖醋汁配方",
+      "heatScore": 43116,
+      "videoStats": {
+        "play": 1210081,
+        "like": 64428,
+        "favorite": 10902
+      },
+      "searchQuery": "糖醋汁 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1iK4y1R77C.webp",
+      "revalidateStrategy": "search:糖醋汁 做法"
+    },
+    "10060": {
+      "videoBv": "BV1MJ411G73U",
+      "videoTitle": "【小高姐】油泼辣子 如何才能做出色香味俱全的油泼辣子",
+      "heatScore": 70066,
+      "videoStats": {
+        "play": 1147323,
+        "like": 54175,
+        "favorite": 42978
+      },
+      "searchQuery": "油泼辣子 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1MJ411G73U.webp",
+      "revalidateStrategy": "search:油泼辣子 做法"
+    },
+    "10062": {
+      "videoBv": "BV1mY4y1X79P",
+      "videoTitle": "油炸串酱料做法",
+      "heatScore": 43,
+      "videoStats": {
+        "play": 959,
+        "like": 10,
+        "favorite": 38
+      },
+      "searchQuery": "炸串酱料 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1mY4y1X79P.webp",
+      "revalidateStrategy": "search:炸串酱料 做法"
+    },
+    "10064": {
+      "videoBv": "BV1Cx411B7KD",
+      "videoTitle": "shane|自制敲简单奥利奥冰淇淋|可以说是无脑做法了哈哈哈哈哈哈",
+      "heatScore": 162,
+      "videoStats": {
+        "play": 5967,
+        "like": 19,
+        "favorite": 153
+      },
+      "searchQuery": "奥利奥冰淇淋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Cx411B7KD.webp",
+      "revalidateStrategy": "search:奥利奥冰淇淋 做法"
+    },
+    "10065": {
+      "videoBv": "BV1F541127Wb",
+      "videoTitle": "草莓+酸奶就可以做草莓冰淇淋，做法超简单，比卖的好吃多了",
+      "heatScore": 1404,
+      "videoStats": {
+        "play": 628908,
+        "like": 202,
+        "favorite": 1303
+      },
+      "searchQuery": "草莓冰淇淋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1F541127Wb.webp",
+      "revalidateStrategy": "search:草莓冰淇淋 做法"
+    },
+    "10066": {
+      "videoBv": "BV1PN4y1F7Yy",
+      "videoTitle": "反沙芋头还有几个人会做？广州酒家传统做法大公开！",
+      "heatScore": 6460,
+      "videoStats": {
+        "play": 65347,
+        "like": 4909,
+        "favorite": 4006
+      },
+      "searchQuery": "反沙芋头 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1PN4y1F7Yy.webp",
+      "revalidateStrategy": "search:反沙芋头 做法"
+    },
+    "10067": {
+      "videoBv": "BV1xb4y1s7Rb",
+      "videoTitle": "我真的用龟壳做出了龟苓膏！",
+      "heatScore": 10663,
+      "videoStats": {
+        "play": 1488107,
+        "like": 8980,
+        "favorite": 6173
+      },
+      "searchQuery": "龟苓膏 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1xb4y1s7Rb.webp",
+      "revalidateStrategy": "search:龟苓膏 做法"
+    },
+    "10068": {
+      "videoBv": "BV1Je2tBoEwm",
+      "videoTitle": "抹茶红柚蛋糕盒子做法教程",
+      "heatScore": 2,
+      "videoStats": {
+        "play": 474,
+        "like": 2,
+        "favorite": 1
+      },
+      "searchQuery": "红柚蛋糕 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Je2tBoEwm.webp",
+      "revalidateStrategy": "search:红柚蛋糕 做法"
+    },
+    "10071": {
+      "videoBv": "BV1VT42127oN",
+      "videoTitle": "蛋挞皮别拿去烤蛋挞了，拿去烤香蕉吧！",
+      "heatScore": 162,
+      "videoStats": {
+        "play": 6277,
+        "like": 174,
+        "favorite": 75
+      },
+      "searchQuery": "烤蛋挞 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1VT42127oN.webp",
+      "revalidateStrategy": "search:烤蛋挞 做法"
+    },
+    "10072": {
+      "videoBv": "BV1DmhEerEHX",
+      "videoTitle": "空气炸锅版迷你巴斯克芝士蛋糕，芝士奶香浓郁，方便好吃有手就行。",
+      "heatScore": 2,
+      "videoStats": {
+        "play": 157,
+        "like": 2,
+        "favorite": 1
+      },
+      "searchQuery": "烤箱版巴斯克芝士蛋糕 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1DmhEerEHX.webp",
+      "revalidateStrategy": "search:烤箱版巴斯克芝士蛋糕 做法"
+    },
+    "10073": {
+      "videoBv": "BV1Ht411271S",
+      "videoTitle": "玛格丽特饼干这样做，奶香浓郁，营养丰富，做法简单，太好吃了",
+      "heatScore": 3087,
+      "videoStats": {
+        "play": 78054,
+        "like": 914,
+        "favorite": 2630
+      },
+      "searchQuery": "玛格丽特饼干 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ht411271S.webp",
+      "revalidateStrategy": "search:玛格丽特饼干 做法"
+    },
+    "10074": {
+      "videoBv": "BV1rB4y1F73D",
+      "videoTitle": "海绵做法魔芋蛋糕，减肥也可以蛋糕自由，脂肪含量低，热量低",
+      "heatScore": 62,
+      "videoStats": {
+        "play": 2478,
+        "like": 27,
+        "favorite": 49
+      },
+      "searchQuery": "魔芋蛋糕 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1rB4y1F73D.webp",
+      "revalidateStrategy": "search:魔芋蛋糕 做法"
+    },
+    "10075": {
+      "videoBv": "BV15t411S7Wc",
+      "videoTitle": "【小高姐】完美戚风蛋糕 蛋白霜打发的三个状态你搞清楚了吗？",
+      "heatScore": 194034,
+      "videoStats": {
+        "play": 4444563,
+        "like": 112429,
+        "favorite": 137819
+      },
+      "searchQuery": "戚风蛋糕 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV15t411S7Wc.webp",
+      "revalidateStrategy": "search:戚风蛋糕 做法"
+    },
+    "10076": {
+      "videoBv": "BV1Hs411d7Bx",
+      "videoTitle": "酸奶意式奶冻 yogurt panna cotta（10分钟超快手）－－Freesiaa made 第26集",
+      "heatScore": 2856,
+      "videoStats": {
+        "play": 40972,
+        "like": 77,
+        "favorite": 2817
+      },
+      "searchQuery": "酸奶意式奶冻 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1Hs411d7Bx.webp",
+      "replaceCover": true
+    },
+    "10077": {
+      "videoBv": "BV19x411d71Y",
+      "videoTitle": "夏日冰冰凉【提拉米苏】，不用烤箱不用吉利丁，搅一搅好了！",
+      "heatScore": 11350,
+      "videoStats": {
+        "play": 182406,
+        "like": 5871,
+        "favorite": 8414
+      },
+      "searchQuery": "提拉米苏 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV19x411d71Y.webp",
+      "revalidateStrategy": "search:提拉米苏 做法"
+    },
+    "10079": {
+      "videoBv": "BV1fb411M7vb",
+      "videoTitle": "懒人做法雪花酥 超简单的步骤  百分百成功",
+      "heatScore": 1682,
+      "videoStats": {
+        "play": 130335,
+        "like": 1154,
+        "favorite": 1105
+      },
+      "searchQuery": "雪花酥 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1fb411M7vb.webp",
+      "revalidateStrategy": "search:雪花酥 做法"
+    },
+    "10080": {
+      "videoBv": "BV1Yc3tz1Eqc",
+      "videoTitle": "正宗英式🇬🇧司康和德文郡凝脂奶油的做法",
+      "heatScore": 64325,
+      "videoStats": {
+        "play": 463108,
+        "like": 61024,
+        "favorite": 33813
+      },
+      "searchQuery": "英式司康 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Yc3tz1Eqc.webp",
+      "revalidateStrategy": "search:英式司康 做法"
+    },
+    "10081": {
+      "videoBv": "BV1BD4y1J7XY",
+      "videoTitle": "芋泥脑袋冲！零失败芋泥雪媚娘做法",
+      "heatScore": 22,
+      "videoStats": {
+        "play": 336,
+        "like": 13,
+        "favorite": 15
+      },
+      "searchQuery": "芋泥雪媚娘 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1BD4y1J7XY.webp",
+      "revalidateStrategy": "search:芋泥雪媚娘 做法"
+    },
+    "10082": {
+      "videoBv": "BV1U7411E7LH",
+      "videoTitle": "厨师长教你：“炸鲜奶”的家常做法，口感外酥里嫩味道很赞",
+      "heatScore": 125554,
+      "videoStats": {
+        "play": 3169088,
+        "like": 124595,
+        "favorite": 63257
+      },
+      "searchQuery": "炸鲜奶 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1U7411E7LH.webp",
+      "revalidateStrategy": "search:炸鲜奶 做法"
+    },
+    "10084": {
+      "videoBv": "BV1px411s78T",
+      "videoTitle": "它不是奶茶，却有珍珠，香气沁人心脾，原来这是百香果和橙子之间的battle！",
+      "heatScore": 974,
+      "videoStats": {
+        "play": 26860,
+        "like": 24,
+        "favorite": 962
+      },
+      "searchQuery": "百香果橙子特调 做法",
+      "relevance": "ingredients:百香果/橙子",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1px411s78T.webp",
+      "revalidateStrategy": "search:百香果橙子特调 做法"
+    },
+    "10087": {
+      "videoBv": "BV1rN411r7Xe",
+      "videoTitle": "【本味冬瓜茶】冬瓜茶都是红糖味儿的？能喝到冬瓜本味的做法在这里了！",
+      "heatScore": 466,
+      "videoStats": {
+        "play": 7820,
+        "like": 217,
+        "favorite": 358
+      },
+      "searchQuery": "冬瓜茶 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1rN411r7Xe.webp",
+      "revalidateStrategy": "search:冬瓜茶 做法"
+    },
+    "10089": {
+      "videoBv": "BV1Es4y1f7HL",
+      "videoTitle": "Blue Gin Fizz 蓝色金菲士",
+      "heatScore": 32,
+      "videoStats": {
+        "play": 596,
+        "like": 22,
+        "favorite": 21
+      },
+      "searchQuery": "金菲士 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Es4y1f7HL.webp",
+      "revalidateStrategy": "search:金菲士 做法"
+    },
+    "10090": {
+      "videoBv": "BV1ycJH6DEyy",
+      "videoTitle": "粽香金汤力：一杯粽香满满的cocktail，祝大家端午安康！平安喜乐！",
+      "heatScore": 171592,
+      "videoStats": {
+        "play": 3593752,
+        "like": 296236,
+        "favorite": 23474
+      },
+      "searchQuery": "金汤力 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ycJH6DEyy.webp",
+      "revalidateStrategy": "search:金汤力 做法"
+    },
+    "10092": {
+      "videoBv": "BV1mkKazvEeN",
+      "videoTitle": "樱桃可乐桶🍒为什么说可乐不止甜味那么简单‼️",
+      "heatScore": 1111,
+      "videoStats": {
+        "play": 11185,
+        "like": 666,
+        "favorite": 778
+      },
+      "searchQuery": "可乐桶 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1mkKazvEeN.webp",
+      "revalidateStrategy": "search:可乐桶 教程"
+    },
+    "10094": {
+      "videoBv": "BV11u411E7T5",
+      "videoTitle": "对不起，蜜雪冰城！复刻冰鲜柠檬水！附同款糖浆做法！高还原配方",
+      "heatScore": 183311,
+      "videoStats": {
+        "play": 4707911,
+        "like": 38208,
+        "favorite": 164207
+      },
+      "searchQuery": "柠檬水 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV11u411E7T5.webp",
+      "revalidateStrategy": "search:柠檬水 做法"
+    },
+    "10098": {
+      "videoBv": "BV1Y8411y7CP",
+      "videoTitle": "你敢信！为了做酸梅汤我做了一家中药房！",
+      "heatScore": 63142,
+      "videoStats": {
+        "play": 3233533,
+        "like": 19857,
+        "favorite": 53213
+      },
+      "searchQuery": "酸梅汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Y8411y7CP.webp",
+      "revalidateStrategy": "search:酸梅汤 做法"
+    },
+    "10099": {
+      "videoBv": "BV1Y8411y7CP",
+      "videoTitle": "你敢信！为了做酸梅汤我做了一家中药房！",
+      "heatScore": 63142,
+      "videoStats": {
+        "play": 3233533,
+        "like": 19857,
+        "favorite": 53213
+      },
+      "searchQuery": "酸梅汤（半成品加工） 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Y8411y7CP.webp",
+      "revalidateStrategy": "search:酸梅汤（半成品加工） 做法"
+    },
+    "10101": {
+      "videoBv": "BV1WsRiB5EcZ",
+      "videoTitle": "杨枝甘露奶酪小方，全网最简单的做法！",
+      "heatScore": 7402,
+      "videoStats": {
+        "play": 58058,
+        "like": 4298,
+        "favorite": 5253
+      },
+      "searchQuery": "杨枝甘露 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1WsRiB5EcZ.webp",
+      "revalidateStrategy": "search:杨枝甘露 做法"
+    },
+    "10102": {
+      "videoBv": "BV1RQ4y1h7CS",
+      "videoTitle": "【全网最全奶茶教学 - 下】印度奶茶/泰式奶茶/马来西亚拉茶/蒙古奶茶",
+      "heatScore": 3674,
+      "videoStats": {
+        "play": 69741,
+        "like": 2945,
+        "favorite": 2201
+      },
+      "searchQuery": "印度奶茶 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1RQ4y1h7CS.webp",
+      "revalidateStrategy": "search:印度奶茶 教程"
+    },
+    "10103": {
+      "videoBv": "BV15Y4y1q7rf",
+      "videoTitle": "长岛冰茶鸡尾酒#长岛冰茶鸡尾酒配方#长岛冰茶鸡尾酒做法",
+      "heatScore": 14,
+      "videoStats": {
+        "play": 617,
+        "like": 7,
+        "favorite": 11
+      },
+      "searchQuery": "长岛冰茶 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV15Y4y1q7rf.webp",
+      "revalidateStrategy": "search:长岛冰茶 做法"
+    },
+    "10104": {
+      "videoBv": "BV1Ug411U751",
+      "videoTitle": "B52轰炸机，你一次能喝几杯？",
+      "heatScore": 3334,
+      "videoStats": {
+        "play": 131687,
+        "like": 5279,
+        "favorite": 694
+      },
+      "searchQuery": "B52轰炸机 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ug411U751.webp",
+      "revalidateStrategy": "search:B52轰炸机 教程"
+    },
+    "10105": {
+      "videoBv": "BV1qh411Z7AC",
+      "videoTitle": "mojito莫吉托的做法，原来是这样的",
+      "heatScore": 2,
+      "videoStats": {
+        "play": 249,
+        "like": 2,
+        "favorite": 1
+      },
+      "searchQuery": "Mojito莫吉托 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1qh411Z7AC.webp",
+      "revalidateStrategy": "search:Mojito莫吉托 做法"
+    },
+    "10106": {
+      "videoBv": "BV1Ju4y1E7oS",
+      "videoTitle": "奥尔良风味烤鸡腿全过程",
+      "heatScore": 2,
+      "videoStats": {
+        "play": 230,
+        "like": 1,
+        "favorite": 1
+      },
+      "searchQuery": "奥尔良风味烤鸡腿 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ju4y1E7oS.webp",
+      "revalidateStrategy": "search:奥尔良风味烤鸡腿 做法"
+    },
+    "10109": {
+      "videoBv": "BV1sz4y1L7PJ",
+      "videoTitle": "白菜猪肉炖粉条  超简单还下饭 粉条比肉还好吃",
+      "heatScore": 19582,
+      "videoStats": {
+        "play": 477627,
+        "like": 23776,
+        "favorite": 7694
+      },
+      "searchQuery": "白菜猪肉炖粉条 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1sz4y1L7PJ.webp",
+      "revalidateStrategy": "search:白菜猪肉炖粉条 做法"
+    },
+    "10110": {
+      "videoBv": "BV1q64y1z7kU",
+      "videoTitle": "大厨教你广东豉汁排骨蒸粉丝做法，实在太好吃了，上桌朋友一直夸",
+      "heatScore": 906,
+      "videoStats": {
+        "play": 12247,
+        "like": 507,
+        "favorite": 653
+      },
+      "searchQuery": "豉汁排骨 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1q64y1z7kU.webp",
+      "revalidateStrategy": "search:豉汁排骨 做法"
+    },
+    "10111": {
+      "videoBv": "BV1qy411i7q4",
+      "videoTitle": "【小暑三餸一湯】甜酸蓮藕片+豉汁蒸白鱔+子薑炒雞柳+清熱解暑湯   01教煮",
+      "heatScore": 0,
+      "videoStats": {
+        "play": 19,
+        "like": 0,
+        "favorite": 0
+      },
+      "searchQuery": "豉汁蒸白鱔 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1qy411i7q4.webp",
+      "revalidateStrategy": "search:豉汁蒸白鱔 做法"
+    },
+    "10112": {
+      "videoBv": "BV1qm4y1c7MX",
+      "videoTitle": "葱烧鸡腿 不加一滴水，肉质鲜嫩，葱香入味，做法超简单",
+      "heatScore": 4496,
+      "videoStats": {
+        "play": 31894,
+        "like": 1786,
+        "favorite": 3603
+      },
+      "searchQuery": "葱烧鸡腿 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1qm4y1c7MX.webp",
+      "revalidateStrategy": "search:葱烧鸡腿 做法"
+    },
+    "10113": {
+      "videoBv": "BV1NG4y1w7GM",
+      "videoTitle": "陕西十大经典名菜带把肘子，过年招待亲朋好友必备的一道硬菜",
+      "heatScore": 321,
+      "videoStats": {
+        "play": 6398,
+        "like": 184,
+        "favorite": 229
+      },
+      "searchQuery": "带把肘子 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1NG4y1w7GM.webp",
+      "revalidateStrategy": "search:带把肘子 教程"
+    },
+    "10114": {
+      "videoBv": "BV12a4y197ts",
+      "videoTitle": "年夜饭的餐桌上少不了的冬瓜酿肉，寓意着蒸蒸日上，幸福美满，做法特别简单",
+      "heatScore": 43,
+      "videoStats": {
+        "play": 1163,
+        "like": 24,
+        "favorite": 31
+      },
+      "searchQuery": "冬瓜酿肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV12a4y197ts.webp",
+      "revalidateStrategy": "search:冬瓜酿肉 做法"
+    },
+    "10115": {
+      "videoBv": "BV1NyaSzEEvA",
+      "videoTitle": "巨简单！清甜鲜美！营养又美味~冬瓜桑拿鸡",
+      "heatScore": 478,
+      "videoStats": {
+        "play": 4595,
+        "like": 209,
+        "favorite": 373
+      },
+      "searchQuery": "冬瓜桑拿鸡 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1NyaSzEEvA.webp",
+      "revalidateStrategy": "search:冬瓜桑拿鸡 做法"
+    },
+    "10116": {
+      "videoBv": "BV14P4y1178z",
+      "videoTitle": "一次性解锁三种粤式青菜的做法！蚝油生菜|豆豉鲮鱼油麦菜|上汤菠菜",
+      "heatScore": 42174,
+      "videoStats": {
+        "play": 691434,
+        "like": 23003,
+        "favorite": 30672
+      },
+      "searchQuery": "豆豉鲮鱼油麦菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV14P4y1178z.webp",
+      "revalidateStrategy": "search:豆豉鲮鱼油麦菜 做法"
+    },
+    "10118": {
+      "videoBv": "BV1ixQgY4EaJ",
+      "videoTitle": "透味由表及里，传统脆皮两种做法，嘴角眼泪止不住流！丨粉蒸肉",
+      "heatScore": 21006,
+      "videoStats": {
+        "play": 476777,
+        "like": 18595,
+        "favorite": 11709
+      },
+      "searchQuery": "粉蒸肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ixQgY4EaJ.webp",
+      "revalidateStrategy": "search:粉蒸肉 做法"
+    },
+    "10119": {
+      "videoBv": "BV18zkKBuEyH",
+      "videoTitle": "年夜饭22期：河南八大碗扣碗腐乳肉详细做法！软烂入味好吃",
+      "heatScore": 289,
+      "videoStats": {
+        "play": 3990,
+        "like": 170,
+        "favorite": 204
+      },
+      "searchQuery": "腐乳肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV18zkKBuEyH.webp",
+      "revalidateStrategy": "search:腐乳肉 做法"
+    },
+    "10120": {
+      "videoBv": "BV1Ri421k73g",
+      "videoTitle": "四川土飞鸡配上青椒实在太巴适了，干煸仔鸡香辣鲜嫩好下饭",
+      "heatScore": 202,
+      "videoStats": {
+        "play": 12491,
+        "like": 285,
+        "favorite": 60
+      },
+      "searchQuery": "干煸仔鸡 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ri421k73g.webp",
+      "revalidateStrategy": "search:干煸仔鸡 做法"
+    },
+    "10122": {
+      "videoBv": "BV1mY411P7tj",
+      "videoTitle": "让五花肉卷起来！乐哥这个做法有讲究，口感有层次，评论区喊咕噜肉的粉丝看好了！",
+      "heatScore": 8305,
+      "videoStats": {
+        "play": 156975,
+        "like": 8602,
+        "favorite": 4004
+      },
+      "searchQuery": "咕噜肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1mY411P7tj.webp",
+      "revalidateStrategy": "search:咕噜肉 做法"
+    },
+    "10123": {
+      "videoBv": "BV1UW411S7yp",
+      "videoTitle": "【我是马小坏】爱吃牛腩一定要收藏，学会广式萝卜牛腩这种做法，3斤牛腩不够吃",
+      "heatScore": 11640,
+      "videoStats": {
+        "play": 292900,
+        "like": 4382,
+        "favorite": 9449
+      },
+      "searchQuery": "广式萝卜牛腩 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1UW411S7yp.webp",
+      "revalidateStrategy": "search:广式萝卜牛腩 做法"
+    },
+    "10124": {
+      "videoBv": "BV14y4JefEab",
+      "videoTitle": "贵州辣子鸡做法来了！",
+      "heatScore": 812,
+      "videoStats": {
+        "play": 18901,
+        "like": 430,
+        "favorite": 597
+      },
+      "searchQuery": "贵州辣子鸡 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV14y4JefEab.webp",
+      "revalidateStrategy": "search:贵州辣子鸡 做法"
+    },
+    "10125": {
+      "videoBv": "BV1Sv421v7bf",
+      "videoTitle": "桂林十八酿之田螺酿",
+      "heatScore": 6,
+      "videoStats": {
+        "play": 322,
+        "like": 9,
+        "favorite": 2
+      },
+      "searchQuery": "桂林十八酿 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1Sv421v7bf.webp",
+      "replaceCover": true
+    },
+    "10126": {
+      "videoBv": "BV1QJ41157Zk",
+      "videoTitle": "上海妈妈教你“荷兰豆炒腊肠”家常做法，爽口下饭，制作简单！",
+      "heatScore": 2226,
+      "videoStats": {
+        "play": 117540,
+        "like": 1289,
+        "favorite": 1582
+      },
+      "searchQuery": "荷兰豆炒腊肠 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1QJ41157Zk.webp",
+      "revalidateStrategy": "search:荷兰豆炒腊肠 做法"
+    },
+    "10127": {
+      "videoBv": "BV1JJ4m177TH",
+      "videoTitle": "15分钟正宗的黑椒牛柳意面做法！也告诉你哪个是容易煮烂的意面",
+      "heatScore": 8360,
+      "videoStats": {
+        "play": 107754,
+        "like": 8736,
+        "favorite": 3992
+      },
+      "searchQuery": "黑椒牛柳 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1JJ4m177TH.webp",
+      "revalidateStrategy": "search:黑椒牛柳 做法"
+    },
+    "10128": {
+      "videoBv": "BV1hP4y1V7ya",
+      "videoTitle": "这才是“红烧鸡翅”的正宗做法，大厨详细讲解，还没看完我就饿了",
+      "heatScore": 39988,
+      "videoStats": {
+        "play": 1147040,
+        "like": 19408,
+        "favorite": 30284
+      },
+      "searchQuery": "红烧鸡翅 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1hP4y1V7ya.webp",
+      "revalidateStrategy": "search:红烧鸡翅 做法"
+    },
+    "10130": {
+      "videoBv": "BV16neazZEhg",
+      "videoTitle": "弄点吃喝·南派红烧肉",
+      "heatScore": 4,
+      "videoStats": {
+        "play": 604,
+        "like": 8,
+        "favorite": 0
+      },
+      "searchQuery": "南派红烧肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV16neazZEhg.webp",
+      "replaceCover": true
+    },
+    "10131": {
+      "videoBv": "BV1RF411Y73S",
+      "videoTitle": "厨师长教你：“红烧猪蹄”的家常做法，色泽红亮，软糯脱骨",
+      "heatScore": 87885,
+      "videoStats": {
+        "play": 2308956,
+        "like": 99670,
+        "favorite": 38050
+      },
+      "searchQuery": "红烧猪蹄 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1RF411Y73S.webp",
+      "revalidateStrategy": "search:红烧猪蹄 做法"
+    },
+    "10133": {
+      "videoBv": "BV1rSCCY6EZD",
+      "videoTitle": "老板娘到底还是没忍住，终于朝虎皮肘子下手了，让厨子一起做2000个",
+      "heatScore": 9724,
+      "videoStats": {
+        "play": 354520,
+        "like": 18439,
+        "favorite": 504
+      },
+      "searchQuery": "虎皮肘子 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1rSCCY6EZD.webp",
+      "revalidateStrategy": "search:虎皮肘子 做法"
+    },
+    "10134": {
+      "videoBv": "BV1Vr4y1v7FV",
+      "videoTitle": "酒店昂贵热销菜，普通的黄瓜炒肉居然卖68元，做法究竟哪里不一样",
+      "heatScore": 3664,
+      "videoStats": {
+        "play": 247108,
+        "like": 4261,
+        "favorite": 1533
+      },
+      "searchQuery": "黄瓜炒肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Vr4y1v7FV.webp",
+      "revalidateStrategy": "search:黄瓜炒肉 做法"
+    },
+    "10135": {
+      "videoBv": "BV1qcXPYVE5c",
+      "videoTitle": "黄焖鸡到底能不能吃！2分钟告诉你，黄焖鸡的真正做法！",
+      "heatScore": 217184,
+      "videoStats": {
+        "play": 3782636,
+        "like": 294007,
+        "favorite": 70180
+      },
+      "searchQuery": "黄焖鸡 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1qcXPYVE5c.webp",
+      "revalidateStrategy": "search:黄焖鸡 做法"
+    },
+    "10136": {
+      "videoBv": "BV1zLxM6sEXh",
+      "videoTitle": "香辣黄油鸡翅 | 感觉这款单品可以去开店！",
+      "heatScore": 4219,
+      "videoStats": {
+        "play": 33587,
+        "like": 1846,
+        "favorite": 3296
+      },
+      "searchQuery": "黄油鸡 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1zLxM6sEXh.webp",
+      "revalidateStrategy": "search:黄油鸡 做法"
+    },
+    "10138": {
+      "videoBv": "BV1HW411c7Q2",
+      "videoTitle": "厨师长教你：“回锅肉”的正宗做法，赶快收藏了",
+      "heatScore": 126425,
+      "videoStats": {
+        "play": 4399652,
+        "like": 72886,
+        "favorite": 89982
+      },
+      "searchQuery": "回锅肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1HW411c7Q2.webp",
+      "revalidateStrategy": "search:回锅肉 做法"
+    },
+    "10140": {
+      "videoBv": "BV1BF411s7FS",
+      "videoTitle": "弟弟买2斤牛蛙，小向做个尖叫牛蛙吃，鲜辣嫩滑，二花直夸味道好",
+      "heatScore": 484,
+      "videoStats": {
+        "play": 15300,
+        "like": 872,
+        "favorite": 48
+      },
+      "searchQuery": "尖叫牛蛙 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1BF411s7FS.webp",
+      "replaceCover": true
+    },
+    "10142": {
+      "videoBv": "BV17Z4y1e7jb",
+      "videoTitle": "仔姜炒鸡的家常做法，简单易学，鲜香脆辣无腥味，做一盘都不够吃",
+      "heatScore": 571,
+      "videoStats": {
+        "play": 11361,
+        "like": 234,
+        "favorite": 454
+      },
+      "searchQuery": "姜炒鸡 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV17Z4y1e7jb.webp",
+      "revalidateStrategy": "search:姜炒鸡 做法"
+    },
+    "10143": {
+      "videoBv": "BV1F34y1J7WV",
+      "videoTitle": "白饭杀手来啦 #姜葱捞鸡",
+      "heatScore": 36160,
+      "videoStats": {
+        "play": 359086,
+        "like": 24769,
+        "favorite": 23776
+      },
+      "searchQuery": "姜葱捞鸡 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1F34y1J7WV.webp",
+      "revalidateStrategy": "search:姜葱捞鸡 教程"
+    },
+    "10144": {
+      "videoBv": "BV117411t73c",
+      "videoTitle": "这才是酱牛肉的传统做法，不加一滴酱油，老师傅的教学就是实在～",
+      "heatScore": 77063,
+      "videoStats": {
+        "play": 1896007,
+        "like": 64058,
+        "favorite": 45034
+      },
+      "searchQuery": "酱牛肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV117411t73c.webp",
+      "revalidateStrategy": "search:酱牛肉 做法"
+    },
+    "10145": {
+      "videoBv": "BV1Hj411f7Yj",
+      "videoTitle": "三斤铁锅酱排骨，一次吃过瘾，赔上家里所有的酱料，这滋味太足了",
+      "heatScore": 56288,
+      "videoStats": {
+        "play": 2746867,
+        "like": 101433,
+        "favorite": 5571
+      },
+      "searchQuery": "酱排骨",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Hj411f7Yj.webp",
+      "revalidateStrategy": "search:酱排骨"
+    },
+    "10146": {
+      "videoBv": "BV1ex4y1p7sL",
+      "videoTitle": "茭白炒肉的家常做法，大厨教你一个技巧，高笋脆爽入味肉片特别香",
+      "heatScore": 218,
+      "videoStats": {
+        "play": 6514,
+        "like": 188,
+        "favorite": 124
+      },
+      "searchQuery": "茭白炒肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ex4y1p7sL.webp",
+      "revalidateStrategy": "search:茭白炒肉 做法"
+    },
+    "10147": {
+      "videoBv": "BV1Ft4y1Y7Kd",
+      "videoTitle": "椒盐排条的家常做法，外酥里嫩，比在饭店吃的还香",
+      "heatScore": 2912,
+      "videoStats": {
+        "play": 50164,
+        "like": 1829,
+        "favorite": 1998
+      },
+      "searchQuery": "椒盐排条 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ft4y1Y7Kd.webp",
+      "revalidateStrategy": "search:椒盐排条 做法"
+    },
+    "10148": {
+      "videoBv": "BV1gLERziEbd",
+      "videoTitle": "迫不及待的分享给你们这个芥末罗氏虾的做法，微辣的口感混合着蒜香味，好吃到上头！",
+      "heatScore": 5852,
+      "videoStats": {
+        "play": 40905,
+        "like": 2565,
+        "favorite": 4569
+      },
+      "searchQuery": "芥末罗氏虾 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1gLERziEbd.webp",
+      "revalidateStrategy": "search:芥末罗氏虾 做法"
+    },
+    "10149": {
+      "videoBv": "BV1gK411d7Mg",
+      "videoTitle": "大厨教你做“咖喱肥牛”招待朋友有面子！网友：这个做法很正宗！",
+      "heatScore": 10,
+      "videoStats": {
+        "play": 433,
+        "like": 9,
+        "favorite": 5
+      },
+      "searchQuery": "咖喱肥牛 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1gK411d7Mg.webp",
+      "revalidateStrategy": "search:咖喱肥牛 做法"
+    },
+    "10150": {
+      "videoBv": "BV1Q3Q8YBENt",
+      "videoTitle": "🍍菠萝烤鸡翅｜吹爆这对cp🔥酸甜清爽巨好吃",
+      "heatScore": 2896,
+      "videoStats": {
+        "play": 15872,
+        "like": 1843,
+        "favorite": 1974
+      },
+      "searchQuery": "烤鸡翅 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Q3Q8YBENt.webp",
+      "revalidateStrategy": "search:烤鸡翅 做法"
+    },
+    "10153": {
+      "videoBv": "BV1ut41117Ue",
+      "videoTitle": "厨师长教你：“口水鸡”的家常做法，看得我口水直流，先收藏起来",
+      "heatScore": 59540,
+      "videoStats": {
+        "play": 3796705,
+        "like": 52652,
+        "favorite": 33214
+      },
+      "searchQuery": "口水鸡 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ut41117Ue.webp",
+      "revalidateStrategy": "search:口水鸡 做法"
+    },
+    "10154": {
+      "videoBv": "BV1uDdnYRETN",
+      "videoTitle": "一口入魂的辣椒炒肉！按照夏叔的详细做法！在家一次就能成功",
+      "heatScore": 301857,
+      "videoStats": {
+        "play": 3033937,
+        "like": 274758,
+        "favorite": 164478
+      },
+      "searchQuery": "辣椒炒肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1uDdnYRETN.webp",
+      "revalidateStrategy": "search:辣椒炒肉 做法"
+    },
+    "10155": {
+      "videoBv": "BV19H4y1f7Pn",
+      "videoTitle": "四川老妈蹄花的家常做法，汤色奶白猪蹄软糯不腥，牢记一个关键点",
+      "heatScore": 4586,
+      "videoStats": {
+        "play": 155826,
+        "like": 2627,
+        "favorite": 3273
+      },
+      "searchQuery": "老妈蹄花 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV19H4y1f7Pn.webp",
+      "revalidateStrategy": "search:老妈蹄花 做法"
+    },
+    "10156": {
+      "videoBv": "BV1JysEzaEaa",
+      "videoTitle": "老式锅包肉的做法",
+      "heatScore": 22770,
+      "videoStats": {
+        "play": 127025,
+        "like": 18293,
+        "favorite": 13624
+      },
+      "searchQuery": "老式锅包肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1JysEzaEaa.webp",
+      "revalidateStrategy": "search:老式锅包肉 做法"
+    },
+    "10157": {
+      "videoBv": "BV1E94y1a7eL",
+      "videoTitle": "火爆全国的四川自贡冷吃兔，在家就能做，麻辣干香，比买的还好吃",
+      "heatScore": 906,
+      "videoStats": {
+        "play": 25590,
+        "like": 483,
+        "favorite": 665
+      },
+      "searchQuery": "冷吃兔 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1E94y1a7eL.webp",
+      "revalidateStrategy": "search:冷吃兔 做法"
+    },
+    "10158": {
+      "videoBv": "BV1kv4y1Z7ir",
+      "videoTitle": "过年在家做个荔枝肉吃，口感脆爽酸甜开胃，大人小孩都爱吃",
+      "heatScore": 2778,
+      "videoStats": {
+        "play": 62761,
+        "like": 1832,
+        "favorite": 1862
+      },
+      "searchQuery": "荔枝肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1kv4y1Z7ir.webp",
+      "revalidateStrategy": "search:荔枝肉 做法"
+    },
+    "10159": {
+      "videoBv": "BV19h4y117em",
+      "videoTitle": "【凉拌菜技法系列③】芥末鸡丝，内含焖芥末做法。",
+      "heatScore": 10776,
+      "videoStats": {
+        "play": 188649,
+        "like": 12863,
+        "favorite": 4345
+      },
+      "searchQuery": "凉拌鸡丝 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV19h4y117em.webp",
+      "revalidateStrategy": "search:凉拌鸡丝 做法"
+    },
+    "10161": {
+      "videoBv": "BV1wc411z7Wk",
+      "videoTitle": "国宴同款萝卜炖羊排！鲜味秘诀在三椒，喝完第一碗想来第二碗~",
+      "heatScore": 97130,
+      "videoStats": {
+        "play": 2227967,
+        "like": 64520,
+        "favorite": 64870
+      },
+      "searchQuery": "萝卜炖羊排 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1wc411z7Wk.webp",
+      "revalidateStrategy": "search:萝卜炖羊排 做法"
+    },
+    "10162": {
+      "videoBv": "BV1nW411Z7MQ",
+      "videoTitle": "厨师长教你：“麻辣香锅”的正宗做法，看得口水直流！",
+      "heatScore": 85004,
+      "videoStats": {
+        "play": 4084869,
+        "like": 59955,
+        "favorite": 55027
+      },
+      "searchQuery": "麻辣香锅 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1nW411Z7MQ.webp",
+      "revalidateStrategy": "search:麻辣香锅 做法"
+    },
+    "10164": {
+      "videoBv": "BV1Ts411n7ns",
+      "videoTitle": "厨师长教你：“蚂蚁上树”的家常做法，一看就有食欲",
+      "heatScore": 27158,
+      "videoStats": {
+        "play": 1387537,
+        "like": 16061,
+        "favorite": 19127
+      },
+      "searchQuery": "蚂蚁上树 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ts411n7ns.webp",
+      "revalidateStrategy": "search:蚂蚁上树 做法"
+    },
+    "10165": {
+      "videoBv": "BV1xj421D7c5",
+      "videoTitle": "梅干菜烧肉的做法，比扣肉简单，而且更好吃，梅菜扣肉 ，我们全家都爱吃的菜",
+      "heatScore": 19036,
+      "videoStats": {
+        "play": 735469,
+        "like": 16219,
+        "favorite": 10927
+      },
+      "searchQuery": "梅菜扣肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1xj421D7c5.webp",
+      "revalidateStrategy": "search:梅菜扣肉 做法"
+    },
+    "10166": {
+      "videoBv": "BV1Ry4y1p7pR",
+      "videoTitle": "【培根芝士通心粉 Mac‘n Cheese】美式经典菜，奶酪控必学！",
+      "heatScore": 564,
+      "videoStats": {
+        "play": 5870,
+        "like": 237,
+        "favorite": 446
+      },
+      "searchQuery": "奶酪培根通心粉 做法",
+      "relevance": "ingredients:通心粉/奶酪",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ry4y1p7pR.webp",
+      "revalidateStrategy": "search:奶酪培根通心粉 做法"
+    },
+    "10168": {
+      "videoBv": "BV1Md4y1r74V",
+      "videoTitle": "湘菜馆必点的“农家一碗香”，做法原来这么简单，怪不得那么好吃",
+      "heatScore": 6236,
+      "videoStats": {
+        "play": 112559,
+        "like": 2620,
+        "favorite": 4926
+      },
+      "searchQuery": "农家一碗香 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Md4y1r74V.webp",
+      "revalidateStrategy": "search:农家一碗香 做法"
+    },
+    "10171": {
+      "videoBv": "BV1NG4y177d2",
+      "videoTitle": "厨师长教你：“青椒酿五花肉”的家常做法，汤汁浓郁，咸香下饭",
+      "heatScore": 46646,
+      "videoStats": {
+        "play": 1181481,
+        "like": 58531,
+        "favorite": 17380
+      },
+      "searchQuery": "青椒酿 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1NG4y177d2.webp",
+      "revalidateStrategy": "search:青椒酿 做法"
+    },
+    "10172": {
+      "videoBv": "BV1Mnd2BDEoJ",
+      "videoTitle": "【下饭神菜青椒土豆片炒肉！如何做到锅气十足】",
+      "heatScore": 44056,
+      "videoStats": {
+        "play": 440008,
+        "like": 26593,
+        "favorite": 30760
+      },
+      "searchQuery": "青椒土豆炒肉 做法",
+      "relevance": "ingredients:青椒/土豆",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Mnd2BDEoJ.webp",
+      "revalidateStrategy": "search:青椒土豆炒肉 做法"
+    },
+    "10173": {
+      "videoBv": "BV1eS4y197Ct",
+      "videoTitle": "为啥清蒸鱼自己在家做不好吃？看大厨“清蒸鳜鱼”做法，原来是这样！",
+      "heatScore": 2413,
+      "videoStats": {
+        "play": 87531,
+        "like": 1658,
+        "favorite": 1584
+      },
+      "searchQuery": "清蒸鳜鱼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1eS4y197Ct.webp",
+      "revalidateStrategy": "search:清蒸鳜鱼 做法"
+    },
+    "10174": {
+      "videoBv": "BV1KE411Y7dU",
+      "videoTitle": "一道永不会失败的福建菜！做好了是【顺昌灌蛋】，做不好是肉饼炖蛋！",
+      "heatScore": 4288,
+      "videoStats": {
+        "play": 154828,
+        "like": 4629,
+        "favorite": 1973
+      },
+      "searchQuery": "肉饼炖蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1KE411Y7dU.webp",
+      "revalidateStrategy": "search:肉饼炖蛋 做法"
+    },
+    "10175": {
+      "videoBv": "BV1Nk4y1D74L",
+      "videoTitle": "老板娘出手太狠了，竟然买回来半头猪，让做正宗东北杀猪菜，请亲朋好友吃大餐",
+      "heatScore": 15520,
+      "videoStats": {
+        "play": 850692,
+        "like": 28848,
+        "favorite": 1096
+      },
+      "searchQuery": "杀猪菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Nk4y1D74L.webp",
+      "revalidateStrategy": "search:杀猪菜 做法"
+    },
+    "10176": {
+      "videoBv": "BV1mR4y1k7mg",
+      "videoTitle": "山西过油肉家常做法，肉片滑嫩，醋香浓郁，做法简单老少皆宜",
+      "heatScore": 4013,
+      "videoStats": {
+        "play": 73164,
+        "like": 2902,
+        "favorite": 2562
+      },
+      "searchQuery": "山西过油肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1mR4y1k7mg.webp",
+      "revalidateStrategy": "search:山西过油肉 做法"
+    },
+    "10178": {
+      "videoBv": "BV1j64y1e7Wa",
+      "videoTitle": "瘦肉土豆片儿",
+      "heatScore": 43,
+      "videoStats": {
+        "play": 2151,
+        "like": 40,
+        "favorite": 23
+      },
+      "searchQuery": "瘦肉土豆片 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1j64y1e7Wa.webp",
+      "revalidateStrategy": "search:瘦肉土豆片 做法"
+    },
+    "10181": {
+      "videoBv": "BV1K3411G7s6",
+      "videoTitle": "蒜苔炒肉末，做法简单又好吃的家常做法，2分钟搞定，3碗米饭都不够吃，蒜苔",
+      "heatScore": 79,
+      "videoStats": {
+        "play": 1480,
+        "like": 52,
+        "favorite": 53
+      },
+      "searchQuery": "蒜苔炒肉末 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1K3411G7s6.webp",
+      "revalidateStrategy": "search:蒜苔炒肉末 做法"
+    },
+    "10182": {
+      "videoBv": "BV1oN411q7c6",
+      "videoTitle": "台式卤肉饭🍚超下饭 快来get我的秘制做法",
+      "heatScore": 4374,
+      "videoStats": {
+        "play": 58795,
+        "like": 1605,
+        "favorite": 3571
+      },
+      "searchQuery": "台式卤肉饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1oN411q7c6.webp",
+      "revalidateStrategy": "search:台式卤肉饭 做法"
+    },
+    "10184": {
+      "videoBv": "BV1dq4y1Q718",
+      "videoTitle": "厨师长教你：“糖醋排骨”的最新做法，酸甜开胃，好吃不腻",
+      "heatScore": 89708,
+      "videoStats": {
+        "play": 2800233,
+        "like": 108637,
+        "favorite": 35390
+      },
+      "searchQuery": "糖醋排骨 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1dq4y1Q718.webp",
+      "revalidateStrategy": "search:糖醋排骨 做法"
+    },
+    "10185": {
+      "videoBv": "BV1gK411P7xK",
+      "videoTitle": "教你经典广西特色菜田螺酿的做法，酸辣鲜香，简单家常有特色",
+      "heatScore": 1857,
+      "videoStats": {
+        "play": 48586,
+        "like": 2144,
+        "favorite": 785
+      },
+      "searchQuery": "田螺酿 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1gK411P7xK.webp",
+      "revalidateStrategy": "search:田螺酿 做法"
+    },
+    "10187": {
+      "videoBv": "BV1qW411z7hT",
+      "videoTitle": "土豆炖排骨，百吃不厌",
+      "heatScore": 252,
+      "videoStats": {
+        "play": 4072,
+        "like": 127,
+        "favorite": 188
+      },
+      "searchQuery": "土豆炖排骨 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1qW411z7hT.webp",
+      "revalidateStrategy": "search:土豆炖排骨 做法"
+    },
+    "10188": {
+      "videoBv": "BV1Wv7564EJY",
+      "videoTitle": "柠檬无骨鸡爪超详细教程！做法简单巨好吃！",
+      "heatScore": 39436,
+      "videoStats": {
+        "play": 303500,
+        "like": 21866,
+        "favorite": 28503
+      },
+      "searchQuery": "无骨鸡爪 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Wv7564EJY.webp",
+      "revalidateStrategy": "search:无骨鸡爪 做法"
+    },
+    "10189": {
+      "videoBv": "BV12v411T7dC",
+      "videoTitle": "大厨分享西红柿炖牛腩家常做法，记住关键几点，牛肉软烂汤汁鲜美",
+      "heatScore": 4318,
+      "videoStats": {
+        "play": 111905,
+        "like": 2896,
+        "favorite": 2870
+      },
+      "searchQuery": "西红柿牛腩 做法",
+      "relevance": "ingredients:西红柿/牛腩",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV12v411T7dC.webp",
+      "revalidateStrategy": "search:西红柿牛腩 做法"
+    },
+    "10190": {
+      "videoBv": "BV1sE411k7Xe",
+      "videoTitle": "番茄土豆炖牛肉的做法，营养又美味，十几分钟就能出锅",
+      "heatScore": 66,
+      "videoStats": {
+        "play": 2964,
+        "like": 53,
+        "favorite": 40
+      },
+      "searchQuery": "西红柿土豆炖牛肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1sE411k7Xe.webp",
+      "revalidateStrategy": "search:西红柿土豆炖牛肉 做法"
+    },
+    "10191": {
+      "videoBv": "BV1R4411u7po",
+      "videoTitle": "厨师长教你：用土灶烧“乡村啤酒鸭”，味道安逸得不摆了",
+      "heatScore": 34812,
+      "videoStats": {
+        "play": 1769627,
+        "like": 42369,
+        "favorite": 13627
+      },
+      "searchQuery": "乡村啤酒鸭",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1R4411u7po.webp",
+      "replaceCover": true
+    },
+    "10193": {
+      "videoBv": "BV13it5eXEEY",
+      "videoTitle": "天津家常菜“香干肉丝”，甜面酱韭菜提味，做法简单，拌面也好吃",
+      "heatScore": 106,
+      "videoStats": {
+        "play": 1963,
+        "like": 61,
+        "favorite": 76
+      },
+      "searchQuery": "香干肉丝 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV13it5eXEEY.webp",
+      "revalidateStrategy": "search:香干肉丝 做法"
+    },
+    "10194": {
+      "videoBv": "BV1tM4m117QR",
+      "videoTitle": "自律期鸡腿的王炸做法！一起做这个香菇滑鸡吧！又焦香又嫩滑！ 炫儿吧嘎嘎香！",
+      "heatScore": 2423,
+      "videoStats": {
+        "play": 17426,
+        "like": 1152,
+        "favorite": 1847
+      },
+      "searchQuery": "香菇滑鸡 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1tM4m117QR.webp",
+      "revalidateStrategy": "search:香菇滑鸡 做法"
+    },
+    "10195": {
+      "videoBv": "BV17V411y7kw",
+      "videoTitle": "家常爆炒五花肉，肥而不腻，香辣开胃，做法简单方便又好吃",
+      "heatScore": 14889,
+      "videoStats": {
+        "play": 443875,
+        "like": 8362,
+        "favorite": 10708
+      },
+      "searchQuery": "香煎五花肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV17V411y7kw.webp",
+      "revalidateStrategy": "search:香煎五花肉 做法"
+    },
+    "10196": {
+      "videoBv": "BV1WC411h73g",
+      "videoTitle": "鸡爪的6种吃法：鸡爪煲、蒜香鸡爪、柠檬拌鸡爪、酱焖鸡爪、香辣耙鸡爪、虎皮鸡爪",
+      "heatScore": 23309,
+      "videoStats": {
+        "play": 313987,
+        "like": 14680,
+        "favorite": 15969
+      },
+      "searchQuery": "香辣鸡爪煲 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1WC411h73g.webp",
+      "revalidateStrategy": "search:香辣鸡爪煲 做法"
+    },
+    "10198": {
+      "videoBv": "BV1um4y1S7J8",
+      "videoTitle": "湘菜版小炒黄牛肉做法技巧，讲究一锅成菜，灵魂料喷8秒即起锅！",
+      "heatScore": 3426,
+      "videoStats": {
+        "play": 84987,
+        "like": 3219,
+        "favorite": 1816
+      },
+      "searchQuery": "小炒黄牛肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1um4y1S7J8.webp",
+      "revalidateStrategy": "search:小炒黄牛肉 做法"
+    },
+    "10199": {
+      "videoBv": "BV1wJ411k7WH",
+      "videoTitle": "孩子最爱吃的小炒鸡肝，学会这个技巧，一大盘都不够吃，太过瘾了",
+      "heatScore": 208,
+      "videoStats": {
+        "play": 14467,
+        "like": 133,
+        "favorite": 141
+      },
+      "searchQuery": "小炒鸡肝 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1wJ411k7WH.webp",
+      "revalidateStrategy": "search:小炒鸡肝 做法"
+    },
+    "10200": {
+      "videoBv": "BV1bp411R7Zq",
+      "videoTitle": "厨师长教你一道：“自贡小炒肉”的家常做法，一看就有食欲",
+      "heatScore": 16402,
+      "videoStats": {
+        "play": 524858,
+        "like": 6527,
+        "favorite": 13138
+      },
+      "searchQuery": "小炒肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1bp411R7Zq.webp",
+      "revalidateStrategy": "search:小炒肉 做法"
+    },
+    "10201": {
+      "videoBv": "BV1jJ411M76g",
+      "videoTitle": "【小米辣炒肉】辣劲十足的小米辣，搭配新鲜的精瘦肉，两种简单食材一炒，很下饭",
+      "heatScore": 28,
+      "videoStats": {
+        "play": 2270,
+        "like": 25,
+        "favorite": 16
+      },
+      "searchQuery": "小米辣炒肉 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1jJ411M76g.webp",
+      "revalidateStrategy": "search:小米辣炒肉 教程"
+    },
+    "10202": {
+      "videoBv": "BV1jP4y197xE",
+      "videoTitle": "炸小酥肉，千万不要乱用淀粉乱加水，教你正确做法，做看球小硬菜",
+      "heatScore": 10944,
+      "videoStats": {
+        "play": 239530,
+        "like": 8625,
+        "favorite": 6632
+      },
+      "searchQuery": "小酥肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1jP4y197xE.webp",
+      "revalidateStrategy": "search:小酥肉 做法"
+    },
+    "10203": {
+      "videoBv": "BV154411M7Yp",
+      "videoTitle": "在家做馋死人的新疆大盘鸡！连汤你都不给我剩一点儿呀！",
+      "heatScore": 12613,
+      "videoStats": {
+        "play": 552339,
+        "like": 5778,
+        "favorite": 9724
+      },
+      "searchQuery": "新疆大盘鸡 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV154411M7Yp.webp",
+      "revalidateStrategy": "search:新疆大盘鸡 做法"
+    },
+    "10204": {
+      "videoBv": "BV1Va4y1t7Wi",
+      "videoTitle": "湖南血浆鸭的制作过程",
+      "heatScore": 1,
+      "videoStats": {
+        "play": 257,
+        "like": 2,
+        "favorite": 0
+      },
+      "searchQuery": "血浆鸭 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Va4y1t7Wi.webp",
+      "revalidateStrategy": "search:血浆鸭 教程"
+    },
+    "10205": {
+      "videoBv": "BV1ot411s7DQ",
+      "videoTitle": "快扔掉你的泡面！好香好香的砂锅羊排焖面来啦！",
+      "heatScore": 33,
+      "videoStats": {
+        "play": 598,
+        "like": 14,
+        "favorite": 26
+      },
+      "searchQuery": "羊排焖面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ot411s7DQ.webp",
+      "revalidateStrategy": "search:羊排焖面 做法"
+    },
+    "10206": {
+      "videoBv": "BV1js411s7ju",
+      "videoTitle": " 日本便当制作（46）配菜超多炸鸡块·土豆沙拉·洋葱炒猪肉",
+      "heatScore": 276,
+      "videoStats": {
+        "play": 8794,
+        "like": 5,
+        "favorite": 273
+      },
+      "searchQuery": "洋葱炒猪肉 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1js411s7ju.webp",
+      "revalidateStrategy": "search:洋葱炒猪肉 教程"
+    },
+    "10207": {
+      "videoBv": "BV1F7411c713",
+      "videoTitle": "吃惯了中国烤鸡吃过意式烤鸡么？嘿嘿大厨来教你——意大利烤春鸡",
+      "heatScore": 8,
+      "videoStats": {
+        "play": 306,
+        "like": 1,
+        "favorite": 8
+      },
+      "searchQuery": "意式烤鸡 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1F7411c713.webp",
+      "revalidateStrategy": "search:意式烤鸡 教程"
+    },
+    "10209": {
+      "videoBv": "BV1Gs411A7Vo",
+      "videoTitle": "厨师长教你：“鱼香肉丝”的老式做法，味道很赞，先收藏了",
+      "heatScore": 70046,
+      "videoStats": {
+        "play": 2416963,
+        "like": 33529,
+        "favorite": 53281
+      },
+      "searchQuery": "鱼香肉丝 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Gs411A7Vo.webp",
+      "revalidateStrategy": "search:鱼香肉丝 做法"
+    },
+    "10210": {
+      "videoBv": "BV1bM4y197cH",
+      "videoTitle": "阿爷厨房第一季第3集“白切鸡，鸡杂炒韭菜花，古法枝竹羊腩煲”(李家鼎，谭玉瑛)",
+      "heatScore": 256,
+      "videoStats": {
+        "play": 9775,
+        "like": 117,
+        "favorite": 198
+      },
+      "searchQuery": "枝竹羊腩煲 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1bM4y197cH.webp",
+      "revalidateStrategy": "search:枝竹羊腩煲 做法"
+    },
+    "10211": {
+      "videoBv": "BV1qf4y1i7gd",
+      "videoTitle": "大厨教我做猪皮冻配方，可做灌汤包和大肉包，多汁又好吃",
+      "heatScore": 4020,
+      "videoStats": {
+        "play": 101570,
+        "like": 1489,
+        "favorite": 3275
+      },
+      "searchQuery": "猪皮冻 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1qf4y1i7gd.webp",
+      "revalidateStrategy": "search:猪皮冻 做法"
+    },
+    "10212": {
+      "videoBv": "BV13iUsB1ECz",
+      "videoTitle": "小雪时令杀年猪，内蒙河套地区做猪肉烩酸菜猫冬",
+      "heatScore": 2643,
+      "videoStats": {
+        "play": 91440,
+        "like": 4298,
+        "favorite": 494
+      },
+      "searchQuery": "猪肉烩酸菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV13iUsB1ECz.webp",
+      "revalidateStrategy": "search:猪肉烩酸菜 做法"
+    },
+    "10213": {
+      "videoBv": "BV1EC4y1A7cb",
+      "videoTitle": "香港茶餐厅柱候牛腩竹升面为啥那么好吃，香浓的柱候酱汁是关键",
+      "heatScore": 70,
+      "videoStats": {
+        "play": 1416,
+        "like": 33,
+        "favorite": 54
+      },
+      "searchQuery": "柱候牛腩 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1EC4y1A7cb.webp",
+      "revalidateStrategy": "search:柱候牛腩 做法"
+    },
+    "10214": {
+      "videoBv": "BV1sM4y197hU",
+      "videoTitle": "做法简单，有手就会的孜然牛肉！",
+      "heatScore": 242948,
+      "videoStats": {
+        "play": 2433462,
+        "like": 229635,
+        "favorite": 128130
+      },
+      "searchQuery": "孜然牛肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1sM4y197hU.webp",
+      "revalidateStrategy": "search:孜然牛肉 做法"
+    },
+    "10215": {
+      "videoBv": "BV1XL411Y7HH",
+      "videoTitle": "【淄博烧烤小饼】这个做法还原度应该有90%，柔软又筋道，裹烤串太香了",
+      "heatScore": 12880,
+      "videoStats": {
+        "play": 318900,
+        "like": 6942,
+        "favorite": 9409
+      },
+      "searchQuery": "淄博烧烤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1XL411Y7HH.webp",
+      "revalidateStrategy": "search:淄博烧烤 做法"
+    },
+    "10216": {
+      "videoBv": "BV1pW411a7pS",
+      "videoTitle": "排骨别炖汤了，试试这道闽菜做法，好吃到停不下来。    闽醉排骨",
+      "heatScore": 34,
+      "videoStats": {
+        "play": 1449,
+        "like": 7,
+        "favorite": 31
+      },
+      "searchQuery": "醉排骨 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1pW411a7pS.webp",
+      "revalidateStrategy": "search:醉排骨 做法"
+    },
+    "10219": {
+      "videoBv": "BV18H4y1y7ao",
+      "videoTitle": "“空气炸锅烤羊排”，0厨艺也能轻松享受大口吃肉的快乐",
+      "heatScore": 3916,
+      "videoStats": {
+        "play": 122020,
+        "like": 1500,
+        "favorite": 3166
+      },
+      "searchQuery": "空气炸锅羊排 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV18H4y1y7ao.webp",
+      "revalidateStrategy": "search:空气炸锅羊排 做法"
+    },
+    "10220": {
+      "videoBv": "BV1HiKpeuEko",
+      "videoTitle": "【懒人蛋挞】做法超级简单，一次就能成功！！",
+      "heatScore": 26,
+      "videoStats": {
+        "play": 1713,
+        "like": 15,
+        "favorite": 18
+      },
+      "searchQuery": "懒人蛋挞 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1HiKpeuEko.webp",
+      "revalidateStrategy": "search:懒人蛋挞 做法"
+    },
+    "10221": {
+      "videoBv": "BV1dP4y1J7Ej",
+      "videoTitle": "陕西特色美食：凉皮做法，时隔俩年了，大家把凉皮学会了吗？跟我一起在家做美食。",
+      "heatScore": 153800,
+      "videoStats": {
+        "play": 2042793,
+        "like": 145373,
+        "favorite": 81114
+      },
+      "searchQuery": "凉皮 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1dP4y1J7Ej.webp",
+      "revalidateStrategy": "search:凉皮 做法"
+    },
+    "10222": {
+      "videoBv": "BV1QG4y1u72R",
+      "videoTitle": "临近预产期的闺蜜想吃火锅！那就自己做些牛油火锅底料让她在家过过嘴瘾～",
+      "heatScore": 29314,
+      "videoStats": {
+        "play": 1349802,
+        "like": 49667,
+        "favorite": 4481
+      },
+      "searchQuery": "牛油火锅底料 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1QG4y1u72R.webp",
+      "revalidateStrategy": "search:牛油火锅底料 做法"
+    },
+    "10223": {
+      "videoBv": "BV1iW411B7X9",
+      "videoTitle": "∑(O.O || 原来速冻馄饨还有这样的打开方式？！| 芋头SAMA",
+      "heatScore": 30730,
+      "videoStats": {
+        "play": 1026418,
+        "like": 35747,
+        "favorite": 12856
+      },
+      "searchQuery": "速冻馄饨 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1iW411B7X9.webp",
+      "revalidateStrategy": "search:速冻馄饨 做法"
+    },
+    "10224": {
+      "videoBv": "BV1Di4y1b7jb",
+      "videoTitle": "【生煎饺子】速冻水饺吃烦了？换种做法尝尝看吧(｡･ω･｡)ﾉ简单快手又好吃",
+      "heatScore": 1058,
+      "videoStats": {
+        "play": 84404,
+        "like": 759,
+        "favorite": 678
+      },
+      "searchQuery": "速冻水饺 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Di4y1b7jb.webp",
+      "revalidateStrategy": "search:速冻水饺 做法"
+    },
+    "10225": {
+      "videoBv": "BV1kfKNe8Emw",
+      "videoTitle": "【煎速冻汤圆】不腻的煎汤圆（步骤清晰，不会爆炸）",
+      "heatScore": 2946,
+      "videoStats": {
+        "play": 72297,
+        "like": 3118,
+        "favorite": 1387
+      },
+      "searchQuery": "速冻汤圆 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1kfKNe8Emw.webp",
+      "revalidateStrategy": "search:速冻汤圆 做法"
+    },
+    "10226": {
+      "videoBv": "BV1tsL16mE1B",
+      "videoTitle": "炸薯条，直接下锅炸是大错，教你正确做法，外焦里嫩，凉了不回软",
+      "heatScore": 331575,
+      "videoStats": {
+        "play": 4692276,
+        "like": 189776,
+        "favorite": 236687
+      },
+      "searchQuery": "炸薯条 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1tsL16mE1B.webp",
+      "revalidateStrategy": "search:炸薯条 做法"
+    },
+    "10227": {
+      "videoBv": "BV1sz4y1L7G9",
+      "videoTitle": "秋天的天气比较干燥，我们要经常给家人做点，昂刺鱼豆腐汤，美味又健康",
+      "heatScore": 74,
+      "videoStats": {
+        "play": 3373,
+        "like": 47,
+        "favorite": 50
+      },
+      "searchQuery": "昂刺鱼豆腐汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1sz4y1L7G9.webp",
+      "revalidateStrategy": "search:昂刺鱼豆腐汤 做法"
+    },
+    "10229": {
+      "videoBv": "BV1bj411X7h7",
+      "videoTitle": "粤西家庭晚餐，做法简单又清淡的5菜一汤，陈皮蒸排骨非常美味",
+      "heatScore": 4,
+      "videoStats": {
+        "play": 230,
+        "like": 7,
+        "favorite": 1
+      },
+      "searchQuery": "陈皮排骨汤 做法",
+      "relevance": "ingredients:排骨/陈皮",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1bj411X7h7.webp",
+      "revalidateStrategy": "search:陈皮排骨汤 做法"
+    },
+    "10230": {
+      "videoBv": "BV1C64y1U7Z3",
+      "videoTitle": "今日减肥食谱｜西兰花炒牛肉＋煎豆腐＋番茄韭菜蛋花汤＋米饭",
+      "heatScore": 44,
+      "videoStats": {
+        "play": 1196,
+        "like": 25,
+        "favorite": 32
+      },
+      "searchQuery": "番茄牛肉蛋花汤 做法",
+      "relevance": "ingredients:牛肉/番茄",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1C64y1U7Z3.webp",
+      "revalidateStrategy": "search:番茄牛肉蛋花汤 做法"
+    },
+    "10231": {
+      "videoBv": "BV1tY411d7oi",
+      "videoTitle": "厨师长后厨知识：如何勾芡才能晶莹透亮，做一道完美的香菇扒青菜",
+      "heatScore": 19926,
+      "videoStats": {
+        "play": 512410,
+        "like": 29512,
+        "favorite": 5170
+      },
+      "searchQuery": "勾芡香菇汤 做法",
+      "relevance": "ingredients:香菇/香菇",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1tY411d7oi.webp",
+      "replaceCover": true
+    },
+    "10232": {
+      "videoBv": "BV1fZLh6ZE83",
+      "videoTitle": "黄瓜皮蛋汤",
+      "heatScore": 69889,
+      "videoStats": {
+        "play": 1448358,
+        "like": 50554,
+        "favorite": 44612
+      },
+      "searchQuery": "黄瓜皮蛋汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1fZLh6ZE83.webp",
+      "revalidateStrategy": "search:黄瓜皮蛋汤 做法"
+    },
+    "10233": {
+      "videoBv": "BV1NF1yYQEEp",
+      "videoTitle": "【这就是御饭】金针菇汤｜秋天第一碗汤！让你吃瘦不饿瘦！",
+      "heatScore": 2012,
+      "videoStats": {
+        "play": 25157,
+        "like": 1279,
+        "favorite": 1373
+      },
+      "searchQuery": "金针菇汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1NF1yYQEEp.webp",
+      "revalidateStrategy": "search:金针菇汤 做法"
+    },
+    "10235": {
+      "videoBv": "BV1Mt411H7by",
+      "videoTitle": "全网最正宗腊八粥做法，香甜软糯一次成功！",
+      "heatScore": 2367,
+      "videoStats": {
+        "play": 139190,
+        "like": 1674,
+        "favorite": 1530
+      },
+      "searchQuery": "腊八粥 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Mt411H7by.webp",
+      "revalidateStrategy": "search:腊八粥 做法"
+    },
+    "10238": {
+      "videoBv": "BV1ZT411T7BL",
+      "videoTitle": "一道可以喝的蘑菇，《奶油蘑菇汤》今天由 理查德-蚊 代劳。",
+      "heatScore": 68766,
+      "videoStats": {
+        "play": 902812,
+        "like": 117547,
+        "favorite": 9993
+      },
+      "searchQuery": "奶油蘑菇汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ZT411T7BL.webp",
+      "revalidateStrategy": "search:奶油蘑菇汤 做法"
+    },
+    "10239": {
+      "videoBv": "BV1xq4y1f7rG",
+      "videoTitle": "大厨教你煲靓汤系列：苦瓜排骨汤的家常做法，，清热解毒又下火",
+      "heatScore": 3674,
+      "videoStats": {
+        "play": 67331,
+        "like": 3913,
+        "favorite": 1717
+      },
+      "searchQuery": "排骨苦瓜汤 做法",
+      "relevance": "ingredients:排骨/苦瓜",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1xq4y1f7rG.webp",
+      "revalidateStrategy": "search:排骨苦瓜汤 做法"
+    },
+    "10240": {
+      "videoBv": "BV1ii42197rA",
+      "videoTitle": "喝了这碗汤还能再长十厘米？山药玉米排骨汤，汤鲜味美，做法还简单！",
+      "heatScore": 5210,
+      "videoStats": {
+        "play": 83916,
+        "like": 3529,
+        "favorite": 3445
+      },
+      "searchQuery": "排骨山药玉米汤 做法",
+      "relevance": "ingredients:排骨/山药/玉米",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ii42197rA.webp",
+      "revalidateStrategy": "search:排骨山药玉米汤 做法"
+    },
+    "10241": {
+      "videoBv": "BV1FV4y1c77K",
+      "videoTitle": "这才是皮蛋瘦肉粥的家常做法，浓稠香滑，鲜香味美喝它养胃又解馋",
+      "heatScore": 23764,
+      "videoStats": {
+        "play": 779157,
+        "like": 11809,
+        "favorite": 17860
+      },
+      "searchQuery": "皮蛋瘦肉粥 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1FV4y1c77K.webp",
+      "revalidateStrategy": "search:皮蛋瘦肉粥 做法"
+    },
+    "10242": {
+      "videoBv": "BV12G41147B8",
+      "videoTitle": "上班带饭第1⃣️1⃣️天：山药乌鸡汤，清炒南瓜丝",
+      "heatScore": 5,
+      "videoStats": {
+        "play": 85,
+        "like": 8,
+        "favorite": 1
+      },
+      "searchQuery": "山药南瓜炖鸡汤 做法",
+      "relevance": "ingredients:山药/南瓜",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV12G41147B8.webp",
+      "revalidateStrategy": "search:山药南瓜炖鸡汤 做法"
+    },
+    "10243": {
+      "videoBv": "BV1Dk4y167U4",
+      "videoTitle": "做生汆丸子汤，肉馅一定要手打的才有弹性，老师傅多年经验都教你",
+      "heatScore": 10794,
+      "videoStats": {
+        "play": 191851,
+        "like": 12217,
+        "favorite": 4686
+      },
+      "searchQuery": "生汆丸子汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Dk4y167U4.webp",
+      "revalidateStrategy": "search:生汆丸子汤 做法"
+    },
+    "10244": {
+      "videoBv": "BV1dW411v7rY",
+      "videoTitle": "西红柿鸡蛋汤最好喝的做法，每人能喝2碗，秘诀原来很简单！",
+      "heatScore": 7558,
+      "videoStats": {
+        "play": 327531,
+        "like": 1927,
+        "favorite": 6594
+      },
+      "searchQuery": "西红柿鸡蛋汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1dW411v7rY.webp",
+      "revalidateStrategy": "search:西红柿鸡蛋汤 做法"
+    },
+    "10245": {
+      "videoBv": "BV1ZN411M7f4",
+      "videoTitle": "南瓜的6种做法：南瓜小馒头、南瓜焖饭、南瓜小米粥、南瓜发糕、南瓜烧豆腐、糖水南瓜",
+      "heatScore": 11056,
+      "videoStats": {
+        "play": 229697,
+        "like": 9833,
+        "favorite": 6140
+      },
+      "searchQuery": "小米粥 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ZN411M7f4.webp",
+      "revalidateStrategy": "search:小米粥 做法"
+    },
+    "10246": {
+      "videoBv": "BV1W7411b7GX",
+      "videoTitle": "【羊肉汤】老师傅教你熬羊肉汤，浓白鲜香，健体驱寒～",
+      "heatScore": 19904,
+      "videoStats": {
+        "play": 507512,
+        "like": 15103,
+        "favorite": 12353
+      },
+      "searchQuery": "羊肉汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1W7411b7GX.webp",
+      "revalidateStrategy": "search:羊肉汤 做法"
+    },
+    "10247": {
+      "videoBv": "BV197411T7EN",
+      "videoTitle": "银耳莲子粥，清热去火、润肺止咳，做法简单又好喝",
+      "heatScore": 1072,
+      "videoStats": {
+        "play": 30444,
+        "like": 710,
+        "favorite": 717
+      },
+      "searchQuery": "银耳莲子粥 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV197411T7EN.webp",
+      "revalidateStrategy": "search:银耳莲子粥 做法"
+    },
+    "10249": {
+      "videoBv": "BV1WuWYeJE8w",
+      "videoTitle": "滋阴润燥的朱雀汤做法，改善上热下寒",
+      "heatScore": 274,
+      "videoStats": {
+        "play": 4695,
+        "like": 149,
+        "favorite": 199
+      },
+      "searchQuery": "朱雀汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1WuWYeJE8w.webp",
+      "revalidateStrategy": "search:朱雀汤 做法"
+    },
+    "10250": {
+      "videoBv": "BV14H4y1X76E",
+      "videoTitle": "紫菜蛋花汤正确做法",
+      "heatScore": 266392,
+      "videoStats": {
+        "play": 2592100,
+        "like": 294619,
+        "favorite": 119083
+      },
+      "searchQuery": "紫菜蛋花汤 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV14H4y1X76E.webp",
+      "revalidateStrategy": "search:紫菜蛋花汤 做法"
+    },
+    "10253": {
+      "videoBv": "BV1y6vYe7ELF",
+      "videoTitle": "又香又烫又滑嫩的炒凉粉详细做法教程",
+      "heatScore": 52,
+      "videoStats": {
+        "play": 886,
+        "like": 25,
+        "favorite": 39
+      },
+      "searchQuery": "炒凉粉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1y6vYe7ELF.webp",
+      "revalidateStrategy": "search:炒凉粉 做法"
+    },
+    "10255": {
+      "videoBv": "BV164411R77G",
+      "videoTitle": "【韩国人教你炒年糕】做法很简单，但是超好吃！姜食堂2同款辣炒年糕，韩式炒年糕",
+      "heatScore": 59770,
+      "videoStats": {
+        "play": 1590241,
+        "like": 27819,
+        "favorite": 45861
+      },
+      "searchQuery": "炒年糕 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV164411R77G.webp",
+      "revalidateStrategy": "search:炒年糕 做法"
+    },
+    "10256": {
+      "videoBv": "BV1tcoXYGEhi",
+      "videoTitle": "肉沫炒意大利面。意面的中式做法，好吃！",
+      "heatScore": 9,
+      "videoStats": {
+        "play": 283,
+        "like": 8,
+        "favorite": 5
+      },
+      "searchQuery": "炒意大利面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1tcoXYGEhi.webp",
+      "revalidateStrategy": "search:炒意大利面 做法"
+    },
+    "10258": {
+      "videoBv": "BV1ztPsevEcf",
+      "videoTitle": "蛋包饭太香了！",
+      "heatScore": 16678,
+      "videoStats": {
+        "play": 213406,
+        "like": 18892,
+        "favorite": 7232
+      },
+      "searchQuery": "蛋包饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ztPsevEcf.webp",
+      "revalidateStrategy": "search:蛋包饭 做法"
+    },
+    "10259": {
+      "videoBv": "BV1gt411o78F",
+      "videoTitle": "厨师长教你：“蛋炒饭”的做法，里面有很多小技巧，赶紧收藏吧！",
+      "heatScore": 206610,
+      "videoStats": {
+        "play": 9065190,
+        "like": 155987,
+        "favorite": 128616
+      },
+      "searchQuery": "蛋炒饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1gt411o78F.webp",
+      "revalidateStrategy": "search:蛋炒饭 做法"
+    },
+    "10261": {
+      "videoBv": "BV11MabznEK3",
+      "videoTitle": "豆角焖面的详细做法，跟着我做不会翻车，干香入味又好吃",
+      "heatScore": 36346,
+      "videoStats": {
+        "play": 649039,
+        "like": 33175,
+        "favorite": 19759
+      },
+      "searchQuery": "豆角焖面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV11MabznEK3.webp",
+      "revalidateStrategy": "search:豆角焖面 做法"
+    },
+    "10262": {
+      "videoBv": "BV194411X7PE",
+      "videoTitle": "【韩式拌饭】韩国人教你韩国拌饭做法，超好吃！",
+      "heatScore": 20368,
+      "videoStats": {
+        "play": 429005,
+        "like": 7710,
+        "favorite": 16513
+      },
+      "searchQuery": "韩式拌饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV194411X7PE.webp",
+      "revalidateStrategy": "search:韩式拌饭 做法"
+    },
+    "10263": {
+      "videoBv": "BV1rK4y1D7TC",
+      "videoTitle": "河南蒸面条的正确做法，掌握这个技巧，蒸出的面条好吃筋道不粘连",
+      "heatScore": 447,
+      "videoStats": {
+        "play": 6956,
+        "like": 338,
+        "favorite": 278
+      },
+      "searchQuery": "河南蒸面条 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1rK4y1D7TC.webp",
+      "revalidateStrategy": "search:河南蒸面条 做法"
+    },
+    "10265": {
+      "videoBv": "BV1Tp4y1h7ic",
+      "videoTitle": "家常版日式煎饭团做法，隔夜米饭，生菜，火腿，照烧汁都可以自己调，孩子一口一个！",
+      "heatScore": 0,
+      "videoStats": {
+        "play": 55,
+        "like": 0,
+        "favorite": 0
+      },
+      "searchQuery": "火腿饭团 做法",
+      "relevance": "ingredients:火腿/米饭",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Tp4y1h7ic.webp",
+      "revalidateStrategy": "search:火腿饭团 做法"
+    },
+    "10269": {
+      "videoBv": "BV1bW411P7jo",
+      "videoTitle": "【焙煎芝麻酱拌荞麦面】浓郁的焙煎芝麻酱配上荞麦面，好吃到飞起来！",
+      "heatScore": 192,
+      "videoStats": {
+        "play": 4792,
+        "like": 73,
+        "favorite": 156
+      },
+      "searchQuery": "酱拌荞麦面 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1bW411P7jo.webp",
+      "revalidateStrategy": "search:酱拌荞麦面 教程"
+    },
+    "10270": {
+      "videoBv": "BV1rz421C7ji",
+      "videoTitle": "韭菜盒子的真正做法，你之前吃的可能只是韭菜饺子吧",
+      "heatScore": 100966,
+      "videoStats": {
+        "play": 4842812,
+        "like": 171877,
+        "favorite": 15028
+      },
+      "searchQuery": "韭菜盒子 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1rz421C7ji.webp",
+      "revalidateStrategy": "search:韭菜盒子 做法"
+    },
+    "10271": {
+      "videoBv": "BV11r421M75H",
+      "videoTitle": "可乐炒饭真的不是黑暗料理，亲测巨好吃！！",
+      "heatScore": 7628,
+      "videoStats": {
+        "play": 175648,
+        "like": 4871,
+        "favorite": 5192
+      },
+      "searchQuery": "可乐炒饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV11r421M75H.webp",
+      "revalidateStrategy": "search:可乐炒饭 做法"
+    },
+    "10273": {
+      "videoBv": "BV1ya4y1Y78B",
+      "videoTitle": "酒酿/醪糟小汤圆",
+      "heatScore": 10,
+      "videoStats": {
+        "play": 2600,
+        "like": 12,
+        "favorite": 4
+      },
+      "searchQuery": "醪糟小汤圆 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ya4y1Y78B.webp",
+      "revalidateStrategy": "search:醪糟小汤圆 做法"
+    },
+    "10274": {
+      "videoBv": "BV1Qb411G7tn",
+      "videoTitle": "【嘟嘟熊吃货日记】加强版老干妈拌面，肉香扑鼻，清爽又好吃！",
+      "heatScore": 28,
+      "videoStats": {
+        "play": 1211,
+        "like": 18,
+        "favorite": 19
+      },
+      "searchQuery": "老干妈拌面 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Qb411G7tn.webp",
+      "revalidateStrategy": "search:老干妈拌面 教程"
+    },
+    "10275": {
+      "videoBv": "BV15p4y1X7cM",
+      "videoTitle": "好吃的粉蒸排骨，学会米粉的做法，蒸南瓜、蒸猪肉都是不错的选择",
+      "heatScore": 6,
+      "videoStats": {
+        "play": 216,
+        "like": 6,
+        "favorite": 3
+      },
+      "searchQuery": "老友猪肉粉 做法",
+      "relevance": "ingredients:米粉/猪肉",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV15p4y1X7cM.webp",
+      "revalidateStrategy": "search:老友猪肉粉 做法"
+    },
+    "10279": {
+      "videoBv": "BV1FK4y1n7Gb",
+      "videoTitle": "螺蛳粉香不香就看这一锅底汤，老师傅做法都教你，香辣过瘾停不了",
+      "heatScore": 27190,
+      "videoStats": {
+        "play": 682562,
+        "like": 34116,
+        "favorite": 10132
+      },
+      "searchQuery": "螺蛳粉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1FK4y1n7Gb.webp",
+      "revalidateStrategy": "search:螺蛳粉 做法"
+    },
+    "10281": {
+      "videoBv": "BV1LV411m7n6",
+      "videoTitle": "5块钱一碗的麻油拌面 两个人都能吃饱！扬州本地人也经常吃的百年传统老店 麻油拌面 虾籽馄饨",
+      "heatScore": 1656,
+      "videoStats": {
+        "play": 87202,
+        "like": 2947,
+        "favorite": 182
+      },
+      "searchQuery": "麻油拌面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1LV411m7n6.webp",
+      "replaceCover": true
+    },
+    "10282": {
+      "videoBv": "BV1JQkoBPEUA",
+      "videoTitle": "没有电饭煲如何做米饭？教你几种超简单蒸米饭做法！17103",
+      "heatScore": 1032,
+      "videoStats": {
+        "play": 26655,
+        "like": 529,
+        "favorite": 768
+      },
+      "searchQuery": "电饭煲蒸米饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1JQkoBPEUA.webp",
+      "revalidateStrategy": "search:电饭煲蒸米饭 做法"
+    },
+    "10284": {
+      "videoBv": "BV18t411E7T1",
+      "videoTitle": "披萨饼皮家庭做法，自己在家做成本不到10块，做一次能吃半月不坏",
+      "heatScore": 7690,
+      "videoStats": {
+        "play": 213295,
+        "like": 3075,
+        "favorite": 6152
+      },
+      "searchQuery": "披萨饼皮 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV18t411E7T1.webp",
+      "revalidateStrategy": "search:披萨饼皮 做法"
+    },
+    "10285": {
+      "videoBv": "BV1yK411H7kr",
+      "videoTitle": "做好热干面有三个重点：麻酱、卤水和掸面，老师傅教你家常热干面",
+      "heatScore": 42344,
+      "videoStats": {
+        "play": 930959,
+        "like": 36680,
+        "favorite": 24004
+      },
+      "searchQuery": "热干面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1yK411H7kr.webp",
+      "revalidateStrategy": "search:热干面 做法"
+    },
+    "10286": {
+      "videoBv": "BV1Ug4y1b7Vu",
+      "videoTitle": "小白厨房开小灶 | 日式肥牛丼饭 最强懒人简餐",
+      "heatScore": 1094,
+      "videoStats": {
+        "play": 44002,
+        "like": 483,
+        "favorite": 852
+      },
+      "searchQuery": "日式肥牛丼饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ug4y1b7Vu.webp",
+      "revalidateStrategy": "search:日式肥牛丼饭 做法"
+    },
+    "10287": {
+      "videoBv": "BV1Ss411B7Ki",
+      "videoTitle": "秘制日式咖喱饭【绵羊料理】",
+      "heatScore": 119502,
+      "videoStats": {
+        "play": 3452455,
+        "like": 63215,
+        "favorite": 87894
+      },
+      "searchQuery": "日式咖喱饭 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ss411B7Ki.webp",
+      "revalidateStrategy": "search:日式咖喱饭 教程"
+    },
+    "10288": {
+      "videoBv": "BV1yuez6uEM6",
+      "videoTitle": "日本东京滑肉蛋盖饭",
+      "heatScore": 104,
+      "videoStats": {
+        "play": 12102,
+        "like": 126,
+        "favorite": 41
+      },
+      "searchQuery": "肉蛋盖饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1yuez6uEM6.webp",
+      "replaceCover": true
+    },
+    "10289": {
+      "videoBv": "BV1pb411J7UC",
+      "videoTitle": "陕西油泼面最简单的做法，成本只要3元，劲道爽口，一大碗不够吃",
+      "heatScore": 967,
+      "videoStats": {
+        "play": 31067,
+        "like": 524,
+        "favorite": 705
+      },
+      "searchQuery": "陕西油泼面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1pb411J7UC.webp",
+      "revalidateStrategy": "search:陕西油泼面 做法"
+    },
+    "10290": {
+      "videoBv": "BV1cA41187sA",
+      "videoTitle": "【小高姐】芝麻烧饼",
+      "heatScore": 33882,
+      "videoStats": {
+        "play": 668629,
+        "like": 34773,
+        "favorite": 16495
+      },
+      "searchQuery": "芝麻烧饼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1cA41187sA.webp",
+      "revalidateStrategy": "search:芝麻烧饼 做法"
+    },
+    "10291": {
+      "videoBv": "BV1LJ411C7sW",
+      "videoTitle": "【纯手工水饺做法】这样调馅才是关键，简单易学，比饭店吃的还香！",
+      "heatScore": 2688,
+      "videoStats": {
+        "play": 47228,
+        "like": 1475,
+        "favorite": 1951
+      },
+      "searchQuery": "手工水饺 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1LJ411C7sW.webp",
+      "revalidateStrategy": "search:手工水饺 做法"
+    },
+    "10292": {
+      "videoBv": "BV1f44y1q7zi",
+      "videoTitle": "夏天不知道吃什么试试这道酸辣蕨根粉吧，酸辣开胃做法简单",
+      "heatScore": 12155,
+      "videoStats": {
+        "play": 267841,
+        "like": 10572,
+        "favorite": 6869
+      },
+      "searchQuery": "酸辣蕨根粉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1f44y1q7zi.webp",
+      "revalidateStrategy": "search:酸辣蕨根粉 做法"
+    },
+    "10294": {
+      "videoBv": "BV1mq4y1778Y",
+      "videoTitle": "滕州菜煎饼真正的做法，这个菜煎饼绝了",
+      "heatScore": 277,
+      "videoStats": {
+        "play": 20471,
+        "like": 116,
+        "favorite": 219
+      },
+      "searchQuery": "滕州菜煎饼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1mq4y1778Y.webp",
+      "revalidateStrategy": "search:滕州菜煎饼 做法"
+    },
+    "10295": {
+      "videoBv": "BV1px411g76y",
+      "videoTitle": "微波炉快手腊肠煲仔饭，白米饭也有春天，学会这个我们都系广东人！",
+      "heatScore": 351,
+      "videoStats": {
+        "play": 8684,
+        "like": 102,
+        "favorite": 300
+      },
+      "searchQuery": "微波炉腊肠煲仔饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1px411g76y.webp",
+      "revalidateStrategy": "search:微波炉腊肠煲仔饭 做法"
+    },
+    "10297": {
+      "videoBv": "BV1RT41197CG",
+      "videoTitle": "只有在春天才有的限定美食春笋鲜肉烧卖，软糯鲜香一口一个",
+      "heatScore": 42,
+      "videoStats": {
+        "play": 471,
+        "like": 25,
+        "favorite": 29
+      },
+      "searchQuery": "鲜肉烧卖 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1RT41197CG.webp",
+      "revalidateStrategy": "search:鲜肉烧卖 教程"
+    },
+    "10298": {
+      "videoBv": "BV1F44y1R7FT",
+      "videoTitle": "今天才知道，咸肉菜饭这样做，锅巴才会变脆，厌食的孩子都能吃一锅",
+      "heatScore": 694,
+      "videoStats": {
+        "play": 16137,
+        "like": 462,
+        "favorite": 463
+      },
+      "searchQuery": "咸肉菜饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1F44y1R7FT.webp",
+      "revalidateStrategy": "search:咸肉菜饭 做法"
+    },
+    "10299": {
+      "videoBv": "BV1oy4y1r7MR",
+      "videoTitle": "厨师长分享：“扬州炒饭”非家常做法，味道很赞",
+      "heatScore": 110020,
+      "videoStats": {
+        "play": 3976465,
+        "like": 156973,
+        "favorite": 31533
+      },
+      "searchQuery": "扬州炒饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1oy4y1r7MR.webp",
+      "revalidateStrategy": "search:扬州炒饭 做法"
+    },
+    "10300": {
+      "videoBv": "BV1vm4y1k7aB",
+      "videoTitle": "意式肉酱面的家庭做法",
+      "heatScore": 4,
+      "videoStats": {
+        "play": 121,
+        "like": 3,
+        "favorite": 2
+      },
+      "searchQuery": "意式肉酱面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1vm4y1k7aB.webp",
+      "revalidateStrategy": "search:意式肉酱面 做法"
+    },
+    "10301": {
+      "videoBv": "BV1SJ41127Nj",
+      "videoTitle": "【小高姐】印度烤饼  焦酥与柔软完美结合",
+      "heatScore": 31858,
+      "videoStats": {
+        "play": 752545,
+        "like": 29441,
+        "favorite": 17138
+      },
+      "searchQuery": "印度烤饼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1SJ41127Nj.webp",
+      "revalidateStrategy": "search:印度烤饼 做法"
+    },
+    "10303": {
+      "videoBv": "BV143411Q7x6",
+      "videoTitle": "斯里兰卡小吃鹰嘴豆炸饼。",
+      "heatScore": 150,
+      "videoStats": {
+        "play": 3449,
+        "like": 262,
+        "favorite": 19
+      },
+      "searchQuery": "鹰嘴豆炸饼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV143411Q7x6.webp",
+      "revalidateStrategy": "search:鹰嘴豆炸饼 做法"
+    },
+    "10304": {
+      "videoBv": "BV1Lu411Y7FX",
+      "videoTitle": "炸酱面最正宗的做法！一顿吃两碗都不腻~",
+      "heatScore": 63438,
+      "videoStats": {
+        "play": 949595,
+        "like": 69825,
+        "favorite": 28525
+      },
+      "searchQuery": "炸酱面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Lu411Y7FX.webp",
+      "revalidateStrategy": "search:炸酱面 做法"
+    },
+    "10305": {
+      "videoBv": "BV1KK411X7S5",
+      "videoTitle": "阿伟vs阿伟，照烧鸡腿饭，你选日式做法还是家庭做法",
+      "heatScore": 35478,
+      "videoStats": {
+        "play": 804245,
+        "like": 26670,
+        "favorite": 22143
+      },
+      "searchQuery": "照烧鸡腿饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1KK411X7S5.webp",
+      "revalidateStrategy": "search:照烧鸡腿饭 做法"
+    },
+    "10308": {
+      "videoBv": "BV1Ea4y1S7rF",
+      "videoTitle": "八十年代美味猪油拌饭，一碗米饭一勺猪油。吃了能回味一整天",
+      "heatScore": 1483,
+      "videoStats": {
+        "play": 80711,
+        "like": 1220,
+        "favorite": 873
+      },
+      "searchQuery": "猪油拌饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ea4y1S7rF.webp",
+      "revalidateStrategy": "search:猪油拌饭 做法"
+    },
+    "10310": {
+      "videoBv": "BV1U441157ZG",
+      "videoTitle": "【二美】喜欢吃拔丝土豆有口福了，二美教您拔丝2米长的做法，简单又漂亮",
+      "heatScore": 157,
+      "videoStats": {
+        "play": 3978,
+        "like": 132,
+        "favorite": 91
+      },
+      "searchQuery": "拔丝土豆 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1U441157ZG.webp",
+      "revalidateStrategy": "search:拔丝土豆 做法"
+    },
+    "10311": {
+      "videoBv": "BV1bV4y1Y7Ek",
+      "videoTitle": "白灼菜心怎样做才好吃？广东大厨分享做法，清脆爽口不发黄，美味",
+      "heatScore": 818,
+      "videoStats": {
+        "play": 26711,
+        "like": 647,
+        "favorite": 495
+      },
+      "searchQuery": "白灼菜心 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1bV4y1Y7Ek.webp",
+      "revalidateStrategy": "search:白灼菜心 做法"
+    },
+    "10312": {
+      "videoBv": "BV1UKSwYnEUY",
+      "videoTitle": "给肉都不换，包菜粉丝炒鸡蛋！做法简单超好吃，味道鲜美贼下饭！",
+      "heatScore": 1175,
+      "videoStats": {
+        "play": 10911,
+        "like": 546,
+        "favorite": 902
+      },
+      "searchQuery": "包菜炒鸡蛋粉丝 做法",
+      "relevance": "ingredients:包菜/粉丝",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1UKSwYnEUY.webp",
+      "revalidateStrategy": "search:包菜炒鸡蛋粉丝 做法"
+    },
+    "10315": {
+      "videoBv": "BV1zo4y1j7Jm",
+      "videoTitle": "炒茄子 又油又难吃？今天学会这个做法 爱上素炒茄子",
+      "heatScore": 14410,
+      "videoStats": {
+        "play": 352309,
+        "like": 18653,
+        "favorite": 5084
+      },
+      "searchQuery": "炒茄子 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1zo4y1j7Jm.webp",
+      "revalidateStrategy": "search:炒茄子 做法"
+    },
+    "10316": {
+      "videoBv": "BV1w14y1r7Pe",
+      "videoTitle": "在家炒青菜不入味还发黄？教你正确做法，做好大蒜炒油菜，更下饭",
+      "heatScore": 7214,
+      "videoStats": {
+        "play": 184658,
+        "like": 5314,
+        "favorite": 4557
+      },
+      "searchQuery": "炒青菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1w14y1r7Pe.webp",
+      "revalidateStrategy": "search:炒青菜 做法"
+    },
+    "10317": {
+      "videoBv": "BV1VE411M7HZ",
+      "videoTitle": "最近土豆加胡萝卜火了，不炒不炖不烧汤，营养美味，一大盘不够吃",
+      "heatScore": 9,
+      "videoStats": {
+        "play": 1056,
+        "like": 12,
+        "favorite": 3
+      },
+      "searchQuery": "炒土豆和胡萝卜蒸菜 做法",
+      "relevance": "ingredients:土豆/胡萝卜",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1VE411M7HZ.webp",
+      "revalidateStrategy": "search:炒土豆和胡萝卜蒸菜 做法"
+    },
+    "10318": {
+      "videoBv": "BV1vFgQ6hEPt",
+      "videoTitle": "葱煎豆腐简单家常下饭菜，一块豆腐一把小葱，煎一盘能干两碗米饭。",
+      "heatScore": 26,
+      "videoStats": {
+        "play": 540,
+        "like": 24,
+        "favorite": 14
+      },
+      "searchQuery": "葱煎豆腐 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1vFgQ6hEPt.webp",
+      "revalidateStrategy": "search:葱煎豆腐 教程"
+    },
+    "10319": {
+      "videoBv": "BV1SA411Q7QE",
+      "videoTitle": "厨师长教你：“脆皮豆腐”的家常做法，休闲小食，一学就会",
+      "heatScore": 40396,
+      "videoStats": {
+        "play": 1425876,
+        "like": 59441,
+        "favorite": 10676
+      },
+      "searchQuery": "脆皮豆腐 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1SA411Q7QE.webp",
+      "revalidateStrategy": "search:脆皮豆腐 做法"
+    },
+    "10323": {
+      "videoBv": "BV1bS4y1r7jR",
+      "videoTitle": "厨师长教你：“蚝油生菜”的家常做法，爽脆鲜嫩，简单易做",
+      "heatScore": 143744,
+      "videoStats": {
+        "play": 2841917,
+        "like": 115642,
+        "favorite": 85923
+      },
+      "searchQuery": "蚝油生菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1bS4y1r7jR.webp",
+      "revalidateStrategy": "search:蚝油生菜 做法"
+    },
+    "10324": {
+      "videoBv": "BV1xj41167YY",
+      "videoTitle": "红烧冬瓜的正确做法，切菜调味都有绝招，软嫩入味比红烧肉更解馋",
+      "heatScore": 2714,
+      "videoStats": {
+        "play": 56062,
+        "like": 2542,
+        "favorite": 1443
+      },
+      "searchQuery": "红烧冬瓜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1xj41167YY.webp",
+      "revalidateStrategy": "search:红烧冬瓜 做法"
+    },
+    "10326": {
+      "videoBv": "BV1x441127Hk",
+      "videoTitle": "厨师长教你：“虎皮青椒”的家常做法，不放油柴火慢煎，很开胃",
+      "heatScore": 30710,
+      "videoStats": {
+        "play": 1397461,
+        "like": 36687,
+        "favorite": 12366
+      },
+      "searchQuery": "虎皮青椒 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1x441127Hk.webp",
+      "revalidateStrategy": "search:虎皮青椒 做法"
+    },
+    "10327": {
+      "videoBv": "BV1Do4y1N7Fk",
+      "videoTitle": "花雕话梅毛豆｜清爽夏日料理，毛豆的花式吃法",
+      "heatScore": 4,
+      "videoStats": {
+        "play": 178,
+        "like": 1,
+        "favorite": 4
+      },
+      "searchQuery": "话梅煮毛豆 做法",
+      "relevance": "ingredients:毛豆/话梅",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Do4y1N7Fk.webp",
+      "revalidateStrategy": "search:话梅煮毛豆 做法"
+    },
+    "10328": {
+      "videoBv": "BV1Wt411Z7td",
+      "videoTitle": "【小高姐】软嫩滑口 用科学的方法蒸出完美的鸡蛋羹",
+      "heatScore": 156928,
+      "videoStats": {
+        "play": 4101141,
+        "like": 94687,
+        "favorite": 109585
+      },
+      "searchQuery": "鸡蛋羹 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Wt411Z7td.webp",
+      "revalidateStrategy": "search:鸡蛋羹 做法"
+    },
+    "10329": {
+      "videoBv": "BV1eM411h7U2",
+      "videoTitle": "打工人吃饭糊弄学——猪油拌饭&鸡蛋羹（微波炉版）",
+      "heatScore": 48500,
+      "videoStats": {
+        "play": 724610,
+        "like": 69223,
+        "favorite": 13888
+      },
+      "searchQuery": "微波炉鸡蛋羹 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1eM411h7U2.webp",
+      "revalidateStrategy": "search:微波炉鸡蛋羹 做法"
+    },
+    "10331": {
+      "videoBv": "BV1ct4y1H7sh",
+      "videoTitle": "这才是紫菜蛋花汤的正确做法，汤鲜味美蛋花漂亮，技巧全告诉你",
+      "heatScore": 107223,
+      "videoStats": {
+        "play": 3058183,
+        "like": 60360,
+        "favorite": 77043
+      },
+      "searchQuery": "鸡蛋花 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ct4y1H7sh.webp",
+      "revalidateStrategy": "search:鸡蛋花 做法"
+    },
+    "10332": {
+      "videoBv": "BV13g4y1A7JY",
+      "videoTitle": "黄瓜炒火腿肠的家常做法，好吃下饭，家常菜 ，黄瓜炒鸡蛋",
+      "heatScore": 15,
+      "videoStats": {
+        "play": 1343,
+        "like": 12,
+        "favorite": 9
+      },
+      "searchQuery": "鸡蛋火腿炒黄瓜 做法",
+      "relevance": "ingredients:黄瓜/火腿肠",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV13g4y1A7JY.webp",
+      "revalidateStrategy": "search:鸡蛋火腿炒黄瓜 做法"
+    },
+    "10333": {
+      "videoBv": "BV1V4411t7qR",
+      "videoTitle": "茄子加土豆，教你一个超级解馋的做法，我家一周吃4次，太美味了",
+      "heatScore": 530,
+      "videoStats": {
+        "play": 20404,
+        "like": 337,
+        "favorite": 362
+      },
+      "searchQuery": "茄子炖土豆 做法",
+      "relevance": "ingredients:茄子/土豆",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1V4411t7qR.webp",
+      "revalidateStrategy": "search:茄子炖土豆 做法"
+    },
+    "10335": {
+      "videoBv": "BV1Wt421w7QF",
+      "videoTitle": "两三块钱搞定的下饭菜，巨下米饭的，椒盐玉米鸡翅这个做法真的是太香了。",
+      "heatScore": 22152,
+      "videoStats": {
+        "play": 318616,
+        "like": 38951,
+        "favorite": 2676
+      },
+      "searchQuery": "椒盐玉米 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Wt421w7QF.webp",
+      "revalidateStrategy": "search:椒盐玉米 做法"
+    },
+    "10336": {
+      "videoBv": "BV1fT41187Mc",
+      "videoTitle": "鸡蛋不要蒸着吃了，教你长沙金钱蛋，吃一口满嘴香，比佛跳墙好吃",
+      "heatScore": 3288,
+      "videoStats": {
+        "play": 76188,
+        "like": 1437,
+        "favorite": 2570
+      },
+      "searchQuery": "金钱蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1fT41187Mc.webp",
+      "revalidateStrategy": "search:金钱蛋 做法"
+    },
+    "10337": {
+      "videoBv": "BV1Lm4y1R742",
+      "videoTitle": "金针菇日本豆腐煲，鲜香嫩滑，色香味美，汤汁拌饭也能吃两碗",
+      "heatScore": 1278,
+      "videoStats": {
+        "play": 18556,
+        "like": 1321,
+        "favorite": 617
+      },
+      "searchQuery": "金针菇日本豆腐煲 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Lm4y1R742.webp",
+      "revalidateStrategy": "search:金针菇日本豆腐煲 做法"
+    },
+    "10338": {
+      "videoBv": "BV1h4411j7Ku",
+      "videoTitle": "韭菜炒蛋这样做才最好吃，韭菜不老鸡蛋嫩滑，诀窍就在这",
+      "heatScore": 4838,
+      "videoStats": {
+        "play": 436664,
+        "like": 3440,
+        "favorite": 3118
+      },
+      "searchQuery": "韭菜炒蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1h4411j7Ku.webp",
+      "revalidateStrategy": "search:韭菜炒蛋 做法"
+    },
+    "10339": {
+      "videoBv": "BV1xT4y1L7hb",
+      "videoTitle": "烤茄子，简单快速的家庭做法，蒜蓉加孜然，让人痴迷的味道",
+      "heatScore": 2786,
+      "videoStats": {
+        "play": 109116,
+        "like": 1895,
+        "favorite": 1838
+      },
+      "searchQuery": "烤茄子 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1xT4y1L7hb.webp",
+      "revalidateStrategy": "search:烤茄子 做法"
+    },
+    "10340": {
+      "videoBv": "BV1AP411C7fE",
+      "videoTitle": "榄菜肉末四季豆|免油炸更易做 下饭神器",
+      "heatScore": 600,
+      "videoStats": {
+        "play": 13193,
+        "like": 373,
+        "favorite": 413
+      },
+      "searchQuery": "榄菜肉末四季豆 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1AP411C7fE.webp",
+      "revalidateStrategy": "search:榄菜肉末四季豆 做法"
+    },
+    "10341": {
+      "videoBv": "BV1KU4y1o7d4",
+      "videoTitle": "口口爆汁的五花肉～～～～太香了！！雷椒皮蛋超爱！",
+      "heatScore": 3681,
+      "videoStats": {
+        "play": 113667,
+        "like": 4870,
+        "favorite": 1246
+      },
+      "searchQuery": "雷椒皮蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1KU4y1o7d4.webp",
+      "revalidateStrategy": "search:雷椒皮蛋 做法"
+    },
+    "10342": {
+      "videoBv": "BV1Db411W7wg",
+      "videoTitle": "豆腐皮最好吃的做法，刚上桌就被抢着吃，味道太香了！",
+      "heatScore": 4020,
+      "videoStats": {
+        "play": 140341,
+        "like": 1786,
+        "favorite": 3127
+      },
+      "searchQuery": "凉拌豆腐 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Db411W7wg.webp",
+      "revalidateStrategy": "search:凉拌豆腐 做法"
+    },
+    "10343": {
+      "videoBv": "BV1cM4y1U7ie",
+      "videoTitle": "清脆爽口的酱腌黄瓜！这个配方太绝了！超级简单，超下饭！",
+      "heatScore": 43007,
+      "videoStats": {
+        "play": 383248,
+        "like": 42910,
+        "favorite": 21552
+      },
+      "searchQuery": "凉拌黄瓜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1cM4y1U7ie.webp",
+      "revalidateStrategy": "search:凉拌黄瓜 做法"
+    },
+    "10344": {
+      "videoBv": "BV1D4411a7Pd",
+      "videoTitle": "【二美】麻辣金针菇自己做，5块钱做一大盘，简单干净无添加，味道太棒了",
+      "heatScore": 656,
+      "videoStats": {
+        "play": 18481,
+        "like": 408,
+        "favorite": 452
+      },
+      "searchQuery": "凉拌金针菇 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1D4411a7Pd.webp",
+      "revalidateStrategy": "search:凉拌金针菇 做法"
+    },
+    "10345": {
+      "videoBv": "BV1Hy4y1Y7FV",
+      "videoTitle": "凉拌木耳既安全又好吃的做法，泡发好只要3分钟，清脆爽口还解腻",
+      "heatScore": 11912,
+      "videoStats": {
+        "play": 298135,
+        "like": 5164,
+        "favorite": 9330
+      },
+      "searchQuery": "凉拌木耳 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Hy4y1Y7FV.webp",
+      "revalidateStrategy": "search:凉拌木耳 做法"
+    },
+    "10346": {
+      "videoBv": "BV1Es411j7oy",
+      "videoTitle": "厨师长教你：“凉拌莴笋丝”的家常做法，夏日开胃的爽口菜",
+      "heatScore": 17684,
+      "videoStats": {
+        "play": 665419,
+        "like": 8295,
+        "favorite": 13536
+      },
+      "searchQuery": "凉拌莴笋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Es411j7oy.webp",
+      "revalidateStrategy": "search:凉拌莴笋 做法"
+    },
+    "10347": {
+      "videoBv": "BV1n4411T77B",
+      "videoTitle": "蒜香水炒油麦菜 油麦菜太常见了，但是怎么炒出好吃还少油的油麦菜，关键做法就在这里",
+      "heatScore": 244,
+      "videoStats": {
+        "play": 14768,
+        "like": 213,
+        "favorite": 137
+      },
+      "searchQuery": "凉拌油麦菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1n4411T77B.webp",
+      "revalidateStrategy": "search:凉拌油麦菜 做法"
+    },
+    "10348": {
+      "videoBv": "BV1oo4y1c7iu",
+      "videoTitle": "皮蛋豆腐|滑嫩香润 独家料汁一看就会",
+      "heatScore": 2468,
+      "videoStats": {
+        "play": 34787,
+        "like": 1381,
+        "favorite": 1778
+      },
+      "searchQuery": "皮蛋豆腐 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1oo4y1c7iu.webp",
+      "revalidateStrategy": "search:皮蛋豆腐 做法"
+    },
+    "10350": {
+      "videoBv": "BV175411G7ML",
+      "videoTitle": "传承老饭骨二伯的乾隆白菜，做法简单，味道一绝，吃着比肉还香",
+      "heatScore": 22260,
+      "videoStats": {
+        "play": 658428,
+        "like": 15580,
+        "favorite": 14470
+      },
+      "searchQuery": "乾隆白菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV175411G7ML.webp",
+      "revalidateStrategy": "search:乾隆白菜 做法"
+    },
+    "10352": {
+      "videoBv": "BV11K411K7a4",
+      "videoTitle": "家常清炒花菜做法，口感清脆入味，适合当季",
+      "heatScore": 874,
+      "videoStats": {
+        "play": 57020,
+        "like": 615,
+        "favorite": 567
+      },
+      "searchQuery": "清炒花菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV11K411K7a4.webp",
+      "revalidateStrategy": "search:清炒花菜 做法"
+    },
+    "10353": {
+      "videoBv": "BV1tF411K7U9",
+      "videoTitle": "今天吃清蒸甲鱼，芹菜炒香干，丝瓜炒蛤蜊，还有南瓜粥",
+      "heatScore": 902,
+      "videoStats": {
+        "play": 24684,
+        "like": 1744,
+        "favorite": 30
+      },
+      "searchQuery": "清蒸南瓜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1tF411K7U9.webp",
+      "revalidateStrategy": "search:清蒸南瓜 做法"
+    },
+    "10355": {
+      "videoBv": "BV1454y1q7pw",
+      "videoTitle": "这才是上汤娃娃菜简单家常做法，味道鲜美口感清爽，色香味俱全",
+      "heatScore": 726,
+      "videoStats": {
+        "play": 10182,
+        "like": 587,
+        "favorite": 432
+      },
+      "searchQuery": "上汤娃娃菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1454y1q7pw.webp",
+      "revalidateStrategy": "search:上汤娃娃菜 做法"
+    },
+    "10356": {
+      "videoBv": "BV1LM4y1977Q",
+      "videoTitle": "鲜嫩脆爽的手撕包菜！跟着夏叔这样做，孩子能吃好几碗饭！妈妈们赶紧收藏起来！",
+      "heatScore": 52930,
+      "videoStats": {
+        "play": 804101,
+        "like": 62303,
+        "favorite": 21779
+      },
+      "searchQuery": "手撕包菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1LM4y1977Q.webp",
+      "revalidateStrategy": "search:手撕包菜 做法"
+    },
+    "10359": {
+      "videoBv": "BV1ZD4y1R71r",
+      "videoTitle": "【素炒豆角】拌米饭吃真绝配，软嫩又鲜香，做法超简单，太解馋了",
+      "heatScore": 2964,
+      "videoStats": {
+        "play": 70016,
+        "like": 1331,
+        "favorite": 2299
+      },
+      "searchQuery": "素炒豆角 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ZD4y1R71r.webp",
+      "revalidateStrategy": "search:素炒豆角 做法"
+    },
+    "10361": {
+      "videoBv": "BV1jVfPYoEh7",
+      "videoTitle": "简简单单两道菜，黄花菜炒芹菜木耳和蒜蓉油菜是真香真下饭呀",
+      "heatScore": 278,
+      "videoStats": {
+        "play": 6559,
+        "like": 523,
+        "favorite": 16
+      },
+      "searchQuery": "蒜蓉炒芹菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1jVfPYoEh7.webp",
+      "replaceCover": true
+    },
+    "10362": {
+      "videoBv": "BV1Wt411f7zG",
+      "videoTitle": "厨师长教蒜蓉空心菜的家常做法，颜色翠绿不出水，讲解通俗易懂",
+      "heatScore": 2102,
+      "videoStats": {
+        "play": 139529,
+        "like": 1737,
+        "favorite": 1233
+      },
+      "searchQuery": "蒜蓉空心菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Wt411f7zG.webp",
+      "revalidateStrategy": "search:蒜蓉空心菜 做法"
+    },
+    "10364": {
+      "videoBv": "BV1FCpreNEG9",
+      "videoTitle": "糖拌西红柿 做法简单 营养美味 记忆中的味道",
+      "heatScore": 4,
+      "videoStats": {
+        "play": 246,
+        "like": 6,
+        "favorite": 1
+      },
+      "searchQuery": "糖拌西红柿 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1FCpreNEG9.webp",
+      "revalidateStrategy": "search:糖拌西红柿 做法"
+    },
+    "10367": {
+      "videoBv": "BV14o4y1M7ec",
+      "videoTitle": "西红柿炖豆腐，不要直接下锅炖，老厨教正确做法，鲜香味足更下饭",
+      "heatScore": 4262,
+      "videoStats": {
+        "play": 86186,
+        "like": 3766,
+        "favorite": 2379
+      },
+      "searchQuery": "西红柿豆腐汤羹 做法",
+      "relevance": "ingredients:西红柿/豆腐",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV14o4y1M7ec.webp",
+      "revalidateStrategy": "search:西红柿豆腐汤羹 做法"
+    },
+    "10369": {
+      "videoBv": "BV15w411i7Ha",
+      "videoTitle": "秋天吃藕胜过吃肉，这道小炒藕丁一定要试试，爽脆入味超下饭",
+      "heatScore": 24,
+      "videoStats": {
+        "play": 809,
+        "like": 24,
+        "favorite": 12
+      },
+      "searchQuery": "小炒藕丁 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV15w411i7Ha.webp",
+      "revalidateStrategy": "search:小炒藕丁 做法"
+    },
+    "10372": {
+      "videoBv": "BV1HdroBiExG",
+      "videoTitle": "厨师长教你干锅土豆花菜的家常做法，步骤详细，香辣脆嫩下酒又下饭",
+      "heatScore": 110,
+      "videoStats": {
+        "play": 2687,
+        "like": 69,
+        "favorite": 75
+      },
+      "searchQuery": "印度土豆花菜 做法",
+      "relevance": "ingredients:土豆/花菜",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1HdroBiExG.webp",
+      "revalidateStrategy": "search:印度土豆花菜 做法"
+    },
+    "10373": {
+      "videoBv": "BV1fEYieGExJ",
+      "videoTitle": "和梨宝结婚的第一天，非要亲自下厨给我做最拿手的油醋爆蛋",
+      "heatScore": 4366,
+      "videoStats": {
+        "play": 289977,
+        "like": 6837,
+        "favorite": 947
+      },
+      "searchQuery": "油醋爆蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1fEYieGExJ.webp",
+      "revalidateStrategy": "search:油醋爆蛋 做法"
+    },
+    "10374": {
+      "videoBv": "BV1AV4y137wD",
+      "videoTitle": "【炸洋葱花】做法简单又美味，附加奶油酱的配方。好吃停不下来",
+      "heatScore": 28,
+      "videoStats": {
+        "play": 406,
+        "like": 13,
+        "favorite": 21
+      },
+      "searchQuery": "炸洋葱花 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1AV4y137wD.webp",
+      "revalidateStrategy": "search:炸洋葱花 做法"
+    },
+    "10859": {
+      "videoBv": "BV1Jb411E7JE",
+      "videoTitle": "广东大厨揭秘酒楼名菜【茄汁大虾】的做法，竟然比炒鸡蛋还简单！颠覆认知！",
+      "heatScore": 4934,
+      "videoStats": {
+        "play": 94379,
+        "like": 2469,
+        "favorite": 3700
+      },
+      "searchQuery": "茄汁大虾 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Jb411E7JE.webp",
+      "revalidateStrategy": "search:茄汁大虾 做法"
+    },
+    "10995": {
+      "videoBv": "BV1ET4y1j7Es",
+      "videoTitle": "大厨教你：下饭神菜～苦瓜炒牛肉的家常做法，学会先收藏",
+      "heatScore": 4983,
+      "videoStats": {
+        "play": 101590,
+        "like": 6802,
+        "favorite": 1582
+      },
+      "searchQuery": "苦瓜炒牛肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ET4y1j7Es.webp",
+      "revalidateStrategy": "search:苦瓜炒牛肉 做法"
+    },
+    "10006": {
+      "videoBv": "BV1oe4y1f7Nf",
+      "videoTitle": "芬兰奶爸Kimi煎鲜虾｜阿根廷红虾意面🍝",
+      "heatScore": 72,
+      "videoStats": {
+        "play": 1262,
+        "like": 87,
+        "favorite": 28
+      },
+      "searchQuery": "干煎阿根廷红虾 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1oe4y1f7Nf.webp",
+      "revalidateStrategy": "search:干煎阿根廷红虾 做法"
+    },
+    "10011": {
+      "videoBv": "BV1Db411k7gM",
+      "videoTitle": "【小高姐】烤鱼  从鱼背开鱼的方法和步骤",
+      "heatScore": 58043,
+      "videoStats": {
+        "play": 1455157,
+        "like": 39010,
+        "favorite": 38538
+      },
+      "searchQuery": "烤鱼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Db411k7gM.webp",
+      "revalidateStrategy": "search:烤鱼 做法"
+    },
+    "10032": {
+      "videoBv": "BV191XVYPEDk",
+      "videoTitle": "下饭神器，欲罢不能的麻药鸡蛋～",
+      "heatScore": 1362,
+      "videoStats": {
+        "play": 22934,
+        "like": 717,
+        "favorite": 1004
+      },
+      "searchQuery": "韩国麻药鸡蛋 教程",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV191XVYPEDk.webp",
+      "revalidateStrategy": "search:韩国麻药鸡蛋 教程"
+    },
+    "10034": {
+      "videoBv": "BV1kt411B7HG",
+      "videoTitle": "【小高姐】鸡肉香菜煎饺  鸡肉馅怎么调才好吃",
+      "heatScore": 36967,
+      "videoStats": {
+        "play": 770318,
+        "like": 30370,
+        "favorite": 21782
+      },
+      "searchQuery": "煎饺 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1kt411B7HG.webp",
+      "revalidateStrategy": "search:煎饺 做法"
+    },
+    "10045": {
+      "videoBv": "BV1hy4y1m7jo",
+      "videoTitle": "水煮荷包蛋我就爱这做法，一做一个准，个个不破损，完整又好吃",
+      "heatScore": 9212,
+      "videoStats": {
+        "play": 324518,
+        "like": 7097,
+        "favorite": 5663
+      },
+      "searchQuery": "完美水煮蛋 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1hy4y1m7jo.webp",
+      "revalidateStrategy": "search:完美水煮蛋 做法"
+    },
+    "10055": {
+      "videoBv": "BV1cT4y1o7fs",
+      "videoTitle": "【小高姐】葱油酥饼",
+      "heatScore": 105200,
+      "videoStats": {
+        "play": 1971616,
+        "like": 82253,
+        "favorite": 64073
+      },
+      "searchQuery": "葱油 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1cT4y1o7fs.webp",
+      "revalidateStrategy": "search:葱油 做法"
+    },
+    "10061": {
+      "videoBv": "BV1wW41117e4",
+      "videoTitle": "厨师长教你：“油酥花生米”的做法，其中很多小技巧，非常实用",
+      "heatScore": 25272,
+      "videoStats": {
+        "play": 1409973,
+        "like": 18102,
+        "favorite": 16221
+      },
+      "searchQuery": "油酥 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1wW41117e4.webp",
+      "revalidateStrategy": "search:油酥 做法"
+    },
+    "10085": {
+      "videoBv": "BV1pW4y1a7pR",
+      "videoTitle": "到底是谁营销的冰粉气泡越多越好吃啊！服了！",
+      "heatScore": 92830,
+      "videoStats": {
+        "play": 3440949,
+        "like": 153625,
+        "favorite": 16017
+      },
+      "searchQuery": "冰粉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1pW4y1a7pR.webp",
+      "revalidateStrategy": "search:冰粉 做法"
+    },
+    "10093": {
+      "videoBv": "BV1RV411V7TU",
+      "videoTitle": "3分钟教会奶茶店所有“超级水果茶”的做法",
+      "heatScore": 238651,
+      "videoStats": {
+        "play": 2325428,
+        "like": 215908,
+        "favorite": 130697
+      },
+      "searchQuery": "奶茶 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1RV411V7TU.webp",
+      "revalidateStrategy": "search:奶茶 做法"
+    },
+    "10132": {
+      "videoBv": "BV1RafsBCEyk",
+      "videoTitle": "阿婆教的湖南红烧肉，不加一滴酱油，色泽红亮入口即化",
+      "heatScore": 2874,
+      "videoStats": {
+        "play": 50269,
+        "like": 1066,
+        "favorite": 2341
+      },
+      "searchQuery": "湖南家常红烧肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1RafsBCEyk.webp",
+      "revalidateStrategy": "search:湖南家常红烧肉 做法"
+    },
+    "10137": {
+      "videoBv": "BV1Ph4y1z7Hf",
+      "videoTitle": "徽派的红烧肉，软儒咸香一抿就化，拌着米饭吃香炸了！",
+      "heatScore": 2,
+      "videoStats": {
+        "play": 582,
+        "like": 1,
+        "favorite": 1
+      },
+      "searchQuery": "徽派红烧肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1Ph4y1z7Hf.webp",
+      "replaceCover": true
+    },
+    "10139": {
+      "videoBv": "BV1UJ4m1u7sr",
+      "videoTitle": "辣椒炒牛肉 | 什么？牛肉的版本更好吃？！",
+      "heatScore": 1932,
+      "videoStats": {
+        "play": 24890,
+        "like": 933,
+        "favorite": 1466
+      },
+      "searchQuery": "尖椒炒牛肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1UJ4m1u7sr.webp",
+      "revalidateStrategy": "search:尖椒炒牛肉 做法"
+    },
+    "10141": {
+      "videoBv": "BV1T4411L7Fx",
+      "videoTitle": "不翻车情侣菜谱，法式香煎小羊排，为她做一道浪漫的晚餐！",
+      "heatScore": 3524,
+      "videoStats": {
+        "play": 67868,
+        "like": 4173,
+        "favorite": 1437
+      },
+      "searchQuery": "煎烤羊排 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1T4411L7Fx.webp",
+      "revalidateStrategy": "search:煎烤羊排 做法"
+    },
+    "10160": {
+      "videoBv": "BV1nH4y157Fh",
+      "videoTitle": "用电饭煲也能做卤菜卤肉，老师傅做法全教你，简单快捷，方便省事~",
+      "heatScore": 25015,
+      "videoStats": {
+        "play": 420325,
+        "like": 23234,
+        "favorite": 13398
+      },
+      "searchQuery": "卤菜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1nH4y157Fh.webp",
+      "revalidateStrategy": "search:卤菜 做法"
+    },
+    "10167": {
+      "videoBv": "BV1hXBiYoEgD",
+      "videoTitle": "正确煎牛排的秘诀，保姆级教程，赶紧学起来！",
+      "heatScore": 116045,
+      "videoStats": {
+        "play": 821896,
+        "like": 96532,
+        "favorite": 67779
+      },
+      "searchQuery": "牛排 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1hXBiYoEgD.webp",
+      "revalidateStrategy": "search:牛排 做法"
+    },
+    "10192": {
+      "videoBv": "BV1sN411Z7nW",
+      "videoTitle": "饭店大厨教你做芹菜炒香干，芹菜脆嫩，豆干清香美味，比肉还好吃",
+      "heatScore": 1413,
+      "videoStats": {
+        "play": 72749,
+        "like": 604,
+        "favorite": 1111
+      },
+      "searchQuery": "香干芹菜炒肉 做法",
+      "relevance": "ingredients:豆干/芹菜",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1sN411Z7nW.webp",
+      "replaceCover": true
+    },
+    "10237": {
+      "videoBv": "BV1ZN411M7f4",
+      "videoTitle": "南瓜的6种做法：南瓜小馒头、南瓜焖饭、南瓜小米粥、南瓜发糕、南瓜烧豆腐、糖水南瓜",
+      "heatScore": 11056,
+      "videoStats": {
+        "play": 229697,
+        "like": 9833,
+        "favorite": 6140
+      },
+      "searchQuery": "米粥 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ZN411M7f4.webp",
+      "revalidateStrategy": "search:米粥 做法"
+    },
+    "10254": {
+      "videoBv": "BV1tS4y16779",
+      "videoTitle": "传统零食：炒馍豆（棋子豆）做法，二月二在北方家家户户炒豆豆，酥脆可口。",
+      "heatScore": 5323,
+      "videoStats": {
+        "play": 152563,
+        "like": 8372,
+        "favorite": 1137
+      },
+      "searchQuery": "炒馍 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1tS4y16779.webp",
+      "revalidateStrategy": "search:炒馍 做法"
+    },
+    "10276": {
+      "videoBv": "BV1KV4y1J7Yd",
+      "videoTitle": "背对青山前有溪，石板烙饼，吃火锅串串",
+      "heatScore": 7060,
+      "videoStats": {
+        "play": 1006541,
+        "like": 12986,
+        "favorite": 567
+      },
+      "searchQuery": "烙饼",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1KV4y1J7Yd.webp",
+      "revalidateStrategy": "search:烙饼"
+    },
+    "10278": {
+      "videoBv": "BV1wu41167eR",
+      "videoTitle": "夏日美食：凉粉鱼鱼做法，又到了吃凉粉鱼鱼的季节啦，来上一碗鱼鱼，酸辣开胃。",
+      "heatScore": 105350,
+      "videoStats": {
+        "play": 1237017,
+        "like": 131843,
+        "favorite": 39428
+      },
+      "searchQuery": "凉粉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1wu41167eR.webp",
+      "revalidateStrategy": "search:凉粉 做法"
+    },
+    "10293": {
+      "videoBv": "BV1qY411T7qV",
+      "videoTitle": "农家摆汤面做法，咸鲜酸香，爽口开胃，这款面食夏天吃特别合适。",
+      "heatScore": 25990,
+      "videoStats": {
+        "play": 425789,
+        "like": 36182,
+        "favorite": 7899
+      },
+      "searchQuery": "汤面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1qY411T7qV.webp",
+      "revalidateStrategy": "search:汤面 做法"
+    },
+    "10036": {
+      "videoBv": "BV1Pt411u7X3",
+      "videoTitle": "面包片涂上乳酪，好吃到不能自拔",
+      "heatScore": 14946,
+      "videoStats": {
+        "play": 316979,
+        "like": 6899,
+        "favorite": 11497
+      },
+      "searchQuery": "面包片 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Pt411u7X3.webp",
+      "revalidateStrategy": "search:面包片 做法"
+    },
+    "10078": {
+      "videoBv": "BV1bb41147hd",
+      "videoTitle": "是你小时候吃到的味道，每次放学都被馋哭的脆底蜂蜜面包",
+      "heatScore": 39212,
+      "videoStats": {
+        "play": 676447,
+        "like": 22614,
+        "favorite": 27905
+      },
+      "searchQuery": "蜂蜜面包 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1bb41147hd.webp",
+      "revalidateStrategy": "search:蜂蜜面包 做法"
+    },
+    "10129": {
+      "videoBv": "BV1ed4y1X7PN",
+      "videoTitle": "红烧肉一次成功！最好吃的家常菜做法！学会这几步！不用炒糖色！简单又下饭！",
+      "heatScore": 31041,
+      "videoStats": {
+        "play": 803012,
+        "like": 20286,
+        "favorite": 20898
+      },
+      "searchQuery": "简易红烧肉 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1ed4y1X7PN.webp",
+      "revalidateStrategy": "search:简易红烧肉 做法"
+    },
+    "10217": {
+      "videoBv": "BV1t4XDBHE4t",
+      "videoTitle": "这锅酱我能吃一辈子！超详细万能番茄肉酱教程~从此告别半成品！意面披萨一酱封神",
+      "heatScore": 105,
+      "videoStats": {
+        "play": 1820,
+        "like": 48,
+        "favorite": 81
+      },
+      "searchQuery": "半成品意面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1t4XDBHE4t.webp",
+      "revalidateStrategy": "search:半成品意面 做法"
+    },
+    "10266": {
+      "videoBv": "BV1Pp411f7yC",
+      "videoTitle": "教你做一种软不知所措的牛奶面包，奶香浓郁，好吃极了",
+      "heatScore": 26698,
+      "videoStats": {
+        "play": 757213,
+        "like": 10668,
+        "favorite": 21364
+      },
+      "searchQuery": "牛奶面包",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Pp411f7yC.webp",
+      "revalidateStrategy": "search:牛奶面包"
+    },
+    "10272": {
+      "videoBv": "BV1864y1B7Bw",
+      "videoTitle": "9命！这是谁发明的做法？微波炉0糖油照烧鸡饭",
+      "heatScore": 1349,
+      "videoStats": {
+        "play": 20496,
+        "like": 798,
+        "favorite": 950
+      },
+      "searchQuery": "照烧鸡饭 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "cover": "/images/recipes/bili-BV1864y1B7Bw.webp",
+      "replaceCover": true
+    },
+    "10280": {
+      "videoBv": "BV13q4y1j7SL",
+      "videoTitle": "荞麦面怎么做好吃？减脂荞麦面做法家庭版！",
+      "heatScore": 75,
+      "videoStats": {
+        "play": 3514,
+        "like": 20,
+        "favorite": 65
+      },
+      "searchQuery": "减脂荞麦面 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV13q4y1j7SL.webp",
+      "revalidateStrategy": "search:减脂荞麦面 做法"
+    },
+    "10307": {
+      "videoBv": "BV14b4y1o7U8",
+      "videoTitle": "【小高姐】薄皮馅饼",
+      "heatScore": 73088,
+      "videoStats": {
+        "play": 1455268,
+        "like": 62834,
+        "favorite": 41671
+      },
+      "searchQuery": "中式馅饼 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV14b4y1o7U8.webp",
+      "revalidateStrategy": "search:中式馅饼 做法"
+    },
+    "10334": {
+      "videoBv": "BV1z4411a7Xr",
+      "videoTitle": "日本豆腐怎么做好吃？老刘教你一个饭店的做法，拌饭能多吃两碗！",
+      "heatScore": 4804,
+      "videoStats": {
+        "play": 120932,
+        "like": 2137,
+        "favorite": 3736
+      },
+      "searchQuery": "家常日本豆腐 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1z4411a7Xr.webp",
+      "revalidateStrategy": "search:家常日本豆腐 做法"
+    },
+    "10593": {
+      "videoBv": "BV1Ub411T7Wc",
+      "videoTitle": "厨师长教“爽口黄瓜”，鲜辣脆，口口入味，做法特别简单，收藏了",
+      "heatScore": 578,
+      "videoStats": {
+        "play": 12299,
+        "like": 483,
+        "favorite": 337
+      },
+      "searchQuery": "脆口黄瓜 做法",
+      "relevance": "title",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Ub411T7Wc.webp",
+      "revalidateStrategy": "search:脆口黄瓜 做法"
+    },
+    "10035": {
+      "videoBv": "BV1zd4y1x7rr",
+      "videoTitle": "金枪鱼三明治的做法，日本便利店三明治的准C位。",
+      "heatScore": 5744,
+      "videoStats": {
+        "play": 89811,
+        "like": 2218,
+        "favorite": 4635
+      },
+      "searchQuery": "金枪鱼酱三明治 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1zd4y1x7rr.webp",
+      "coverBv": "BV1zd4y1x7rr",
+      "revalidateStrategy": "user-override"
+    },
+    "10267": {
+      "videoBv": "BV1f64y1d7ty",
+      "videoTitle": "茄子别只炒着吃了，把它做成馅饼，薄皮大馅又鲜嫩，一顿三个不够吃",
+      "heatScore": 785,
+      "videoStats": {
+        "play": 20459,
+        "like": 450,
+        "favorite": 560
+      },
+      "searchQuery": "茄子肉煎饼 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1f64y1d7ty.webp",
+      "coverBv": "BV1f64y1d7ty",
+      "revalidateStrategy": "user-override"
+    },
+    "10057": {
+      "videoBv": "BV1Jt4y1A7G3",
+      "videoTitle": "姥姥的“酸老西儿”腌西红柿酱，山西男友的童年味道",
+      "heatScore": 3745,
+      "videoStats": {
+        "play": 64883,
+        "like": 3460,
+        "favorite": 2015
+      },
+      "searchQuery": "山西炒西红柿酱 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1Jt4y1A7G3.webp",
+      "coverBv": "BV1Jt4y1A7G3",
+      "revalidateStrategy": "user-override"
+    },
+    "10069": {
+      "videoBv": "BV1xP4y1V7wg",
+      "videoTitle": "该吃胡萝卜了，在家做萝卜糕，不用炸，香甜软糯又多层",
+      "heatScore": 515,
+      "videoStats": {
+        "play": 16533,
+        "like": 340,
+        "favorite": 345
+      },
+      "searchQuery": "胡萝卜甜糕 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1xP4y1V7wg.webp",
+      "coverBv": "BV1xP4y1V7wg",
+      "revalidateStrategy": "user-override"
+    },
+    "10117": {
+      "videoBv": "BV1C8pe6FEsS",
+      "videoTitle": "🍅家庭西餐灵魂「红酱」🍝一酱搞定意面披萨！",
+      "heatScore": 610,
+      "videoStats": {
+        "play": 12880,
+        "like": 349,
+        "favorite": 436
+      },
+      "searchQuery": "番茄红酱 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1C8pe6FEsS.webp",
+      "coverBv": "BV1C8pe6FEsS",
+      "revalidateStrategy": "user-override"
+    },
+    "10152": {
+      "videoBv": "BV1wW9zBUEC5",
+      "videoTitle": "免油炸！脆皮炸鸡宝藏配方🌟用空气炸锅神奇复刻真·油炸炸鸡，多汁少油一口下去爽感拉满",
+      "heatScore": 85348,
+      "videoStats": {
+        "play": 375120,
+        "like": 63506,
+        "favorite": 53595
+      },
+      "searchQuery": "空气炸锅脆皮现腌炸鸡 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1wW9zBUEC5.webp",
+      "coverBv": "BV1wW9zBUEC5",
+      "revalidateStrategy": "user-override"
+    },
+    "10177": {
+      "videoBv": "BV1NP4y127SW",
+      "videoTitle": "商芝肉",
+      "heatScore": 10,
+      "videoStats": {
+        "play": 240,
+        "like": 7,
+        "favorite": 6
+      },
+      "searchQuery": "商芝肉 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1iC4y1r7AW.webp",
+      "coverBv": "BV1iC4y1r7AW",
+      "revalidateStrategy": "user-override"
+    },
+    "10186": {
+      "videoBv": "BV1FoDWBFErh",
+      "videoTitle": "甜辣鸡翅超详细教程！做法无敌简单巨巨好吃",
+      "heatScore": 2580,
+      "videoStats": {
+        "play": 17419,
+        "like": 1396,
+        "favorite": 1882
+      },
+      "searchQuery": "甜辣烤全翅 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1FoDWBFErh.webp",
+      "coverBv": "BV1FoDWBFErh",
+      "revalidateStrategy": "user-override"
+    },
+    "10228": {
+      "videoBv": "BV1EN4y1q7XV",
+      "videoTitle": "家里的白萝卜别炒着吃了，像我这样做个水煮萝卜丝，好吃解腻",
+      "heatScore": 638,
+      "videoStats": {
+        "play": 14974,
+        "like": 371,
+        "favorite": 453
+      },
+      "searchQuery": "白萝卜丝清汤 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1EN4y1q7XV.webp",
+      "coverBv": "BV1EN4y1q7XV",
+      "revalidateStrategy": "user-override"
+    },
+    "10252": {
+      "videoBv": "BV1JLtu6wECR",
+      "videoTitle": "广式炒河粉",
+      "heatScore": 5733,
+      "videoStats": {
+        "play": 87148,
+        "like": 3410,
+        "favorite": 4028
+      },
+      "searchQuery": "炒河粉 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1JLtu6wECR.webp",
+      "coverBv": "BV1JLtu6wECR",
+      "revalidateStrategy": "user-override"
+    },
+    "10302": {
+      "videoBv": "BV1NCchzEE8t",
+      "videoTitle": "纽约顶级印度主厨如何制作香料焖饭（Biryani）：Made to Order系列 - Bon Appétit【中英字幕】",
+      "heatScore": 110,
+      "videoStats": {
+        "play": 1184,
+        "like": 35,
+        "favorite": 93
+      },
+      "searchQuery": "印度焖饭 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1NCchzEE8t.webp",
+      "coverBv": "BV1NCchzEE8t",
+      "revalidateStrategy": "user-override"
+    },
+    "10330": {
+      "videoBv": "BV13c41137Sj",
+      "videoTitle": "蒸鸡蛋保姆级教程：看完这个视频，你也可以蒸出完美的各种鸡蛋！",
+      "heatScore": 595,
+      "videoStats": {
+        "play": 21317,
+        "like": 494,
+        "favorite": 348
+      },
+      "searchQuery": "蒸箱鸡蛋羹 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV13c41137Sj.webp",
+      "coverBv": "BV13c41137Sj",
+      "revalidateStrategy": "user-override"
+    },
+    "10354": {
+      "videoBv": "BV16d4y137Pb",
+      "videoTitle": "陕北家常熬豆角，嫂子下厨做的地道味正，春姐抱着碗坐炕头吃舒服",
+      "heatScore": 88,
+      "videoStats": {
+        "play": 1993,
+        "like": 147,
+        "favorite": 14
+      },
+      "searchQuery": "陕北熬豆角 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV16d4y137Pb.webp",
+      "coverBv": "BV16d4y137Pb",
+      "revalidateStrategy": "user-override"
+    },
+    "10357": {
+      "videoBv": "BV1YkBQBFEKR",
+      "videoTitle": "最简单好吃的水油焖菜来了",
+      "heatScore": 1141,
+      "videoStats": {
+        "play": 27903,
+        "like": 612,
+        "favorite": 835
+      },
+      "searchQuery": "水油焖蔬菜 做法",
+      "relevance": "user-override",
+      "replaceVideo": true,
+      "replaceCover": true,
+      "cover": "/images/recipes/bili-BV1YkBQBFEKR.webp",
+      "coverBv": "BV1YkBQBFEKR",
+      "revalidateStrategy": "user-override"
+    }
+  }
+}
