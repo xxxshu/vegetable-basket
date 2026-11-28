@@ -3,7 +3,7 @@
 临时改进：为「有 B 站视频、但目录封面为空」的菜谱下载 B 站官方封面。
 
 原理：
-  1. 读取 src/mock/data/catalog/index.json，筛出 cover 为空且 videoBv 非空的菜谱；
+  1. 读取 server/db/data/catalog/index.json，筛出 cover 为空且 videoBv 非空的菜谱；
   2. 调用 B 站公开接口 https://api.bilibili.com/x/web-interface/view?bvid=...，
      取 data.pic（视频主封面原图）和 data.title；
   3. 只用「菜谱标题完整出现在视频标题中」的安全匹配，避免封面错配；
@@ -37,7 +37,7 @@ except ImportError:  # pragma: no cover - 取决于本机环境
     Image = None
 
 ROOT = Path(__file__).resolve().parents[1]
-INDEX_PATH = ROOT / "src" / "mock" / "data" / "catalog" / "index.json"
+INDEX_PATH = ROOT / "server" / "db" / "data" / "catalog" / "index.json"
 ASSET_DIR = ROOT / "public" / "images" / "recipes"
 MAP_PATH = ROOT / "scripts" / "data" / "bilibili-covers.json"
 CACHE_PATH = ROOT / "scripts" / ".cache" / "bilibili-view-cache.json"

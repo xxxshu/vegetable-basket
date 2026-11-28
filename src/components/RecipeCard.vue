@@ -112,7 +112,7 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
   object-fit: cover;
 }
 
-// 封面占位：主色渐变 + 菜名首字（mock 阶段还没有真实图片）
+// 封面占位：主色渐变 + 菜名首字（无封面 / 图片加载失败时兜底）
 .recipe-card__cover-placeholder {
   display: flex;
   align-items: center;

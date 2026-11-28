@@ -35,7 +35,7 @@ const CHART_COLORS = [
 
 const router = useRouter()
 
-// 默认近 4 周：mock 里 seeds 了历史支出与上周计划，首屏就能看到 3 张图有数据；切"本周"可验收空态
+// 默认近 4 周：后端种子里预置了历史支出与上周计划，首屏就能看到 3 张图有数据；切"本周"可验收空态
 const range = ref('4w')
 // 统计请求的 loading：3 张图共用（一次 Promise.all 拉齐，避免每张图各自 loading 造成错位）
 const loading = ref(false)
@@ -61,7 +61,7 @@ let requestSeq = 0
 /**
  * 拉取当前时间范围的全部统计数据
  * 副作用：更新 loading / trend / categoryShare / recipeDistribution
- * 说明：3 个接口互不依赖，用 Promise.all 并发请求，总耗时约等于最慢的一个（200ms mock 延迟）
+ * 说明：3 个接口互不依赖，用 Promise.all 并发请求，总耗时约等于最慢的一个
  */
 async function fetchStats() {
   // 每次请求自增序号；响应回来时序号不一致说明已被更新的请求取代，直接丢弃

@@ -4,9 +4,9 @@
 //   忌口命中 → 一票否决（直接排除，不参与排序）
 // 为什么用规则而不是大模型：可解释、可测试、零成本，面试时能逐项讲清每个分怎么来的。
 // 权重集中在 WEIGHTS 常量里，调参只改这里；每个分值都是 0~1 的归一化分数（冰箱命中数除外）。
-import { NUTRITION_RECOMMEND } from '@/utils/constants'
-import { formatDate } from '@/utils/date'
-import { formatMoney } from '@/utils/format'
+import { NUTRITION_RECOMMEND } from './constants.js'
+import { formatDate } from './date.js'
+import { formatMoney } from './format.js'
 
 // 各维度权重：改动这里即可调整推荐倾向（例如更看重冰箱库存就调大 stock）
 export const WEIGHTS = {

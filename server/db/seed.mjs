@@ -1,6 +1,6 @@
 // 数据库种子（R9a）
 // 数据来源：R0 数据构建产物（catalog / 8 品类食材）+ 演示数据（账号、家庭设置、历史支出、上周计划、冰箱）。
-// 设计：从 src/mock 的 JSON 产物一次性导入 MySQL；脚本幂等（先清空所有表再导入）。
+// 设计：从 server/db/data 的构建产物 JSON 一次性导入 MySQL；脚本幂等（先清空所有表再导入）。
 // 运行：pnpm db:seed（需要表已存在）或 pnpm db:reset（drop + create + schema + seed）。
 import { readFile, readdir } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -10,10 +10,10 @@ import { addDays, formatDate, getWeekStart } from '../../src/utils/date.js'
 import { pool } from './pool.js'
 import { hashPassword } from '../utils/password.js'
 
-// 数据目录：src/mock/data（R0 构建产物，已提交仓库）
-const DATA_DIR = fileURLToPath(new URL('../../src/mock/data/', import.meta.url))
+// 数据目录：server/db/data（R0 构建产物，已提交仓库）
+const DATA_DIR = fileURLToPath(new URL('./data/', import.meta.url))
 
-// 菜品分类 key → 食材品类 id（与 src/mock/catalog.js 的 DISH_TO_ING_CATEGORY_ID 一致）
+// 菜品分类 key → 食材品类 id（与构建期 catalog 数据的分类映射一致）
 const DISH_TO_ING_CATEGORY_ID = {
   meat: 2,
   vegetable: 1,
@@ -80,7 +80,7 @@ const ALL_TABLES = [
 ]
 
 /**
- * 读取 src/mock/data 下的 JSON 文件
+ * 读取 server/db/data 下的 JSON 文件
  * @param {string} relativePath 相对 data 目录的路径
  * @returns {Promise<any>}
  */

@@ -184,7 +184,7 @@ export const CONDIMENT_KEYWORDS = [
   '桂皮',
 ]
 
-// 食材品类 id（与 src/mock/data/categories.json 对齐；水果为 R1 新增，先占 id 8）
+// 食材品类 id（与 server/db/data/categories.json 对齐；水果为 R1 新增，先占 id 8）
 export const ING_CATEGORY = {
   vegetable: { id: 1, name: '蔬菜' },
   meat: { id: 2, name: '肉禽' },

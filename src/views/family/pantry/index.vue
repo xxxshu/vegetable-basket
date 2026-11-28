@@ -3,7 +3,7 @@
   - 双视图：按分类（7 个品类折叠面板，默认全部展开）/ 按临期（优先食用 ≤3 天、稍后食用 >3 天）
   - 手动添加 / 编辑：名称 + 数量 + 单位（g/ml/个）+ 购买日 + 到期日；保存后按名称自动归入 7 个品类
   - 冰箱只记录「家里有什么」，不参与采购清单抵扣；调味类食材不纳入冰箱（常备调料在家庭设置维护）
-  - 数据来自 mock 的 /pantry 数组接口：一次取全量，前端按品类/临期自己分组渲染折叠面板
+  - 数据来自后端 /pantry 数组接口：一次取全量，前端按品类/临期自己分组渲染折叠面板
 -->
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from 'vue'
@@ -16,7 +16,7 @@ import PageContainer from '@/components/PageContainer.vue'
 import { addDays, formatDate } from '@/utils/date'
 import { FOOD_CATEGORY_DISPLAY_ORDER, FOOD_CATEGORY_FALLBACK_NAMES } from '@/utils/foodCategory'
 
-// 冰箱单位：与 mock 校验保持一致；冰箱不参与采购换算，只保留三种常用单位
+// 冰箱单位：与后端校验保持一致；冰箱不参与采购换算，只保留三种常用单位
 const UNIT_OPTIONS = ['g', 'ml', '个']
 // 临期阈值：剩余 ≤3 天归入「优先食用」（含已过期/今天到期），与 S9 旧口径一致
 const EXPIRY_SOON_DAYS = 3
@@ -239,7 +239,7 @@ async function handleSubmit() {
 
   dialog.submitting = true
   try {
-    // 到期日为空时不传，交给 mock 按「购买日 + 字典保质期（默认 7 天）」兜底
+    // 到期日为空时不传，交给后端按「购买日 + 字典保质期（默认 7 天）」兜底
     const payload = {
       name,
       amount: dialog.form.amount,
@@ -396,7 +396,7 @@ onMounted(loadData)
     <!-- 手动添加 / 编辑弹窗 -->
     <el-dialog v-model="dialog.visible" :title="dialogTitle" width="min(520px, 92vw)">
       <el-form ref="formRef" :model="dialog.form" :rules="formRules" label-width="88px">
-        <!-- 食材名称：自由输入，保存时由 mock 自动归类 -->
+        <!-- 食材名称：自由输入，保存时由后端自动归类 -->
         <el-form-item label="食材名称" prop="name">
           <el-input
             v-model="dialog.form.name"

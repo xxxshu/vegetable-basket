@@ -3,7 +3,7 @@
  * 作用：一次性把 HowToCook（Unlicense）与 cook（MIT）的菜谱数据融合成前端可用的本地 JSON，
  *       并下载 cook 已转码的 WebP 配图到 public/images/recipes/。
  * 运行：node scripts/build-catalog.mjs
- * 产物：src/mock/data/catalog/index.json、details/*.json、src/mock/data/ingredients/*.json、
+ * 产物：server/db/data/catalog/index.json、details/*.json、server/db/data/ingredients/*.json、
  *       public/images/recipes/*.webp、脚本缓存报告 scripts/.cache/build-report.json
  * 说明：只依赖 Node 内置模块，零新增依赖；脚本幂等，可重复运行。
  */
@@ -49,11 +49,11 @@ import { buildDictionary } from './lib/dictionary.mjs'
 import { isPlausibleIngredientName, parseAmount } from './lib/units.mjs'
 
 const SCRIPT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const OUTPUT_ROOT = join(SCRIPT_ROOT, 'src', 'mock', 'data', 'catalog')
+const OUTPUT_ROOT = join(SCRIPT_ROOT, 'server', 'db', 'data', 'catalog')
 const DETAIL_ROOT = join(OUTPUT_ROOT, 'details')
 const IMAGE_ROOT = join(SCRIPT_ROOT, 'public', 'images', 'recipes')
 // R5 数据重构：食材按品类拆到 8 个 JSON 文件（全部食材数据都在这里）
-const INGREDIENT_ROOT = join(SCRIPT_ROOT, 'src', 'mock', 'data', 'ingredients')
+const INGREDIENT_ROOT = join(SCRIPT_ROOT, 'server', 'db', 'data', 'ingredients')
 // B 站视频封面映射：由 scripts/fetch_bilibili_covers.py 生成，按菜谱 id 精确对应
 const BILIBILI_COVER_MAP_PATH = join(SCRIPT_ROOT, 'scripts', 'data', 'bilibili-covers.json')
 // B 站搜索补全映射：由 scripts/fetch_bilibili_recipe_videos.py 生成（缺封面/缺视频的菜谱）

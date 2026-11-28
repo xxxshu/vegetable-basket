@@ -11,6 +11,7 @@ import { sendOk } from '../middleware/response.js'
 import { DIFFICULTY, METHODS, UNITS } from '../../src/utils/constants.js'
 import { badRequest, forbidden, notFound } from '../utils/errors.js'
 import { parseJson, toRecipeSummary } from '../utils/mappers.js'
+import { RECIPE_SUMMARY_SELECT } from '../utils/recipeSql.js'
 
 const router = Router()
 
@@ -37,20 +38,6 @@ const DISH_KEY_BY_INGREDIENT_CATEGORY = {
   7: 'other',
   8: 'vegetable',
 }
-
-// 列表查询公共 SELECT：join 食材品类（列表「分类」列）与菜品分类（菜谱页筛选/展示）
-const SUMMARY_SELECT = `
-  SELECT r.id, r.title, r.cover, r.description, r.category_id, r.dish_category_id,
-         r.method, r.difficulty, r.difficulty_stars, r.calories, r.kcal,
-         r.protein, r.fat, r.carb, r.fiber, r.sodium,
-         r.time_min, r.base_servings, r.status, r.source, r.has_text, r.has_video,
-         r.video_bv, r.emoji, r.tags, r.main_ingredients, r.images, r.tools, r.source_info,
-         ic.name AS category_name,
-         dc.name AS dish_category_name, dc.key AS dish_category_key
-  FROM recipes r
-  LEFT JOIN categories ic ON ic.id = r.category_id
-  LEFT JOIN categories dc ON dc.id = r.dish_category_id
-`
 
 /**
  * 把库存（pantry_items）构造成「现有食材可做」用的名称集合
@@ -166,7 +153,10 @@ router.get('/', authenticate, async (req, res, next) => {
 
     // 「现有食材可做」需要在 JS 里按库存名称过滤：先取全部候选，过滤后再分页
     if (stockOnly) {
-      const [rows] = await pool.query(`${SUMMARY_SELECT} ${whereSql} ORDER BY ${orderSql}`, params)
+      const [rows] = await pool.query(
+        `${RECIPE_SUMMARY_SELECT} ${whereSql} ORDER BY ${orderSql}`,
+        params,
+      )
       const [ingredientRows] = await pool.query('SELECT name, aliases FROM ingredients')
       const standardNameByAlias = new Map()
       ingredientRows.forEach((row) => {
@@ -195,7 +185,7 @@ router.get('/', authenticate, async (req, res, next) => {
       params,
     )
     const [rows] = await pool.query(
-      `${SUMMARY_SELECT} ${whereSql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`,
+      `${RECIPE_SUMMARY_SELECT} ${whereSql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`,
       [...params, pageSize, (page - 1) * pageSize],
     )
     sendOk(res, {
@@ -218,7 +208,7 @@ router.get('/:id', authenticate, async (req, res, next) => {
     const id = Number(req.params.id)
     if (!Number.isInteger(id) || id <= 0) throw badRequest('菜谱 id 不合法')
 
-    const [rows] = await pool.query(`${SUMMARY_SELECT} WHERE r.id = ? LIMIT 1`, [id])
+    const [rows] = await pool.query(`${RECIPE_SUMMARY_SELECT} WHERE r.id = ? LIMIT 1`, [id])
     const row = rows[0]
     if (!row) throw notFound('菜谱不存在或已下架')
     if (req.user.role !== 'admin' && Number(row.status) !== 1) {

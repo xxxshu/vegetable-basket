@@ -40,7 +40,7 @@ from fetch_bilibili_covers import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-INDEX_PATH = ROOT / "src" / "mock" / "data" / "catalog" / "index.json"
+INDEX_PATH = ROOT / "server" / "db" / "data" / "catalog" / "index.json"
 BINDINGS_PATH = ROOT / "scripts" / "data" / "bilibili-search-bindings.json"
 SEARCH_CACHE_PATH = ROOT / "scripts" / ".cache" / "bilibili-search-cache.json"
 REPORT_PATH = ROOT / "scripts" / ".cache" / "bilibili-search-report.json"

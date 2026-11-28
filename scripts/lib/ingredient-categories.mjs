@@ -1,13 +1,13 @@
 /**
  * R5 数据重构：食材分类器 & 分类文件定义
- * 目标：所有食材数据按品类拆分到 src/mock/data/ingredients/*.json；
+ * 目标：所有食材数据按品类拆分到 server/db/data/ingredients/*.json；
  *       解析菜谱时先按名称推断品类，再只在该品类的字典里查找，避免跨品类错误合并
  *       （典型问题：草鱼被并进「鱼」、白胡椒粉被分到主食、食用盐没有归一到盐）。
  */
 import { ING_CATEGORY } from './constants.mjs'
 import { baseIngredientName } from './units.mjs'
 
-// 食材品类 id → 输出文件（与 src/mock/data/categories.json 对齐）
+// 食材品类 id → 输出文件（与 server/db/data/categories.json 对齐）
 export const INGREDIENT_CATEGORY_FILES = [
   { key: 'vegetable', file: 'vegetable.json', id: ING_CATEGORY.vegetable.id, name: '蔬菜' },
   { key: 'meat', file: 'meat.json', id: ING_CATEGORY.meat.id, name: '肉禽' },

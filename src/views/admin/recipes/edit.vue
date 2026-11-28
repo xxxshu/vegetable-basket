@@ -2,7 +2,7 @@
   管理端 · 新增 / 编辑菜谱（S5；R7：导入菜谱直链进入时只读展示）
   - 表单校验（必填拦截）+ 营养信息
   - 食材动态行（食材 / 用量 / 单位 / 可选 / 删除）、步骤动态列表（上移 / 下移 / 删除）
-  - 封面：复用 UploadImage（本地预览），保存时把 File 转成 dataURL 存进 mock（无真实上传）
+  - 封面：复用 UploadImage（本地预览），保存时把 File 转成 dataURL 随表单提交（项目未做文件上传服务）
   - R7：detail.readOnly=true 的导入菜谱（构建期数据）整页禁用，避免绕过列表置灰直接改数据
 -->
 <script setup>
@@ -79,7 +79,7 @@ const rules = {
 
 /**
  * 把 UploadImage 回传的 File 转成 dataURL。
- * 为什么：mock 阶段没有真实上传接口，用 dataURL 存进内存数据，保存后编辑页仍能回显。
+ * 为什么：项目没有文件上传服务，用 dataURL 存进数据库 cover 字段，保存后编辑页仍能回显。
  * @param {File} file 本地选择的图片文件
  * @returns {Promise<string>} dataURL 字符串
  */
@@ -191,7 +191,7 @@ function moveStep(index, offset) {
 
 /**
  * 提交保存：表单校验 → 动态行校验 → 封面转换 → 调新增/更新接口 → 回列表
- * 副作用：写 mock 内存数据、跳转列表页
+ * 副作用：写入数据库、跳转列表页
  */
 async function handleSubmit() {
   // R7 兜底：只读菜谱不允许提交（正常情况下保存按钮已置灰）

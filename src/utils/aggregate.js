@@ -9,7 +9,7 @@
 //   ⑦ 分组 + 来源：按食材品类分组、组内数量降序；每一行记录来源菜谱 sources
 //   ⑧ 计价：数量 × 均价（全程整数克/毫升 + 整数分，避免浮点误差）
 // 说明：库存（冰箱）不参与采购抵扣（R5 验收要求），冰箱只用于「现有食材可做」与智能配菜打分。
-import { canMerge, getBaseUnit, normalize, toDisplay } from '@/utils/unit'
+import { canMerge, getBaseUnit, normalize, toDisplay } from './unit.js'
 
 // 无结构化用量分组的展示名（菜谱没有提供数量的食材放这里）
 export const UNMERGEABLE_GROUP_NAME = '未提供用量（按需购买）'

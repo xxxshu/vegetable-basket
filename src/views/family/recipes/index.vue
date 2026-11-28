@@ -34,10 +34,10 @@ const filters = ref({
   difficulty: '',
   sort: 'default',
 })
-// 「现有食材可做」开关：开启后只请求主料都在冰箱里的菜谱（mock 参数 stockOnly）
+// 「现有食材可做」开关：开启后只请求主料都在冰箱里的菜谱（后端参数 stockOnly）
 const stockOnly = ref(false)
 
-// 排序选项：与 mock 的 sort 契约一致
+// 排序选项：与后端 sort 契约一致
 const sortOptions = [
   { label: '默认排序', value: 'default' },
   { label: '耗时从短到长', value: 'time-asc' },

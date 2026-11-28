@@ -19,7 +19,7 @@ const router = useRouter()
 // 查询条件：ref 对象便于 SearchForm 通过 v-model 整体同步；ProTable 监听它变化后自动回到第 1 页查询
 const filters = ref({ keyword: '', categoryId: '', difficulty: '' })
 
-// 搜索项配置（SearchForm 消费）：分类 id = 下标 + 1，与 mock 契约一致
+// 搜索项配置（SearchForm 消费）：分类 id = 下标 + 1，与后端分类契约一致
 const filterFields = [
   { type: 'input', label: '关键词', prop: 'keyword', placeholder: '搜索菜名', width: '220px' },
   {

@@ -89,7 +89,7 @@ function handlePreviewEdit() {
   previewVisible.value = false
 }
 
-/** 生成计划指纹：与 mock 的 buildPlanSignature 保持完全一致 */
+/** 生成计划指纹：与后端 buildPlanSignature 保持完全一致（用于判断清单是否需自动刷新） */
 function buildPlanSignature(items) {
   return items
     .map((item) => `${item.date}|${item.mealType}|${item.recipeId}|${item.servings}`)

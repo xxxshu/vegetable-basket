@@ -8,7 +8,7 @@
  *
  * 新方案：
  *   1. 种子食材保留人工维护的品类/别名（scripts/data/ingredients.seed.json）；
- *   2. 所有食材输出按品类拆到 src/mock/data/ingredients/*.json；
+ *   2. 所有食材输出按品类拆到 server/db/data/ingredients/*.json；
  *   3. 出现新食材名时先按关键词推断品类，再只在该品类里按名称/别名查找；
  *      找不到才在该品类下新建条目（不再跨品类做全局别名合并）。
  */

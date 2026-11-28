@@ -188,6 +188,7 @@ CREATE TABLE shopping_lists (
   week_start DATE NOT NULL,
   status VARCHAR(20) NOT NULL DEFAULT 'draft',
   plan_signature VARCHAR(500) NULL,
+  recipe_count INT UNSIGNED NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   confirmed_at DATETIME NULL,
   UNIQUE KEY uk_shopping_family_week (family_id, week_start),
