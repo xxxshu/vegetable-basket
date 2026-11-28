@@ -11,15 +11,6 @@ export function getPantry() {
 }
 
 /**
- * 分页查询冰箱食材（保留给需要翻页的表格场景；R6 冰箱页改用 getPantry 数组）
- * @param {{ keyword?: string, categoryId?: number|string, page?: number, pageSize?: number }} params
- * @returns {Promise<{ list: object[], total: number, page: number, pageSize: number }>}
- */
-export function getPantryPage(params) {
-  return request.get('/pantry', { params })
-}
-
-/**
  * 新增冰箱食材：同一食材不同批次分行记录，各自有购买日与到期日
  * R6：name 支持字典外自由名称，保存后按名称自动归入品类（识别不了归「其他」；调味类拒绝保存）
  * @param {{ name: string, amount: number, unit?: 'g'|'ml'|'个', boughtAt?: string, expireAt?: string }} data

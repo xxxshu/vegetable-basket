@@ -58,6 +58,7 @@ export function getIngredients() {
 
 /**
  * 分页查询食材（管理端食材字典页 ProTable 用）
+ * R7：返回行含 source（seed / generated / manual），generated 为构建期导入生成条目，不可编辑/删除
  * @param {{ keyword?: string, categoryId?: number|string, page?: number, pageSize?: number }} params
  * @returns {Promise<{ list: object[], total: number, page: number, pageSize: number }>}
  */

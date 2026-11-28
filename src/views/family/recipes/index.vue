@@ -34,7 +34,7 @@ const filters = ref({
   difficulty: '',
   sort: 'default',
 })
-// 「现有食材可做」开关：开启后只请求主料都在库存里的菜谱（mock 参数 stockOnly）
+// 「现有食材可做」开关：开启后只请求主料都在冰箱里的菜谱（mock 参数 stockOnly）
 const stockOnly = ref(false)
 
 // 排序选项：与 mock 的 sort 契约一致
@@ -262,10 +262,10 @@ onMounted(async () => {
       @reset="cancelSearch"
     />
 
-    <!-- 现有食材可做开关：开启后只显示库存里主料齐全的菜谱 -->
+    <!-- 现有食材可做开关：开启后只显示冰箱里主料齐全的菜谱 -->
     <div class="recipes__stock">
       <el-switch v-model="stockOnly" active-text="现有食材可做" />
-      <span class="recipes__stock-hint">开启后只显示主料都能在库存中找到的菜谱</span>
+      <span class="recipes__stock-hint">开启后只显示主料都能在冰箱里找到的菜谱</span>
     </div>
 
     <!-- 错误态：请求失败，提供重新加载 -->

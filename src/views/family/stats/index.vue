@@ -1,19 +1,14 @@
 <!--
-  数据统计页（S8）
+  数据统计页（S8；R7 精简为 3 图）
   - 顶部时间范围切换：本周 / 近 4 周 / 近 8 周
-  - 2×2 图表：支出趋势（折线）、营养摄入（雷达）、品类占比（环形）、菜谱分布（柱状）
+  - 3 张图：支出趋势（折线）、品类占比（环形）、菜谱分布（柱状）；营养雷达已移除
   - 无数据显示空态；图表 resize / dispose 统一交给 ChartCard + useChart 处理
 -->
 <script setup>
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
-import {
-  getCategoryShare,
-  getExpenseTrend,
-  getNutritionStats,
-  getRecipeDistribution,
-} from '@/api/stats'
+import { getCategoryShare, getExpenseTrend, getRecipeDistribution } from '@/api/stats'
 import ChartCard from '@/components/ChartCard.vue'
 import PageContainer from '@/components/PageContainer.vue'
 import { getWeekStart } from '@/utils/date'
@@ -24,15 +19,6 @@ const RANGE_OPTIONS = [
   { value: '1w', label: '本周', weeks: 1 },
   { value: '4w', label: '近 4 周', weeks: 4 },
   { value: '8w', label: '近 8 周', weeks: 8 },
-]
-
-// 雷达图的轴定义：与接口返回的 nutrition 字段一一对应（顺序即雷达五个顶点的顺序）
-const NUTRITION_META = [
-  { key: 'protein', label: '蛋白质(g)' },
-  { key: 'fat', label: '脂肪(g)' },
-  { key: 'carb', label: '碳水(g)' },
-  { key: 'fiber', label: '膳食纤维(g)' },
-  { key: 'sodium', label: '钠(mg)' },
 ]
 
 // 图表配色：绿色系为主，和项目主色一致；饼图/柱状图共用
@@ -49,14 +35,12 @@ const CHART_COLORS = [
 
 const router = useRouter()
 
-// 默认近 4 周：mock 里 seeds 了历史支出与上周计划，首屏就能看到 4 个图有数据；切"本周"可验收空态
+// 默认近 4 周：mock 里 seeds 了历史支出与上周计划，首屏就能看到 3 张图有数据；切"本周"可验收空态
 const range = ref('4w')
-// 统计请求的 loading：4 张图共用（一次 Promise.all 拉齐，避免每张图各自 loading 造成错位）
+// 统计请求的 loading：3 张图共用（一次 Promise.all 拉齐，避免每张图各自 loading 造成错位）
 const loading = ref(false)
 // 支出趋势：[{ weekStart, budget, actual }]，actual/budget 单位分
 const trend = ref([])
-// 营养摄入：{ protein: { actual, recommend }, ... }；范围内没有排餐时为 null
-const nutrition = ref(null)
 // 品类占比：[{ categoryName, amount }]，amount 单位分
 const categoryShare = ref([])
 // 菜谱分布：[{ method, count }]
@@ -76,8 +60,8 @@ let requestSeq = 0
 
 /**
  * 拉取当前时间范围的全部统计数据
- * 副作用：更新 loading / trend / nutrition / categoryShare / recipeDistribution
- * 说明：4 个接口互不依赖，用 Promise.all 并发请求，总耗时约等于最慢的一个（200ms mock 延迟）
+ * 副作用：更新 loading / trend / categoryShare / recipeDistribution
+ * 说明：3 个接口互不依赖，用 Promise.all 并发请求，总耗时约等于最慢的一个（200ms mock 延迟）
  */
 async function fetchStats() {
   // 每次请求自增序号；响应回来时序号不一致说明已被更新的请求取代，直接丢弃
@@ -86,10 +70,9 @@ async function fetchStats() {
   const weeks = currentWeeks.value
   const weekStart = getWeekStart(new Date())
   try {
-    const [trendData, nutritionData, shareData, distributionData] = await Promise.all([
+    const [trendData, shareData, distributionData] = await Promise.all([
       getExpenseTrend({ weeks }),
-      // 营养与品类占比按"范围内计划"聚合，传 weekStart + weeks 两个参数
-      getNutritionStats({ weekStart, weeks }),
+      // 品类占比按"范围内计划/核算"聚合，传 weekStart + weeks 两个参数
       getCategoryShare({ weekStart, weeks }),
       // 菜谱分布是全库口径，不随时间范围变化，无需参数
       getRecipeDistribution(),
@@ -97,7 +80,6 @@ async function fetchStats() {
     // 过期响应：不覆盖当前范围的数据
     if (seq !== requestSeq) return
     trend.value = trendData
-    nutrition.value = nutritionData
     categoryShare.value = shareData
     recipeDistribution.value = distributionData
   } finally {
@@ -112,7 +94,6 @@ onMounted(fetchStats)
 
 // 各图是否空态：加载中不算空（避免请求期间闪一下"暂无数据"）
 const trendEmpty = computed(() => !loading.value && trend.value.length === 0)
-const nutritionEmpty = computed(() => !loading.value && !nutrition.value)
 const categoryEmpty = computed(() => !loading.value && categoryShare.value.length === 0)
 const distributionEmpty = computed(() => !loading.value && recipeDistribution.value.length === 0)
 
@@ -160,49 +141,6 @@ const trendOption = computed(() => {
     xAxis: { type: 'category', boundaryGap: false, data: labels },
     yAxis: { type: 'value', axisLabel: { formatter: (value) => `¥${value}` } },
     series,
-  }
-})
-
-// 营养摄入（雷达图）：实际日均 vs 推荐日均
-const nutritionOption = computed(() => {
-  const data = nutrition.value
-  if (!data) return {}
-  // 每个轴单独设置上限：推荐值 1.5 倍与实际值 1.2 倍取大，保证实际点不会顶到轴边缘
-  const indicators = NUTRITION_META.map((meta) => {
-    const { actual, recommend } = data[meta.key]
-    const max = Math.max(Math.ceil(recommend * 1.5), Math.ceil(actual * 1.2), 1)
-    return { name: meta.label, max }
-  })
-  return {
-    color: [CHART_COLORS[0], CHART_COLORS[7]],
-    tooltip: { trigger: 'item' },
-    legend: { top: 0, right: 0, data: ['实际日均', '推荐日均'] },
-    radar: {
-      indicator: indicators,
-      radius: '62%',
-      splitNumber: 4,
-      axisName: { color: '#606266', fontSize: 12 },
-    },
-    series: [
-      {
-        type: 'radar',
-        data: [
-          {
-            name: '实际日均',
-            // 按 NUTRITION_META 顺序取值，保证与 indicator 轴顺序一致
-            value: NUTRITION_META.map((meta) => data[meta.key].actual),
-            areaStyle: { color: 'rgba(76, 175, 80, 0.25)' },
-            lineStyle: { width: 2 },
-          },
-          {
-            name: '推荐日均',
-            value: NUTRITION_META.map((meta) => data[meta.key].recommend),
-            lineStyle: { type: 'dashed', width: 1.5 },
-            itemStyle: { color: CHART_COLORS[7] },
-          },
-        ],
-      },
-    ],
   }
 })
 
@@ -267,7 +205,7 @@ const distributionOption = computed(() => ({
       </el-radio-group>
     </template>
 
-    <!-- 2×2 图表网格：每张图的标题 / 高度 / loading / 空态由 ChartCard 统一处理 -->
+    <!-- 3 图网格：每张图的标题 / 高度 / loading / 空态由 ChartCard 统一处理 -->
     <div class="stats__grid">
       <!-- 图 1：支出趋势（折线） -->
       <ChartCard
@@ -279,17 +217,7 @@ const distributionOption = computed(() => ({
         empty-action-text="去采购核算"
         @empty-action="router.push('/shopping')"
       />
-      <!-- 图 2：营养摄入（雷达） -->
-      <ChartCard
-        title="营养摄入（已排餐日均）"
-        :option="nutritionOption"
-        :loading="loading"
-        :empty="nutritionEmpty"
-        empty-text="当前范围内还没有排餐数据，先排菜再来看营养"
-        empty-action-text="去排计划"
-        @empty-action="router.push('/plan')"
-      />
-      <!-- 图 3：品类占比（环形） -->
+      <!-- 图 2：品类占比（环形） -->
       <ChartCard
         title="品类占比"
         :option="categoryOption"
@@ -299,7 +227,7 @@ const distributionOption = computed(() => ({
         empty-action-text="去排计划"
         @empty-action="router.push('/plan')"
       />
-      <!-- 图 4：菜谱分布（柱状） -->
+      <!-- 图 3：菜谱分布（柱状） -->
       <ChartCard
         title="菜谱分布（按烹饪方式）"
         :option="distributionOption"
@@ -313,25 +241,29 @@ const distributionOption = computed(() => ({
     <div class="stats__hint">
       <span class="stats__hint-title">统计口径（当前范围：{{ currentRangeLabel }}）</span>
       <span>① 支出趋势：每周「确认核算」写入的支出合计；预算虚线来自家庭设置里的周预算。</span>
-      <span
-        >② 营养摄入：范围内已排餐日期的日均摄入 vs 成年人日均推荐值（菜谱营养按每份 × 份数）。</span
-      >
-      <span>③ 品类占比：优先按已确认核算的实际金额；没有核算数据时回退为计划食材的预估金额。</span>
-      <span>④ 菜谱分布：菜谱库上架菜谱按烹饪方式计数，为全库口径，不随时间范围变化。</span>
+      <span>② 品类占比：优先按已确认核算的实际金额；没有核算数据时回退为计划食材的预估金额。</span>
+      <span>③ 菜谱分布：菜谱库上架菜谱按烹饪方式计数，为全库口径，不随时间范围变化。</span>
     </div>
   </PageContainer>
 </template>
 
 <style scoped lang="scss">
-// 图表网格：宽屏两列，窄屏一列（窄屏换列时容器宽度会变，ResizeObserver 负责让图表重排）
+// 图表网格：宽屏 3 列并排（3 张图），中屏 2 列，手机单列
 .stats__grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: $spacing-md;
 }
 
-// 窄屏 / 小窗口：单列展示，避免图表被挤到不可读
-@media (max-width: 1024px) {
+// 中屏（≤1200px）：3 张图排不下时改成 2 列（第 3 张换行），避免图表被挤到不可读
+@media (max-width: 1200px) {
+  .stats__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// 手机（≤768px）：单列展示
+@media (max-width: $bp-mobile) {
   .stats__grid {
     grid-template-columns: 1fr;
   }

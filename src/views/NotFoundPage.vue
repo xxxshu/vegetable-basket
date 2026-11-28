@@ -8,7 +8,7 @@ import { useRouter } from 'vue-router'
 const router = useRouter()
 
 /**
- * 返回登录后的首页（'/' 会按角色重定向到工作台或管理端）。
+ * 返回登录后的首页（'/' 会按角色重定向到菜谱或管理端）。
  */
 function goHome() {
   router.replace('/')

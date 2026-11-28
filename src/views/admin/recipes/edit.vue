@@ -1,8 +1,9 @@
 <!--
-  管理端 · 新增 / 编辑菜谱（S5）
+  管理端 · 新增 / 编辑菜谱（S5；R7：导入菜谱直链进入时只读展示）
   - 表单校验（必填拦截）+ 营养信息
   - 食材动态行（食材 / 用量 / 单位 / 可选 / 删除）、步骤动态列表（上移 / 下移 / 删除）
   - 封面：复用 UploadImage（本地预览），保存时把 File 转成 dataURL 存进 mock（无真实上传）
+  - R7：detail.readOnly=true 的导入菜谱（构建期数据）整页禁用，避免绕过列表置灰直接改数据
 -->
 <script setup>
 // 组件显式命名：文件按开发文档交付物叫 edit.vue，组件名用多单词避免 lint 警告
@@ -24,11 +25,18 @@ const router = useRouter()
 const recipeId = computed(() => route.params.id)
 const isEdit = computed(() => Boolean(recipeId.value))
 
-// 表单实例 + 加载态 + 提交中状态
+// 表单实例 + 加载态 + 提交中状态 + 只读态（导入菜谱）
 const formRef = ref(null)
 const loading = ref(false)
 const submitting = ref(false)
+// R7：导入菜谱来自构建脚本，管理端只能查看，不能保存
+const readOnly = ref(false)
 
+// 页面标题：新增 / 编辑 / 只读详情三种
+const pageTitle = computed(() => {
+  if (!isEdit.value) return '新增菜谱'
+  return readOnly.value ? '菜谱详情（只读）' : '编辑菜谱'
+})
 // 表单数据：新增时的默认值
 const form = reactive({
   title: '',
@@ -113,6 +121,8 @@ async function loadRecipeDetail() {
       durationMin: step.durationMin,
     })),
   })
+  // R7：导入菜谱 readOnly=true（本地/管理端新建菜谱为 false）
+  readOnly.value = Boolean(detail.readOnly)
 }
 
 // 首次进入：先加载字典（分类/食材），编辑模式再拉详情
@@ -184,6 +194,9 @@ function moveStep(index, offset) {
  * 副作用：写 mock 内存数据、跳转列表页
  */
 async function handleSubmit() {
+  // R7 兜底：只读菜谱不允许提交（正常情况下保存按钮已置灰）
+  if (readOnly.value) return
+
   // 1. 顶层字段校验（必填未填时阻止提交并展示错误）
   const valid = await formRef.value.validate().catch(() => false)
   if (!valid) return
@@ -233,16 +246,36 @@ async function handleSubmit() {
 
 <template>
   <!-- 页面容器：右上角放保存 / 返回 -->
-  <PageContainer :title="isEdit ? '编辑菜谱' : '新增菜谱'">
+  <PageContainer :title="pageTitle">
     <template #extra>
       <el-button @click="router.push('/admin/recipes')">返回列表</el-button>
-      <el-button type="primary" :loading="submitting" @click="handleSubmit">保存</el-button>
+      <!-- 导入菜谱只读：保存按钮置灰，避免用户误以为能改 -->
+      <el-button
+        type="primary"
+        :loading="submitting"
+        :disabled="readOnly"
+        :title="readOnly ? '导入菜谱为只读数据' : '保存'"
+        @click="handleSubmit"
+      >
+        保存
+      </el-button>
     </template>
 
-    <!-- 表单：加载字典/详情时显示 loading 遮罩 -->
+    <!-- 只读提示：导入菜谱来自构建脚本，管理端只能查看 -->
+    <el-alert
+      v-if="readOnly"
+      type="warning"
+      :closable="false"
+      show-icon
+      title="导入菜谱为只读：数据由 R0 构建脚本维护，管理端不能编辑 / 上下架 / 删除"
+      class="recipe-edit__alert"
+    />
+
+    <!-- 表单：加载字典/详情时显示 loading 遮罩；只读时整表禁用 -->
     <el-form
       ref="formRef"
       v-loading="loading"
+      :disabled="readOnly"
       :model="form"
       :rules="rules"
       label-width="96px"
@@ -424,6 +457,11 @@ async function handleSubmit() {
 </template>
 
 <style scoped lang="scss">
+// 只读提示条：与表单之间留出间距
+.recipe-edit__alert {
+  margin-bottom: $spacing-md;
+}
+
 // 顶部区域：左侧基础信息 + 右侧封面
 .recipe-edit__top {
   display: flex;

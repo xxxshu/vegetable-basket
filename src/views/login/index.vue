@@ -102,7 +102,7 @@ async function handleLogin() {
         <ul class="login__brand-list">
           <li>按周排餐，自动汇总要买的食材</li>
           <li>预算、热量、营养一目了然</li>
-          <li>食材别名归一 + 库存抵扣，少买不浪费</li>
+          <li>采购清单按计划自动生成，少买不浪费</li>
         </ul>
       </div>
     </aside>

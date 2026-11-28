@@ -175,6 +175,12 @@ async function handleDelete(row) {
       </template>
     </ProTable>
 
+    <!-- 口径说明：R7 收口时标注分类数据的维护方式 -->
+    <p class="categories__hint">
+      分类为系统预设数据（食材品类 / 烹饪方式 / 菜品分类），管理端可新增与改名；
+      被食材、菜谱或导入菜谱引用的分类不能删除（后端会校验引用关系）。
+    </p>
+
     <!-- 新增/编辑弹窗 -->
     <el-dialog v-model="dialog.visible" :title="dialogTitle" width="480px">
       <el-form ref="formRef" :model="dialog.form" :rules="formRules" label-width="90px">
@@ -214,6 +220,14 @@ async function handleDelete(row) {
 </template>
 
 <style scoped lang="scss">
+// 分类数据维护说明：弱化展示
+.categories__hint {
+  margin-top: $spacing-md;
+  font-size: $font-size-sm;
+  line-height: 1.6;
+  color: $text-secondary;
+}
+
 // 字段帮助文案：单独占一行的小字
 .category-dialog__help {
   width: 100%;

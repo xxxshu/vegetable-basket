@@ -23,7 +23,7 @@ const props = defineProps({
   rowKey: { type: String, default: 'id' },
   // 空态文案
   emptyText: { type: String, default: '暂无数据' },
-  // 行样式类名：支持字符串或 el-table 的 ({ row, rowIndex }) 函数，用于整行高亮（如临期库存）
+  // 行样式类名：支持字符串或 el-table 的 ({ row, rowIndex }) 函数，用于整行高亮（如临期冰箱记录）
   rowClassName: { type: [String, Function], default: '' },
 })
 

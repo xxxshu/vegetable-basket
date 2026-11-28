@@ -2,7 +2,7 @@
   图表卡片（S8）：统一「标题 + 图表 / 空态 + 加载态」的外壳。
   用法：<ChartCard title="支出趋势" :option="trendOption" :loading="loading" :empty="!trend.length"
                    empty-text="还没有支出记录" empty-action-text="去采购核算" @empty-action="goShopping" />
-  为什么单独封装：数据统计 4 张图 + 工作台迷你图共用同一套标题、高度、空态与 loading，
+  为什么单独封装：统计页 3 张图共用同一套标题、高度、空态与 loading，
   避免每个页面重复写 ECharts 初始化与高度样式。
 -->
 <script setup>
@@ -12,11 +12,11 @@ import EmptyState from '@/components/EmptyState.vue'
 import { useChart } from '@/composables/useChart'
 
 const props = defineProps({
-  // 卡片标题：不传则不渲染标题栏（工作台迷你图可以只用图表）
+  // 卡片标题：不传则不渲染标题栏
   title: { type: String, default: '' },
   // ECharts 配置：页面用 computed 根据接口数据生成；option 变化时 useChart 内部自动 setOption
   option: { type: Object, default: () => ({}) },
-  // 图表高度（px）：统计页主图 300，工作台迷你折线 200
+  // 图表高度（px）：统计页主图 300
   height: { type: Number, default: 300 },
   // 加载中：用 Element Plus 的 v-loading 覆盖一层加载遮罩
   loading: { type: Boolean, default: false },

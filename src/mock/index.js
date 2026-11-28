@@ -9,7 +9,7 @@
 import { AxiosError } from 'axios'
 
 import { aggregateShoppingList } from '@/utils/aggregate'
-import { DEFAULT_PANTRY, NUTRITION_RECOMMEND } from '@/utils/constants'
+import { DEFAULT_PANTRY } from '@/utils/constants'
 import { addDays, formatDate, getWeekStart, parseDate } from '@/utils/date'
 import { deepClone } from '@/utils/deepClone'
 // R6：冰箱支持自由名称，保存时按名称自动归入 7 个非调味品类（调味类直接拒绝，不纳入冰箱）
@@ -236,7 +236,7 @@ function toBooleanParam(value) {
 }
 
 /**
- * 当前库存里有货的食材名集合（含别名），供「现有食材可做」筛选
+ * 当前冰箱里有货的食材名集合（含别名），供「现有食材可做」筛选
  * R6：库存允许自由名称 —— 能匹配字典的条目继续按标准名/别名入集合；
  *     字典外的自由名称只有名字本身能参与匹配（菜谱主料都是标准名，通常匹配不上，属于预期）
  */
@@ -258,7 +258,7 @@ function getPantryNameSet() {
   return names
 }
 
-/** 「现有食材可做」：菜谱主料全部能在当前库存中找到 */
+/** 「现有食材可做」：菜谱主料全部能在当前冰箱中找到 */
 function filterRecipesByStock(list) {
   const pantryNames = getPantryNameSet()
   return list.filter((recipe) => {
@@ -608,35 +608,41 @@ function normalizeIngredientPayload(body, currentItem) {
   return { name, categoryId, unitBase, pricePerUnit, aliases, shelfLifeDays }
 }
 
-// 新增食材（新食材默认没有历史引用，可以自由选基准单位）
+// 新增食材（新食材默认没有历史引用，可以自由选基准单位）；source 标记来源，R7 起管理端可区分只读条目
 function createIngredientHandler(config) {
   const payload = normalizeIngredientPayload(parseBody(config))
-  const item = { id: nextId(ingredients), ...payload }
+  const item = { id: nextId(ingredients), source: 'manual', ...payload }
   ingredients.push(item)
   rebuildIngredientIndex()
   return item
 }
 
-// 编辑食材
+// 编辑食材：R7 起导入生成（source=generated）的字典条目只读，需通过数据构建脚本维护
 function updateIngredientHandler(config, routeParams) {
   const item = ingredients.find((row) => row.id === Number(routeParams.id))
   if (!item) httpError(404, '食材不存在')
+  if (item.source === 'generated') {
+    businessError(403, '导入生成的食材为只读，请通过数据构建脚本维护')
+  }
   Object.assign(item, normalizeIngredientPayload(parseBody(config), item))
   rebuildIngredientIndex()
   return item
 }
 
-// 删除食材：被菜谱 / 库存 / 采购核算引用时拒绝删除
+// 删除食材：被菜谱 / 库存 / 采购核算引用时拒绝删除；导入生成条目只读
 function deleteIngredientHandler(config, routeParams) {
   const item = ingredients.find((row) => row.id === Number(routeParams.id))
   if (!item) httpError(404, '食材不存在')
+  if (item.source === 'generated') {
+    businessError(403, '导入生成的食材为只读，不能删除')
+  }
 
   const usedByRecipe = recipes.some((recipe) =>
     recipe.ingredients.some((row) => row.ingredientId === item.id),
   )
   if (usedByRecipe) businessError(400, '该食材已被菜谱使用，不能删除')
   if (pantryItems.some((row) => row.ingredientId === item.id)) {
-    businessError(400, '该食材还有库存记录，请先删除库存')
+    businessError(400, '该食材还有冰箱记录，请先在冰箱中删除')
   }
   const usedByShopping = shoppingLists.some((list) => {
     const rows = list.groups.flatMap((group) => group.items)
@@ -1096,7 +1102,7 @@ function normalizeNameList(value) {
   return [...new Set(names)]
 }
 
-// 查询家庭设置：工作台预算卡、统计预算线、采购聚合都读它
+// 查询家庭设置：统计预算线、推荐与采购聚合都读它
 function getFamilyHandler() {
   return family
 }
@@ -1803,12 +1809,9 @@ function getExpensesHandler() {
   return expenses
 }
 
-// ---------- 统计接口 mock（S8）----------
+// ---------- 统计接口 mock（S8；R7 精简为 3 图，营养接口已随死代码清理删除）----------
 // 数据来源：expenses（S7 确认核算写入）+ plans/planItems（一周计划）+ recipes（菜谱营养）；
 // 所有 handler 只读内存数据，不改任何业务状态。
-
-// 营养摄入 handler 用的指标 key（推荐值 NUTRITION_RECOMMEND 从 utils/constants 导入，与智能配菜共用）
-const NUTRITION_KEYS = ['protein', 'fat', 'carb', 'fiber', 'sodium']
 
 /**
  * 把 weeks 参数夹到 1–8 周：URL 参数都是字符串，非法值回退到默认 4 周（统计页默认"近 4 周"）
@@ -1853,44 +1856,6 @@ function getExpenseTrendHandler(config) {
     // 预算按"当前家庭周预算"平铺展示（历史周没有单独快照，演示场景够用）
     return { weekStart, budget: family.weekBudgetFen, actual }
   })
-}
-
-// 营养摄入：统计范围内「已排餐日」的日均营养 vs 成年人日均推荐值
-function getNutritionHandler(config) {
-  const weeks = normalizeWeeks(config.params?.weeks)
-  const weekStarts = getRecentWeekStarts(weeks)
-  // 范围内的计划项：先按 weekStart 找到计划 id，再筛出计划项
-  const planIds = plans.filter((plan) => weekStarts.includes(plan.weekStart)).map((plan) => plan.id)
-  const items = planItems.filter((item) => planIds.includes(item.planId))
-  // 范围内没有排餐：返回 null，页面显示空态（不画空雷达图）
-  if (items.length === 0) return null
-
-  const totals = { protein: 0, fat: 0, carb: 0, fiber: 0, sodium: 0 }
-  // 只统计"排过餐的日期"：范围内可能只有 1 周有数据，用范围总天数做分母会把均值拉得很低
-  const mealDates = new Set()
-  items.forEach((item) => {
-    // R1：导入菜谱也要计入"已排餐日期"（营养为 0，R7 统计页会标注覆盖率）
-    const summary = findRecipeSummary(item.recipeId)
-    if (!summary) return
-    mealDates.add(item.date)
-    const localRecipe = recipes.find((row) => row.id === item.recipeId)
-    if (!localRecipe) return
-    // 菜谱营养字段按「每份」存，× 份数才是一餐的总摄入
-    NUTRITION_KEYS.forEach((key) => {
-      totals[key] += (Number(localRecipe[key]) || 0) * (Number(item.servings) || 0)
-    })
-  })
-
-  const dayCount = mealDates.size || 1
-  const nutrition = {}
-  NUTRITION_KEYS.forEach((key) => {
-    nutrition[key] = {
-      // 日均保留 1 位小数（g / mg 都不需要更高精度）
-      actual: Math.round((totals[key] / dayCount) * 10) / 10,
-      recommend: NUTRITION_RECOMMEND[key],
-    }
-  })
-  return nutrition
 }
 
 // 品类占比：食材品类维度的金额（单位：分）
@@ -2109,7 +2074,6 @@ const routes = [
   { method: 'put', path: '/family', handler: updateFamilyHandler },
   // S8 数据统计：只读统计接口（工作台概览随 R3 删除工作台一并移除）
   { method: 'get', path: '/stats/expense-trend', handler: getExpenseTrendHandler },
-  { method: 'get', path: '/stats/nutrition', handler: getNutritionHandler },
   { method: 'get', path: '/stats/category-share', handler: getCategoryShareHandler },
   { method: 'get', path: '/stats/recipe-distribution', handler: getRecipeDistributionHandler },
   // S10 智能配菜：规则推荐（读取库存 / 家庭设置 / 本周计划）

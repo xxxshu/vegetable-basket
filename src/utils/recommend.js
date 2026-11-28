@@ -1,16 +1,16 @@
 // 智能配菜推荐（S10，纯函数：给定输入 → 返回 Top7 推荐，不读写任何外部状态）
 // 设计文档见 docs/开发文档.md 第 7.2 节，打分公式：
-//   score = 3 × 库存命中食材数 + 2 × 预算匹配度 + 2 × 营养匹配度 + 1 × 难度匹配度
+//   score = 3 × 冰箱命中食材数 + 2 × 预算匹配度 + 2 × 营养匹配度 + 1 × 难度匹配度
 //   忌口命中 → 一票否决（直接排除，不参与排序）
 // 为什么用规则而不是大模型：可解释、可测试、零成本，面试时能逐项讲清每个分怎么来的。
-// 权重集中在 WEIGHTS 常量里，调参只改这里；每个分值都是 0~1 的归一化分数（库存命中数除外）。
+// 权重集中在 WEIGHTS 常量里，调参只改这里；每个分值都是 0~1 的归一化分数（冰箱命中数除外）。
 import { NUTRITION_RECOMMEND } from '@/utils/constants'
 import { formatDate } from '@/utils/date'
 import { formatMoney } from '@/utils/format'
 
-// 各维度权重：改动这里即可调整推荐倾向（例如更看重库存就调大 stock）
+// 各维度权重：改动这里即可调整推荐倾向（例如更看重冰箱库存就调大 stock）
 export const WEIGHTS = {
-  stock: 3, // 每命中一种库存食材加 3 分
+  stock: 3, // 每命中一种冰箱食材加 3 分
   budget: 2, // 预算匹配度（0~1）× 2
   nutrition: 2, // 营养缺口匹配度（0~1）× 2
   difficulty: 1, // 难度匹配度（0~1）× 1
@@ -211,7 +211,7 @@ function findLargestNutritionGap(recipe, planNutrition) {
 
 /**
  * 生成 1~2 条可读的推荐理由（答辩/面试时可以直接照着讲）
- * 优先级：库存命中 → 营养缺口 → 预算 → 工作日难度
+ * 优先级：冰箱命中 → 营养缺口 → 预算 → 工作日难度
  * @param {object} context 推荐上下文
  * @returns {string[]} 理由列表（最多 2 条）
  */
@@ -219,13 +219,13 @@ function buildReasons(context) {
   const { recipe, stockHits, planNutrition, budgetScore, isWeekday } = context
   const reasons = []
 
-  // 理由 1：能消耗库存（最直观的"省钱不浪费"）
+  // 理由 1：能消耗冰箱库存（最直观的"省钱不浪费"）
   if (stockHits.count > 0) {
     const names = stockHits.names
     reasons.push(
       names.length > 2
-        ? `可用掉库存里的${names.slice(0, 2).join('、')}等 ${names.length} 样食材`
-        : `可用掉库存里的${names.join('、')}`,
+        ? `可用掉冰箱里的${names.slice(0, 2).join('、')}等 ${names.length} 样食材`
+        : `可用掉冰箱里的${names.join('、')}`,
     )
   }
 
@@ -320,7 +320,7 @@ export function recommendRecipes({
     const nutritionScore = calcNutritionScore(recipe, planNutrition)
     const difficulty = calcDifficultyScore(recipe, today)
 
-    // 加权总分：库存命中数本来就是整数，其余三项都是 0~1 归一化分数
+    // 加权总分：冰箱命中数本来就是整数，其余三项都是 0~1 归一化分数
     const score =
       WEIGHTS.stock * stockHits.count +
       WEIGHTS.budget * budgetScore +
@@ -338,7 +338,7 @@ export function recommendRecipes({
     })
   })
 
-  // 排序：总分高优先；同分时库存命中多优先；再按 id 升序保证结果稳定
+  // 排序：总分高优先；同分时冰箱命中多优先；再按 id 升序保证结果稳定
   scored.sort(
     (a, b) =>
       b.score - a.score || b.stockHits.count - a.stockHits.count || a.recipe.id - b.recipe.id,

@@ -1,16 +1,34 @@
 <!--
-  家庭设置页（S9）
+  家庭设置页（S9；R7：移动端单列化 + 「我的」聚合入口）
   - 基础设置：家庭成员数、周预算（元，提交时转成分）
   - 饮食偏好：忌口食材、常备调料（多选 + 可输入别名；采购聚合时按名称/别名归一）
-  - 保存后：工作台预算卡、统计预算线立即生效；采购清单需要重新生成才生效
+  - 移动端：底部 Tab「我的」进入本页，页头聚合「数据统计 / 退出登录」入口（桌面走顶部菜单与用户下拉）
+  - 保存后：统计页预算线立即生效；采购清单按新设置重新生成后生效
 -->
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { DataAnalysis, SwitchButton } from '@element-plus/icons-vue'
 
 import { getIngredients } from '@/api/dict'
 import { getFamily, updateFamily } from '@/api/family'
 import PageContainer from '@/components/PageContainer.vue'
+import { useLogout } from '@/composables/useLogout'
 import { DEFAULT_PANTRY } from '@/utils/constants'
+
+const router = useRouter()
+// 退出登录流程与布局共用同一 composable（R7 提取，避免三处重复写确认/清路由逻辑）
+const { logout } = useLogout()
+
+/** 移动端「我的」入口：跳转数据统计页 */
+function goStats() {
+  router.push('/stats')
+}
+
+/** 移动端「我的」入口：退出登录（二次确认由 useLogout 内部处理） */
+function handleLogout() {
+  logout()
+}
 
 // 页面加载 / 保存状态：分别控制骨架屏与按钮 loading
 const loading = ref(false)
@@ -89,7 +107,7 @@ onMounted(loadSettings)
 
 /**
  * 保存设置
- * 副作用：调 PUT /family 成功后提示；预算/偏好立即被工作台、统计与后续采购生成读取
+ * 副作用：调 PUT /family 成功后提示；预算/偏好立即被统计页与后续采购生成读取
  */
 async function handleSave() {
   const valid = await formRef.value?.validate().catch(() => false)
@@ -120,6 +138,20 @@ async function handleSave() {
       <el-button type="primary" :loading="saving" @click="handleSave">保存设置</el-button>
     </template>
 
+    <!-- 移动端「我的」聚合入口：桌面隐藏（桌面由顶部菜单与右上角用户下拉承担） -->
+    <div class="settings__quick">
+      <button type="button" class="settings__quick-item" @click="goStats">
+        <el-icon class="settings__quick-icon"><DataAnalysis /></el-icon>
+        <span class="settings__quick-label">数据统计</span>
+        <span class="settings__quick-arrow">›</span>
+      </button>
+      <button type="button" class="settings__quick-item" @click="handleLogout">
+        <el-icon class="settings__quick-icon"><SwitchButton /></el-icon>
+        <span class="settings__quick-label">退出登录</span>
+        <span class="settings__quick-arrow">›</span>
+      </button>
+    </div>
+
     <!-- 加载中：骨架屏占位，避免表单先闪后填充 -->
     <el-skeleton v-if="loading" animated :rows="5" />
 
@@ -148,7 +180,7 @@ async function handleSave() {
           :step="10"
         />
         <span class="settings__unit">元 / 周</span>
-        <span class="settings__hint">显示在工作台预算卡与统计支出趋势的预算线上</span>
+        <span class="settings__hint">显示在统计页支出趋势的预算线上</span>
       </el-form-item>
 
       <!-- 忌口：多选 + 可输入别名（例如输入「虾」，聚合时会按别名归一到基围虾） -->
@@ -235,5 +267,82 @@ async function handleSave() {
   font-size: $font-size-xs;
   line-height: 1.5;
   color: $text-secondary;
+}
+
+// 移动端「我的」聚合入口：桌面隐藏（桌面走顶部菜单与用户下拉）
+.settings__quick {
+  display: none;
+}
+
+// 手机（≤768px）：设置页单列化 + 展示「我的」聚合入口
+@media (max-width: $bp-mobile) {
+  // 入口列表：整宽卡片，方便拇指点击
+  .settings__quick {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+
+  // 单个入口：图标 + 文案 + 右箭头
+  .settings__quick-item {
+    display: flex;
+    gap: $spacing-sm;
+    align-items: center;
+    width: 100%;
+    padding: $spacing-md;
+    font-size: $font-size-base;
+    color: $text-primary;
+    text-align: left;
+    background-color: $bg-white;
+    border: 1px solid $border-color-light;
+    border-radius: $radius-md;
+  }
+
+  // 入口图标：主色
+  .settings__quick-icon {
+    font-size: 20px;
+    color: $color-primary;
+  }
+
+  // 入口文案：占满剩余宽度，把箭头推到最右
+  .settings__quick-label {
+    flex: 1;
+  }
+
+  // 右箭头：弱化
+  .settings__quick-arrow {
+    color: $text-placeholder;
+  }
+
+  // 表单移动端化：Element Plus 默认 label 固定宽，这里改成上下结构（label 在上、控件占满整行）
+  .settings__form :deep(.el-form-item) {
+    display: block;
+  }
+
+  .settings__form :deep(.el-form-item__label) {
+    width: auto !important;
+    height: auto;
+    margin-bottom: $spacing-xs;
+    line-height: 1.4;
+    justify-content: flex-start;
+  }
+
+  .settings__form :deep(.el-form-item__content) {
+    margin-left: 0 !important;
+  }
+
+  // 数字输入框：手机上占满整行
+  .settings__form :deep(.el-input-number) {
+    width: 100%;
+  }
+
+  // 字段说明：放到控件下方，不再与控件挤同一行
+  .settings__hint {
+    display: block;
+    width: 100%;
+    margin-top: $spacing-xs;
+    margin-left: 0;
+  }
 }
 </style>

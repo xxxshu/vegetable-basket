@@ -10,12 +10,14 @@ import { useRoute, useRouter } from 'vue-router'
 import { ArrowDown, Expand, Fold, Food, SwitchButton } from '@element-plus/icons-vue'
 
 import AppMenu from '@/components/AppMenu.vue'
-import { resetDynamicRoutes } from '@/router/guard'
+import { useLogout } from '@/composables/useLogout'
 import { useUserStore } from '@/stores'
 
 const route = useRoute()
 const router = useRouter()
 const userStore = useUserStore()
+// 退出登录流程统一收在 composable 里（R7：家庭端下拉 / 管理端下拉 / 移动端设置页共用）
+const { logout } = useLogout()
 
 // 侧栏折叠状态：true 时只显示图标（常见后台交互）
 const isCollapse = ref(false)
@@ -46,30 +48,7 @@ function goHome() {
  * @param {string} command el-dropdown-item 的 command 值
  */
 function handleCommand(command) {
-  if (command === 'logout') handleLogout()
-}
-
-/**
- * 退出登录：二次确认 → 清空登录态 → 清理动态路由 → 回登录页
- * 副作用：本地持久化登录态被清空、路由表恢复初始状态
- */
-async function handleLogout() {
-  const confirmed = await ElMessageBox.confirm('确定要退出登录吗？', '温馨提示', {
-    type: 'warning',
-    confirmButtonText: '退出',
-    cancelButtonText: '取消',
-  })
-    .then(() => true)
-    .catch(() => false)
-  if (!confirmed) return
-
-  // 1. 清空 token / userInfo
-  userStore.logout()
-  // 2. 清掉按角色注册的动态路由
-  resetDynamicRoutes(router)
-  // 3. 提示并回登录页
-  ElMessage.success('已退出登录')
-  router.replace('/login')
+  if (command === 'logout') logout()
 }
 </script>
 

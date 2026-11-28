@@ -1,8 +1,9 @@
 <!--
-  管理端 · 食材字典管理（S9）
+  管理端 · 食材字典管理（S9；R7：标注来源，导入生成条目只读）
   - 列表：ProTable + 搜索（名称/别名、品类），分页
   - 新增/编辑：名称、品类、基准单位、单价（元）、保质期、别名
-  - 删除：被菜谱 / 库存 / 采购核算引用时后端拒绝
+  - 删除：被菜谱 / 冰箱 / 采购核算引用时后端拒绝
+  - R7：source=generated（构建期从菜谱解析生成）的条目只读，编辑/删除置灰
   - 说明：单价内部按「分」存，页面按「元」展示与录入；g/ml 的单价口径是每 1000 单位（每 kg / 每 L）
 -->
 <script setup>
@@ -53,7 +54,7 @@ const UNIT_OPTIONS = [
   { label: '个', value: '个' },
 ]
 
-// 表格列：单价/别名用 slot 处理展示格式，操作列放编辑/删除
+// 表格列：单价/别名用 slot 处理展示格式，本阶段新增「来源」列，操作列放编辑/删除
 const columns = [
   { prop: 'name', label: '食材名称', minWidth: 140 },
   { prop: 'categoryName', label: '品类', width: 100 },
@@ -61,6 +62,7 @@ const columns = [
   { label: '单价(元)', width: 120, slot: 'price' },
   { prop: 'shelfLifeDays', label: '保质期(天)', width: 110 },
   { label: '别名', minWidth: 180, slot: 'aliases' },
+  { label: '来源', width: 120, slot: 'source' },
   { label: '操作', width: 150, slot: 'actions' },
 ]
 
@@ -100,6 +102,28 @@ const formRef = ref(null)
 function priceText(fen) {
   if (fen === undefined || fen === null) return ''
   return `¥${((Number(fen) || 0) / 100).toFixed(2)}`
+}
+
+/**
+ * 来源文案：seed=构建期人工种子；generated=构建期从菜谱解析生成（只读）；manual=管理端新增
+ * @param {object} row 当前食材行
+ * @returns {string} 来源文案
+ */
+function sourceText(row) {
+  if (row.source === 'generated') return '导入生成'
+  if (row.source === 'seed') return '种子'
+  return '管理端新增'
+}
+
+/**
+ * 来源标签颜色：导入生成用 info（只读感），种子用 warning（构建期维护），管理端新增用 success（可操作）
+ * @param {object} row 当前食材行
+ * @returns {string} el-tag 类型
+ */
+function sourceTagType(row) {
+  if (row.source === 'generated') return 'info'
+  if (row.source === 'seed') return 'warning'
+  return 'success'
 }
 
 /** 打开新增弹窗：默认单位 g、保质期 7 天 */
@@ -184,7 +208,7 @@ async function handleSubmit() {
  */
 async function handleDelete(row) {
   const confirmed = await ElMessageBox.confirm(
-    `确定删除食材「${row.name}」吗？被菜谱 / 库存 / 采购核算引用时无法删除。`,
+    `确定删除食材「${row.name}」吗？被菜谱 / 冰箱 / 采购核算引用时无法删除。`,
     '删除确认',
     { type: 'warning', confirmButtonText: '删除', cancelButtonText: '取消' },
   )
@@ -252,10 +276,33 @@ onMounted(async () => {
         <span v-else class="ingredient-row__empty">—</span>
       </template>
 
-      <!-- 操作列：编辑 / 删除 -->
+      <!-- 来源列：区分构建期种子 / 导入生成（只读）/ 管理端新增 -->
+      <template #source="{ row }">
+        <el-tag :type="sourceTagType(row)" size="small" effect="plain">
+          {{ sourceText(row) }}
+        </el-tag>
+      </template>
+
+      <!-- 操作列：编辑 / 删除；导入生成的条目为构建期数据，按钮置灰 -->
       <template #actions="{ row }">
-        <el-button link type="primary" @click="openEdit(row)">编辑</el-button>
-        <el-button link type="danger" @click="handleDelete(row)">删除</el-button>
+        <el-button
+          link
+          type="primary"
+          :disabled="row.source === 'generated'"
+          :title="row.source === 'generated' ? '导入生成的食材为只读数据' : '编辑'"
+          @click="openEdit(row)"
+        >
+          编辑
+        </el-button>
+        <el-button
+          link
+          type="danger"
+          :disabled="row.source === 'generated'"
+          :title="row.source === 'generated' ? '导入生成的食材为只读数据' : '删除'"
+          @click="handleDelete(row)"
+        >
+          删除
+        </el-button>
       </template>
     </ProTable>
 
@@ -263,6 +310,7 @@ onMounted(async () => {
     <p class="ingredients__hint">
       单价口径：g / ml 的单价是「每 1000 单位（每 kg / 每 L）」的价格；个的单价是每个价格。
       食材被菜谱引用后不能修改基准单位；单价与保质期修改后，后续生成的采购清单会使用新值。
+      「导入生成」的食材来自 R0 数据构建脚本，为只读条目，请通过构建脚本维护。
     </p>
 
     <!-- 新增/编辑弹窗 -->

@@ -51,7 +51,7 @@ async function loadRecommendations() {
   }
 }
 
-// 抽屉每次打开时重新拉取：库存/预算/计划可能已变化，推荐结果要跟着更新
+// 抽屉每次打开时重新拉取：冰箱/预算/计划可能已变化，推荐结果要跟着更新
 watch(
   () => props.modelValue,
   (open) => {
@@ -83,7 +83,7 @@ function goDetail(recipe) {
   <el-drawer v-model="visible" title="智能配菜" size="640px" class="recommend-drawer">
     <!-- 算法说明：答辩/面试时能直接解释"为什么是这些菜" -->
     <p class="recommend__intro">
-      按「库存命中 ×3 + 预算 ×2 + 营养缺口 ×2 + 难度 ×1」加权打分；忌口命中一票否决。
+      按「冰箱命中 ×3 + 预算 ×2 + 营养缺口 ×2 + 难度 ×1」加权打分；忌口命中一票否决。
       规则可解释、不接大模型，每道菜都给出推荐理由。
     </p>
 
@@ -105,7 +105,7 @@ function goDetail(recipe) {
             <el-tag type="success" size="small" effect="plain">推荐分 {{ item.score }}</el-tag>
           </div>
 
-          <!-- 1~2 条可读理由（库存命中 / 营养缺口 / 预算 / 难度） -->
+          <!-- 1~2 条可读理由（冰箱命中 / 营养缺口 / 预算 / 难度） -->
           <ul class="recommend__reasons">
             <li v-for="reason in item.reasons" :key="reason">{{ reason }}</li>
           </ul>
@@ -116,7 +116,7 @@ function goDetail(recipe) {
                 ? '成本未知'
                 : '每份成本约 ' + formatMoney(item.costPerServingFen)
             }}
-            · 库存命中
+            · 冰箱命中
             {{ item.scoreDetail.stockHits }} 种
           </p>
 
@@ -139,7 +139,7 @@ function goDetail(recipe) {
     <!-- 底部权重说明：方便答辩时讲清打分口径 -->
     <template #footer>
       <p class="recommend__footer">
-        权重：库存命中 3 · 预算匹配 2 · 营养缺口 2 · 难度 1；忌口命中一票否决
+        权重：冰箱命中 3 · 预算匹配 2 · 营养缺口 2 · 难度 1；忌口命中一票否决
       </p>
     </template>
   </el-drawer>
@@ -241,7 +241,7 @@ function goDetail(recipe) {
   list-style: disc;
 }
 
-// 成本 / 库存命中：辅助信息
+// 成本 / 冰箱命中：辅助信息
 .recommend__meta {
   font-size: $font-size-xs;
   color: $text-secondary;

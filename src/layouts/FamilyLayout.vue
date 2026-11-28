@@ -10,11 +10,13 @@ import { ArrowDown, Food, SwitchButton } from '@element-plus/icons-vue'
 
 import AppMenu from '@/components/AppMenu.vue'
 import BottomTabBar from '@/components/BottomTabBar.vue'
-import { resetDynamicRoutes } from '@/router/guard'
+import { useLogout } from '@/composables/useLogout'
 import { useUserStore } from '@/stores'
 
 const router = useRouter()
 const userStore = useUserStore()
+// 退出登录流程统一收在 composable 里（R7：家庭端下拉 / 管理端下拉 / 移动端设置页共用）
+const { logout } = useLogout()
 
 // 需要缓存的路由页组件名：菜谱列表在跳转文图做法页后要保留筛选/页码/抽屉状态
 // （组件内用 defineOptions({ name: 'RecipeListPage' }) 声明，keep-alive 按名字匹配）
@@ -41,31 +43,7 @@ function goHome() {
  * @param {string} command el-dropdown-item 的 command 值
  */
 function handleCommand(command) {
-  if (command === 'logout') handleLogout()
-}
-
-/**
- * 退出登录：二次确认 → 清空登录态 → 清理动态路由 → 回登录页
- * 副作用：本地持久化的登录态被清空、路由表恢复初始状态
- */
-async function handleLogout() {
-  const confirmed = await ElMessageBox.confirm('确定要退出登录吗？', '温馨提示', {
-    type: 'warning',
-    confirmButtonText: '退出',
-    cancelButtonText: '取消',
-  })
-    .then(() => true)
-    .catch(() => false)
-  // 用户点了取消：什么都不做
-  if (!confirmed) return
-
-  // 1. 清空 token / userInfo（持久化数据同步清空）
-  userStore.logout()
-  // 2. 清掉按角色注册的动态路由，避免换角色登录后还能进入旧角色页面
-  resetDynamicRoutes(router)
-  // 3. 提示并回到登录页
-  ElMessage.success('已退出登录')
-  router.replace('/login')
+  if (command === 'logout') logout()
 }
 </script>
 

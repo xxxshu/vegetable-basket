@@ -6,6 +6,7 @@ import request from '@/utils/request'
  * @param {object} params 查询参数：keyword / method / categoryId / difficulty / sort / page / pageSize
  *   以及 R1 新增：stockOnly（1=只看现有食材可做）、hasVideo（1=只看有视频的菜谱）
  * @returns {Promise<{ list: object[], total: number, page: number, pageSize: number }>}
+ *   列表行含 R7 只读标记：source（导入来源 / local）、readOnly（导入菜谱为 true，管理端不可编辑）
  */
 export function getRecipeList(params) {
   return request.get('/recipes', { params })
