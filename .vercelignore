@@ -1,0 +1,10 @@
+# Vercel 构建上传忽略清单（内部文档不进构建环境；不影响最终静态产物）
+AGENTS.md
+memory-Index.md
+docs/
+stage/
+memory/
+handover/
+putOff/
+screenshots/
+scripts/.cache/
