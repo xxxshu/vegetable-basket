@@ -8,3 +8,4 @@ handover/
 putOff/
 screenshots/
 scripts/.cache/
+server/.env

@@ -45,3 +45,6 @@ __screenshots__/
 
 # R0 构建脚本缓存（数据产物已提交，报告不提交）
 scripts/.cache/
+
+# 后端本地环境变量（R9 起：数据库账号密码 / token 密钥，禁止入库）
+server/.env

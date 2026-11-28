@@ -13,6 +13,16 @@ export default defineConfig([
 
   globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**']),
 
+  // 后端代码（server/）运行在 Node 环境：补充 process / Buffer 等 Node 全局变量
+  {
+    files: ['server/**/*.{js,mjs}'],
+    languageOptions: {
+      globals: {
+        ...globals.node,
+      },
+    },
+  },
+
   {
     languageOptions: {
       globals: {
