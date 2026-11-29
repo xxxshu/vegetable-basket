@@ -10,7 +10,6 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { getRecipeDetail } from '@/api/recipe'
 import EmptyState from '@/components/EmptyState.vue'
-import PageContainer from '@/components/PageContainer.vue'
 
 // 组件名显式声明为多单词（文件名 text.vue 由路由使用，避免 lint 多单词告警）
 defineOptions({ name: 'RecipeTextPage' })
@@ -67,10 +66,14 @@ function goBack() {
 </script>
 
 <template>
-  <PageContainer title="文图做法">
-    <template #extra>
-      <el-button @click="goBack">返回菜谱</el-button>
-    </template>
+  <section class="recipe-text-page">
+    <!-- 页头由本页拥有：标题与原 extra 操作保持对应 -->
+    <header class="page-heading">
+      <h1 class="page-title">文图做法</h1>
+      <div class="page-actions">
+        <el-button @click="goBack">返回菜谱</el-button>
+      </div>
+    </header>
 
     <!-- 加载中骨架 -->
     <el-skeleton v-if="loading" animated :rows="10" />
@@ -108,7 +111,7 @@ function goBack() {
         </div>
 
         <div class="text-page__info">
-          <h1 class="text-page__title">{{ detail.title }}</h1>
+          <h2 class="text-page__title">{{ detail.title }}</h2>
           <p class="text-page__desc">{{ detail.description }}</p>
           <div class="text-page__tags">
             <el-tag type="info" effect="plain" round>
@@ -182,10 +185,16 @@ function goBack() {
         </ol>
       </section>
     </article>
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">
+// 文图阅读不需要宽幅表格布局；页头和正文共享同一阅读边缘。
+.recipe-text-page {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
 // 正文整体：限制阅读宽度并居中，提升长文可读性
 .text-page {
   display: flex;
@@ -211,12 +220,7 @@ function goBack() {
   height: 210px;
   overflow: hidden;
   border-radius: $radius-md;
-  background: linear-gradient(
-    135deg,
-    $color-primary-dark 0%,
-    $color-primary 60%,
-    $color-primary-light 100%
-  );
+  background-color: $color-primary;
 }
 
 // 封面图
@@ -320,6 +324,7 @@ function goBack() {
 // 表格：边框 + 斑马纹
 .text-page__table {
   width: 100%;
+  overflow-wrap: anywhere;
   font-size: $font-size-sm;
   border-collapse: collapse;
 

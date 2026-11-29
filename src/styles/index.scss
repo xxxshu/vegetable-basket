@@ -4,6 +4,47 @@
 // 注意：variables.scss 已由 vite.config.js 的 additionalData 全局注入，
 //       本文件不要再 @use 它，否则同一个模块会被重复加载
 // ============================================================
+@use 'sass:color';
+
+// Element Plus 按需加载会注入默认主题：提高根选择器优先级，确保所有弹层也使用同一套色板。
+html:root {
+  --el-color-primary: #{$color-primary};
+  --el-color-primary-dark-2: #{$color-primary-dark};
+  --el-color-success: #{$color-primary-light};
+  --el-color-warning: #{$color-accent};
+  --el-color-danger: #{$color-danger};
+  --el-color-error: #{$color-danger};
+  --el-color-info: #{$text-secondary};
+  // 组件的 plain、disabled、hover 用各档混色，避免主色变绿但浅底仍保留蓝色。
+  @each $name,
+    $value
+      in (
+        'primary': $color-primary,
+        'success': $color-primary-light,
+        'warning': $color-accent,
+        'danger': $color-danger,
+        'error': $color-danger,
+        'info': $text-secondary
+      )
+  {
+    @each $level in (3, 5, 7, 8, 9) {
+      --el-color-#{$name}-light-#{$level}: #{color.mix($bg-white, $value, $level * 10%)};
+    }
+  }
+  --el-text-color-primary: #{$text-primary};
+  --el-text-color-regular: #{$text-regular};
+  --el-text-color-secondary: #{$text-secondary};
+  --el-text-color-placeholder: #{$text-placeholder};
+  --el-border-color: #{$border-color};
+  --el-border-color-light: #{$border-color-light};
+  --el-border-color-lighter: #{$border-color-light};
+  --el-fill-color-light: #{$bg-page};
+  --el-bg-color-page: #{$bg-page};
+  --el-border-radius-base: #{$radius-sm};
+  --el-border-radius-small: 6px;
+  --el-component-size: 36px;
+  --el-font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
 
 // ---------- 1. 盒模型重置：让 padding / border 不再撑大元素宽度 ----------
 * {
@@ -30,6 +71,90 @@ body {
   background-color: $bg-page;
   // 开启字体平滑，避免高 DPI 屏幕下文字发虚
   -webkit-font-smoothing: antialiased;
+}
+
+// 浏览器原生交互也使用品牌色；键盘焦点保留可见边界，不移除 outline。
+::selection {
+  color: $color-primary-dark;
+  background: rgba($color-primary, 0.16);
+}
+
+// 表单输入光标与品牌色一致。
+input,
+textarea {
+  caret-color: $color-primary;
+}
+
+// 原生按钮、链接和可聚焦的菜谱卡片都能显示键盘位置。
+:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: 3px;
+}
+
+// 页头仅共享排版：操作区由每个路由页自己拥有，没有额外的内容卡片壳。
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-md;
+  margin-bottom: $spacing-lg;
+}
+
+// 页面唯一主标题：与分组标题拉开层级。
+.page-title {
+  font-size: $font-size-xl;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+// 页头操作允许自然折行，按钮不依赖 Element Plus 相邻 margin 排列。
+.page-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-sm;
+}
+
+// gap 已承担按钮间距，取消库的重复留白。
+.page-actions .el-button + .el-button {
+  margin-left: 0;
+}
+
+// 标准控件保持同样的字重；加载/禁用仍由组件库管理。
+.el-button {
+  font-weight: 500;
+}
+
+// 抽屉在现有尺寸和滚动逻辑上换肤，顶部弹层继续使用其原来的布局。
+.el-drawer.btt {
+  border-radius: $radius-lg $radius-lg 0 0;
+}
+
+// 抽屉标题与操作内容之间保留明确分隔，不依赖大阴影。
+.el-drawer__header {
+  padding-bottom: $spacing-md;
+  margin-bottom: 0;
+  border-bottom: 1px solid $border-color-light;
+}
+
+// 弹窗统一圆角；不改变原本的确认、表单或关闭行为。
+.el-dialog {
+  max-width: calc(100% - 32px);
+  border-radius: $radius-lg;
+}
+
+// 底部操作区留出设备安全区；不改变抽屉内部原来的滚动容器。
+.el-drawer__footer {
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
+}
+
+// 表格数据采用等宽数字，数量与金额纵向更容易比较。
+.el-table,
+.el-input-number,
+.el-pagination {
+  font-variant-numeric: tabular-nums;
 }
 
 // ---------- 4. 常用标签重置：间距统一由 $spacing-* 控制，不依赖浏览器默认值 ----------
@@ -69,17 +194,72 @@ button {
 }
 
 // ---------- 5. 移动端通用适配（R2） ----------
-// 分页组件在 375px 屏会横向溢出：允许换行并隐藏"共 N 条 / 每页 N 条"，
-// 只保留上一页 / 页码 / 下一页（各页面仍可通过页面标题区展示总数）。
+// 手机分页只保留上一页、页码和下一页，让菜谱与后台列表留出各自的内容边距。
 @media (max-width: $bp-mobile) {
-  .el-pagination {
+  // 手机标题仍为独立层级，操作按内容自然换行。
+  .page-heading {
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+  }
+
+  // 中文标题在 320px 上仍能与单个主操作同行。
+  .page-title {
+    font-size: 24px;
+  }
+
+  // 常用操作至少 44px，避免紧邻按钮难以触摸；表格小按钮沿用其行内密度。
+  .page-actions .el-button,
+  .el-dialog__footer .el-button,
+  .el-drawer .el-button {
+    min-height: 44px;
+  }
+
+  // 二次确认框在小屏内留出边缘，不让固定默认宽度撑出页面。
+  .el-message-box {
+    max-width: calc(100% - 32px);
+  }
+
+  // 缩窄页码横向占位，保留纵向触摸面积，极窄时允许整组页码换行。
+  .el-pagination.is-background {
+    --el-pagination-button-width: 24px;
+    --el-pagination-button-height: 36px;
     flex-wrap: wrap;
     justify-content: center;
     row-gap: $spacing-sm;
   }
 
+  // 用 gap 统一窄屏分页间距，覆盖按需加载的组件库默认外边距。
+  .el-pagination.is-background,
+  .el-pagination.is-background .el-pager {
+    column-gap: 2px;
+  }
+
+  // 整组页码和左右箭头共享同一条基线。
+  html .el-pagination.is-background .btn-prev,
+  html .el-pagination.is-background .btn-next,
+  html .el-pagination.is-background .el-pager li {
+    margin-inline: 0;
+  }
+
+  // 开发工具的浮标也在视口底部，窄屏时让路给家庭端的固定导航。
+  #__vue-devtools-container__ {
+    display: none;
+  }
+
+  // 小屏分页将空间优先留给换页操作。
   .el-pagination__total,
   .el-pagination__sizes {
     display: none;
+  }
+}
+
+// 尊重减少动态偏好，界面始终可见，不依赖动效完成才能操作。
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

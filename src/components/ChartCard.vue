@@ -64,7 +64,7 @@ useChart(chartRef, optionRef)
 </template>
 
 <style scoped lang="scss">
-// 卡片外壳：白底 + 细边框（与 PageContainer 的白色内容区区分层次，不用阴影避免嵌套过重）
+// 图表独立分组：白底 + 细边框，直接放在页面暖底上，不再嵌套整页内容卡片
 .chart-card {
   display: flex;
   flex-direction: column;

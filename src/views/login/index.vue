@@ -7,7 +7,7 @@
 <script setup>
 import { reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { Lock, User } from '@element-plus/icons-vue'
+import { Food, Lock, User } from '@element-plus/icons-vue'
 
 import { useUserStore } from '@/stores'
 import { getHomePathByRole } from '@/utils/permission'
@@ -94,7 +94,6 @@ async function handleLogin() {
     <!-- 左侧品牌区：桌面端展示项目定位，窄屏由样式隐藏 -->
     <aside class="login__brand">
       <div class="login__brand-inner">
-        <p class="login__brand-badge">家庭菜篮子计划系统</p>
         <h1 class="login__brand-title">这周吃什么，<br />交给计划来安排</h1>
         <p class="login__brand-desc">
           菜谱 → 一周计划 → 采购清单 → 预算与营养报表，一条链路全部打通。
@@ -110,6 +109,11 @@ async function handleLogin() {
     <!-- 右侧登录卡：420px 宽度，垂直居中 -->
     <section class="login__panel">
       <div class="login__card">
+        <!-- 品牌在手机登录时也可见，避免隐藏桌面侧栏后失去产品标识 -->
+        <div class="login__identity">
+          <el-icon><Food /></el-icon>
+          <span>家庭菜篮子</span>
+        </div>
         <h2 class="login__title">登录</h2>
         <p class="login__subtitle">家庭用户与管理端共用一个入口，登录后自动进入对应端</p>
 
@@ -128,6 +132,7 @@ async function handleLogin() {
               :prefix-icon="User"
               placeholder="请输入用户名（5-12 位）"
               clearable
+              autocomplete="username"
             />
           </el-form-item>
 
@@ -139,6 +144,7 @@ async function handleLogin() {
               placeholder="请输入密码（6-18 位）"
               show-password
               clearable
+              autocomplete="current-password"
             />
           </el-form-item>
 
@@ -176,7 +182,7 @@ async function handleLogin() {
   background-color: $bg-page;
 }
 
-// 左侧品牌区：主色渐变背景 + 白色文字，桌面端占一半宽度
+// 桌面品牌区用单一深绿，不以渐变或插画抢占表单的任务重心
 .login__brand {
   display: flex;
   flex: 1;
@@ -184,12 +190,7 @@ async function handleLogin() {
   justify-content: center;
   padding: $spacing-xxl;
   color: $bg-white;
-  background: linear-gradient(
-    135deg,
-    $color-primary-dark 0%,
-    $color-primary 55%,
-    $color-primary-light 100%
-  );
+  background-color: $color-primary-dark;
 }
 
 // 品牌内容限宽：大屏下文字不会被拉得过长
@@ -197,19 +198,9 @@ async function handleLogin() {
   max-width: 420px;
 }
 
-// 品牌徽标：半透明白色底，突出产品名
-.login__brand-badge {
-  display: inline-block;
-  padding: $spacing-xs $spacing-md;
-  margin-bottom: $spacing-lg;
-  font-size: $font-size-sm;
-  background-color: rgba($bg-white, 0.18);
-  border-radius: 999px;
-}
-
 // 品牌主标题：页面最大字号，撑住视觉重心
 .login__brand-title {
-  font-size: 36px;
+  font-size: 40px;
   line-height: 1.35;
   color: $bg-white;
 }
@@ -240,7 +231,7 @@ async function handleLogin() {
       width: 6px;
       height: 6px;
       content: '';
-      background-color: $color-accent;
+      background-color: rgba($bg-white, 0.7);
       border-radius: 50%;
     }
   }
@@ -255,14 +246,30 @@ async function handleLogin() {
   padding: $spacing-xl;
 }
 
-// 登录卡：白底 + 大圆角 + 阴影，宽度固定 420px（小屏自适应）
+// 登录表单为单一白色工作区，浅描边和暖底分隔，不叠加阴影
 .login__card {
   width: 420px;
   max-width: 100%;
   padding: $spacing-xl;
   background-color: $bg-white;
   border-radius: $radius-lg;
-  box-shadow: $shadow-card;
+  border: 1px solid $border-color-light;
+}
+
+// 产品标识独立于登录标题，桌面与手机共用同一品牌图标。
+.login__identity {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-xl;
+  font-size: $font-size-md;
+  font-weight: 600;
+  color: $color-primary;
+}
+
+// 品牌图标来自已有图标库，不新增图形资产。
+.login__identity .el-icon {
+  font-size: 26px;
 }
 
 // 登录标题
@@ -282,6 +289,7 @@ async function handleLogin() {
 // 提交按钮：占满登录卡宽度，点击区域更大
 .login__submit {
   width: 100%;
+  min-height: 44px;
 }
 
 // 演示账号区域：与表单拉开距离
@@ -301,14 +309,38 @@ async function handleLogin() {
   color: $text-secondary;
 }
 
+// 演示按钮在手机也易于点中，gap 取代相邻按钮的额外 margin。
+.login__accounts :deep(.el-button) {
+  min-height: 36px;
+  margin-left: 0;
+}
+
 // 窄屏适配：隐藏左侧品牌区，登录卡独占一屏
-@media (max-width: 900px) {
+@media (max-width: $bp-tablet) {
   .login__brand {
     display: none;
   }
 
   .login__panel {
     width: 100%;
+  }
+}
+
+// 小屏表单收窄边缘，320px 宽度也能容纳完整账号和错误提示。
+@media (max-width: $bp-mobile) {
+  .login__panel {
+    padding: $spacing-md;
+  }
+
+  // 字段优先占宽，不保留桌面 32px 内边距。
+  .login__card {
+    padding: $spacing-lg;
+  }
+
+  // 演示账号保持一行一个，避免按钮文字被挤出卡片。
+  .login__accounts :deep(.el-button) {
+    width: 100%;
+    min-height: 44px;
   }
 }
 </style>

@@ -86,13 +86,14 @@ defineExpose({ reload: getList })
       </template>
     </el-table>
 
-    <!-- 分页：总数 / 每页条数 / 上下页 -->
+    <!-- 分页：保留首尾和相邻页，压缩页码数量以适应手机侧栏后的表格宽度 -->
     <div class="pro-table__pagination">
       <el-pagination
         v-model:current-page="tableParams.page"
         v-model:page-size="tableParams.pageSize"
         :total="total"
         :page-sizes="[10, 20, 50]"
+        :pager-count="5"
         layout="total, sizes, prev, pager, next"
         background
         @current-change="handlePageChange"
@@ -108,11 +109,41 @@ defineExpose({ reload: getList })
   display: flex;
   flex-direction: column;
   gap: $spacing-md;
+  min-width: 0;
+  max-width: 100%;
+  padding: $spacing-md;
+  background-color: $bg-white;
+  border: 1px solid $border-color-light;
+  border-radius: $radius-md;
+}
+
+// 表头浅底、行内容白底，数据在原表格内部横向滚动。
+.pro-table__table {
+  --el-table-header-bg-color: #{$bg-page};
+  --el-table-row-hover-bg-color: #{rgba($color-primary, 0.04)};
+}
+
+// 列表行略增留白，操作按钮与多行别名不挤在一起。
+.pro-table :deep(.el-table__cell) {
+  padding-top: 12px;
+  padding-bottom: 12px;
 }
 
 // 分页：右对齐（后台列表常见布局）
 .pro-table__pagination {
   display: flex;
   justify-content: flex-end;
+}
+
+@media (max-width: $bp-mobile) {
+  // 后台手机侧栏占用一列，缩小表格外框的留白以保留分页操作。
+  .pro-table {
+    padding-inline: $spacing-sm;
+  }
+
+  // 居中分页，极窄时仍在表格外框以内换行。
+  .pro-table__pagination {
+    justify-content: center;
+  }
 }
 </style>

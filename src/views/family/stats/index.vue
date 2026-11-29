@@ -10,7 +10,6 @@ import { useRouter } from 'vue-router'
 
 import { getCategoryShare, getExpenseTrend, getRecipeDistribution } from '@/api/stats'
 import ChartCard from '@/components/ChartCard.vue'
-import PageContainer from '@/components/PageContainer.vue'
 import { getWeekStart } from '@/utils/date'
 import { formatMoney } from '@/utils/format'
 
@@ -23,14 +22,14 @@ const RANGE_OPTIONS = [
 
 // 图表配色：绿色系为主，和项目主色一致；饼图/柱状图共用
 const CHART_COLORS = [
-  '#4caf50',
-  '#81c784',
-  '#ffb74d',
-  '#64b5f6',
-  '#e57373',
-  '#ba68c8',
-  '#a1887f',
-  '#90a4ae',
+  '#205c45',
+  '#53946b',
+  '#946318',
+  '#537e89',
+  '#b9473e',
+  '#849747',
+  '#9c7661',
+  '#667a70',
 ]
 
 const router = useRouter()
@@ -114,7 +113,7 @@ const trendOption = computed(() => {
       data: actualValues,
       lineStyle: { width: 3, color: CHART_COLORS[0] },
       itemStyle: { color: CHART_COLORS[0] },
-      areaStyle: { color: 'rgba(76, 175, 80, 0.12)' },
+      areaStyle: { color: 'rgba(32, 92, 69, 0.08)' },
     },
   ]
   // 预算数据存在时才加第二条线（S9 家庭设置接入后自动生效，页面不用改）
@@ -177,7 +176,7 @@ const distributionOption = computed(() => ({
   xAxis: {
     type: 'category',
     // 8 种烹饪方式在窄屏可能挤，这里让 ECharts 自动隔一个显示，tooltip 仍能看全
-    axisLabel: { color: '#606266' },
+    axisLabel: { color: '#53665a' },
     data: recipeDistribution.value.map((row) => row.method),
   },
   yAxis: { type: 'value', minInterval: 1 },
@@ -188,22 +187,26 @@ const distributionOption = computed(() => ({
       barMaxWidth: 32,
       data: recipeDistribution.value.map((row) => row.count),
       itemStyle: { borderRadius: [4, 4, 0, 0] },
-      label: { show: true, position: 'top', color: '#606266' },
+      label: { show: true, position: 'top', color: '#53665a' },
     },
   ],
 }))
 </script>
 
 <template>
-  <PageContainer title="数据统计">
-    <!-- 右上角操作区：时间范围切换（本周 / 近 4 周 / 近 8 周） -->
-    <template #extra>
-      <el-radio-group v-model="range" size="default">
-        <el-radio-button v-for="item in RANGE_OPTIONS" :key="item.value" :value="item.value">
-          {{ item.label }}
-        </el-radio-button>
-      </el-radio-group>
-    </template>
+  <section class="stats-page">
+    <!-- 页头由本页拥有：标题与原 extra 操作保持对应 -->
+    <header class="page-heading">
+      <h1 class="page-title">数据统计</h1>
+      <!-- 右上角操作区：时间范围切换（本周 / 近 4 周 / 近 8 周） -->
+      <div class="page-actions">
+        <el-radio-group v-model="range" size="default">
+          <el-radio-button v-for="item in RANGE_OPTIONS" :key="item.value" :value="item.value">
+            {{ item.label }}
+          </el-radio-button>
+        </el-radio-group>
+      </div>
+    </header>
 
     <!-- 3 图网格：每张图的标题 / 高度 / loading / 空态由 ChartCard 统一处理 -->
     <div class="stats__grid">
@@ -244,7 +247,7 @@ const distributionOption = computed(() => ({
       <span>② 品类占比：优先按已确认核算的实际金额；没有核算数据时回退为计划食材的预估金额。</span>
       <span>③ 菜谱分布：菜谱库上架菜谱按烹饪方式计数，为全库口径，不随时间范围变化。</span>
     </div>
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">
@@ -255,8 +258,8 @@ const distributionOption = computed(() => ({
   gap: $spacing-md;
 }
 
-// 中屏（≤1200px）：3 张图排不下时改成 2 列（第 3 张换行），避免图表被挤到不可读
-@media (max-width: 1200px) {
+// 平板按统一 1024px 断点排两列，保留三张图表原有的数据口径
+@media (max-width: $bp-tablet) {
   .stats__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

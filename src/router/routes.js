@@ -91,7 +91,8 @@ export const asyncRoutes = [
         path: 'settings',
         name: 'Settings',
         component: FamilySettings,
-        meta: { title: '家庭设置', icon: 'Setting', roles: ['family'] },
+        // 第二轮沿用设置页承接「我的」，只改入口名称，家庭功能按后续阶段扩展。
+        meta: { title: '我的', icon: 'Setting', roles: ['family'] },
       },
     ],
   },

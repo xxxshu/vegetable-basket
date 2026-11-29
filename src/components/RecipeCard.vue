@@ -78,7 +78,7 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
 </template>
 
 <style scoped lang="scss">
-// 卡片：白底 + 圆角 + 阴影，悬停微微上浮提示可点击
+// 菜谱以图片和菜名为主，默认仅描边，避免整页叠加阴影
 .recipe-card {
   display: flex;
   flex-direction: column;
@@ -87,13 +87,12 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
   background-color: $bg-white;
   border: 1px solid $border-color-light;
   border-radius: $radius-md;
-  box-shadow: $shadow-card;
   transition:
     transform 0.2s,
     box-shadow 0.2s;
 
   &:hover {
-    transform: translateY(-3px);
+    transform: translateY(-2px);
     box-shadow: $shadow-hover;
   }
 }
@@ -101,7 +100,7 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
 // 封面区：固定 4:3 比例
 .recipe-card__cover {
   position: relative;
-  height: 150px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
 }
 
@@ -112,7 +111,7 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
   object-fit: cover;
 }
 
-// 封面占位：主色渐变 + 菜名首字（无封面 / 图片加载失败时兜底）
+// 无图时以品牌浅底和首字兜底，不编造菜谱照片
 .recipe-card__cover-placeholder {
   display: flex;
   align-items: center;
@@ -121,13 +120,8 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
   height: 100%;
   font-size: 44px;
   font-weight: 700;
-  color: $bg-white;
-  background: linear-gradient(
-    135deg,
-    $color-primary-dark 0%,
-    $color-primary 60%,
-    $color-primary-light 100%
-  );
+  color: $color-primary;
+  background-color: rgba($color-primary, 0.08);
 }
 
 // 收藏按钮样式已在 R3 验收整改中移除（收藏功能整体删除）
@@ -200,6 +194,7 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
 // 标签行：品类 + 烹饪方式
 .recipe-card__tags {
   display: flex;
+  flex-wrap: wrap;
   gap: $spacing-xs;
   margin-top: $spacing-xs;
 }
@@ -207,7 +202,7 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
 // 手机断点：2 列卡片变窄后降低封面高度、收紧内边距，避免内容挤成一团
 @media (max-width: $bp-mobile) {
   .recipe-card__cover {
-    height: 110px;
+    aspect-ratio: 4 / 3;
   }
 
   .recipe-card__body {

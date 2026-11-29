@@ -40,6 +40,7 @@ const breadcrumbs = computed(() =>
  * 点击 logo 回到角色首页（'/' 会按角色重定向到管理端首页）
  */
 function goHome() {
+  // 管理首页沿用现有角色重定向。
   router.replace('/')
 }
 
@@ -48,6 +49,7 @@ function goHome() {
  * @param {string} command el-dropdown-item 的 command 值
  */
 function handleCommand(command) {
+  // 视觉层只分发命令，退出行为保持共用逻辑。
   if (command === 'logout') logout()
 }
 </script>
@@ -58,10 +60,10 @@ function handleCommand(command) {
     <!-- 左侧菜单栏：折叠宽度 64px，展开 220px -->
     <el-aside class="admin-layout__aside" :width="isCollapse ? '64px' : '220px'">
       <!-- 品牌区：图标 + 名称（折叠时只留图标） -->
-      <div class="admin-layout__brand" @click="goHome">
+      <button type="button" class="admin-layout__brand" aria-label="返回管理首页" @click="goHome">
         <el-icon class="admin-layout__logo"><Food /></el-icon>
         <span v-show="!isCollapse" class="admin-layout__brand-text">菜篮子 · 管理端</span>
-      </div>
+      </button>
 
       <!-- 侧边菜单：由路由表生成，折叠时只显示图标（只看管理端路由子树） -->
       <AppMenu mode="vertical" :collapse="isCollapse" root-name="AdminRoot" />
@@ -73,7 +75,12 @@ function handleCommand(command) {
       <el-header class="admin-layout__header" height="64px">
         <div class="admin-layout__header-left">
           <!-- 折叠按钮：图标随状态切换 -->
-          <el-button text class="admin-layout__collapse" @click="isCollapse = !isCollapse">
+          <el-button
+            text
+            class="admin-layout__collapse"
+            :aria-label="isCollapse ? '展开导航' : '收起导航'"
+            @click="isCollapse = !isCollapse"
+          >
             <el-icon>
               <Fold v-if="!isCollapse" />
               <Expand v-else />
@@ -91,11 +98,11 @@ function handleCommand(command) {
 
         <!-- 用户下拉：显示昵称与角色，可退出登录 -->
         <el-dropdown trigger="click" @command="handleCommand">
-          <span class="admin-layout__user-trigger">
+          <button type="button" class="admin-layout__user-trigger" aria-label="打开账号菜单">
             <el-avatar :size="28" class="admin-layout__avatar">{{ avatarText }}</el-avatar>
             <span class="admin-layout__nickname">{{ nickname }}</span>
             <el-icon><ArrowDown /></el-icon>
-          </span>
+          </button>
           <template #dropdown>
             <el-dropdown-menu>
               <el-dropdown-item disabled>{{ roleText }}</el-dropdown-item>
@@ -122,11 +129,17 @@ function handleCommand(command) {
   min-height: 100vh;
 }
 
-// 左侧栏：白底 + 右侧分割线，宽度变化有过渡动画
+// 管理端深绿导航与家庭端共享主色，侧栏保持可达
 .admin-layout__aside {
+  --el-menu-text-color: #dbe8da;
+  --el-menu-active-color: #ffffff;
+  --el-menu-hover-bg-color: #{rgba($bg-white, 0.08)};
+  position: sticky;
+  top: 0;
+  flex-shrink: 0;
+  height: 100vh;
   overflow: hidden;
-  background-color: $bg-white;
-  border-right: 1px solid $border-color-light;
+  background-color: $color-primary-dark;
   transition: width 0.2s;
 }
 
@@ -137,6 +150,10 @@ function handleCommand(command) {
   gap: $spacing-sm;
   height: 64px;
   padding: 0 $spacing-md;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 0;
   overflow: hidden;
   cursor: pointer;
   user-select: none;
@@ -146,14 +163,14 @@ function handleCommand(command) {
 .admin-layout__logo {
   flex-shrink: 0;
   font-size: 22px;
-  color: $color-primary;
+  color: $bg-white;
 }
 
 // 品牌名称：不换行，折叠时由 v-show 隐藏
 .admin-layout__brand-text {
   font-size: $font-size-md;
   font-weight: 600;
-  color: $text-primary;
+  color: $bg-white;
   white-space: nowrap;
 }
 
@@ -177,11 +194,13 @@ function handleCommand(command) {
   display: flex;
   align-items: center;
   gap: $spacing-md;
+  min-width: 0;
 }
 
 // 折叠按钮：去掉默认内边距，图标更紧凑
 .admin-layout__collapse {
-  padding: 0 $spacing-xs;
+  min-width: 44px;
+  min-height: 44px;
   font-size: 18px;
 }
 
@@ -190,8 +209,12 @@ function handleCommand(command) {
   display: flex;
   align-items: center;
   gap: $spacing-sm;
+  min-height: 44px;
+  padding: 0 $spacing-xs;
+  color: $text-regular;
+  background: transparent;
+  border: 0;
   cursor: pointer;
-  outline: none;
 }
 
 // 文字头像：主色浅底 + 主色文字
@@ -206,9 +229,13 @@ function handleCommand(command) {
   color: $text-regular;
 }
 
-// 内容区：浅灰底 + 统一内边距
+// 内容区限宽；表格在自己容器内滚动，不把整个页面撑宽
 .admin-layout__main {
-  padding: $spacing-lg;
+  width: 100%;
+  max-width: calc(#{$content-max-width} + #{$spacing-xl * 2});
+  margin: 0 auto;
+  padding: $spacing-xl;
+  overflow: visible;
   background-color: $bg-page;
 }
 
@@ -217,9 +244,62 @@ function handleCommand(command) {
   border-right: none;
 }
 
-// 选中菜单项：主色文字 + 主色浅底
+// 菜单项边缘略收进，激活态比侧栏亮一级
+:deep(.el-menu-item) {
+  margin: $spacing-xs $spacing-sm;
+  border-radius: $radius-sm;
+}
+
+// 当前管理模块用白字与浅色底共同标记。
 :deep(.el-menu-item.is-active) {
-  color: $color-primary;
-  background-color: rgba($color-primary, 0.08);
+  color: $bg-white;
+  font-weight: 600;
+  background-color: rgba($bg-white, 0.14);
+}
+
+// 小屏使用现有图标导航，保留所有管理入口；不增加一套菜单或设备检测。
+@media (max-width: $bp-mobile) {
+  .admin-layout__aside {
+    width: 64px;
+  }
+
+  // 品牌只保留图标，标题和账号昵称收起以让出操作空间。
+  .admin-layout__brand-text,
+  .admin-layout__nickname,
+  .admin-layout__collapse {
+    display: none;
+  }
+
+  // 此断点固定窄侧栏，因此不受桌面折叠状态影响。
+  :deep(.el-menu) {
+    width: 64px;
+  }
+
+  // 图标仍有原菜单标题可读，视觉只保留图标。
+  :deep(.el-menu-item) {
+    justify-content: center;
+    padding: 0 !important;
+  }
+
+  // 桌面未折叠时的 title 插槽文字在窄侧栏隐藏。
+  :deep(.el-menu-item > span) {
+    display: none;
+  }
+
+  // 图标水平居中，不额外占右边距。
+  :deep(.el-menu-item .el-icon) {
+    margin-right: 0;
+  }
+
+  // 页头与内容同时收窄，不让侧栏挤出横向滚动。
+  .admin-layout__header {
+    gap: $spacing-sm;
+    padding: 0 $spacing-md;
+  }
+
+  // 正文保留手机端可读的边缘。
+  .admin-layout__main {
+    padding: $spacing-md;
+  }
 }
 </style>

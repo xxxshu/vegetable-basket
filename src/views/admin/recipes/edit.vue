@@ -14,7 +14,6 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { getCategories, getIngredients } from '@/api/dict'
 import { createRecipe, getRecipeDetail, updateRecipe } from '@/api/recipe'
-import PageContainer from '@/components/PageContainer.vue'
 import UploadImage from '@/components/UploadImage.vue'
 import { DIFFICULTY, METHODS, UNITS } from '@/utils/constants'
 
@@ -246,20 +245,24 @@ async function handleSubmit() {
 
 <template>
   <!-- 页面容器：右上角放保存 / 返回 -->
-  <PageContainer :title="pageTitle">
-    <template #extra>
-      <el-button @click="router.push('/admin/recipes')">返回列表</el-button>
-      <!-- 导入菜谱只读：保存按钮置灰，避免用户误以为能改 -->
-      <el-button
-        type="primary"
-        :loading="submitting"
-        :disabled="readOnly"
-        :title="readOnly ? '导入菜谱为只读数据' : '保存'"
-        @click="handleSubmit"
-      >
-        保存
-      </el-button>
-    </template>
+  <section class="recipe-edit-page">
+    <!-- 标题与操作直接归当前页面，表格和表单自行分组 -->
+    <header class="page-heading">
+      <h1 class="page-title">{{ pageTitle }}</h1>
+      <div class="page-actions">
+        <el-button @click="router.push('/admin/recipes')">返回列表</el-button>
+        <!-- 导入菜谱只读：保存按钮置灰，避免用户误以为能改 -->
+        <el-button
+          type="primary"
+          :loading="submitting"
+          :disabled="readOnly"
+          :title="readOnly ? '导入菜谱为只读数据' : '保存'"
+          @click="handleSubmit"
+        >
+          保存
+        </el-button>
+      </div>
+    </header>
 
     <!-- 只读提示：导入菜谱来自构建脚本，管理端只能查看 -->
     <el-alert
@@ -453,10 +456,18 @@ async function handleSubmit() {
         <el-button plain class="recipe-edit__add" @click="addStep">+ 添加步骤</el-button>
       </div>
     </el-form>
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">
+// 编辑表单本身是工作区，页头操作仍在表单外，避免再套页面卡片。
+.recipe-edit-page :deep(.el-form) {
+  padding: $spacing-lg;
+  background-color: $bg-white;
+  border: 1px solid $border-color-light;
+  border-radius: $radius-md;
+}
+
 // 只读提示条：与表单之间留出间距
 .recipe-edit__alert {
   margin-bottom: $spacing-md;
@@ -577,5 +588,55 @@ async function handleSubmit() {
 // 添加行按钮：左对齐、宽度自适应
 .recipe-edit__add {
   align-self: flex-start;
+}
+
+// 手机编辑区按字段向下排列，封面和动态行不再依赖桌面固定宽度。
+@media (max-width: $bp-mobile) {
+  .recipe-edit-page :deep(.el-form) {
+    padding: $spacing-md;
+  }
+
+  // 标签转到输入上方，侧栏仍存在时也不会吃掉输入宽度。
+  .recipe-edit-page :deep(.el-form-item) {
+    display: block;
+  }
+
+  // 保留可见字段标签，去掉桌面预留的固定标签宽度。
+  .recipe-edit-page :deep(.el-form-item__label) {
+    justify-content: flex-start;
+    width: auto !important;
+    padding-bottom: $spacing-xs;
+  }
+
+  // 封面独占一行，基础资料不再被挤窄。
+  .recipe-edit__top {
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+
+  // 封面和营养字段限制在当前可用区域内。
+  .recipe-edit__cover {
+    width: 100%;
+  }
+
+  // 营养项和动态行在小屏保持自然阅读顺序。
+  .recipe-edit__nutrition {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  // 动态食材与步骤分行显示，原添加/移除行为保持。
+  .recipe-edit__row,
+  .recipe-edit__step {
+    flex-wrap: wrap;
+    padding: $spacing-sm;
+  }
+
+  // 长下拉与文本区域能缩进小屏，而非撑宽页面。
+  .recipe-edit__ingredient,
+  .recipe-edit__step-content {
+    width: 100%;
+    min-width: 0;
+    flex-basis: 100%;
+  }
 }
 </style>

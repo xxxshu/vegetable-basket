@@ -12,7 +12,6 @@ import { Delete, EditPen } from '@element-plus/icons-vue'
 import { getCategories } from '@/api/dict'
 import { createPantryItem, deletePantryItem, getPantry, updatePantryItem } from '@/api/pantry'
 import EmptyState from '@/components/EmptyState.vue'
-import PageContainer from '@/components/PageContainer.vue'
 import { addDays, formatDate } from '@/utils/date'
 import { FOOD_CATEGORY_DISPLAY_ORDER, FOOD_CATEGORY_FALLBACK_NAMES } from '@/utils/foodCategory'
 
@@ -297,16 +296,20 @@ onMounted(loadData)
 
 <template>
   <!-- R6 整改：页面更名「冰箱」 -->
-  <PageContainer title="冰箱">
-    <!-- 右上角：视图切换 + 手动添加入口 -->
-    <template #extra>
-      <!-- 视图切换：按分类（7 个品类折叠面板）/ 按临期（优先食用 + 稍后食用） -->
-      <el-radio-group v-model="viewMode" size="small">
-        <el-radio-button value="category">按分类</el-radio-button>
-        <el-radio-button value="expiry">按临期</el-radio-button>
-      </el-radio-group>
-      <el-button type="primary" @click="openCreate">手动添加</el-button>
-    </template>
+  <section class="pantry-page">
+    <!-- 页头由本页拥有：标题与原 extra 操作保持对应 -->
+    <header class="page-heading">
+      <h1 class="page-title">冰箱</h1>
+      <!-- 右上角：视图切换 + 手动添加入口 -->
+      <div class="page-actions">
+        <!-- 视图切换：按分类（7 个品类折叠面板）/ 按临期（优先食用 + 稍后食用） -->
+        <el-radio-group v-model="viewMode" size="small">
+          <el-radio-button value="category">按分类</el-radio-button>
+          <el-radio-button value="expiry">按临期</el-radio-button>
+        </el-radio-group>
+        <el-button type="primary" @click="openCreate">手动添加</el-button>
+      </div>
+    </header>
 
     <!-- 加载中：骨架屏占位，避免先闪一下空态 -->
     <div v-if="loading" class="pantry__loading">
@@ -455,7 +458,7 @@ onMounted(loadData)
         </el-button>
       </template>
     </el-dialog>
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">
@@ -492,6 +495,7 @@ onMounted(loadData)
 // 单个折叠面板：描边圆角，内容不溢出
 .pantry__collapse :deep(.el-collapse-item) {
   overflow: hidden;
+  background-color: $bg-white;
   border: 1px solid $border-color-light;
   border-radius: $radius-md;
 }
@@ -502,12 +506,13 @@ onMounted(loadData)
   border-bottom: none;
 }
 
-// 面板标题行：加左右内边距避免文字贴边框；浅灰底和内容区分
+// 分组标题和食材共用白底，以边线与字重区分层次
 .pantry__collapse :deep(.el-collapse-item__header) {
   height: auto;
-  min-height: 44px;
+  min-height: 52px;
   padding: 0 $spacing-md;
-  background-color: $bg-page;
+  background-color: $bg-white;
+  border-bottom: 1px solid $border-color-light;
 }
 
 // 面板内容：去掉 Element Plus 默认底部留白，间距交给每个条目
@@ -579,7 +584,7 @@ onMounted(loadData)
   flex-direction: column;
   gap: $spacing-xs;
   padding: $spacing-sm $spacing-md;
-  border-bottom: 1px dashed $border-color-light;
+  border-bottom: 1px solid $border-color-light;
 
   // 最后一条：去掉分隔线，保留底部内边距
   &:last-child {

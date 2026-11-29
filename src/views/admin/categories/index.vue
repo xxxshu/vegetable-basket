@@ -8,7 +8,6 @@
 import { computed, reactive, ref } from 'vue'
 
 import { createCategory, deleteCategory, getCategoryPage, updateCategory } from '@/api/dict'
-import PageContainer from '@/components/PageContainer.vue'
 import ProTable from '@/components/ProTable.vue'
 import SearchForm from '@/components/SearchForm.vue'
 
@@ -140,11 +139,15 @@ async function handleDelete(row) {
 </script>
 
 <template>
-  <PageContainer title="分类管理">
-    <!-- 右上角：新增分类 -->
-    <template #extra>
-      <el-button type="primary" @click="openCreate">新增分类</el-button>
-    </template>
+  <section class="categories-page">
+    <!-- 标题与操作直接归当前页面，表格和表单自行分组 -->
+    <header class="page-heading">
+      <h1 class="page-title">分类管理</h1>
+      <!-- 右上角：新增分类 -->
+      <div class="page-actions">
+        <el-button type="primary" @click="openCreate">新增分类</el-button>
+      </div>
+    </header>
 
     <!-- 搜索：名称 / 类型 -->
     <SearchForm v-model="filters" :fields="filterFields" :show-search="false" />
@@ -216,7 +219,7 @@ async function handleDelete(row) {
         </el-button>
       </template>
     </el-dialog>
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">

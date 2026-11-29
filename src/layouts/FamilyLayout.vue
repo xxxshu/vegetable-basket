@@ -35,6 +35,7 @@ const roleText = computed(() => (userStore.role === 'admin' ? '管理员' : '家
  * 点击 logo 回到角色首页：'/' 会按角色重定向（家庭 → 菜谱，管理 → 管理端）
  */
 function goHome() {
+  // 首页仍由路由守卫按角色选择，不在视觉层复制权限判断。
   router.replace('/')
 }
 
@@ -43,6 +44,7 @@ function goHome() {
  * @param {string} command el-dropdown-item 的 command 值
  */
 function handleCommand(command) {
+  // 复用已有退出确认与登录态清理。
   if (command === 'logout') logout()
 }
 </script>
@@ -53,21 +55,21 @@ function handleCommand(command) {
     <!-- 顶部导航栏 -->
     <el-header class="family-layout__header" height="64px">
       <!-- 品牌区：点击回首页 -->
-      <div class="family-layout__brand" @click="goHome">
+      <button type="button" class="family-layout__brand" @click="goHome">
         <el-icon class="family-layout__logo"><Food /></el-icon>
         <span class="family-layout__brand-text">家庭菜篮子</span>
-      </div>
+      </button>
 
       <!-- 顶部菜单：由路由表生成，当前地址自动高亮（只看家庭端路由子树） -->
       <AppMenu class="family-layout__menu" mode="horizontal" root-name="FamilyRoot" />
 
       <!-- 用户下拉：显示昵称与角色，可退出登录 -->
       <el-dropdown class="family-layout__user" trigger="click" @command="handleCommand">
-        <span class="family-layout__user-trigger">
+        <button type="button" class="family-layout__user-trigger" aria-label="打开账号菜单">
           <el-avatar :size="28" class="family-layout__avatar">{{ avatarText }}</el-avatar>
           <span class="family-layout__nickname">{{ nickname }}</span>
           <el-icon><ArrowDown /></el-icon>
-        </span>
+        </button>
         <template #dropdown>
           <el-dropdown-menu>
             <el-dropdown-item disabled>{{ roleText }}</el-dropdown-item>
@@ -100,7 +102,7 @@ function handleCommand(command) {
   min-height: 100vh;
 }
 
-// 顶部导航：白底 + 底边线，吸顶滚动时不遮挡内容
+// 顶部导航：和正文共享左右边缘，滚动时保持导航可达
 .family-layout__header {
   position: sticky;
   top: 0;
@@ -108,7 +110,7 @@ function handleCommand(command) {
   display: flex;
   align-items: center;
   gap: $spacing-lg;
-  padding: 0 $spacing-lg;
+  padding: 0 max(#{$spacing-xl}, calc((100% - #{$content-max-width}) / 2));
   background-color: $bg-white;
   border-bottom: 1px solid $border-color-light;
 }
@@ -118,21 +120,27 @@ function handleCommand(command) {
   display: flex;
   align-items: center;
   gap: $spacing-sm;
+  flex-shrink: 0;
+  padding: 0;
+  min-height: 44px;
+  color: $color-primary;
+  background: transparent;
+  border: 0;
   cursor: pointer;
   user-select: none;
 }
 
 // 品牌图标：主色
 .family-layout__logo {
-  font-size: 22px;
+  font-size: 26px;
   color: $color-primary;
 }
 
 // 品牌名称：加粗，作为页面左上角标识
 .family-layout__brand-text {
   font-size: $font-size-md;
-  font-weight: 600;
-  color: $text-primary;
+  font-weight: 700;
+  color: $color-primary-dark;
   white-space: nowrap;
 }
 
@@ -147,8 +155,12 @@ function handleCommand(command) {
   display: flex;
   align-items: center;
   gap: $spacing-sm;
+  min-height: 44px;
+  padding: 0 $spacing-xs;
+  color: $text-regular;
+  background: transparent;
+  border: 0;
   cursor: pointer;
-  outline: none;
 }
 
 // 文字头像：主色浅底 + 主色文字
@@ -167,10 +179,37 @@ function handleCommand(command) {
   white-space: nowrap;
 }
 
-// 内容区：浅灰底 + 统一内边距
+// 页面直接铺在暖底上；宽屏限宽，避免表单和卡片无限拉伸
 .family-layout__main {
-  padding: $spacing-lg;
+  width: 100%;
+  max-width: calc(#{$content-max-width} + #{$spacing-xl * 2});
+  margin: 0 auto;
+  padding: $spacing-xl;
+  overflow: visible;
   background-color: $bg-page;
+}
+
+// 平板导航收紧间距，原有全部菜单仍能容纳。
+@media (min-width: #{$bp-mobile + 1px}) and (max-width: $bp-tablet) {
+  .family-layout__header {
+    gap: $spacing-md;
+    padding: 0 $spacing-xl;
+  }
+
+  // 中屏优先显示菜单，账号仍可通过头像访问。
+  .family-layout__nickname {
+    display: none;
+  }
+
+  // 菜单减少横向内边距，不改变导航项。
+  :deep(.el-menu-item) {
+    padding: 0 10px;
+  }
+
+  // 平板保留全部入口的文字，给最后一个菜单项与账号按钮留出独立的点击区。
+  :deep(.el-menu--horizontal .el-menu-item .el-icon) {
+    display: none;
+  }
 }
 
 // 手机断点（≤768px）：隐藏顶部菜单，收窄页头，内容区为底部 Tab 预留空间
@@ -187,7 +226,12 @@ function handleCommand(command) {
 
   // 品牌文字缩小，给头像留空间
   .family-layout__brand-text {
-    font-size: $font-size-base;
+    font-size: $font-size-md;
+  }
+
+  // 手机菜单隐藏后，把账号入口推到最右。
+  .family-layout__user {
+    margin-left: auto;
   }
 
   // 昵称在手机上隐藏（只留头像），点击头像仍可退出登录
@@ -204,13 +248,23 @@ function handleCommand(command) {
 
 // 顶部菜单样式微调：去掉默认底边线，选中项用主色下划线
 :deep(.el-menu--horizontal) {
+  --el-menu-horizontal-height: 40px;
   border-bottom: none;
   background-color: transparent;
 }
 
-// 选中菜单项：主色文字 + 主色下划线
+// 桌面导航使用浅绿选中底，和底部 Tab 的状态保持同一语言
+:deep(.el-menu--horizontal .el-menu-item) {
+  margin: 0 2px;
+  border-bottom: none;
+  border-radius: $radius-sm;
+}
+
+// 激活态同时有底色和字重，避免只靠色相辨认。
 :deep(.el-menu--horizontal .el-menu-item.is-active) {
   color: $color-primary;
-  border-bottom: 2px solid $color-primary;
+  font-weight: 600;
+  background-color: rgba($color-primary, 0.08);
+  border-bottom: none;
 }
 </style>

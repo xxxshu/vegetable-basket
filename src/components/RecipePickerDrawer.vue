@@ -180,7 +180,7 @@ watch(
   gap: $spacing-md;
   min-height: 200px;
 
-  @media (max-width: 900px) {
+  @media (max-width: $bp-tablet) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -45,7 +45,8 @@ const menus = computed(() => {
 })
 
 // 当前高亮菜单：跟随地址栏变化（el-menu 的 :default-active 是响应式的）
-const activePath = computed(() => route.path)
+// 文图页复用菜谱入口，隐藏的阅读页也保留明确的桌面导航位置。
+const activePath = computed(() => (route.path.startsWith('/recipes/') ? '/recipes' : route.path))
 
 /**
  * 根据路由 meta.icon 取图标组件
@@ -77,16 +78,25 @@ function getIcon(iconName) {
           <span>{{ item.title }}</span>
         </template>
         <!-- 分组内的子菜单项 -->
-        <el-menu-item v-for="child in item.children" :key="child.path" :index="child.path">
+        <el-menu-item
+          v-for="child in item.children"
+          :key="child.path"
+          :index="child.path"
+          :aria-label="child.title"
+        >
           <el-icon v-if="child.icon"><component :is="getIcon(child.icon)" /></el-icon>
-          <template #title>{{ child.title }}</template>
+          <template #title
+            ><span>{{ child.title }}</span></template
+          >
         </el-menu-item>
       </el-sub-menu>
 
-      <el-menu-item v-else :index="item.path">
+      <el-menu-item v-else :index="item.path" :aria-label="item.title">
         <!-- 图标放在默认插槽，标题放在 title 插槽：折叠时 el-menu 会自动处理标题显隐 -->
         <el-icon v-if="item.icon"><component :is="getIcon(item.icon)" /></el-icon>
-        <template #title>{{ item.title }}</template>
+        <template #title
+          ><span>{{ item.title }}</span></template
+        >
       </el-menu-item>
     </template>
   </el-menu>

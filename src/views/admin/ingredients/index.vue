@@ -16,7 +16,6 @@ import {
   getIngredientPage,
   updateIngredient,
 } from '@/api/dict'
-import PageContainer from '@/components/PageContainer.vue'
 import ProTable from '@/components/ProTable.vue'
 import SearchForm from '@/components/SearchForm.vue'
 
@@ -237,11 +236,15 @@ onMounted(async () => {
 </script>
 
 <template>
-  <PageContainer title="食材字典">
-    <!-- 右上角：新增食材 -->
-    <template #extra>
-      <el-button type="primary" @click="openCreate">新增食材</el-button>
-    </template>
+  <section class="ingredients-page">
+    <!-- 标题与操作直接归当前页面，表格和表单自行分组 -->
+    <header class="page-heading">
+      <h1 class="page-title">食材字典</h1>
+      <!-- 右上角：新增食材 -->
+      <div class="page-actions">
+        <el-button type="primary" @click="openCreate">新增食材</el-button>
+      </div>
+    </header>
 
     <!-- 搜索：名称/别名、品类 -->
     <SearchForm v-model="filters" :fields="filterFields" :show-search="false" />
@@ -381,7 +384,7 @@ onMounted(async () => {
         </el-button>
       </template>
     </el-dialog>
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">

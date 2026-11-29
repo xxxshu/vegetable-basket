@@ -6,22 +6,22 @@
 // ============================================================
 
 // ---------- 主题色 ----------
-$color-primary: #4caf50; // 主色（蔬菜绿）：主按钮、选中态、品牌区
-$color-primary-light: #81c784; // 主色浅：hover 背景、轻量标记
-$color-primary-dark: #388e3c; // 主色深：active、强调文字
-$color-accent: #ff9800; // 辅助橙：预算、临期等需要"提醒但不报错"的强调
-$color-danger: #f56c6c; // 危险红：删除、错误、超预算提示
+$color-primary: #205c45; // 深绿：主操作与导航选中态，在浅底和白底上保持清晰对比
+$color-primary-light: #367658; // 较亮的绿：悬停反馈，不用于低对比的正文
+$color-primary-dark: #174633; // 深绿按下态：与默认态保持同一色系
+$color-accent: #946318; // 暖褐：预算、临期提醒，白底上也能读清
+$color-danger: #b9473e; // 砖红：删除与错误，和日常主操作分离
 
 // ---------- 文字 ----------
-$text-primary: #303133; // 主要文字：标题、正文
-$text-regular: #606266; // 常规文字：次要说明
-$text-secondary: #909399; // 辅助文字：占位、时间戳
-$text-placeholder: #c0c4cc; // 输入框占位文字
+$text-primary: #243d32; // 墨绿：标题、正文
+$text-regular: #53665a; // 次要说明：保留足够对比，避免手机阅读发灰
+$text-secondary: #67766c; // 辅助文字：计数、时间与帮助文案
+$text-placeholder: #67766c; // 占位文字同样需要可读，不能淡到接近背景
 
 // ---------- 边框与背景 ----------
-$border-color: #dcdfe6; // 常规边框：输入框、分割线
-$border-color-light: #e4e7ed; // 浅边框：卡片描边
-$bg-page: #f5f7fa; // 页面背景：浅灰，让白色卡片"浮"起来
+$border-color: #d4ddd2; // 输入框、操作边界
+$border-color-light: #e1e7dc; // 分组分隔：弱化框线，让数据先被看到
+$bg-page: #f5f6f0; // 浅暖底：厨房日常使用场景，和白色任务区域区分
 $bg-white: #ffffff; // 卡片 / 内容区背景
 
 // ---------- 间距：主节奏按 8 的倍数，xs 用于半格微调 ----------
@@ -33,9 +33,9 @@ $spacing-xl: 32px;
 $spacing-xxl: 48px;
 
 // ---------- 圆角 ----------
-$radius-sm: 4px; // 小圆角：标签、输入框
-$radius-md: 8px; // 中圆角：卡片、弹窗
-$radius-lg: 16px; // 大圆角：大卡片、品牌区
+$radius-sm: 8px; // 小圆角：输入框、按钮
+$radius-md: 12px; // 中圆角：内容分组、菜谱卡片
+$radius-lg: 16px; // 大圆角：弹窗、抽屉
 
 // ---------- 字号 ----------
 $font-size-xs: 12px;
@@ -46,8 +46,11 @@ $font-size-lg: 20px;
 $font-size-xl: 28px;
 
 // ---------- 阴影 ----------
-$shadow-card: 0 2px 12px rgba(0, 0, 0, 0.08); // 卡片默认阴影
-$shadow-hover: 0 6px 20px rgba(0, 0, 0, 0.12); // 卡片 hover / 强调阴影
+$shadow-card: 0 4px 16px rgba(31, 61, 43, 0.05); // 仅用于需要浮起的面板
+$shadow-hover: 0 8px 24px rgba(31, 61, 43, 0.1); // 菜谱悬停与弹层
+
+// ---------- 页面排版：共享宽度，不再通过组件包住每页内容 ----------
+$content-max-width: 1280px; // 宽屏内容居中，避免表单和正文无限拉长
 
 // ---------- 响应式断点（R2：移动端骨架） ----------
 // 桌面优先：默认写桌面样式，窄屏用 @media (max-width: ...) 覆盖

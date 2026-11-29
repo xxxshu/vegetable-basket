@@ -32,8 +32,10 @@ const visibleTabs = computed(() => tabs.filter((tab) => tab.roles.includes(userS
  * - /recipes/10180 这类详情页也要让「菜谱」高亮，所以用 startsWith 前缀匹配
  */
 function isActive(tab) {
+  // 文图页仍属于菜谱入口，保持原来的前缀匹配。
   if (tab.path === '/recipes')
     return route.path === '/recipes' || route.path.startsWith('/recipes/')
+  // 其他入口暂时只有一个业务页面，不提前接入后续计划子路由。
   return route.path === tab.path
 }
 </script>
@@ -47,6 +49,7 @@ function isActive(tab) {
       :to="tab.path"
       class="bottom-tab__item"
       :class="{ 'is-active': isActive(tab) }"
+      :aria-current="isActive(tab) ? 'page' : undefined"
     >
       <el-icon class="bottom-tab__icon"><component :is="tab.icon" /></el-icon>
       <span class="bottom-tab__label">{{ tab.label }}</span>
@@ -80,17 +83,32 @@ function isActive(tab) {
   gap: 2px;
   height: $bottom-tab-height;
   color: $text-secondary;
+  transition: color 0.15s;
   // 去掉移动端点击时的蓝色高亮块
   -webkit-tap-highlight-color: transparent;
 
   &.is-active {
     color: $color-primary;
+    font-weight: 600;
+  }
+
+  // 触摸/鼠标按下反馈只改变底色，不让固定导航移动。
+  &:active {
+    background-color: rgba($color-primary, 0.06);
   }
 }
 
 // Tab 图标
 .bottom-tab__icon {
+  width: 44px;
+  height: 26px;
   font-size: 20px;
+  border-radius: $radius-sm;
+}
+
+// 当前入口图标有浅绿承托，和桌面导航相同。
+.is-active .bottom-tab__icon {
+  background-color: rgba($color-primary, 0.1);
 }
 
 // Tab 文字：小号，避免 5 列在 375px 屏挤出换行

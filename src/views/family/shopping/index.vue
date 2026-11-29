@@ -15,7 +15,6 @@ import { Delete } from '@element-plus/icons-vue'
 import { getIngredients } from '@/api/dict'
 import { getPlan } from '@/api/plan'
 import EmptyState from '@/components/EmptyState.vue'
-import PageContainer from '@/components/PageContainer.vue'
 import { useShoppingStore } from '@/stores'
 import { UNITS } from '@/utils/constants'
 import { formatWeekRange, getWeekStart } from '@/utils/date'
@@ -466,15 +465,19 @@ const printRows = computed(() => {
 
 <template>
   <!-- 页面容器：仅本周（R5 删除周切换） -->
-  <PageContainer title="采购清单">
-    <template #extra>
-      <div class="shopping__extra">
-        <span class="shopping__range">{{ rangeText }}</span>
-        <span v-if="planBudgetFen !== null" class="shopping__budget">
-          本周预算 {{ formatMoney(planBudgetFen) }}
-        </span>
+  <section class="shopping-page">
+    <!-- 页头由本页拥有：标题与原 extra 操作保持对应 -->
+    <header class="page-heading">
+      <h1 class="page-title">采购清单</h1>
+      <div class="page-actions">
+        <div class="shopping__extra">
+          <span class="shopping__range">{{ rangeText }}</span>
+          <span v-if="planBudgetFen !== null" class="shopping__budget">
+            本周预算 {{ formatMoney(planBudgetFen) }}
+          </span>
+        </div>
       </div>
-    </template>
+    </header>
 
     <!-- 双 Tab：采购清单 / 核算清单 -->
     <el-tabs v-model="activeTab" class="shopping__tabs">
@@ -936,7 +939,7 @@ const printRows = computed(() => {
         </el-button>
       </template>
     </el-dialog>
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">
@@ -982,10 +985,11 @@ const printRows = computed(() => {
   gap: $spacing-md;
 }
 
-// 单个品类分组：浅灰底卡片
+// 清单以白色分类分组承载，来源与数量直接在行内展示
 .shopping__group {
   padding: $spacing-md $spacing-lg;
-  background-color: $bg-page;
+  background-color: $bg-white;
+  border: 1px solid $border-color-light;
   border-radius: $radius-md;
 }
 
@@ -996,7 +1000,7 @@ const printRows = computed(() => {
   gap: $spacing-sm;
   padding-bottom: $spacing-sm;
   margin-bottom: $spacing-sm;
-  border-bottom: 1px dashed $border-color;
+  border-bottom: 1px solid $border-color-light;
 }
 
 // 分组标题
@@ -1117,7 +1121,7 @@ const printRows = computed(() => {
 // 核算表头：与核算行保持同样的 4 列网格，明确每列表单含义
 .shopping__table-head {
   display: grid;
-  gap: $spacing-sm;
+  gap: $spacing-md;
   align-items: center;
   padding: $spacing-xs 0;
   font-size: $font-size-xs;
@@ -1125,28 +1129,16 @@ const printRows = computed(() => {
   border-bottom: 1px dashed $border-color;
 }
 
-// 核算表头列宽
-.shopping__table-head--account {
-  grid-template-columns: minmax(120px, 1.2fr) 220px 220px 120px;
-}
-
-// 核算完成后：没有操作列，表头只保留 3 列
-.shopping__table-head--account-done {
-  grid-template-columns: minmax(120px, 1.2fr) 220px 220px;
-}
-
-// 核算行：食材 / 实际分量 / 实际金额 / 操作 四列对齐
+// 核算草稿：表头和明细共享列宽，给分量、金额及单位留空间，平板上随内容区收窄。
+.shopping__table-head--account,
 .shopping__row--account {
-  display: grid;
-  grid-template-columns: minmax(120px, 1.2fr) 220px 220px 120px;
-  align-items: center;
+  grid-template-columns: minmax(120px, 1.2fr) minmax(165px, 1fr) minmax(165px, 1fr) 120px;
 }
 
-// 核算完成后：只保留 3 列（无操作列）
+// 核算完成后：保留三列，使只读数据与表头在不同宽度下保持对齐。
+.shopping__table-head--account-done,
 .shopping__row--account-done {
-  display: grid;
-  grid-template-columns: minmax(120px, 1.2fr) 220px 220px;
-  align-items: center;
+  grid-template-columns: minmax(120px, 1.2fr) minmax(165px, 1fr) minmax(165px, 1fr);
 }
 
 // 表单组：输入框 + 单位文字（用于区分分量/金额）
@@ -1188,7 +1180,7 @@ const printRows = computed(() => {
   white-space: pre-line;
 }
 
-// 固定底部栏：白底 + 顶部阴影
+// 固定操作区用边线分隔，避免和内容卡片重复叠加阴影
 .shopping__footer {
   display: flex;
   flex-wrap: wrap;
@@ -1197,7 +1189,6 @@ const printRows = computed(() => {
   padding: $spacing-md $spacing-lg;
   background-color: $bg-white;
   border-top: 1px solid $border-color-light;
-  box-shadow: 0 -2px 12px rgba(0, 0, 0, 0.06);
 }
 
 // 合计项文字
@@ -1224,9 +1215,9 @@ const printRows = computed(() => {
 // 固定底部栏容器：固定在视口底部，左右与页面内边距对齐
 .shopping__footer-fixed {
   position: fixed;
-  right: $spacing-lg;
+  right: max(#{$spacing-xl}, calc((100% - #{$content-max-width}) / 2));
   bottom: 0;
-  left: $spacing-lg;
+  left: max(#{$spacing-xl}, calc((100% - #{$content-max-width}) / 2));
   z-index: 20;
   border-radius: $radius-md $radius-md 0 0;
   overflow: hidden;
@@ -1451,6 +1442,12 @@ const printRows = computed(() => {
 
   .shopping__footer-actions {
     width: 100%;
+    margin-left: 0;
+  }
+
+  // 底部主操作易触摸，按钮仍由原采购/核算状态控制显隐。
+  .shopping__footer-actions :deep(.el-button) {
+    min-height: 44px;
     margin-left: 0;
   }
 }

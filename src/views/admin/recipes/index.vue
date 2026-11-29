@@ -9,7 +9,6 @@ import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { deleteRecipe, getRecipeList, updateRecipeStatus } from '@/api/recipe'
-import PageContainer from '@/components/PageContainer.vue'
 import ProTable from '@/components/ProTable.vue'
 import SearchForm from '@/components/SearchForm.vue'
 import { DIFFICULTY, ING_CATEGORIES } from '@/utils/constants'
@@ -131,10 +130,14 @@ async function handleDelete(row) {
 
 <template>
   <!-- 页面容器：右上角放新增按钮 -->
-  <PageContainer title="菜谱管理">
-    <template #extra>
-      <el-button type="primary" @click="goCreate">新增菜谱</el-button>
-    </template>
+  <section class="admin-recipes-page">
+    <!-- 标题与操作直接归当前页面，表格和表单自行分组 -->
+    <header class="page-heading">
+      <h1 class="page-title">菜谱管理</h1>
+      <div class="page-actions">
+        <el-button type="primary" @click="goCreate">新增菜谱</el-button>
+      </div>
+    </header>
 
     <!-- 搜索：配置化表单（实时查询，不显示"查询"按钮） -->
     <SearchForm v-model="filters" :fields="filterFields" :show-search="false" />
@@ -207,7 +210,7 @@ async function handleDelete(row) {
         </el-button>
       </template>
     </ProTable>
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">

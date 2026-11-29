@@ -12,7 +12,6 @@ import { DataAnalysis, SwitchButton } from '@element-plus/icons-vue'
 
 import { getIngredients } from '@/api/dict'
 import { getFamily, updateFamily } from '@/api/family'
-import PageContainer from '@/components/PageContainer.vue'
 import { useLogout } from '@/composables/useLogout'
 import { DEFAULT_PANTRY } from '@/utils/constants'
 
@@ -132,11 +131,15 @@ async function handleSave() {
 </script>
 
 <template>
-  <PageContainer title="家庭设置">
-    <!-- 右上角：保存按钮（表单在下方，也方便不用滚到底部就能保存） -->
-    <template #extra>
-      <el-button type="primary" :loading="saving" @click="handleSave">保存设置</el-button>
-    </template>
+  <section class="settings-page">
+    <!-- 页头由本页拥有：标题与原 extra 操作保持对应 -->
+    <header class="page-heading">
+      <h1 class="page-title">我的</h1>
+      <!-- 右上角：保存按钮（表单在下方，也方便不用滚到底部就能保存） -->
+      <div class="page-actions">
+        <el-button type="primary" :loading="saving" @click="handleSave">保存设置</el-button>
+      </div>
+    </header>
 
     <!-- 移动端「我的」聚合入口：桌面隐藏（桌面由顶部菜单与右上角用户下拉承担） -->
     <div class="settings__quick">
@@ -232,13 +235,17 @@ async function handleSave() {
         title="修改忌口 / 常备调料后，已确认的采购清单不会自动变化；重新生成采购清单后生效。"
       />
     </el-form>
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">
 // 设置表单：限制最大宽度，避免在宽屏上输入框被拉得过长
 .settings__form {
-  max-width: 760px;
+  max-width: 880px;
+  padding: $spacing-lg;
+  background-color: $bg-white;
+  border: 1px solid $border-color-light;
+  border-radius: $radius-md;
 }
 
 // 多选下拉：占满一行宽度

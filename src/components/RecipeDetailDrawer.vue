@@ -248,7 +248,7 @@ function handleAdded(item) {
   flex-direction: column;
   gap: $spacing-lg;
   max-height: calc(92vh - 48px);
-  padding-bottom: $spacing-md;
+  padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
   overflow-y: auto;
 }
 

@@ -13,7 +13,6 @@ import { useRouter } from 'vue-router'
 import { addPlanItem, deletePlanItem, getPlan, updatePlanItem, updatePlanBudget } from '@/api/plan'
 import { getRecommendations } from '@/api/recommend'
 import MealCell from '@/components/MealCell.vue'
-import PageContainer from '@/components/PageContainer.vue'
 import RecipeDetailDrawer from '@/components/RecipeDetailDrawer.vue'
 import RecipePickerDrawer from '@/components/RecipePickerDrawer.vue'
 import RecommendDrawer from '@/components/RecommendDrawer.vue'
@@ -328,17 +327,21 @@ async function handleAutoFill() {
 </script>
 
 <template>
-  <PageContainer title="一周计划">
-    <template #extra>
-      <div class="plan__extra">
-        <span class="plan__range">{{ rangeText }}</span>
-        <div class="plan__actions">
-          <el-button type="primary" plain @click="recommendVisible = true">智能配菜</el-button>
-          <el-button :loading="filling" @click="handleAutoFill">一键填入</el-button>
-          <el-button type="primary" @click="goShopping">采购清单</el-button>
+  <section class="plan-page">
+    <!-- 页头由本页拥有：标题与原 extra 操作保持对应 -->
+    <header class="page-heading">
+      <h1 class="page-title">一周计划</h1>
+      <div class="page-actions">
+        <div class="plan__extra">
+          <span class="plan__range">{{ rangeText }}</span>
+          <div class="plan__actions">
+            <el-button type="primary" plain @click="recommendVisible = true">智能配菜</el-button>
+            <el-button :loading="filling" @click="handleAutoFill">一键填入</el-button>
+            <el-button type="primary" @click="goShopping">采购清单</el-button>
+          </div>
         </div>
       </div>
-    </template>
+    </header>
 
     <!-- 空周提示 -->
     <p v-if="items.length === 0 && !loading" class="plan__empty-tip">
@@ -486,7 +489,7 @@ async function handleAutoFill() {
       @added="handleRecommendAdded"
       @open-text="handleDetailOpenText"
     />
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">
@@ -681,12 +684,13 @@ async function handleAutoFill() {
   color: $text-regular;
 }
 
-// 汇总卡片：桌面右侧 sticky，手机下方通栏
+// 汇总作为独立白色分组，和左侧餐次平级，不再依附外层大卡片
 .plan__summary {
   flex-shrink: 0;
   width: 260px;
   padding: $spacing-lg;
-  background-color: $bg-page;
+  background-color: $bg-white;
+  border: 1px solid $border-color-light;
   border-radius: $radius-md;
 }
 
@@ -749,6 +753,20 @@ async function handleAutoFill() {
   .plan__summary {
     position: sticky;
     top: 80px;
+  }
+}
+
+// 平板仍展示周网格，但汇总移到下方，避免三餐被挤成窄列。
+@media (min-width: #{$bp-mobile + 1px}) and (max-width: $bp-tablet) {
+  .plan {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  // 仅改变排布，保留预算与所有汇总数据。
+  .plan__summary {
+    position: static;
+    width: 100%;
   }
 }
 

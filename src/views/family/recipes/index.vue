@@ -13,7 +13,6 @@ import { useRoute, useRouter } from 'vue-router'
 import { getCategories } from '@/api/dict'
 import { getRecipeList } from '@/api/recipe'
 import EmptyState from '@/components/EmptyState.vue'
-import PageContainer from '@/components/PageContainer.vue'
 import RecipeCard from '@/components/RecipeCard.vue'
 import RecipeDetailDrawer from '@/components/RecipeDetailDrawer.vue'
 import SearchForm from '@/components/SearchForm.vue'
@@ -247,11 +246,13 @@ onMounted(async () => {
 </script>
 
 <template>
-  <!-- 页面容器：标题 + 右上角统计，内容区放搜索和卡片 -->
-  <PageContainer title="菜谱">
-    <template #extra>
+  <!-- 菜谱页直接展示筛选与内容，各自拥有视觉分组 -->
+  <section class="recipes-page">
+    <!-- 标题与真实总数：不从当前分页推算目录规模 -->
+    <header class="page-heading">
+      <h1 class="page-title">菜谱</h1>
       <span class="recipes__count">共 {{ total }} 道菜谱</span>
-    </template>
+    </header>
 
     <!-- 搜索筛选区：通用 SearchForm（实时查询 + 关键词防抖；隐藏"查询"按钮） -->
     <SearchForm
@@ -264,7 +265,7 @@ onMounted(async () => {
 
     <!-- 现有食材可做开关：开启后只显示冰箱里主料齐全的菜谱 -->
     <div class="recipes__stock">
-      <el-switch v-model="stockOnly" active-text="现有食材可做" />
+      <el-switch v-model="stockOnly" active-text="现有食材可做" aria-label="现有食材可做" />
       <span class="recipes__stock-hint">开启后只显示主料都能在冰箱里找到的菜谱</span>
     </div>
 
@@ -325,7 +326,7 @@ onMounted(async () => {
       :recipe-id="activeRecipeId"
       @open-text="handleOpenText"
     />
-  </PageContainer>
+  </section>
 </template>
 
 <style scoped lang="scss">
@@ -341,7 +342,7 @@ onMounted(async () => {
   flex-wrap: wrap;
   align-items: center;
   gap: $spacing-sm;
-  padding: $spacing-sm 0;
+  padding: 0 0 $spacing-md;
 }
 
 // 开关说明：小字弱化
@@ -356,11 +357,11 @@ onMounted(async () => {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: $spacing-md;
 
-  @media (max-width: 1200px) {
+  @media (max-width: $bp-tablet) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: $bp-mobile) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -375,7 +376,6 @@ onMounted(async () => {
   background-color: $bg-white;
   border: 1px solid $border-color-light;
   border-radius: $radius-md;
-  box-shadow: $shadow-card;
 }
 
 // 骨架封面占位高度
