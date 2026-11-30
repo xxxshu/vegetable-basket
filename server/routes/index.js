@@ -14,7 +14,7 @@ import statsRouter from './stats.js'
 
 const apiRouter = Router()
 
-// 认证：/api/auth/login、/api/auth/me
+// 认证：/api/auth/register、/api/auth/login、/api/auth/me
 apiRouter.use('/auth', authRouter)
 // 菜谱：/api/recipes、/api/recipes/:id（管理端 CRUD 复用同一批路由，按角色校验）
 apiRouter.use('/recipes', recipesRouter)

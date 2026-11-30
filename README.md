@@ -94,7 +94,7 @@ pnpm install
 cp server/.env.example server/.env
 #    编辑 server/.env：DB_USER / DB_PASSWORD / DB_NAME，TOKEN_SECRET 换成长随机串
 
-# 3. 建库 + 建表 + 导入种子数据（1010 菜谱 / 710 食材 / 演示账号等）
+# 3. 首次运行建库与导入种子数据（1010 菜谱 / 710 食材 / 演示账号等）
 pnpm db:reset
 
 # 4. 启动后端（默认 http://127.0.0.1:3000，健康检查 /api/health）
@@ -112,12 +112,16 @@ pnpm build
 pnpm preview
 ```
 
+已有 R9b 数据库时，先停止后端并备份数据库，再执行 `pnpm db:migrate:v21` 替代第 3 步。升级后，原演示账号 `family` 是原家庭的户主。
+
 **演示流程**：用 `family / 123456` 登录 → 菜谱库挑菜加入计划 → 智能配菜 / 一键填入 → 采购清单自动生成并确认 → 核算录入实付并确认（统计页支出 +1 条）。管理端用 `admin / 123456` 登录。
+
+也可以在登录页点击「注册新账号」。注册成功后以户主身份进入自己的家庭，计划、冰箱、采购和家庭设置独立保存。
 
 **后端说明**：
 
 - `server/` 是唯一的接口来源，前端已删除 Mock（R9b）；开发期由 Vite 代理转发 `/api`，生产期要求后端与静态站同域或配置网关。
-- 接口共 **44 个**，统一响应 `{ code: 0, message: 'ok', data }`；业务校验失败返回 HTTP 200 + `code != 0`，未登录 401、无权限 403、不存在 404。
+- 接口共 **45 个**，统一响应 `{ code: 0, message: 'ok', data }`；业务校验失败返回 HTTP 200 + `code != 0`，未登录 401、无权限 403、不存在 404。
 - 种子数据可重复导入：`pnpm db:reset`（重建库）或 `pnpm db:seed`（仅清表重导）；刷新数据库后回到初始演示状态。
 - 演示数据含 2 个账号、家庭设置（3 人 / 周预算 ¥400 / 常备调料 27 项）、近 7 周历史支出、上周计划 6 项、冰箱 13 条。
 
@@ -133,6 +137,7 @@ server/
 ├─ db/
 │  ├─ pool.js            # mysql2 连接池 + withTransaction 事务封装
 │  ├─ schema.sql         # 17 张表（用户/家庭/分类/食材/菜谱/计划/采购/核算/支出/冰箱）
+│  ├─ migrate-v21.mjs    # 将现有 R9b 数据库升级到 V2-1
 │  ├─ reset.mjs          # pnpm db:reset：DROP → CREATE → schema → seed
 │  ├─ seed.mjs           # 从 db/data 构建产物导入全量种子数据
 │  └─ data/              # 菜谱 catalog / 食材 / 分类 / 演示账号 JSON（R0 产物，已提交）
@@ -149,13 +154,13 @@ server/
 
 | 路由 | 角色 | 说明 |
 | --- | --- | --- |
-| `/login` | 公开 | 登录（用户名 5–12 位、密码 6–18 位，支持 `?redirect=` 回跳） |
+| `/login` | 公开 | 登录和注册（用户名 5–12 位、密码 6–18 位，支持 `?redirect=` 回跳） |
 | `/recipes` | 家庭 / 管理员 | 菜谱库（卡片 + 筛选 + 现有食材可做 + 抽屉） |
 | `/recipes/:id/text` | 家庭 / 管理员 | 文图做法独立页 |
 | `/plan` | 家庭 | 一周计划（仅本周、周预算、智能配菜、一键填入） |
 | `/shopping` | 家庭 | 采购清单 / 核算清单双 Tab |
 | `/pantry` | 家庭 | 冰箱（7 个分类折叠面板 + 临期双视图） |
-| `/stats` | 家庭 / 管理员 | 数据统计（3 张图 + 时间范围切换） |
+| `/stats` | 家庭 / 管理员 | 家庭查看本家庭统计，管理员查看平台上架菜谱分布 |
 | `/settings` | 家庭 | 家庭设置（手机端「我的」入口） |
 | `/admin/recipes`、`/admin/recipes/edit/:id?` | 管理员 | 菜谱管理 / 新增编辑（导入菜谱只读） |
 | `/admin/categories`、`/admin/ingredients` | 管理员 | 分类管理 / 食材字典管理 |
@@ -222,13 +227,13 @@ score = 3 × 冰箱命中食材数
 - 视频与视频封面来自 cook 开源数据（**MIT**）及 B 站公开内容，版权归原作者所有，仅用于非商业的学习演示；如相关权利方认为不合适，请联系删除；
 - 构建脚本 `scripts/build-catalog.mjs` + `scripts/lib/*` 负责解析 Markdown/CSV、结构化用量、生成食材字典与 B 站封面映射；脚本读取本机外部数据源，产物已提交仓库（`server/db/data/`）。
 
-## 接口契约（真实后端，共 44 个）
+## 接口契约（真实后端，共 45 个）
 
 统一响应：`{ code: 0, message: 'ok', data }`；分页：`{ list, total, page, pageSize }`；业务校验失败 HTTP 200 + code 400（前端统一提示）；`401` 未登录 / `403` 无权限 / `404` 不存在 / `500` 服务端。请求头带 `Authorization: Bearer <token>`。
 
 | 模块 | 接口（部分示例） | 数量 |
 | --- | --- | --- |
-| 认证 | `POST /auth/login`、`GET /auth/me` | 2 |
+| 认证 | `POST /auth/register`、`POST /auth/login`、`GET /auth/me` | 3 |
 | 菜谱 | `GET /recipes`、`GET /recipes/:id`、`POST/PUT/DELETE /recipes`、`PUT /recipes/:id/status` | 6 |
 | 字典 | `/categories`、`/ingredients` 的查询 + 管理端 CRUD（GET 传 `page` 返回分页对象） | 8 |
 | 一周计划 | `GET /plans`、`/plans/items` 增改删、`PUT /plans/budget` | 5 |
@@ -238,6 +243,8 @@ score = 3 × 冰箱命中食材数
 | 统计 | `/stats/expense-trend`、`/stats/category-share`、`/stats/recipe-distribution` | 3 |
 | 智能配菜 | `POST /ai/recommend` | 1 |
 | 支出 | `GET /expenses` | 1 |
+
+注册提交 `username`、`password` 和 `confirmPassword`。注册和登录返回 `{ token, userInfo }`，`userInfo` 含 `familyId` 与 `isFamilyOwner`。家庭接口通过当前账号的数据库记录确定归属，其他家庭的资源 ID 返回 404。
 
 关键约定：金额一律用「分」（整数）；用量一律整数最小单位（g / ml / 个）；周日期 `YYYY-MM-DD`，一周从周一开始；SQL 全部参数化，写操作使用事务。
 
@@ -259,7 +266,7 @@ score = 3 × 冰箱命中食材数
 
 - 前端为 SPA，`vercel.json` 已配置所有路径 rewrite 到 `/index.html`；构建命令 `pnpm build`，产物目录 `dist/`。
 - **R9 起前端依赖真实后端**：生产环境 `/api` 需要与静态站同域的后端服务（或网关转发）。当前**尚未部署后端**，所以**不要直接重新部署静态前端**（会登录失败）；线上链接继续保留 R8 Mock 版本。
-- 本地验证线上同款产物：先保证 `pnpm db:reset && pnpm server` 运行，再 `pnpm build && pnpm preview`（打开 <http://localhost:4173>；`preview` 会继承 `server.proxy`，仍把 `/api` 转发到 3000）。
+- 本地验证构建产物时，启动已初始化数据库的后端，再执行 `pnpm build && pnpm preview`。打开 <http://localhost:4173>，`preview` 会继承 `server.proxy` 并把 `/api` 转发到 3000。
 - 内部文档（AGENTS / docs / stage / memory / handover / putOff / screenshots / `server/.env`）通过 `.vercelignore` 排除，不会上传到 Vercel 构建环境。
 
 ## 目录结构

@@ -19,7 +19,7 @@ export function parseJson(value, fallback = null) {
 /**
  * 用户行 → 前端需要的用户信息（绝不返回 password_hash）
  * @param {object} row users 表行
- * @returns {{ id:number, username:string, nickname:string, avatar:string, role:string }}
+ * @returns {{ id:number, username:string, nickname:string, avatar:string, role:string, familyId:number|null, isFamilyOwner:boolean }}
  */
 export function toUserInfo(row) {
   return {
@@ -28,6 +28,9 @@ export function toUserInfo(row) {
     nickname: row.nickname,
     avatar: row.avatar,
     role: row.role,
+    // 平台角色与家庭身份独立，管理员没有家庭归属。
+    familyId: row.role === 'family' ? row.family_id : null,
+    isFamilyOwner: row.role === 'family' && row.family_id !== null && row.owner_user_id === row.id,
   }
 }
 

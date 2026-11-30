@@ -2,7 +2,7 @@
 import { Router } from 'express'
 
 import { pool } from '../db/pool.js'
-import { authenticate } from '../middleware/auth.js'
+import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 
 const router = Router()
@@ -11,10 +11,11 @@ const router = Router()
  * 查询支出记录：按日期倒序返回
  * @query weeks 可选（暂不限制范围，保持接口与 Mock 一致）
  */
-router.get('/', authenticate, async (req, res, next) => {
+router.get('/', authenticate, requireFamily, async (req, res, next) => {
   try {
     const [rows] = await pool.query(
-      'SELECT id, family_id, date, amount_fen, category_id, note FROM expenses WHERE family_id = 1 ORDER BY date DESC, id DESC',
+      'SELECT id, family_id, date, amount_fen, category_id, note FROM expenses WHERE family_id = ? ORDER BY date DESC, id DESC',
+      [req.user.familyId],
     )
     sendOk(
       res,

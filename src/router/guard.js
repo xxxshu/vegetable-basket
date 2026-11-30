@@ -83,16 +83,18 @@ export function setupRouterGuard(router) {
       return { path: '/login', query: { redirect: to.fullPath } }
     }
 
-    // 3. 有 token 但没有用户信息（极端情况：本地只存了 token）：用 /auth/me 恢复
-    if (!userStore.userInfo) {
+    // 3. 仅有 token 或仍使用旧版用户信息时，从 /auth/me 补齐家庭身份
+    if (userStore.userInfo?.familyId === undefined) {
       try {
         const userInfo = await userStore.fetchUserInfo()
         userStore.setUser(userInfo)
       } catch {
-        // token 已失效：清空登录态，回登录页
-        userStore.resetAuth()
-        resetDynamicRoutes(router)
-        return { path: '/login', query: { redirect: to.fullPath } }
+        // 401 已由请求拦截器清除会话；旧缓存遇到临时网络错误可先用原角色导航
+        if (!userStore.userInfo) {
+          userStore.resetAuth()
+          resetDynamicRoutes(router)
+          return { path: '/login', query: { redirect: to.fullPath } }
+        }
       }
     }
 

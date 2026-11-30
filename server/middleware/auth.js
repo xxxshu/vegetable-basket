@@ -30,21 +30,38 @@ export async function authenticate(req, res, next) {
     if (!token) throw unauthorized()
     const payload = verifyToken(token)
 
-    // 每次请求查库：用户被禁用/删除后旧 token 立即失效（比只信任 token 里的 role 更安全）
+    // 每次查库确认用户仍启用，并用数据库里的角色与家庭归属处理本次请求。
     const [rows] = await pool.query(
-      'SELECT id, username, nickname, avatar, role, status FROM users WHERE id = ? LIMIT 1',
+      `SELECT u.id, u.username, u.nickname, u.avatar, u.role, u.status, u.family_id,
+              f.owner_user_id
+       FROM users u LEFT JOIN family f ON f.id = u.family_id
+       WHERE u.id = ? LIMIT 1`,
       [payload.userId],
     )
     const user = rows[0]
     if (!user || user.status !== 1) throw unauthorized()
 
-    // 挂到 req 上供路由使用（不返回给前端）
-    req.user = user
-    req.userInfo = toUserInfo(user)
+    // /me 与业务路由共用这份已校验的账号和家庭身份。
+    req.user = toUserInfo(user)
     next()
   } catch (error) {
     next(error)
   }
+}
+
+/**
+ * 家庭业务权限：必须在 authenticate 之后使用。
+ * @param {import('express').Request} req
+ * @param {import('express').Response} res
+ * @param {import('express').NextFunction} next
+ */
+export function requireFamily(req, res, next) {
+  // 管理员只管理平台共享资源，家庭业务须有已认证的家庭归属。
+  if (req.user?.role !== 'family' || !req.user.familyId) {
+    next(forbidden('需要家庭账号'))
+    return
+  }
+  next()
 }
 
 /**

@@ -3,7 +3,7 @@ import { Router } from 'express'
 
 import { aggregateShoppingList } from '../../src/utils/aggregate.js'
 import { pool } from '../db/pool.js'
-import { authenticate } from '../middleware/auth.js'
+import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import {
   buildShoppingInput,
@@ -20,16 +20,17 @@ const router = Router()
  * @query weeks 1/4/8（默认 8）
  * @returns {Promise<Array<{ weekStart:string, budget:number, actual:number }>>}
  */
-router.get('/expense-trend', authenticate, async (req, res, next) => {
+router.get('/expense-trend', authenticate, requireFamily, async (req, res, next) => {
   try {
     const weeks = normalizeWeeks(req.query.weeks ?? 8)
     const weekStarts = getRecentWeekStarts(weeks)
-    const family = await getFamilySettings()
+    const familyId = req.user.familyId
+    const family = await getFamilySettings(familyId)
     // 一次查出范围内支出，再按周分桶（比每周一次 COUNT 查询更省连接）
     const rangeStart = weekStarts[0]
     const [expenseRows] = await pool.query(
-      'SELECT date, amount_fen FROM expenses WHERE family_id = 1 AND date >= ?',
-      [rangeStart],
+      'SELECT date, amount_fen FROM expenses WHERE family_id = ? AND date >= ?',
+      [familyId, rangeStart],
     )
     sendOk(
       res,
@@ -51,11 +52,12 @@ router.get('/expense-trend', authenticate, async (req, res, next) => {
  * @query weeks 1/4/8（默认 4）
  * @returns {Promise<Array<{ categoryName:string, amount:number }>>}
  */
-router.get('/category-share', authenticate, async (req, res, next) => {
+router.get('/category-share', authenticate, requireFamily, async (req, res, next) => {
   try {
     const weeks = normalizeWeeks(req.query.weeks)
     const weekStarts = getRecentWeekStarts(weeks)
     const categoryAmount = new Map()
+    const familyId = req.user.familyId
 
     // 1) 优先：范围内已确认核算的实际金额（按食材品类汇总）
     const [doneRows] = await pool.query(
@@ -65,8 +67,8 @@ router.get('/category-share', authenticate, async (req, res, next) => {
        JOIN shopping_accounts sa ON sa.id = sai.account_id
        LEFT JOIN ingredients i ON i.id = sai.ingredient_id
        LEFT JOIN categories c ON c.id = COALESCE(sai.category_id, i.category_id)
-       WHERE sa.family_id = 1 AND sa.status = 'done' AND sa.week_start IN (?)`,
-      [weekStarts],
+       WHERE sa.family_id = ? AND sa.status = 'done' AND sa.week_start IN (?)`,
+      [familyId, weekStarts],
     )
     doneRows.forEach((row) => {
       if (!row.category_name) return
@@ -79,7 +81,7 @@ router.get('/category-share', authenticate, async (req, res, next) => {
     // 2) 回退：按计划预估金额（复用采购聚合纯函数，不重复实现计价逻辑）
     if (doneRows.length === 0) {
       for (const weekStart of weekStarts) {
-        const input = await buildShoppingInput(weekStart)
+        const input = await buildShoppingInput(familyId, weekStart)
         if (input.weekItems.length === 0) continue
         const aggregation = aggregateShoppingList(input)
         aggregation.groups.forEach((group) => {

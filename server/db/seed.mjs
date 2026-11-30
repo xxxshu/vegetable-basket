@@ -13,6 +13,9 @@ import { hashPassword } from '../utils/password.js'
 // 数据目录：server/db/data（R0 构建产物，已提交仓库）
 const DATA_DIR = fileURLToPath(new URL('./data/', import.meta.url))
 
+// 保留演示家庭 ID，方便对照 R9b 已存在的业务数据。
+const DEMO_FAMILY_ID = 1
+
 // 菜品分类 key → 食材品类 id（与构建期 catalog 数据的分类映射一致）
 const DISH_TO_ING_CATEGORY_ID = {
   meat: 2,
@@ -111,6 +114,24 @@ async function insertRows(connection, table, columns, rows, chunkSize = 400) {
 }
 
 /**
+ * 用同一条连接重置种子表，连接级外键开关覆盖双向引用的用户与家庭表。
+ * @param {import('mysql2/promise').Pool} databasePool 数据库连接池
+ */
+async function clearSeedTables(databasePool) {
+  const connection = await databasePool.getConnection()
+  try {
+    // 此开关只在重置种子数据时临时关闭。
+    await connection.query('SET FOREIGN_KEY_CHECKS = 0')
+    for (const table of ALL_TABLES) {
+      await connection.query(`TRUNCATE TABLE ${table}`)
+    }
+  } finally {
+    // 丢弃这条关闭了外键检查的连接，后续导入使用默认开启检查的连接。
+    connection.destroy()
+  }
+}
+
+/**
  * 导入全部种子数据
  * @param {import('mysql2/promise').Pool} connection 数据库连接/连接池
  * @returns {Promise<object>} 各表导入行数统计
@@ -119,12 +140,8 @@ export async function seedDatabase(connection) {
   const startedAt = Date.now()
   const stats = {}
 
-  // 1. 清空旧数据（外键校验临时关闭，避免删除顺序问题）
-  await connection.query('SET FOREIGN_KEY_CHECKS = 0')
-  for (const table of ALL_TABLES) {
-    await connection.query(`TRUNCATE TABLE ${table}`)
-  }
-  await connection.query('SET FOREIGN_KEY_CHECKS = 1')
+  // 1. 全量种子命令会清空库中的演示数据。
+  await clearSeedTables(connection)
 
   // 2. 分类字典（截图/查询口径与 Mock 一致：食材 8 / 烹饪方式 9 / 菜品 11）
   const categoryList = await readJson('categories.json')
@@ -358,6 +375,8 @@ export async function seedDatabase(connection) {
 
   // 5. 演示账号（密码只存 scrypt 哈希；明文仅用于登录演示）
   const userList = await readJson('users.json')
+  const demoOwner = userList.find((user) => user.username === 'family' && user.role === 'family')
+  if (!demoOwner) throw new Error('演示账号种子缺少 family 户主')
   await insertRows(
     connection,
     'users',
@@ -374,12 +393,20 @@ export async function seedDatabase(connection) {
   )
   stats.users = userList.length
 
-  // 6. 家庭设置 + 常备调料（DEFAULT_PANTRY 27 项写入 user_preference.type='pantry'）
+  // 6. 家庭设置和常备调料归演示家庭，只有家庭账号关联该家庭。
   await connection.query(
-    'INSERT INTO family (id, name, member_count, week_budget_fen) VALUES (?, ?, ?, ?)',
-    [1, '我的家庭', 3, 40000],
+    'INSERT INTO family (id, name, member_count, week_budget_fen, owner_user_id) VALUES (?, ?, ?, ?, ?)',
+    [DEMO_FAMILY_ID, '我的家庭', 3, 40000, demoOwner.id],
   )
-  const preferenceRows = [...new Set(DEFAULT_PANTRY)].map((value) => [1, 'pantry', value])
+  await connection.query('UPDATE users SET family_id = ? WHERE id = ?', [
+    DEMO_FAMILY_ID,
+    demoOwner.id,
+  ])
+  const preferenceRows = [...new Set(DEFAULT_PANTRY)].map((value) => [
+    DEMO_FAMILY_ID,
+    'pantry',
+    value,
+  ])
   await insertRows(connection, 'user_preference', ['family_id', 'type', 'value'], preferenceRows)
   stats.preferences = preferenceRows.length
 
@@ -388,7 +415,7 @@ export async function seedDatabase(connection) {
   const currentWeekStart = getWeekStart(new Date())
   const expenseRows = EXPENSE_DEMO_AMOUNTS.map((amountFen, index) => {
     const weekStart = addDays(currentWeekStart, -(index + 1) * 7)
-    return [1, addDays(weekStart, 6), amountFen, null, `采购核算 ${weekStart}`]
+    return [DEMO_FAMILY_ID, addDays(weekStart, 6), amountFen, null, `采购核算 ${weekStart}`]
   })
   await insertRows(
     connection,
@@ -402,7 +429,7 @@ export async function seedDatabase(connection) {
   const lastWeekStart = addDays(currentWeekStart, -7)
   const [planResult] = await connection.query(
     'INSERT INTO meal_plans (family_id, week_start, budget_fen) VALUES (?, ?, ?)',
-    [1, lastWeekStart, null],
+    [DEMO_FAMILY_ID, lastWeekStart, null],
   )
   const planId = planResult.insertId
   const planItemRows = []
@@ -432,7 +459,7 @@ export async function seedDatabase(connection) {
     const ingredient = ingredientByName.get(item.name)
     if (!ingredient) return
     pantryRows.push([
-      1,
+      DEMO_FAMILY_ID,
       ingredient.id,
       ingredient.name,
       ingredient.categoryId,

@@ -10,6 +10,7 @@ import { useRouter } from 'vue-router'
 
 import { getCategoryShare, getExpenseTrend, getRecipeDistribution } from '@/api/stats'
 import ChartCard from '@/components/ChartCard.vue'
+import { useUserStore } from '@/stores'
 import { getWeekStart } from '@/utils/date'
 import { formatMoney } from '@/utils/format'
 
@@ -33,6 +34,9 @@ const CHART_COLORS = [
 ]
 
 const router = useRouter()
+const userStore = useUserStore()
+// 管理员在统计页只能查看平台共享的上架菜谱分布。
+const hasFamily = computed(() => Boolean(userStore.userInfo?.familyId))
 
 // 默认近 4 周：后端种子里预置了历史支出与上周计划，首屏就能看到 3 张图有数据；切"本周"可验收空态
 const range = ref('4w')
@@ -70,9 +74,9 @@ async function fetchStats() {
   const weekStart = getWeekStart(new Date())
   try {
     const [trendData, shareData, distributionData] = await Promise.all([
-      getExpenseTrend({ weeks }),
+      hasFamily.value ? getExpenseTrend({ weeks }) : [],
       // 品类占比按"范围内计划/核算"聚合，传 weekStart + weeks 两个参数
-      getCategoryShare({ weekStart, weeks }),
+      hasFamily.value ? getCategoryShare({ weekStart, weeks }) : [],
       // 菜谱分布是全库口径，不随时间范围变化，无需参数
       getRecipeDistribution(),
     ])
@@ -198,8 +202,8 @@ const distributionOption = computed(() => ({
     <!-- 页头由本页拥有：标题与原 extra 操作保持对应 -->
     <header class="page-heading">
       <h1 class="page-title">数据统计</h1>
-      <!-- 右上角操作区：时间范围切换（本周 / 近 4 周 / 近 8 周） -->
-      <div class="page-actions">
+      <!-- 时间范围仅影响本家庭的支出趋势和品类占比。 -->
+      <div v-if="hasFamily" class="page-actions">
         <el-radio-group v-model="range" size="default">
           <el-radio-button v-for="item in RANGE_OPTIONS" :key="item.value" :value="item.value">
             {{ item.label }}
@@ -210,8 +214,9 @@ const distributionOption = computed(() => ({
 
     <!-- 3 图网格：每张图的标题 / 高度 / loading / 空态由 ChartCard 统一处理 -->
     <div class="stats__grid">
-      <!-- 图 1：支出趋势（折线） -->
+      <!-- 本家庭支出趋势（折线）。 -->
       <ChartCard
+        v-if="hasFamily"
         title="支出趋势（元）"
         :option="trendOption"
         :loading="loading"
@@ -220,8 +225,9 @@ const distributionOption = computed(() => ({
         empty-action-text="去采购核算"
         @empty-action="router.push('/shopping')"
       />
-      <!-- 图 2：品类占比（环形） -->
+      <!-- 本家庭品类占比（环形）。 -->
       <ChartCard
+        v-if="hasFamily"
         title="品类占比"
         :option="categoryOption"
         :loading="loading"
@@ -241,7 +247,7 @@ const distributionOption = computed(() => ({
     </div>
 
     <!-- 统计口径说明：答辩/面试时能逐条讲清"每个数字怎么来的" -->
-    <div class="stats__hint">
+    <div v-if="hasFamily" class="stats__hint">
       <span class="stats__hint-title">统计口径（当前范围：{{ currentRangeLabel }}）</span>
       <span>① 支出趋势：每周「确认核算」写入的支出合计；预算虚线来自家庭设置里的周预算。</span>
       <span>② 品类占比：优先按已确认核算的实际金额；没有核算数据时回退为计划食材的预估金额。</span>

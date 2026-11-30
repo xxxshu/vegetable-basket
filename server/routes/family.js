@@ -3,12 +3,15 @@
 import { Router } from 'express'
 
 import { withTransaction } from '../db/pool.js'
-import { authenticate } from '../middleware/auth.js'
+import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import { badRequest } from '../utils/errors.js'
 import { getFamilySettings } from '../utils/business.js'
 
 const router = Router()
+
+// 设置与偏好由已认证家庭共享。
+router.use(authenticate, requireFamily)
 
 /**
  * 把字符串数组去重并去掉空白项；非法输入返回 null（表示本次不改该字段）
@@ -22,9 +25,9 @@ function normalizeNameList(value) {
 }
 
 /** 查询家庭设置 */
-router.get('/', authenticate, async (req, res, next) => {
+router.get('/', async (req, res, next) => {
   try {
-    sendOk(res, await getFamilySettings())
+    sendOk(res, await getFamilySettings(req.user.familyId))
   } catch (error) {
     next(error)
   }
@@ -34,7 +37,7 @@ router.get('/', authenticate, async (req, res, next) => {
  * 保存家庭设置：只更新传入字段；名称数组整组替换
  * body 可选：memberCount / weekBudgetFen / preferences / defaultPantry
  */
-router.put('/', authenticate, async (req, res, next) => {
+router.put('/', async (req, res, next) => {
   try {
     const body = req.body || {}
     const memberCount = body.memberCount === undefined ? null : Math.round(Number(body.memberCount))
@@ -48,8 +51,13 @@ router.put('/', authenticate, async (req, res, next) => {
     }
     const preferences = normalizeNameList(body.preferences)
     const defaultPantry = normalizeNameList(body.defaultPantry)
+    const familyId = req.user.familyId
 
     await withTransaction(async (conn) => {
+      // 同一家设置保存先锁家庭行，保证整组替换不会交错执行。
+      if (preferences !== null || defaultPantry !== null) {
+        await conn.query('SELECT id FROM family WHERE id = ? FOR UPDATE', [familyId])
+      }
       // 1) 更新家庭基础字段（未传的字段保持原值）
       const updates = []
       const params = []
@@ -62,25 +70,27 @@ router.put('/', authenticate, async (req, res, next) => {
         params.push(weekBudgetFen)
       }
       if (updates.length) {
-        await conn.query(`UPDATE family SET ${updates.join(', ')} WHERE id = 1`, params)
+        await conn.query(`UPDATE family SET ${updates.join(', ')} WHERE id = ?`, [
+          ...params,
+          familyId,
+        ])
       }
 
       // 2) 偏好整组替换：先删该类型旧值，再批量插入新值
       const replacePreferences = async (type, values) => {
-        await conn.query('DELETE FROM user_preference WHERE family_id = 1 AND type = ?', [type])
+        await conn.query('DELETE FROM user_preference WHERE family_id = ? AND type = ?', [
+          familyId,
+          type,
+        ])
         if (values.length === 0) return
-        const placeholders = values.map(() => '(1, ?, ?)').join(', ')
-        const flat = values.flatMap((value) => [type, value])
-        await conn.query(
-          `INSERT INTO user_preference (family_id, type, value) VALUES ${placeholders}`,
-          flat,
-        )
+        const rows = values.map((value) => [familyId, type, value])
+        await conn.query('INSERT INTO user_preference (family_id, type, value) VALUES ?', [rows])
       }
       if (preferences !== null) await replacePreferences('diet', preferences)
       if (defaultPantry !== null) await replacePreferences('pantry', defaultPantry)
     })
 
-    sendOk(res, await getFamilySettings())
+    sendOk(res, await getFamilySettings(familyId))
   } catch (error) {
     next(error)
   }

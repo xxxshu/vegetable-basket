@@ -12,6 +12,7 @@ import { Close } from '@element-plus/icons-vue'
 import { getRecipeDetail } from '@/api/recipe'
 import AddPlanItemDialog from '@/components/AddPlanItemDialog.vue'
 import EmptyState from '@/components/EmptyState.vue'
+import { useUserStore } from '@/stores'
 
 const props = defineProps({
   // 抽屉显隐（v-model）
@@ -21,6 +22,10 @@ const props = defineProps({
 })
 
 const emit = defineEmits(['update:modelValue', 'added', 'open-text'])
+
+// 共享菜谱详情也可由管理员查看，只有家庭账号能排餐。
+const userStore = useUserStore()
+const hasFamily = computed(() => Boolean(userStore.userInfo?.familyId))
 
 // v-model 包装
 const visible = computed({
@@ -221,14 +226,19 @@ function handleAdded(item) {
         </section>
 
         <!-- 底部操作：加入本周计划（收藏已移除） -->
-        <footer class="recipe-drawer__footer">
+        <footer v-if="hasFamily" class="recipe-drawer__footer">
           <el-button type="primary" @click="addVisible = true">加入本周计划</el-button>
         </footer>
       </template>
     </div>
 
     <!-- 加入计划弹窗：append-to-body 避免被抽屉层级盖住 -->
-    <AddPlanItemDialog v-model="addVisible" :recipe="detail" @added="handleAdded" />
+    <AddPlanItemDialog
+      v-if="hasFamily"
+      v-model="addVisible"
+      :recipe="detail"
+      @added="handleAdded"
+    />
   </el-drawer>
 </template>
 

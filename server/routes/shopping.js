@@ -6,20 +6,33 @@ import { Router } from 'express'
 import { aggregateShoppingList } from '../../src/utils/aggregate.js'
 import { formatDate, getWeekStart } from '../../src/utils/date.js'
 import { canMerge, normalize, toDisplay } from '../../src/utils/unit.js'
-import { pool, withTransaction } from '../db/pool.js'
-import { authenticate } from '../middleware/auth.js'
+import { withTransaction } from '../db/pool.js'
+import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import {
   UNMERGEABLE_GROUP_NAME,
   buildPlanSignature,
   buildShoppingInput,
-  getWeekPlanItems,
 } from '../utils/business.js'
 import { badRequest, notFound } from '../utils/errors.js'
 import { parseJson } from '../utils/mappers.js'
 
 const router = Router()
 
+// 家庭范围取自认证中间件查到的当前用户，管理员保留平台菜谱与字典入口。
+router.use(authenticate, requireFamily)
+
+/**
+ * 同一家庭的采购和核算写入先锁定家庭行，即使本周还没有清单也有统一的加锁入口。
+ * @param {import('mysql2/promise').PoolConnection} conn 当前事务连接
+ * @param {number} familyId 认证后的家庭 id
+ * @returns {Promise<void>}
+ */
+async function lockFamily(conn, familyId) {
+  // 锁持有至事务结束，避免同时建单、修改已确认清单或重复写支出。
+  const [rows] = await conn.query('SELECT id FROM family WHERE id = ? FOR UPDATE', [familyId])
+  if (!rows.length) throw notFound('家庭不存在')
+}
 /**
  * 计算一条采购项金额（分）：g/ml 的单价是每 1000 单位价格，计数单位按每个价格
  * @param {object} ingredient 食材行（price_per_unit/unit_base）
@@ -35,20 +48,22 @@ function calcItemPriceFen(ingredient, amount, unit) {
 
 /**
  * 读取食材品类 id → 名称映射
+ * @param {import('mysql2/promise').PoolConnection} conn 当前事务连接
  * @returns {Promise<Map<number, string>>}
  */
-async function getCategoryNameMap() {
-  const [rows] = await pool.query("SELECT id, name FROM categories WHERE type = 'ingredient'")
+async function getCategoryNameMap(conn) {
+  const [rows] = await conn.query("SELECT id, name FROM categories WHERE type = 'ingredient'")
   return new Map(rows.map((row) => [Number(row.id), row.name]))
 }
 
 /**
  * 按 id 读取食材行（采购/核算手动添加与改价会用到）
+ * @param {import('mysql2/promise').PoolConnection} conn 当前事务连接
  * @param {number} ingredientId 食材 id
  * @returns {Promise<object|null>}
  */
-async function getIngredientById(ingredientId) {
-  const [rows] = await pool.query('SELECT * FROM ingredients WHERE id = ? LIMIT 1', [ingredientId])
+async function getIngredientById(conn, ingredientId) {
+  const [rows] = await conn.query('SELECT * FROM ingredients WHERE id = ? LIMIT 1', [ingredientId])
   return rows[0] || null
 }
 
@@ -136,28 +151,33 @@ function buildPurchaseListResponse(list, itemRows, categoryNameMap) {
 }
 
 /**
- * 读取某周采购清单完整响应（未生成返回 null）
+ * 读取本家庭某周采购清单完整响应（未生成返回 null）
+ * @param {import('mysql2/promise').PoolConnection} conn 当前事务连接
+ * @param {number} familyId 认证后的家庭 id
  * @param {string} weekStart 周一日期
  * @returns {Promise<object|null>}
  */
-async function loadPurchaseList(weekStart) {
-  const [listRows] = await pool.query(
-    'SELECT * FROM shopping_lists WHERE family_id = 1 AND week_start = ? LIMIT 1',
-    [weekStart],
+async function loadPurchaseList(conn, familyId, weekStart) {
+  // 同一连接读取主记录和明细，返回同一时点的清单状态。
+  const [listRows] = await conn.query(
+    'SELECT * FROM shopping_lists WHERE family_id = ? AND week_start = ? LIMIT 1',
+    [familyId, weekStart],
   )
   const list = listRows[0]
   if (!list) return null
-  const [itemRows] = await pool.query(
+
+  // 明细来自已按家庭确认的父清单。
+  const [itemRows] = await conn.query(
     'SELECT * FROM shopping_items WHERE list_id = ? ORDER BY category_id, sort, id',
     [list.id],
   )
-  return buildPurchaseListResponse(list, itemRows, await getCategoryNameMap())
+  return buildPurchaseListResponse(list, itemRows, await getCategoryNameMap(conn))
 }
 
 /**
  * 批量插入采购清单项
  * @param {import('mysql2/promise').PoolConnection} conn 事务连接
- * @param {number} listId 清单 id
+ * @param {number} listId 已确认归属的清单 id
  * @param {any[][]} rows 行数据
  */
 async function insertShoppingItemRows(conn, listId, rows) {
@@ -190,38 +210,42 @@ async function insertShoppingItemRows(conn, listId, rows) {
  * 生成 / 重新生成某周采购清单（已确认清单拒绝重新生成）
  * body: { weekStart }
  */
-router.post('/generate', authenticate, async (req, res, next) => {
+router.post('/generate', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const weekStart = String(req.body?.weekStart || getWeekStart(new Date()))
-    const { items: planItems } = await getWeekPlanItems(weekStart)
-    if (planItems.length === 0) throw badRequest('本周还没有排餐，无法生成采购清单')
+    const list = await withTransaction(async (conn) => {
+      // 先锁本家庭，再读取同一家庭的计划与清单，重建和确认不会交错。
+      await lockFamily(conn, familyId)
+      const input = await buildShoppingInput(familyId, weekStart, conn)
+      if (input.weekItems.length === 0) throw badRequest('本周还没有排餐，无法生成采购清单')
 
-    const [existingRows] = await pool.query(
-      'SELECT * FROM shopping_lists WHERE family_id = 1 AND week_start = ? LIMIT 1',
-      [weekStart],
-    )
-    const existing = existingRows[0]
-    if (existing && existing.status !== 'draft') throw badRequest('采购清单已确认，不能重新生成')
+      const [existingRows] = await conn.query(
+        'SELECT * FROM shopping_lists WHERE family_id = ? AND week_start = ? LIMIT 1',
+        [familyId, weekStart],
+      )
+      const existing = existingRows[0]
+      if (existing && existing.status !== 'draft') {
+        throw badRequest('采购清单已确认，不能重新生成')
+      }
 
-    // 用与前端相同的聚合纯函数计算（输入来自数据库里的计划/菜谱/食材/家庭设置）
-    const input = await buildShoppingInput(weekStart)
-    const aggregation = aggregateShoppingList(input)
-    const planSignature = buildPlanSignature(input.weekItems)
-
-    await withTransaction(async (conn) => {
+      // 沿用聚合纯函数，计划和偏好均来自认证家庭。
+      const aggregation = aggregateShoppingList(input)
+      const planSignature = buildPlanSignature(input.weekItems)
       let listId
       if (existing) {
+        // 父清单已按家庭和周定位，可以在事务内替换其全部明细。
         listId = existing.id
         await conn.query('DELETE FROM shopping_items WHERE list_id = ?', [listId])
         await conn.query(
-          'UPDATE shopping_lists SET status = ?, plan_signature = ?, recipe_count = ?, confirmed_at = NULL WHERE id = ?',
-          ['draft', planSignature, aggregation.summary.recipeCount, listId],
+          'UPDATE shopping_lists SET status = ?, plan_signature = ?, recipe_count = ?, confirmed_at = NULL WHERE id = ? AND family_id = ?',
+          ['draft', planSignature, aggregation.summary.recipeCount, listId, familyId],
         )
       } else {
         const [result] = await conn.query(
           `INSERT INTO shopping_lists (family_id, week_start, status, plan_signature, recipe_count)
-           VALUES (1, ?, 'draft', ?, ?)`,
-          [weekStart, planSignature, aggregation.summary.recipeCount],
+           VALUES (?, ?, 'draft', ?, ?)`,
+          [familyId, weekStart, planSignature, aggregation.summary.recipeCount],
         )
         listId = result.insertId
       }
@@ -266,56 +290,76 @@ router.post('/generate', authenticate, async (req, res, next) => {
         sort += 1
       })
       await insertShoppingItemRows(conn, listId, rows)
+      return loadPurchaseList(conn, familyId, weekStart)
     })
-
-    sendOk(res, await loadPurchaseList(weekStart))
+    sendOk(res, list)
   } catch (error) {
     next(error)
   }
 })
 
 /** 查询某周采购清单（未生成返回 null） */
-router.get('/', authenticate, async (req, res, next) => {
+router.get('/', async (req, res, next) => {
   try {
     const weekStart = String(req.query.weekStart || getWeekStart(new Date()))
-    sendOk(res, await loadPurchaseList(weekStart))
+    const { familyId } = req.user
+    const list = await withTransaction((conn) => loadPurchaseList(conn, familyId, weekStart))
+    sendOk(res, list)
   } catch (error) {
     next(error)
   }
 })
 
 /**
+ * 读取按 ID 指定的采购项，同时校验父清单属于当前家庭。
+ * @param {import('mysql2/promise').PoolConnection} conn 持有家庭锁的事务连接
+ * @param {number} familyId 认证后的家庭 id
+ * @param {number} id 采购项 id
+ * @returns {Promise<object>} 含父清单状态和周起始日的明细
+ */
+async function getPurchaseItem(conn, familyId, id) {
+  // 只返回已通过父记录归属校验的明细，其他家庭的 ID 走相同的 404。
+  const [rows] = await conn.query(
+    `SELECT si.*, sl.status AS list_status, sl.week_start
+     FROM shopping_items si
+     JOIN shopping_lists sl ON sl.id = si.list_id
+     WHERE si.id = ? AND sl.family_id = ? LIMIT 1`,
+    [id, familyId],
+  )
+  if (!rows[0]) throw notFound('采购项不存在')
+  return rows[0]
+}
+
+/**
  * 修改采购清单项分量（草稿才可改；金额/展示随分量重算）
  * body: { amount }
  */
-router.patch('/items/:id', authenticate, async (req, res, next) => {
+router.patch('/items/:id', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const id = Number(req.params.id)
-    const [rows] = await pool.query('SELECT * FROM shopping_items WHERE id = ? LIMIT 1', [id])
-    const item = rows[0]
-    if (!item) throw notFound('采购项不存在')
-    const [listRows] = await pool.query('SELECT * FROM shopping_lists WHERE id = ? LIMIT 1', [
-      item.list_id,
-    ])
-    if (!listRows[0]) throw notFound('采购清单不存在')
-    if (listRows[0].status !== 'draft') throw badRequest('采购清单已确认，不能修改')
+    const response = await withTransaction(async (conn) => {
+      // 归属查询、草稿检查和数量修改在同一个家庭锁内完成。
+      await lockFamily(conn, familyId)
+      const item = await getPurchaseItem(conn, familyId, id)
+      if (item.list_status !== 'draft') throw badRequest('采购清单已确认，不能修改')
 
-    const amount = Math.round(Number(req.body?.amount))
-    if (!(amount > 0)) throw badRequest('分量必须大于 0')
+      // 采购按正数量修改，能够换算的食材沿用原单价口径。
+      const amount = Math.round(Number(req.body?.amount))
+      if (!(amount > 0)) throw badRequest('分量必须大于 0')
 
-    // 重新计价：仅可换算的 g/ml 且非按需购买项按均价计算
-    let priceFen = Number(item.price_fen) || 0
-    if (!item.is_unknown_amount && item.ingredient_id) {
-      const ingredient = await getIngredientById(Number(item.ingredient_id))
-      if (ingredient) priceFen = calcItemPriceFen(ingredient, amount, item.unit)
-    }
-    await pool.query('UPDATE shopping_items SET amount = ?, price_fen = ? WHERE id = ?', [
-      amount,
-      priceFen,
-      id,
-    ])
-    const [updated] = await pool.query('SELECT * FROM shopping_items WHERE id = ? LIMIT 1', [id])
-    sendOk(res, toShoppingItemResponse(updated[0]))
+      let priceFen = Number(item.price_fen) || 0
+      if (!item.is_unknown_amount && item.ingredient_id) {
+        const ingredient = await getIngredientById(conn, Number(item.ingredient_id))
+        if (ingredient) priceFen = calcItemPriceFen(ingredient, amount, item.unit)
+      }
+      await conn.query(
+        'UPDATE shopping_items SET amount = ?, price_fen = ? WHERE id = ? AND list_id = ?',
+        [amount, priceFen, item.id, item.list_id],
+      )
+      return toShoppingItemResponse(await getPurchaseItem(conn, familyId, id))
+    })
+    sendOk(res, response)
   } catch (error) {
     next(error)
   }
@@ -325,114 +369,136 @@ router.patch('/items/:id', authenticate, async (req, res, next) => {
  * 手动添加采购项（草稿才可加；同食材同单位合并）
  * body: { weekStart, ingredientId, amount, unit, note? }
  */
-router.post('/items', authenticate, async (req, res, next) => {
+router.post('/items', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const body = req.body || {}
     const weekStart = String(body.weekStart || getWeekStart(new Date()))
-    const ingredient = await getIngredientById(Number(body.ingredientId))
-    if (!ingredient) throw badRequest('食材不存在')
-    const amount = Math.round(Number(body.amount))
-    if (!(amount > 0)) throw badRequest('分量必须大于 0')
-    const unit = String(body.unit || ingredient.unit_base)
-    if (!canMerge(unit, ingredient.unit_base)) throw badRequest('单位与食材基准单位不可换算')
-    const normalized = normalize(amount, unit)
+    const response = await withTransaction(async (conn) => {
+      // 先确认食材和单位可用，避免无效的录入创建空清单。
+      await lockFamily(conn, familyId)
+      const ingredient = await getIngredientById(conn, Number(body.ingredientId))
+      if (!ingredient) throw badRequest('食材不存在')
+      const amount = Math.round(Number(body.amount))
+      if (!(amount > 0)) throw badRequest('分量必须大于 0')
+      const unit = String(body.unit || ingredient.unit_base)
+      if (!canMerge(unit, ingredient.unit_base)) throw badRequest('单位与食材基准单位不可换算')
+      const normalized = normalize(amount, unit)
 
-    // 没有清单时先建一个空草稿（与 Mock 行为一致）
-    let [listRows] = await pool.query(
-      'SELECT * FROM shopping_lists WHERE family_id = 1 AND week_start = ? LIMIT 1',
-      [weekStart],
-    )
-    if (!listRows[0]) {
-      const [result] = await pool.query(
-        `INSERT INTO shopping_lists (family_id, week_start, status, plan_signature, recipe_count)
-         VALUES (1, ?, 'draft', '', 0)`,
-        [weekStart],
+      // 只读取本家庭的清单。首次手动添加与新建草稿一起提交。
+      const [listRows] = await conn.query(
+        'SELECT id, status FROM shopping_lists WHERE family_id = ? AND week_start = ? LIMIT 1',
+        [familyId, weekStart],
       )
-      ;[listRows] = await pool.query('SELECT * FROM shopping_lists WHERE id = ?', [result.insertId])
-    }
-    const list = listRows[0]
-    if (list.status !== 'draft') throw badRequest('采购清单已确认，不能修改')
+      const list = listRows[0]
+      let listId = list?.id
+      if (list && list.status !== 'draft') throw badRequest('采购清单已确认，不能修改')
+      if (!listId) {
+        const [result] = await conn.query(
+          `INSERT INTO shopping_lists (family_id, week_start, status, plan_signature, recipe_count)
+           VALUES (?, ?, 'draft', '', 0)`,
+          [familyId, weekStart],
+        )
+        listId = result.insertId
+      }
 
-    const priceFen = calcItemPriceFen(ingredient, normalized.amount, normalized.unit)
-    const [existingRows] = await pool.query(
-      `SELECT * FROM shopping_items
-       WHERE list_id = ? AND ingredient_id = ? AND unit = ? AND category_id IS NOT NULL LIMIT 1`,
-      [list.id, ingredient.id, normalized.unit],
-    )
-    if (existingRows[0]) {
+      // 同食材、同基准单位的可计量行累加，按需购买行继续单独展示。
+      const priceFen = calcItemPriceFen(ingredient, normalized.amount, normalized.unit)
+      const [existingRows] = await conn.query(
+        `SELECT * FROM shopping_items
+         WHERE list_id = ? AND ingredient_id = ? AND unit = ? AND category_id IS NOT NULL LIMIT 1`,
+        [listId, ingredient.id, normalized.unit],
+      )
       const existing = existingRows[0]
-      await pool.query(
-        'UPDATE shopping_items SET amount = ?, price_fen = ?, source = ? WHERE id = ?',
-        [
-          Number(existing.amount) + normalized.amount,
-          Number(existing.price_fen) + priceFen,
-          'manual',
-          existing.id,
-        ],
-      )
-    } else {
-      await pool.query(
-        `INSERT INTO shopping_items
-          (list_id, ingredient_id, name, amount, unit, category_id, price_fen, source, note, is_unknown_amount, sources, sort)
-         VALUES (?, ?, ?, ?, ?, ?, ?, 'manual', ?, 0, ?, 0)`,
-        [
-          list.id,
-          ingredient.id,
-          ingredient.name,
-          normalized.amount,
-          normalized.unit,
-          ingredient.category_id,
-          priceFen,
-          String(body.note || ''),
-          JSON.stringify([]),
-        ],
-      )
-    }
-    sendOk(res, await loadPurchaseList(weekStart))
+      if (existing) {
+        await conn.query(
+          'UPDATE shopping_items SET amount = ?, price_fen = ?, source = ? WHERE id = ? AND list_id = ?',
+          [
+            Number(existing.amount) + normalized.amount,
+            Number(existing.price_fen) + priceFen,
+            'manual',
+            existing.id,
+            listId,
+          ],
+        )
+      } else {
+        await conn.query(
+          `INSERT INTO shopping_items
+            (list_id, ingredient_id, name, amount, unit, category_id, price_fen, source, note, is_unknown_amount, sources, sort)
+           VALUES (?, ?, ?, ?, ?, ?, ?, 'manual', ?, 0, ?, 0)`,
+          [
+            listId,
+            ingredient.id,
+            ingredient.name,
+            normalized.amount,
+            normalized.unit,
+            ingredient.category_id,
+            priceFen,
+            String(body.note || ''),
+            JSON.stringify([]),
+          ],
+        )
+      }
+      return loadPurchaseList(conn, familyId, weekStart)
+    })
+    sendOk(res, response)
   } catch (error) {
     next(error)
   }
 })
 
 /** 删除采购项（草稿才可删） */
-router.delete('/items/:id', authenticate, async (req, res, next) => {
+router.delete('/items/:id', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const id = Number(req.params.id)
-    const [rows] = await pool.query('SELECT * FROM shopping_items WHERE id = ? LIMIT 1', [id])
-    const item = rows[0]
-    if (!item) throw notFound('采购项不存在')
-    const [listRows] = await pool.query('SELECT * FROM shopping_lists WHERE id = ? LIMIT 1', [
-      item.list_id,
-    ])
-    if (!listRows[0]) throw notFound('采购清单不存在')
-    if (listRows[0].status !== 'draft') throw badRequest('采购清单已确认，不能删除')
-    await pool.query('DELETE FROM shopping_items WHERE id = ?', [id])
-    const list = await loadPurchaseList(listRows[0].week_start)
-    sendOk(res, { id, summary: list.summary })
+    const response = await withTransaction(async (conn) => {
+      // 删除前联查父清单。家庭锁保护草稿状态直到汇总读取完成。
+      await lockFamily(conn, familyId)
+      const item = await getPurchaseItem(conn, familyId, id)
+      if (item.list_status !== 'draft') throw badRequest('采购清单已确认，不能删除')
+      await conn.query('DELETE FROM shopping_items WHERE id = ? AND list_id = ?', [
+        item.id,
+        item.list_id,
+      ])
+      const list = await loadPurchaseList(conn, familyId, item.week_start)
+      return { id, summary: list.summary }
+    })
+    sendOk(res, response)
   } catch (error) {
     next(error)
   }
 })
 
 /** 确认采购清单：置 confirmed 并锁定（空清单不能确认） */
-router.post('/:id/confirm', authenticate, async (req, res, next) => {
+router.post('/:id/confirm', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const id = Number(req.params.id)
-    const [rows] = await pool.query('SELECT * FROM shopping_lists WHERE id = ? LIMIT 1', [id])
-    const list = rows[0]
-    if (!list) throw notFound('采购清单不存在')
-    if (list.status !== 'draft') throw badRequest('该采购清单已确认')
-    const [countRows] = await pool.query(
-      'SELECT COUNT(*) AS total FROM shopping_items WHERE list_id = ?',
-      [id],
-    )
-    if (!Number(countRows[0].total)) throw badRequest('采购清单为空，不能确认')
-    await pool.query('UPDATE shopping_lists SET status = ?, confirmed_at = ? WHERE id = ?', [
-      'confirmed',
-      formatDate(new Date()),
-      id,
-    ])
-    sendOk(res, await loadPurchaseList(list.week_start))
+    const response = await withTransaction(async (conn) => {
+      // 同一家庭的清单确认与明细增删串行执行，避免空清单被同时确认。
+      await lockFamily(conn, familyId)
+      const [rows] = await conn.query(
+        'SELECT * FROM shopping_lists WHERE id = ? AND family_id = ? LIMIT 1',
+        [id, familyId],
+      )
+      const list = rows[0]
+      if (!list) throw notFound('采购清单不存在')
+      if (list.status !== 'draft') throw badRequest('该采购清单已确认')
+
+      // 子行来自已确认归属的清单，确认日期随锁定状态一起写入。
+      const [countRows] = await conn.query(
+        'SELECT COUNT(*) AS total FROM shopping_items WHERE list_id = ?',
+        [list.id],
+      )
+      if (!Number(countRows[0].total)) throw badRequest('采购清单为空，不能确认')
+      await conn.query(
+        'UPDATE shopping_lists SET status = ?, confirmed_at = ? WHERE id = ? AND family_id = ?',
+        ['confirmed', formatDate(new Date()), list.id, familyId],
+      )
+      return loadPurchaseList(conn, familyId, list.week_start)
+    })
+    sendOk(res, response)
   } catch (error) {
     next(error)
   }
@@ -463,18 +529,21 @@ function toAccountItemResponse(row) {
 }
 
 /**
- * 读取某周核算清单完整响应（未生成返回 null）
+ * 读取本家庭某周核算清单完整响应（未生成返回 null）
+ * @param {import('mysql2/promise').PoolConnection} conn 当前事务连接
+ * @param {number} familyId 认证后的家庭 id
  * @param {string} weekStart 周一日期
  * @returns {Promise<object|null>}
  */
-async function loadAccount(weekStart) {
-  const [rows] = await pool.query(
-    'SELECT * FROM shopping_accounts WHERE family_id = 1 AND week_start = ? LIMIT 1',
-    [weekStart],
+async function loadAccount(conn, familyId, weekStart) {
+  // 先确认本周核算属于当前家庭，再按父记录读取明细。
+  const [rows] = await conn.query(
+    'SELECT * FROM shopping_accounts WHERE family_id = ? AND week_start = ? LIMIT 1',
+    [familyId, weekStart],
   )
   const account = rows[0]
   if (!account) return null
-  const [itemRows] = await pool.query(
+  const [itemRows] = await conn.query(
     'SELECT * FROM shopping_account_items WHERE account_id = ? ORDER BY sort, id',
     [account.id],
   )
@@ -494,11 +563,14 @@ async function loadAccount(weekStart) {
   }
 }
 
-/** 查询某周核算清单（未生成返回 null） */
-router.get('/account', authenticate, async (req, res, next) => {
+/** 查询本家庭某周核算清单（未生成返回 null） */
+router.get('/account', async (req, res, next) => {
   try {
+    // 主记录和明细用同一个事务快照读取。
+    const { familyId } = req.user
     const weekStart = String(req.query.weekStart || getWeekStart(new Date()))
-    sendOk(res, await loadAccount(weekStart))
+    const account = await withTransaction((conn) => loadAccount(conn, familyId, weekStart))
+    sendOk(res, account)
   } catch (error) {
     next(error)
   }
@@ -508,32 +580,33 @@ router.get('/account', authenticate, async (req, res, next) => {
  * 从已确认采购清单生成核算草稿（已存在则直接返回）
  * body: { weekStart }
  */
-router.post('/account', authenticate, async (req, res, next) => {
+router.post('/account', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const weekStart = String(req.body?.weekStart || getWeekStart(new Date()))
-    const [shoppingRows] = await pool.query(
-      'SELECT * FROM shopping_lists WHERE family_id = 1 AND week_start = ? LIMIT 1',
-      [weekStart],
-    )
-    const list = shoppingRows[0]
-    if (!list) throw badRequest('请先生成采购清单')
-    if (list.status !== 'confirmed') throw badRequest('请先确认采购清单，再开始核算')
+    const response = await withTransaction(async (conn) => {
+      // 只从本家庭已确认的采购清单复制条目。重复请求共享同一份核算单。
+      await lockFamily(conn, familyId)
+      const [shoppingRows] = await conn.query(
+        'SELECT id, status FROM shopping_lists WHERE family_id = ? AND week_start = ? LIMIT 1',
+        [familyId, weekStart],
+      )
+      const list = shoppingRows[0]
+      if (!list) throw badRequest('请先生成采购清单')
+      if (list.status !== 'confirmed') throw badRequest('请先确认采购清单，再开始核算')
 
-    const existing = await loadAccount(weekStart)
-    if (existing) {
-      sendOk(res, existing)
-      return
-    }
+      const existing = await loadAccount(conn, familyId, weekStart)
+      if (existing) return existing
 
-    const [itemRows] = await pool.query(
-      'SELECT * FROM shopping_items WHERE list_id = ? ORDER BY category_id, sort, id',
-      [list.id],
-    )
-    await withTransaction(async (conn) => {
+      // 读取已确认归属的明细，再复制至同一家庭的核算单。
+      const [itemRows] = await conn.query(
+        'SELECT * FROM shopping_items WHERE list_id = ? ORDER BY category_id, sort, id',
+        [list.id],
+      )
       const [result] = await conn.query(
         `INSERT INTO shopping_accounts (family_id, week_start, status, summary)
-         VALUES (1, ?, 'draft', NULL)`,
-        [weekStart],
+         VALUES (?, ?, 'draft', NULL)`,
+        [familyId, weekStart],
       )
       const accountId = result.insertId
       let sort = 0
@@ -552,63 +625,80 @@ router.post('/account', authenticate, async (req, res, next) => {
             item.category_id,
             Number(item.price_fen) || 0,
             isUnknown ? '按需购买' : item.note || '',
-            // JSON 列读出来可能已被 mysql2 解析成数组，写回前统一序列化
+            // JSON 列读出来可能已被 mysql2 解析成数组，写回前统一序列化。
             JSON.stringify(parseJson(item.sources, [])),
             sort,
           ],
         )
         sort += 1
       }
+      return loadAccount(conn, familyId, weekStart)
     })
-    sendOk(res, await loadAccount(weekStart))
+    sendOk(res, response)
   } catch (error) {
     next(error)
   }
 })
 
 /**
+ * 读取按 ID 指定的核算项，同时校验父核算单属于当前家庭。
+ * @param {import('mysql2/promise').PoolConnection} conn 持有家庭锁的事务连接
+ * @param {number} familyId 认证后的家庭 id
+ * @param {number} id 核算项 id
+ * @returns {Promise<object>} 含核算状态和周起始日的明细
+ */
+async function getAccountItem(conn, familyId, id) {
+  // 明细自身没有 family_id，通过父记录确定是否可以访问。
+  const [rows] = await conn.query(
+    `SELECT sai.*, sa.status AS account_status, sa.week_start
+     FROM shopping_account_items sai
+     JOIN shopping_accounts sa ON sa.id = sai.account_id
+     WHERE sai.id = ? AND sa.family_id = ? LIMIT 1`,
+    [id, familyId],
+  )
+  if (!rows[0]) throw notFound('核算项不存在')
+  return rows[0]
+}
+
+/**
  * 修改核算项分量 / 金额（草稿才可改）
  * body: { amount?, priceFen? }
  */
-router.patch('/account/items/:id', authenticate, async (req, res, next) => {
+router.patch('/account/items/:id', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const id = Number(req.params.id)
-    const [rows] = await pool.query('SELECT * FROM shopping_account_items WHERE id = ? LIMIT 1', [
-      id,
-    ])
-    const item = rows[0]
-    if (!item) throw notFound('核算项不存在')
-    const [accountRows] = await pool.query('SELECT * FROM shopping_accounts WHERE id = ? LIMIT 1', [
-      item.account_id,
-    ])
-    if (!accountRows[0]) throw notFound('核算清单不存在')
-    if (accountRows[0].status !== 'draft') throw badRequest('核算已确认，不能继续修改')
+    const response = await withTransaction(async (conn) => {
+      // 归属、状态和改价使用同一事务，确认核算后就不能再改金额。
+      await lockFamily(conn, familyId)
+      const item = await getAccountItem(conn, familyId, id)
+      if (item.account_status !== 'draft') throw badRequest('核算已确认，不能继续修改')
 
-    const updates = []
-    const params = []
-    if (req.body?.amount !== undefined) {
-      const amount = Math.round(Number(req.body.amount))
-      if (!(amount >= 0)) throw badRequest('分量不能为负数')
-      updates.push('amount = ?')
-      params.push(amount)
-    }
-    if (req.body?.priceFen !== undefined) {
-      const priceFen = Math.round(Number(req.body.priceFen))
-      if (!(priceFen >= 0)) throw badRequest('金额不能为负数')
-      updates.push('price_fen = ?')
-      params.push(priceFen)
-    }
-    if (updates.length) {
-      await pool.query(`UPDATE shopping_account_items SET ${updates.join(', ')} WHERE id = ?`, [
-        ...params,
-        id,
-      ])
-    }
-    const [updated] = await pool.query(
-      'SELECT * FROM shopping_account_items WHERE id = ? LIMIT 1',
-      [id],
-    )
-    sendOk(res, toAccountItemResponse(updated[0]))
+      // 保留部分更新，只写入调用方提交的合法数量或金额。
+      const updates = []
+      const params = []
+      if (req.body?.amount !== undefined) {
+        const amount = Math.round(Number(req.body.amount))
+        if (!(amount >= 0)) throw badRequest('分量不能为负数')
+        updates.push('amount = ?')
+        params.push(amount)
+      }
+      if (req.body?.priceFen !== undefined) {
+        const priceFen = Math.round(Number(req.body.priceFen))
+        if (!(priceFen >= 0)) throw badRequest('金额不能为负数')
+        updates.push('price_fen = ?')
+        params.push(priceFen)
+      }
+      if (updates.length) {
+        await conn.query(
+          `UPDATE shopping_account_items SET ${updates.join(', ')} WHERE id = ? AND account_id = ?`,
+          [...params, item.id, item.account_id],
+        )
+        return toAccountItemResponse(await getAccountItem(conn, familyId, id))
+      }
+      return toAccountItemResponse(item)
+    })
+    sendOk(res, response)
   } catch (error) {
     next(error)
   }
@@ -618,114 +708,134 @@ router.patch('/account/items/:id', authenticate, async (req, res, next) => {
  * 手动添加核算项（草稿才可加；同食材同单位合并）
  * body: { weekStart, ingredientId, amount, unit, priceFen?, note? }
  */
-router.post('/account/items', authenticate, async (req, res, next) => {
+router.post('/account/items', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const body = req.body || {}
     const weekStart = String(body.weekStart || getWeekStart(new Date()))
-    const [accountRows] = await pool.query(
-      'SELECT * FROM shopping_accounts WHERE family_id = 1 AND week_start = ? LIMIT 1',
-      [weekStart],
-    )
-    const account = accountRows[0]
-    if (!account) throw notFound('核算清单不存在，请先确认采购清单')
-    if (account.status !== 'draft') throw badRequest('核算已确认，不能继续修改')
-
-    const ingredient = await getIngredientById(Number(body.ingredientId))
-    if (!ingredient) throw badRequest('食材不存在')
-    const amount = Math.round(Number(body.amount))
-    if (!(amount > 0)) throw badRequest('分量必须大于 0')
-    const unit = String(body.unit || ingredient.unit_base)
-    if (!canMerge(unit, ingredient.unit_base)) throw badRequest('单位与食材基准单位不可换算')
-    const normalized = normalize(amount, unit)
-    const priceFen =
-      body.priceFen === undefined
-        ? calcItemPriceFen(ingredient, normalized.amount, normalized.unit)
-        : Math.max(0, Math.round(Number(body.priceFen)))
-
-    const [existingRows] = await pool.query(
-      'SELECT * FROM shopping_account_items WHERE account_id = ? AND ingredient_id = ? AND unit = ? LIMIT 1',
-      [account.id, ingredient.id, normalized.unit],
-    )
-    if (existingRows[0]) {
-      const existing = existingRows[0]
-      await pool.query('UPDATE shopping_account_items SET amount = ?, price_fen = ? WHERE id = ?', [
-        Number(existing.amount) + normalized.amount,
-        Number(existing.price_fen) + priceFen,
-        existing.id,
-      ])
-    } else {
-      await pool.query(
-        `INSERT INTO shopping_account_items
-          (account_id, ingredient_id, name, amount, unit, category_id, price_fen, note, sources, sort)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`,
-        [
-          account.id,
-          ingredient.id,
-          ingredient.name,
-          normalized.amount,
-          normalized.unit,
-          ingredient.category_id,
-          priceFen,
-          String(body.note || ''),
-          JSON.stringify([]),
-        ],
+    const response = await withTransaction(async (conn) => {
+      // 在本家庭的核算单仍处于草稿时添加实付明细。
+      await lockFamily(conn, familyId)
+      const [accountRows] = await conn.query(
+        'SELECT id, status FROM shopping_accounts WHERE family_id = ? AND week_start = ? LIMIT 1',
+        [familyId, weekStart],
       )
-    }
-    sendOk(res, await loadAccount(weekStart))
+      const account = accountRows[0]
+      if (!account) throw notFound('核算清单不存在，请先确认采购清单')
+      if (account.status !== 'draft') throw badRequest('核算已确认，不能继续修改')
+
+      // 沿用采购的单位换算，核算金额可由用户覆盖。
+      const ingredient = await getIngredientById(conn, Number(body.ingredientId))
+      if (!ingredient) throw badRequest('食材不存在')
+      const amount = Math.round(Number(body.amount))
+      if (!(amount > 0)) throw badRequest('分量必须大于 0')
+      const unit = String(body.unit || ingredient.unit_base)
+      if (!canMerge(unit, ingredient.unit_base)) throw badRequest('单位与食材基准单位不可换算')
+      const normalized = normalize(amount, unit)
+      const priceFen =
+        body.priceFen === undefined
+          ? calcItemPriceFen(ingredient, normalized.amount, normalized.unit)
+          : Math.max(0, Math.round(Number(body.priceFen)))
+
+      // 只合并当前核算单的同种食材和基准单位。
+      const [existingRows] = await conn.query(
+        'SELECT * FROM shopping_account_items WHERE account_id = ? AND ingredient_id = ? AND unit = ? LIMIT 1',
+        [account.id, ingredient.id, normalized.unit],
+      )
+      const existing = existingRows[0]
+      if (existing) {
+        await conn.query(
+          'UPDATE shopping_account_items SET amount = ?, price_fen = ? WHERE id = ? AND account_id = ?',
+          [
+            Number(existing.amount) + normalized.amount,
+            Number(existing.price_fen) + priceFen,
+            existing.id,
+            account.id,
+          ],
+        )
+      } else {
+        await conn.query(
+          `INSERT INTO shopping_account_items
+            (account_id, ingredient_id, name, amount, unit, category_id, price_fen, note, sources, sort)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0)`,
+          [
+            account.id,
+            ingredient.id,
+            ingredient.name,
+            normalized.amount,
+            normalized.unit,
+            ingredient.category_id,
+            priceFen,
+            String(body.note || ''),
+            JSON.stringify([]),
+          ],
+        )
+      }
+      return loadAccount(conn, familyId, weekStart)
+    })
+    sendOk(res, response)
   } catch (error) {
     next(error)
   }
 })
 
 /** 删除核算项（草稿才可删） */
-router.delete('/account/items/:id', authenticate, async (req, res, next) => {
+router.delete('/account/items/:id', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const id = Number(req.params.id)
-    const [rows] = await pool.query('SELECT * FROM shopping_account_items WHERE id = ? LIMIT 1', [
-      id,
-    ])
-    const item = rows[0]
-    if (!item) throw notFound('核算项不存在')
-    const [accountRows] = await pool.query('SELECT * FROM shopping_accounts WHERE id = ? LIMIT 1', [
-      item.account_id,
-    ])
-    if (!accountRows[0]) throw notFound('核算清单不存在')
-    if (accountRows[0].status !== 'draft') throw badRequest('核算已确认，不能继续修改')
-    await pool.query('DELETE FROM shopping_account_items WHERE id = ?', [id])
-    sendOk(res, await loadAccount(accountRows[0].week_start))
+    const response = await withTransaction(async (conn) => {
+      // 只允许删除当前家庭仍处于草稿的核算明细。
+      await lockFamily(conn, familyId)
+      const item = await getAccountItem(conn, familyId, id)
+      if (item.account_status !== 'draft') throw badRequest('核算已确认，不能继续修改')
+      await conn.query('DELETE FROM shopping_account_items WHERE id = ? AND account_id = ?', [
+        item.id,
+        item.account_id,
+      ])
+      return loadAccount(conn, familyId, item.week_start)
+    })
+    sendOk(res, response)
   } catch (error) {
     next(error)
   }
 })
 
-/**
- * 确认核算：置 done + 锁定，并按实付金额写入一条支出记录
- */
-router.post('/account/:id/confirm', authenticate, async (req, res, next) => {
+/** 确认核算：置 done + 锁定，并按实付金额写入一条支出记录 */
+router.post('/account/:id/confirm', async (req, res, next) => {
   try {
+    const { familyId } = req.user
     const id = Number(req.params.id)
-    const [rows] = await pool.query('SELECT * FROM shopping_accounts WHERE id = ? LIMIT 1', [id])
-    const account = rows[0]
-    if (!account) throw notFound('核算清单不存在')
-    if (account.status !== 'draft') throw badRequest('核算已确认，不能继续修改')
+    const response = await withTransaction(async (conn) => {
+      // 锁住当前家庭后重查核算状态，重复确认不会新增第二条支出。
+      await lockFamily(conn, familyId)
+      const [rows] = await conn.query(
+        'SELECT * FROM shopping_accounts WHERE id = ? AND family_id = ? LIMIT 1',
+        [id, familyId],
+      )
+      const account = rows[0]
+      if (!account) throw notFound('核算清单不存在')
+      if (account.status !== 'draft') throw badRequest('核算已确认，不能继续修改')
 
-    const [itemRows] = await pool.query(
-      'SELECT price_fen FROM shopping_account_items WHERE account_id = ?',
-      [id],
-    )
-    const actualAmountFen = itemRows.reduce((sum, item) => sum + (Number(item.price_fen) || 0), 0)
-    const confirmedAt = formatDate(new Date())
-    await withTransaction(async (conn) => {
+      // 在同一事务核对明细总额并写入核算状态和本家庭的支出。
+      const [itemRows] = await conn.query(
+        'SELECT price_fen FROM shopping_account_items WHERE account_id = ?',
+        [account.id],
+      )
+      const actualAmountFen = itemRows.reduce((sum, item) => sum + (Number(item.price_fen) || 0), 0)
+      const summary = JSON.stringify({ itemCount: itemRows.length, actualAmountFen })
+      const confirmedAt = formatDate(new Date())
       await conn.query(
-        'UPDATE shopping_accounts SET status = ?, summary = ?, confirmed_at = ? WHERE id = ?',
-        ['done', JSON.stringify({ itemCount: itemRows.length, actualAmountFen }), confirmedAt, id],
+        'UPDATE shopping_accounts SET status = ?, summary = ?, confirmed_at = ? WHERE id = ? AND family_id = ?',
+        ['done', summary, confirmedAt, account.id, familyId],
       )
       await conn.query(
-        'INSERT INTO expenses (family_id, date, amount_fen, category_id, note) VALUES (1, ?, ?, NULL, ?)',
-        [confirmedAt, actualAmountFen, `采购核算 ${account.week_start}`],
+        'INSERT INTO expenses (family_id, date, amount_fen, category_id, note) VALUES (?, ?, ?, NULL, ?)',
+        [familyId, confirmedAt, actualAmountFen, `采购核算 ${account.week_start}`],
       )
+      return loadAccount(conn, familyId, account.week_start)
     })
-    sendOk(res, await loadAccount(account.week_start))
+    sendOk(res, response)
   } catch (error) {
     next(error)
   }

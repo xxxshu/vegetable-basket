@@ -17,6 +17,7 @@ import RecipeCard from '@/components/RecipeCard.vue'
 import RecipeDetailDrawer from '@/components/RecipeDetailDrawer.vue'
 import SearchForm from '@/components/SearchForm.vue'
 import { useDebounce } from '@/composables/useDebounce'
+import { useUserStore } from '@/stores'
 import { DIFFICULTY, METHODS } from '@/utils/constants'
 
 // 组件名用于 keep-alive 缓存：从文图做法页返回时保留筛选/页码/详情抽屉状态
@@ -24,6 +25,9 @@ defineOptions({ name: 'RecipeListPage' })
 
 const route = useRoute()
 const router = useRouter()
+const userStore = useUserStore()
+// 管理员可浏览共享菜谱，冰箱相关筛选只对有家庭的账号开放。
+const hasFamily = computed(() => Boolean(userStore.userInfo?.familyId))
 
 // 筛选条件：ref 对象便于 SearchForm 通过 v-model 整体同步
 const filters = ref({
@@ -264,7 +268,7 @@ onMounted(async () => {
     />
 
     <!-- 现有食材可做开关：开启后只显示冰箱里主料齐全的菜谱 -->
-    <div class="recipes__stock">
+    <div v-if="hasFamily" class="recipes__stock">
       <el-switch v-model="stockOnly" active-text="现有食材可做" aria-label="现有食材可做" />
       <span class="recipes__stock-hint">开启后只显示主料都能在冰箱里找到的菜谱</span>
     </div>

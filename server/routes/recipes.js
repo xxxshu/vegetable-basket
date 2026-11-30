@@ -42,15 +42,20 @@ const DISH_KEY_BY_INGREDIENT_CATEGORY = {
 /**
  * 把库存（pantry_items）构造成「现有食材可做」用的名称集合
  * 口径与 Mock 一致：标准名 + 别名 + 用户自由名称都算命中
+ * @param {number} familyId 已认证的家庭 ID
  * @returns {Promise<Set<string>>}
  */
-async function getPantryNameSet() {
-  const [pantryRows] = await pool.query(`
+async function getPantryNameSet(familyId) {
+  // 共享菜谱可用于筛选，库存名称只来自调用账号所属家庭。
+  const [pantryRows] = await pool.query(
+    `
     SELECT p.name, i.name AS standard_name, i.aliases
     FROM pantry_items p
     LEFT JOIN ingredients i ON i.id = p.ingredient_id
-    WHERE p.amount > 0
-  `)
+    WHERE p.family_id = ? AND p.amount > 0
+  `,
+    [familyId],
+  )
   const names = new Set()
   pantryRows.forEach((row) => {
     if (row.standard_name) names.add(row.standard_name)
@@ -91,11 +96,11 @@ function buildListWhere(query, user) {
   // 状态：管理员可用 status 参数筛选；其余角色（家庭）只看已上架
   const statusParam =
     query.status === undefined || query.status === '' ? null : Number(query.status)
-  if (statusParam !== null) {
+  if (user.role !== 'admin') {
+    conditions.push('r.status = 1')
+  } else if (statusParam !== null) {
     conditions.push('r.status = ?')
     params.push(statusParam)
-  } else if (user.role !== 'admin') {
-    conditions.push('r.status = 1')
   }
 
   // 关键词：菜名或简介包含（MySQL LIKE 默认不区分大小写，英文也兼容）
@@ -153,6 +158,7 @@ router.get('/', authenticate, async (req, res, next) => {
 
     // 「现有食材可做」需要在 JS 里按库存名称过滤：先取全部候选，过滤后再分页
     if (stockOnly) {
+      if (!req.user.familyId) throw forbidden('需要家庭账号')
       const [rows] = await pool.query(
         `${RECIPE_SUMMARY_SELECT} ${whereSql} ORDER BY ${orderSql}`,
         params,
@@ -163,7 +169,7 @@ router.get('/', authenticate, async (req, res, next) => {
         standardNameByAlias.set(row.name, row.name)
         parseJson(row.aliases, []).forEach((alias) => standardNameByAlias.set(alias, row.name))
       })
-      const pantryNames = await getPantryNameSet()
+      const pantryNames = await getPantryNameSet(req.user.familyId)
       const filtered = filterRecipesByStock(
         rows.map(toRecipeSummary),
         pantryNames,

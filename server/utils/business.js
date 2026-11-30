@@ -4,6 +4,7 @@
 import { canMerge, normalize } from '../../src/utils/unit.js'
 import { addDays, formatDate, getWeekStart } from '../../src/utils/date.js'
 import { pool } from '../db/pool.js'
+import { notFound } from './errors.js'
 import { parseJson } from './mappers.js'
 import { RECIPE_SUMMARY_SELECT } from './recipeSql.js'
 
@@ -15,14 +16,18 @@ export const MEAL_ORDER = { breakfast: 0, lunch: 1, dinner: 2 }
 
 /**
  * 读取家庭设置（含忌口 / 常备调料）
+ * @param {number} familyId 已认证的家庭 ID
+ * @param {object} [conn] 调用方已有事务时使用该连接
  * @returns {Promise<{ id:number, name:string, memberCount:number, weekBudgetFen:number, preferences:string[], defaultPantry:string[] }>}
  */
-export async function getFamilySettings() {
-  const [familyRows] = await pool.query('SELECT * FROM family WHERE id = 1 LIMIT 1')
+export async function getFamilySettings(familyId, conn = pool) {
+  // 家庭与偏好使用同一个认证范围，事务调用时使用同一连接。
+  const [familyRows] = await conn.query('SELECT * FROM family WHERE id = ?', [familyId])
   const family = familyRows[0]
-  if (!family) throw new Error('家庭设置数据不存在，请先执行 pnpm db:reset')
-  const [preferenceRows] = await pool.query(
-    'SELECT type, value FROM user_preference WHERE family_id = 1 ORDER BY id',
+  if (!family) throw notFound('家庭不存在')
+  const [preferenceRows] = await conn.query(
+    'SELECT type, value FROM user_preference WHERE family_id = ? ORDER BY id',
+    [familyId],
   )
   return {
     id: family.id,
@@ -37,10 +42,11 @@ export async function getFamilySettings() {
 
 /**
  * 读取全部食材，构建聚合/成本计算用的 ingredientMap（key 为 id）
+ * @param {object} [conn] 调用方已有事务时使用该连接
  * @returns {Promise<Record<number, object>>}
  */
-export async function getIngredientMap() {
-  const [rows] = await pool.query('SELECT * FROM ingredients')
+export async function getIngredientMap(conn = pool) {
+  const [rows] = await conn.query('SELECT * FROM ingredients')
   const map = {}
   rows.forEach((row) => {
     map[row.id] = {
@@ -100,25 +106,27 @@ export function calcRecipeCostFen(ingredientRows, ingredientMap, baseServings = 
 /**
  * 批量读取菜谱摘要行（带分类名称）
  * @param {Array<number|string>} recipeIds 菜谱 id 列表
+ * @param {object} [conn] 调用方已有事务时使用该连接
  * @returns {Promise<object[]>} 查询行
  */
-export async function getRecipeSummaryRows(recipeIds) {
+export async function getRecipeSummaryRows(recipeIds, conn = pool) {
   const ids = [...new Set((recipeIds || []).map(Number).filter(Boolean))]
   if (ids.length === 0) return []
-  const [rows] = await pool.query(`${RECIPE_SUMMARY_SELECT} WHERE r.id IN (?)`, [ids])
+  const [rows] = await conn.query(`${RECIPE_SUMMARY_SELECT} WHERE r.id IN (?)`, [ids])
   return rows
 }
 
 /**
  * 批量读取菜谱配方行（带食材基准单位与名称兜底）
  * @param {Array<number|string>} recipeIds 菜谱 id 列表
+ * @param {object} [conn] 调用方已有事务时使用该连接
  * @returns {Promise<Map<number, object[]>>} recipeId → 配方行数组
  */
-export async function getRecipeIngredientRowsMap(recipeIds) {
+export async function getRecipeIngredientRowsMap(recipeIds, conn = pool) {
   const ids = [...new Set((recipeIds || []).map(Number).filter(Boolean))]
   const map = new Map()
   if (ids.length === 0) return map
-  const [rows] = await pool.query(
+  const [rows] = await conn.query(
     `SELECT ri.recipe_id, ri.ingredient_id, ri.name, ri.standard_name, ri.amount, ri.unit,
             i.name AS ingredient_name, i.unit_base
      FROM recipe_ingredients ri
@@ -157,19 +165,23 @@ export async function getRecipeCostMap(recipeRows, ingredientMap) {
 
 /**
  * 读取某一周的计划项（原始行）
+ * @param {number} familyId 已认证的家庭 ID
  * @param {string} weekStart 周一日期
+ * @param {object} [conn] 调用方已有事务时使用该连接
  * @returns {Promise<{ plan: object|null, items: object[] }>}
  */
-export async function getWeekPlanItems(weekStart) {
-  const [planRows] = await pool.query(
-    'SELECT * FROM meal_plans WHERE family_id = 1 AND week_start = ? LIMIT 1',
-    [weekStart],
+export async function getWeekPlanItems(familyId, weekStart, conn = pool) {
+  // 父计划决定日期范围，子项也通过父计划核对家庭归属。
+  const [planRows] = await conn.query(
+    'SELECT * FROM meal_plans WHERE family_id = ? AND week_start = ? LIMIT 1',
+    [familyId, weekStart],
   )
   const plan = planRows[0] || null
   if (!plan) return { plan: null, items: [] }
-  const [items] = await pool.query(
-    'SELECT * FROM meal_plan_items WHERE plan_id = ? ORDER BY date, id',
-    [plan.id],
+  const [items] = await conn.query(
+    `SELECT i.* FROM meal_plan_items i JOIN meal_plans p ON p.id = i.plan_id
+     WHERE p.family_id = ? AND p.id = ? ORDER BY i.date, i.id`,
+    [familyId, plan.id],
   )
   // 按「日期 → 餐次 → id」排序，与 Mock 返回顺序一致
   items.sort(
@@ -183,11 +195,14 @@ export async function getWeekPlanItems(weekStart) {
 
 /**
  * 构造组装采购聚合的输入（与前端 aggregateShoppingList 的入参契约一致）
+ * @param {number} familyId 已认证的家庭 ID
  * @param {string} weekStart 周一日期
+ * @param {object} [conn] 调用方已有事务时使用该连接
  * @returns {Promise<object>} { weekItems, recipeMap, ingredientMap, categories, defaultPantry, preferences }
  */
-export async function buildShoppingInput(weekStart) {
-  const { items } = await getWeekPlanItems(weekStart)
+export async function buildShoppingInput(familyId, weekStart, conn = pool) {
+  // 采购使用本家庭计划与偏好，并沿用平台共享的菜谱和食材字典。
+  const { items } = await getWeekPlanItems(familyId, weekStart, conn)
   const weekItems = items.map((item) => ({
     recipeId: Number(item.recipe_id),
     servings: Number(item.servings),
@@ -195,8 +210,14 @@ export async function buildShoppingInput(weekStart) {
     mealType: item.meal_type,
   }))
 
-  const recipeRows = await getRecipeSummaryRows(weekItems.map((item) => item.recipeId))
-  const ingredientRowsMap = await getRecipeIngredientRowsMap(recipeRows.map((row) => row.id))
+  const recipeRows = await getRecipeSummaryRows(
+    weekItems.map((item) => item.recipeId),
+    conn,
+  )
+  const ingredientRowsMap = await getRecipeIngredientRowsMap(
+    recipeRows.map((row) => row.id),
+    conn,
+  )
   const recipeMap = {}
   recipeRows.forEach((row) => {
     const ingredientRows = ingredientRowsMap.get(Number(row.id)) || []
@@ -214,11 +235,11 @@ export async function buildShoppingInput(weekStart) {
     }
   })
 
-  const ingredientMap = await getIngredientMap()
-  const [categoryRows] = await pool.query(
+  const ingredientMap = await getIngredientMap(conn)
+  const [categoryRows] = await conn.query(
     "SELECT id, name FROM categories WHERE type = 'ingredient' ORDER BY id",
   )
-  const family = await getFamilySettings()
+  const family = await getFamilySettings(familyId, conn)
 
   return {
     weekItems,

@@ -1,4 +1,4 @@
--- 家庭菜篮子 · MySQL 建表脚本（R9a）
+-- 家庭菜篮子 · MySQL 建表脚本
 -- 约定：
 -- - 字符集统一 utf8mb4（中文/emoji 可用）；金额字段以「分」为整数，用量以最小整数单位为整数
 -- - 导入菜谱 id 段 10001+；管理端新建菜谱 id 段 1–10000（由后端 SELECT MAX 分配）
@@ -6,7 +6,7 @@
 -- - 执行方式：pnpm db:reset（drop + create + 本脚本 + seed）
 SET NAMES utf8mb4;
 
--- 1. 用户（家庭用户 / 管理员）
+-- 1. 用户（管理员的 family_id 为空，家庭外键在两张表就绪后追加）
 CREATE TABLE users (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(50) NOT NULL,
@@ -14,19 +14,26 @@ CREATE TABLE users (
   nickname VARCHAR(50) NOT NULL DEFAULT '',
   avatar VARCHAR(500) NOT NULL DEFAULT '',
   role VARCHAR(20) NOT NULL DEFAULT 'family',
+  family_id INT UNSIGNED NULL,
   status TINYINT NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uk_users_username (username)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
--- 2. 家庭设置（本演示项目单家庭 id=1）
+-- 2. 家庭设置（注册事务先创建家庭，再关联户主）
 CREATE TABLE family (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL DEFAULT '我的家庭',
   member_count TINYINT UNSIGNED NOT NULL DEFAULT 3,
   week_budget_fen INT UNSIGNED NOT NULL DEFAULT 0,
-  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+  owner_user_id INT UNSIGNED NULL,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uk_family_owner (owner_user_id),
+  CONSTRAINT fk_family_owner FOREIGN KEY (owner_user_id) REFERENCES users (id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
+ALTER TABLE users
+  ADD CONSTRAINT fk_users_family FOREIGN KEY (family_id) REFERENCES family (id);
 
 -- 3. 家庭偏好：diet=忌口 / allergy=过敏 / pantry=常备调料
 CREATE TABLE user_preference (

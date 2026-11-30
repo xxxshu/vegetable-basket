@@ -15,7 +15,7 @@ import { Delete } from '@element-plus/icons-vue'
 import { getIngredients } from '@/api/dict'
 import { getPlan } from '@/api/plan'
 import EmptyState from '@/components/EmptyState.vue'
-import { useShoppingStore } from '@/stores'
+import { useShoppingStore, useUserStore } from '@/stores'
 import { UNITS } from '@/utils/constants'
 import { formatWeekRange, getWeekStart } from '@/utils/date'
 import { exportElementToPdf } from '@/utils/exportPdf'
@@ -23,6 +23,7 @@ import { formatMoney } from '@/utils/format'
 
 const router = useRouter()
 const shoppingStore = useShoppingStore()
+const userStore = useUserStore()
 
 // 当前 Tab：purchase=采购清单，account=核算清单
 const activeTab = ref('purchase')
@@ -139,10 +140,18 @@ async function autoGenerateIfNeeded() {
   }
 }
 
-/** 同时刷新计划信息、采购清单与核算清单 */
+/**
+ * 同时刷新计划、采购与核算清单，再为同一会话自动生成清单。
+ * 副作用：更新页面数据，并可能请求服务端生成采购清单。
+ */
 async function loadAll() {
+  // 请求期间若退出或换家庭，旧计划的返回结果不能触发新家庭的生成流程
+  const token = userStore.token
+  const familyId = userStore.userInfo?.familyId
   await Promise.all([loadPlanInfo(), shoppingStore.fetchAll(weekStart)])
-  await autoGenerateIfNeeded()
+  if (token === userStore.token && familyId === userStore.userInfo?.familyId) {
+    await autoGenerateIfNeeded()
+  }
 }
 
 // 切到核算 Tab 时：若采购清单已确认但核算清单还没生成，自动带出核算草稿

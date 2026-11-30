@@ -4,7 +4,7 @@ import { Router } from 'express'
 
 import { recommendRecipes } from '../../src/utils/recommend.js'
 import { pool } from '../db/pool.js'
-import { authenticate } from '../middleware/auth.js'
+import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import { formatDate, getWeekStart } from '../../src/utils/date.js'
 import {
@@ -21,11 +21,13 @@ const router = Router()
 
 /**
  * 读取库存（只保留有 ingredientId 且数量 > 0 的条目，自由名称无法参与 id 命中）
+ * @param {number} familyId 已认证的家庭 ID
  * @returns {Promise<Array<{ ingredientId:number, amount:number, unit:string }>>}
  */
-async function getPantryStock() {
+async function getPantryStock(familyId) {
   const [rows] = await pool.query(
-    'SELECT ingredient_id, amount, unit FROM pantry_items WHERE family_id = 1 AND amount > 0 AND ingredient_id IS NOT NULL',
+    'SELECT ingredient_id, amount, unit FROM pantry_items WHERE family_id = ? AND amount > 0 AND ingredient_id IS NOT NULL',
+    [familyId],
   )
   return rows.map((row) => ({
     ingredientId: Number(row.ingredient_id),
@@ -38,13 +40,15 @@ async function getPantryStock() {
  * 获取本周智能配菜推荐
  * body: { weekStart?, topN? }
  */
-router.post('/recommend', authenticate, async (req, res, next) => {
+router.post('/recommend', authenticate, requireFamily, async (req, res, next) => {
   try {
     const weekStart = String(req.body?.weekStart || getWeekStart(new Date()))
+    // 推荐的家庭设置、计划与冰箱都取自同一已认证家庭。
+    const familyId = req.user.familyId
     const [recipeRows] = await pool.query(`${RECIPE_SUMMARY_SELECT} ORDER BY r.id`)
     const [family, { plan, items: planItemRows }] = await Promise.all([
-      getFamilySettings(),
-      getWeekPlanItems(weekStart),
+      getFamilySettings(familyId),
+      getWeekPlanItems(familyId, weekStart),
     ])
 
     // 本地菜谱（管理端新建）才有完整配方行与营养成分；导入菜谱用主料名称近似
@@ -116,7 +120,7 @@ router.post('/recommend', authenticate, async (req, res, next) => {
     const recommendations = recommendRecipes({
       recipes,
       ingredientMap,
-      pantryStock: await getPantryStock(),
+      pantryStock: await getPantryStock(familyId),
       preferences: family.preferences,
       family: {
         weekBudgetFen: plan?.budget_fen ?? family.weekBudgetFen,

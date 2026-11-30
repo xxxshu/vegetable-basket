@@ -3,7 +3,7 @@
 import { Router } from 'express'
 
 import { pool } from '../db/pool.js'
-import { authenticate } from '../middleware/auth.js'
+import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import { addDays, formatDate, parseDate } from '../../src/utils/date.js'
 import { FOOD_CATEGORY_ID, classifyFoodName } from '../../src/utils/foodCategory.js'
@@ -12,6 +12,9 @@ import { badRequest, notFound } from '../utils/errors.js'
 import { getIngredientLookup } from '../utils/business.js'
 
 const router = Router()
+
+// 冰箱的列表、分页与写操作都使用当前家庭。
+router.use(authenticate, requireFamily)
 
 // 冰箱允许的单位：与手动添加下拉一致（冰箱不参与采购换算）
 const PANTRY_UNITS = ['g', 'ml', '个']
@@ -54,11 +57,15 @@ const PANTRY_SELECT = `
 
 /**
  * 按 id 查询一条冰箱行（写操作后返回给前端）
+ * @param {number} familyId 已认证的家庭 ID
  * @param {number} id 冰箱行 id
  * @returns {Promise<object|null>}
  */
-async function getPantryRowById(id) {
-  const [rows] = await pool.query(`${PANTRY_SELECT} WHERE p.id = ? LIMIT 1`, [id])
+async function getPantryRowById(familyId, id) {
+  const [rows] = await pool.query(`${PANTRY_SELECT} WHERE p.family_id = ? AND p.id = ?`, [
+    familyId,
+    id,
+  ])
   return rows[0] ? toPantryRow(rows[0]) : null
 }
 
@@ -107,16 +114,16 @@ async function normalizePantryPayload(body, current = null) {
  * 查询冰箱：不传 page 返回数组（冰箱页分类/临期面板一次取全量）；传 page 返回分页对象。
  * 调味类不返回（即便库里有历史数据）。
  */
-router.get('/', authenticate, async (req, res, next) => {
+router.get('/', async (req, res, next) => {
   try {
     const keyword = String(req.query.keyword || '').trim()
     const categoryId =
       req.query.categoryId === undefined || req.query.categoryId === ''
         ? null
         : Number(req.query.categoryId)
-    const params = []
-    const conditions = ['COALESCE(p.category_id, i.category_id) <> ?']
-    params.push(FOOD_CATEGORY_ID.condiment)
+    // 家庭条件在分页和无分页请求中始终生效。
+    const params = [req.user.familyId, FOOD_CATEGORY_ID.condiment]
+    const conditions = ['p.family_id = ?', 'COALESCE(p.category_id, i.category_id) <> ?']
     if (keyword) {
       conditions.push('COALESCE(p.name, i.name) LIKE ?')
       params.push(`%${keyword}%`)
@@ -145,14 +152,16 @@ router.get('/', authenticate, async (req, res, next) => {
 })
 
 /** 新增冰箱食材 */
-router.post('/', authenticate, async (req, res, next) => {
+router.post('/', async (req, res, next) => {
   try {
     const payload = await normalizePantryPayload(req.body || {})
+    const familyId = req.user.familyId
     const [result] = await pool.query(
       `INSERT INTO pantry_items
         (family_id, ingredient_id, name, category_id, amount, unit, bought_at, expire_at)
-       VALUES (1, ?, ?, ?, ?, ?, ?, ?)`,
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
+        familyId,
         payload.ingredientId,
         payload.name,
         payload.categoryId,
@@ -162,24 +171,25 @@ router.post('/', authenticate, async (req, res, next) => {
         payload.expireAt,
       ],
     )
-    sendOk(res, await getPantryRowById(result.insertId))
+    sendOk(res, await getPantryRowById(familyId, result.insertId))
   } catch (error) {
     next(error)
   }
 })
 
 /** 编辑冰箱食材：名称变化会重新归类 */
-router.put('/:id', authenticate, async (req, res, next) => {
+router.put('/:id', async (req, res, next) => {
   try {
     const id = Number(req.params.id)
-    const [rows] = await pool.query(`${PANTRY_SELECT} WHERE p.id = ? LIMIT 1`, [id])
-    const current = rows[0] ? toPantryRow(rows[0]) : null
+    const familyId = req.user.familyId
+    const current = await getPantryRowById(familyId, id)
     if (!current) throw notFound('冰箱记录不存在')
 
     const payload = await normalizePantryPayload(req.body || {}, current)
-    await pool.query(
+    // 写入和返回都检查家庭，缺失记录与其他家庭记录使用同一提示。
+    const [result] = await pool.query(
       `UPDATE pantry_items SET ingredient_id = ?, name = ?, category_id = ?, amount = ?,
-         unit = ?, bought_at = ?, expire_at = ? WHERE id = ?`,
+         unit = ?, bought_at = ?, expire_at = ? WHERE id = ? AND family_id = ?`,
       [
         payload.ingredientId,
         payload.name,
@@ -189,21 +199,26 @@ router.put('/:id', authenticate, async (req, res, next) => {
         payload.boughtAt,
         payload.expireAt,
         id,
+        familyId,
       ],
     )
-    sendOk(res, await getPantryRowById(id))
+    if (!result.affectedRows) throw notFound('冰箱记录不存在')
+    sendOk(res, await getPantryRowById(familyId, id))
   } catch (error) {
     next(error)
   }
 })
 
 /** 删除冰箱食材 */
-router.delete('/:id', authenticate, async (req, res, next) => {
+router.delete('/:id', async (req, res, next) => {
   try {
     const id = Number(req.params.id)
-    const [rows] = await pool.query('SELECT id FROM pantry_items WHERE id = ? LIMIT 1', [id])
-    if (!rows[0]) throw notFound('冰箱记录不存在')
-    await pool.query('DELETE FROM pantry_items WHERE id = ?', [id])
+    // 删除只影响当前家庭的记录。
+    const [result] = await pool.query('DELETE FROM pantry_items WHERE id = ? AND family_id = ?', [
+      id,
+      req.user.familyId,
+    ])
+    if (!result.affectedRows) throw notFound('冰箱记录不存在')
     sendOk(res, { id })
   } catch (error) {
     next(error)
