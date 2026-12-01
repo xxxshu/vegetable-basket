@@ -3,7 +3,6 @@ import { Router } from 'express'
 
 import authRouter from './auth.js'
 import dictRouter from './dict.js'
-import expensesRouter from './expenses.js'
 import familyRouter from './family.js'
 import pantryRouter from './pantry.js'
 import plansRouter from './plans.js'
@@ -29,10 +28,8 @@ apiRouter.use('/family', familyRouter)
 apiRouter.use('/admin/users', usersRouter)
 // 冰箱：/api/pantry
 apiRouter.use('/pantry', pantryRouter)
-// 采购 / 核算：/api/shopping、/api/shopping/account
+// 采购：/api/shopping
 apiRouter.use('/shopping', shoppingRouter)
-// 支出：/api/expenses
-apiRouter.use('/expenses', expensesRouter)
 // 统计：/api/stats/*
 apiRouter.use('/stats', statsRouter)
 // 智能配菜：/api/ai/recommend

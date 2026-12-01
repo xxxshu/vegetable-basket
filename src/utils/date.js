@@ -17,6 +17,12 @@ export function formatDate(date) {
   return `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}`
 }
 
+/** 业务日期统一用北京时间，不依赖浏览器或服务器的系统时区。 */
+export function getBeijingDate(date = new Date()) {
+  // 偏移到东八区后取日历部分，沿用前后端 YYYY-MM-DD 契约。
+  return new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10)
+}
+
 /**
  * 把 YYYY-MM-DD 解析为本地时区的 Date（当天 00:00:00）
  * @param {string} dateStr YYYY-MM-DD

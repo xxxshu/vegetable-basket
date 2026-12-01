@@ -1,11 +1,11 @@
-// 一周计划接口（S6 / R4）：本周查询、增改删、本周预算
+// 一周计划接口：读取家庭周计划并增改删菜谱计划项。
 import request from '@/utils/request'
 
 /**
  * 查询某一周的计划
  * @param {{ weekStart: string }} params 周一日期 YYYY-MM-DD
- * @returns {Promise<{ weekStart: string, memberCount: number, budgetFen: number, items: object[] }>}
- *   items 已 join 菜谱信息与每份成本；budgetFen 为本周计划预算（未设置时继承家庭周预算）
+ * @returns {Promise<{ weekStart: string, memberCount: number, items: object[] }>}
+ *   计划项已含菜谱摘要，成员数为家庭实际人数。
  */
 export function getPlan(params) {
   return request.get('/plans', { params })
@@ -37,13 +37,4 @@ export function updatePlanItem(id, data) {
  */
 export function deletePlanItem(id) {
   return request.delete(`/plans/items/${id}`)
-}
-
-/**
- * 修改本周预算（R4）：只写本周计划，不回写家庭设置
- * @param {{ weekStart: string, budgetFen: number }} data 周起始日期 + 预算（分）
- * @returns {Promise<{ weekStart: string, budgetFen: number }>}
- */
-export function updatePlanBudget(data) {
-  return request.put('/plans/budget', data)
 }

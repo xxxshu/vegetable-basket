@@ -1,19 +1,15 @@
-// 一周计划接口（R9b）：查询本周、增改删计划项、修改本周预算
-// 业务口径与 Mock / 前端计划页保持一致：仅本周、过去日期禁用、份数 1–10。
+// 一周计划：按家庭读取，按北京时间限制新增日期，份数 1–10。
 import { Router } from 'express'
 
+import { addDays, getBeijingDate, getWeekStart } from '../../src/utils/date.js'
 import { pool } from '../db/pool.js'
 import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import { badRequest, notFound } from '../utils/errors.js'
 import {
-  addDays,
-  formatDate,
   getFamilySettings,
-  getRecipeCostMap,
   getRecipeSummaryRows,
   getWeekPlanItems,
-  getWeekStart,
   toPlanItemResponse,
 } from '../utils/business.js'
 
@@ -26,26 +22,23 @@ router.use(authenticate, requireFamily)
 const MEAL_TYPES = ['breakfast', 'lunch', 'dinner']
 
 /**
- * 组装某周计划响应（预算 + 已排计划项 + 菜谱摘要/每份成本）
+ * 组装某周计划响应，含实际家庭人数和菜谱摘要。
  * @param {number} familyId 已认证的家庭 ID
  * @param {string} weekStart 周一日期
- * @returns {Promise<object>} { weekStart, memberCount, budgetFen, items }
+ * @returns {Promise<object>} { weekStart, memberCount, items }
  */
 async function buildPlanPayload(familyId, weekStart) {
-  const [family, { plan, items }] = await Promise.all([
+  const [family, { items }] = await Promise.all([
     getFamilySettings(familyId),
     getWeekPlanItems(familyId, weekStart),
   ])
   const recipeRows = await getRecipeSummaryRows(items.map((item) => item.recipe_id))
-  const costMap = await getRecipeCostMap(recipeRows)
   const recipeRowById = new Map(recipeRows.map((row) => [Number(row.id), row]))
   return {
     weekStart,
     // 智能配菜的加入弹窗可按真实家庭人数预填份数。
     memberCount: family.memberCount,
-    // 计划单独设置过预算就用计划的，否则继承家庭周预算（R4 口径）
-    budgetFen: plan?.budget_fen ?? family.weekBudgetFen,
-    items: items.map((item) => toPlanItemResponse(item, recipeRowById, costMap)),
+    items: items.map((item) => toPlanItemResponse(item, recipeRowById)),
   }
 }
 
@@ -58,7 +51,7 @@ async function buildPlanPayload(familyId, weekStart) {
 async function ensurePlan(familyId, weekStart) {
   // 借家庭与周的唯一键复用已存在的周计划，并发创建也会返回同一个 ID。
   const [result] = await pool.query(
-    `INSERT INTO meal_plans (family_id, week_start, budget_fen) VALUES (?, ?, NULL)
+    `INSERT INTO meal_plans (family_id, week_start) VALUES (?, ?)
      ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)`,
     [familyId, weekStart],
   )
@@ -71,7 +64,7 @@ async function ensurePlan(familyId, weekStart) {
  */
 router.get('/', async (req, res, next) => {
   try {
-    const weekStart = String(req.query.weekStart || getWeekStart(new Date()))
+    const weekStart = String(req.query.weekStart || getWeekStart(getBeijingDate()))
     sendOk(res, await buildPlanPayload(req.user.familyId, weekStart))
   } catch (error) {
     next(error)
@@ -91,8 +84,8 @@ router.post('/items', async (req, res, next) => {
     if (!MEAL_TYPES.includes(body.mealType)) throw badRequest('餐次不合法')
 
     // R4：只允许安排本周、今天及以后的日期（服务端再校验一次，防止绕过前端）
-    const today = formatDate(new Date())
-    const currentWeekStart = getWeekStart(new Date())
+    const today = getBeijingDate()
+    const currentWeekStart = getWeekStart(today)
     const date = String(body.date)
     if (weekStart !== currentWeekStart) throw badRequest('只能安排本周的计划')
     if (date < today) throw badRequest('不能安排过去的日期')
@@ -112,7 +105,7 @@ router.post('/items', async (req, res, next) => {
       'INSERT INTO meal_plan_items (plan_id, date, meal_type, recipe_id, servings, sort) VALUES (?, ?, ?, ?, ?, ?)',
       [planId, date, body.mealType, Number(body.recipeId), servings, 0],
     )
-    // 返回新增后的完整计划项（含菜谱摘要与每份成本）
+    // 返回新增后的完整计划项，页面可立即展示菜谱摘要。
     const payload = await buildPlanPayload(familyId, weekStart)
     sendOk(
       res,
@@ -170,30 +163,6 @@ router.delete('/items/:id', async (req, res, next) => {
     )
     if (!result.affectedRows) throw notFound('计划项不存在')
     sendOk(res, { id })
-  } catch (error) {
-    next(error)
-  }
-})
-
-/**
- * 修改本周预算：只写当前计划，不回写家庭设置（R4 口径）
- */
-router.put('/budget', async (req, res, next) => {
-  try {
-    const weekStart = String(req.body?.weekStart || '').trim()
-    if (!weekStart) throw badRequest('缺少周起始日期')
-    const budgetFen = Math.round(Number(req.body?.budgetFen))
-    if (!Number.isFinite(budgetFen) || budgetFen < 0) throw badRequest('周预算不能为负数')
-
-    // 周计划由家庭和周共同定位，预算只写回本家庭。
-    const familyId = req.user.familyId
-    const planId = await ensurePlan(familyId, weekStart)
-    await pool.query('UPDATE meal_plans SET budget_fen = ? WHERE id = ? AND family_id = ?', [
-      budgetFen,
-      planId,
-      familyId,
-    ])
-    sendOk(res, { weekStart, budgetFen })
   } catch (error) {
     next(error)
   }

@@ -1,10 +1,9 @@
 <!--
   管理端 · 食材字典管理（S9；R7：标注来源，导入生成条目只读）
   - 列表：ProTable + 搜索（名称/别名、品类），分页
-  - 新增/编辑：名称、品类、基准单位、单价（元）、保质期、别名
-  - 删除：被菜谱 / 冰箱 / 采购核算引用时后端拒绝
+  - 新增/编辑：名称、品类、基准单位、保质期、别名
+  - 删除：被菜谱 / 冰箱 / 采购清单引用时后端拒绝
   - R7：source=generated（构建期从菜谱解析生成）的条目只读，编辑/删除置灰
-  - 说明：单价内部按「分」存，页面按「元」展示与录入；g/ml 的单价口径是每 1000 单位（每 kg / 每 L）
 -->
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
@@ -53,19 +52,17 @@ const UNIT_OPTIONS = [
   { label: '个', value: '个' },
 ]
 
-// 表格列：单价/别名用 slot 处理展示格式，本阶段新增「来源」列，操作列放编辑/删除
+// 表格列：别名用 slot 处理展示格式，导入数据通过「来源」列标注，操作列放编辑/删除
 const columns = [
   { prop: 'name', label: '食材名称', minWidth: 140 },
   { prop: 'categoryName', label: '品类', width: 100 },
   { prop: 'unitBase', label: '基准单位', width: 100 },
-  { label: '单价(元)', width: 120, slot: 'price' },
   { prop: 'shelfLifeDays', label: '保质期(天)', width: 110 },
   { label: '别名', minWidth: 180, slot: 'aliases' },
   { label: '来源', width: 120, slot: 'source' },
   { label: '操作', width: 150, slot: 'actions' },
 ]
 
-// 弹窗状态：价格字段用 priceYuan 展示（提交时 ×100 转成分）
 const dialog = reactive({
   visible: false,
   mode: 'create',
@@ -74,7 +71,6 @@ const dialog = reactive({
     name: '',
     categoryId: '',
     unitBase: 'g',
-    priceYuan: 0,
     shelfLifeDays: 7,
     aliasesText: '',
   },
@@ -86,22 +82,15 @@ let editingId = null
 // 弹窗标题
 const dialogTitle = computed(() => (dialog.mode === 'create' ? '新增食材' : '编辑食材'))
 
-// 表单校验规则：名称/品类/基准单位/单价/保质期必填
+// 表单校验规则：名称/品类/基准单位/保质期必填
 const formRules = {
   name: [{ required: true, message: '请输入食材名称', trigger: 'blur' }],
   categoryId: [{ required: true, message: '请选择食材品类', trigger: 'change' }],
   unitBase: [{ required: true, message: '请选择基准单位', trigger: 'change' }],
-  priceYuan: [{ required: true, message: '请输入单价', trigger: 'change' }],
   shelfLifeDays: [{ required: true, message: '请输入保质期天数', trigger: 'change' }],
 }
 
 const formRef = ref(null)
-
-/** 单价展示：分 → 元（保留 2 位小数，如 700 分 → ¥7.00）；空值保护 hidden-columns 的 undefined 渲染 */
-function priceText(fen) {
-  if (fen === undefined || fen === null) return ''
-  return `¥${((Number(fen) || 0) / 100).toFixed(2)}`
-}
 
 /**
  * 来源文案：seed=构建期人工种子；generated=构建期从菜谱解析生成（只读）；manual=管理端新增
@@ -133,7 +122,6 @@ function openCreate() {
     name: '',
     categoryId: '',
     unitBase: 'g',
-    priceYuan: 0,
     shelfLifeDays: 7,
     aliasesText: '',
   }
@@ -151,7 +139,6 @@ function openEdit(row) {
     name: row.name,
     categoryId: row.categoryId,
     unitBase: row.unitBase,
-    priceYuan: (Number(row.pricePerUnit) || 0) / 100,
     shelfLifeDays: row.shelfLifeDays,
     aliasesText: (row.aliases || []).join('，'),
   }
@@ -180,8 +167,6 @@ async function handleSubmit() {
       name: dialog.form.name,
       categoryId: dialog.form.categoryId,
       unitBase: dialog.form.unitBase,
-      // 元 → 分：四舍五入成整数分
-      pricePerUnit: Math.round(Number(dialog.form.priceYuan || 0) * 100),
       shelfLifeDays: dialog.form.shelfLifeDays,
       aliases: parseAliases(dialog.form.aliasesText),
     }
@@ -207,7 +192,7 @@ async function handleSubmit() {
  */
 async function handleDelete(row) {
   const confirmed = await ElMessageBox.confirm(
-    `确定删除食材「${row.name}」吗？被菜谱 / 冰箱 / 采购核算引用时无法删除。`,
+    `确定删除食材「${row.name}」吗？被菜谱 / 冰箱 / 采购清单引用时无法删除。`,
     '删除确认',
     { type: 'warning', confirmButtonText: '删除', cancelButtonText: '取消' },
   )
@@ -257,11 +242,6 @@ onMounted(async () => {
       :params="filters"
       empty-text="暂无食材"
     >
-      <!-- 单价列：分 → 元展示 -->
-      <template #price="{ row }">
-        {{ priceText(row.pricePerUnit) }}
-      </template>
-
       <!-- 别名列：数组 → 标签，没有别名显示“—”. -->
       <template #aliases="{ row }">
         <template v-if="row.aliases?.length">
@@ -309,11 +289,10 @@ onMounted(async () => {
       </template>
     </ProTable>
 
-    <!-- 单价口径说明：答辩/面试要能解释为什么 g/ml 的单价按 1000 单位算 -->
+    <!-- 字典维护规则：导入项只读，引用中的单位不能随意更改 -->
     <p class="ingredients__hint">
-      单价口径：g / ml 的单价是「每 1000 单位（每 kg / 每 L）」的价格；个的单价是每个价格。
-      食材被菜谱引用后不能修改基准单位；单价与保质期修改后，后续生成的采购清单会使用新值。
-      「导入生成」的食材来自 R0 数据构建脚本，为只读条目，请通过构建脚本维护。
+      食材被菜谱引用后不能修改基准单位。 「导入生成」的食材来自 R0
+      数据构建脚本，为只读条目，请通过构建脚本维护。
     </p>
 
     <!-- 新增/编辑弹窗 -->
@@ -344,18 +323,6 @@ onMounted(async () => {
             />
           </el-select>
           <p class="dialog-help">已被菜谱引用的食材不能修改基准单位（会把历史用量口径改坏）</p>
-        </el-form-item>
-
-        <el-form-item label="单价(元)" prop="priceYuan">
-          <el-input-number
-            v-model="dialog.form.priceYuan"
-            :min="0"
-            :max="100000"
-            :precision="2"
-            :step="1"
-            class="dialog-width"
-          />
-          <p class="dialog-help">g/ml 填「每 kg / 每 L」价格；个填每个价格</p>
         </el-form-item>
 
         <el-form-item label="保质期(天)" prop="shelfLifeDays">

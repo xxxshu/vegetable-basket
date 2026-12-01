@@ -8,7 +8,6 @@
       "name": "大米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 600,
       "aliases": ["米"],
       "shelfLifeDays": 180,
       "source": "seed"
@@ -18,7 +17,6 @@
       "name": "小米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 180,
       "source": "seed"
@@ -28,7 +26,6 @@
       "name": "面粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 500,
       "aliases": ["小麦粉"],
       "shelfLifeDays": 180,
       "source": "seed"
@@ -38,7 +35,6 @@
       "name": "挂面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": ["面条"],
       "shelfLifeDays": 180,
       "source": "seed"
@@ -48,7 +44,6 @@
       "name": "馒头",
       "categoryId": 5,
       "unitBase": "个",
-      "pricePerUnit": 100,
       "aliases": [],
       "shelfLifeDays": 3,
       "source": "seed"
@@ -58,7 +53,6 @@
       "name": "米饭",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 300,
       "aliases": ["剩米饭", "白饭"],
       "shelfLifeDays": 1,
       "source": "seed"
@@ -68,7 +62,6 @@
       "name": "粉丝",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 2000,
       "aliases": ["龙口粉丝"],
       "shelfLifeDays": 365,
       "source": "seed"
@@ -78,7 +71,6 @@
       "name": "螺蛳粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": ["袋装螺蛳粉"],
       "shelfLifeDays": 180,
       "source": "seed"
@@ -88,7 +80,6 @@
       "name": "年糕",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -98,7 +89,6 @@
       "name": "糍粑",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -108,7 +98,6 @@
       "name": "糯米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -118,7 +107,6 @@
       "name": "吐司",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -128,7 +116,6 @@
       "name": "饺子",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -138,7 +125,6 @@
       "name": "方形吐司片",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -148,7 +134,6 @@
       "name": "面包片",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -158,7 +143,6 @@
       "name": "燕麦",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 1200,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -168,7 +152,6 @@
       "name": "普通面粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -178,7 +161,6 @@
       "name": "手抓饼皮",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -188,7 +170,6 @@
       "name": "手抓饼",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -198,7 +179,6 @@
       "name": "干燕麦片",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -208,7 +188,6 @@
       "name": "面包",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 2000,
       "aliases": [],
       "shelfLifeDays": 3,
       "source": "generated"
@@ -218,7 +197,6 @@
       "name": "冻花卷",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -228,7 +206,6 @@
       "name": "低筋面粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -238,7 +215,6 @@
       "name": "手指饼干",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -248,7 +224,6 @@
       "name": "高筋面粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -258,7 +233,6 @@
       "name": "饼干",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -268,7 +242,6 @@
       "name": "糯米粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -278,7 +251,6 @@
       "name": "面包糠",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -288,7 +260,6 @@
       "name": "土豆干粉条",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -298,7 +269,6 @@
       "name": "肉米粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -308,7 +278,6 @@
       "name": "中筋面粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -318,7 +287,6 @@
       "name": "北京麻辣方便面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -328,7 +296,6 @@
       "name": "红薯粉丝",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -338,7 +305,6 @@
       "name": "通心粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -348,7 +314,6 @@
       "name": "粘米粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -358,7 +323,6 @@
       "name": "小薄饼",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -368,7 +332,6 @@
       "name": "半成品意大利面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -378,7 +341,6 @@
       "name": "凉皮",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -388,7 +350,6 @@
       "name": "速冻馄饨",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -398,7 +359,6 @@
       "name": "速冻水饺",
       "categoryId": 5,
       "unitBase": "ml",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -408,7 +368,6 @@
       "name": "速冻汤圆",
       "categoryId": 5,
       "unitBase": "ml",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -418,7 +377,6 @@
       "name": "薏米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -428,7 +386,6 @@
       "name": "黑米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -438,7 +395,6 @@
       "name": "方便面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 180,
       "source": "generated"
@@ -448,7 +404,6 @@
       "name": "河粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -458,7 +413,6 @@
       "name": "凉粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -468,7 +422,6 @@
       "name": "意大利面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -478,7 +431,6 @@
       "name": "干面条",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -488,7 +440,6 @@
       "name": "粟米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -498,7 +449,6 @@
       "name": "鲜面条",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -508,7 +458,6 @@
       "name": "米粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -518,7 +467,6 @@
       "name": "荞麦面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -528,7 +476,6 @@
       "name": "丽滋饼干",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -538,7 +485,6 @@
       "name": "小汤圆",
       "categoryId": 5,
       "unitBase": "ml",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -548,7 +494,6 @@
       "name": "全麦面粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -558,7 +503,6 @@
       "name": "半干荞麦面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -568,7 +512,6 @@
       "name": "快熟面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -578,7 +521,6 @@
       "name": "江南米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -588,7 +530,6 @@
       "name": "北方大米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -598,7 +539,6 @@
       "name": "白面煎饼",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -608,7 +548,6 @@
       "name": "粉条",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -618,7 +557,6 @@
       "name": "意大利面酱",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -628,7 +566,6 @@
       "name": "巴斯马蒂长粒香米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -638,7 +575,6 @@
       "name": "巴斯马蒂香米",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -648,7 +584,6 @@
       "name": "泡面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -658,7 +593,6 @@
       "name": "面食",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 3,
       "source": "generated"
@@ -668,7 +602,6 @@
       "name": "山东煎饼",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -678,7 +611,6 @@
       "name": "大米粉",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -688,7 +620,6 @@
       "name": "风干快熟面",
       "categoryId": 5,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -698,7 +629,6 @@
       "name": "碱水面",
       "categoryId": 5,
       "unitBase": "ml",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"

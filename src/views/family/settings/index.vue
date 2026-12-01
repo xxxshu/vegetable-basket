@@ -4,8 +4,7 @@
 -->
 <script setup>
 import { computed, onMounted, reactive, ref } from 'vue'
-import { useRouter } from 'vue-router'
-import { ArrowRight, DataAnalysis, SwitchButton } from '@element-plus/icons-vue'
+import { ArrowRight, SwitchButton } from '@element-plus/icons-vue'
 
 import { getIngredients } from '@/api/dict'
 import { getFamily, getFamilyMembers, joinFamily, updateFamily } from '@/api/family'
@@ -13,24 +12,18 @@ import { useLogout } from '@/composables/useLogout'
 import { useUserStore } from '@/stores'
 import { DEFAULT_PANTRY } from '@/utils/constants'
 
-const router = useRouter()
 const userStore = useUserStore()
 // 退出登录流程与布局共用同一 composable（R7 提取，避免三处重复写确认/清路由逻辑）
 const { logout } = useLogout()
 
-/** 使用已有路由跳转到统计页，为手机保留统计入口。 */
-function goStats() {
-  router.push('/stats')
-}
-
-// 设置与成员数据分别加载，食材字典暂不可用时仍可查看家庭。
+// 设置与成员独立读取；字典暂不可用时仍可以查看家庭成员。
 const loading = ref(true)
 const settingsError = ref(false)
 const saving = ref(false)
 const membersLoading = ref(true)
 const membersError = ref(false)
 
-// 显示当前账号及从后端读到的实际成员，折叠面板初次进入默认展开。
+// 用实际成员确定当前身份与加入资格，不依赖旧的手填人数。
 const familyName = ref('我的家庭')
 const members = ref([])
 const memberPanels = ref(['members'])
@@ -50,17 +43,9 @@ const canJoin = computed(
   () => members.value.length === 1 && members.value[0].id === currentUser.value?.id,
 )
 
-// 表单数据：weekBudgetYuan 是「元」展示值，提交时 ×100 转成分存后端
-const form = reactive({
-  weekBudgetYuan: 400,
-  preferences: [],
-  defaultPantry: [],
-})
-
-// 食材字典：忌口/常备调料下拉的原始数据（含品类与别名）
+// 家庭偏好在编辑态与接口返回分开保存，食材字典提供下拉候选。
+const form = reactive({ preferences: [], defaultPantry: [] })
 const ingredientList = ref([])
-
-// 过滤脏食材名：数据源里偶有「2cm / 小料 / 香叶两片」等解析残渣，不能出现在设置下拉里
 const INVALID_OPTION_RE = /\d|[a-zA-Z]|小料|适量|少许|若干|两片|一片|左右|厘米|cm/
 
 /** 判断名称是否适合作为食材选项。接收名称并返回布尔值，只用于筛选字典。 */
@@ -96,13 +81,6 @@ const preferenceOptions = computed(() => [
 // 不再把食材字典全部丢进来（生成字典里会有「2cm / 小料 / 香叶两片」等脏数据）
 const pantryOptions = computed(() => [...new Set([...DEFAULT_PANTRY, ...form.defaultPantry])])
 
-const formRef = ref(null)
-
-// 成员数由实际成员决定，周预算仍可在本阶段编辑。
-const rules = {
-  weekBudgetYuan: [{ required: true, message: '请填写周预算', trigger: 'change' }],
-}
-
 /**
  * 加载家庭设置与食材字典
  * 副作用：更新 loading / form / ingredientList
@@ -114,8 +92,6 @@ async function loadSettings() {
   try {
     const [family, ingredientListData] = await Promise.all([getFamily(), getIngredients()])
     familyName.value = family.name || '我的家庭'
-    // 元展示：分 / 100（40000 分 → 400 元）
-    form.weekBudgetYuan = family.weekBudgetFen / 100
     // 复制一份数组，避免直接改到接口返回对象
     form.preferences = [...family.preferences]
     form.defaultPantry = [...family.defaultPantry]
@@ -196,7 +172,7 @@ async function handleJoin() {
   try {
     // 确认框明确列出会被清理的数据，取消时不调用接口。
     const confirmed = await ElMessageBox.confirm(
-      '加入后，原家庭的计划、采购、核算、冰箱、支出和饮食偏好会永久删除。你将使用新家庭的数据。',
+      '加入后，原家庭的计划、采购、冰箱和饮食偏好会永久删除。你将使用新家庭的数据。',
       '确认加入家庭？',
       {
         type: 'warning',
@@ -240,22 +216,17 @@ async function handleJoin() {
 
 /**
  * 保存设置
- * 副作用：调 PUT /family 成功后提示；预算/偏好立即被统计页与后续采购生成读取
+ * 副作用：调 PUT /family 成功后提示；忌口供推荐读取，常备调料用于采购
  */
 async function handleSave() {
   // 只在当前家庭设置读成功且没有加入请求时保存。
   if (settingsError.value || loading.value || joining.value || saving.value) return
 
-  // 校验期间占用保存状态，避免校验完成前开始切换家庭。
+  // 保存期间禁用加入操作，避免写回旧家庭。
   saving.value = true
   try {
-    const valid = await formRef.value?.validate().catch(() => false)
-    if (!valid) return
-
-    // 只提交可编辑的预算与偏好，成员人数由后端实时统计。
+    // 只保存家庭偏好，成员人数继续由后端实时计算。
     await updateFamily({
-      // 元 → 分：四舍五入成整数分，避免 0.1 元这类小数误差
-      weekBudgetFen: Math.round(Number(form.weekBudgetYuan || 0) * 100),
       preferences: form.preferences,
       defaultPantry: form.defaultPantry,
     })
@@ -382,29 +353,8 @@ async function handleSave() {
         <p>暂时无法加载家庭设置。</p>
         <el-button @click="loadSettings">重试</el-button>
       </div>
-      <el-form
-        v-else
-        ref="formRef"
-        :model="form"
-        :rules="rules"
-        :disabled="joining"
-        label-width="110px"
-        class="settings__form"
-      >
-        <!-- 基础设置：周预算（元） -->
-        <el-form-item label="周预算" prop="weekBudgetYuan">
-          <el-input-number
-            v-model="form.weekBudgetYuan"
-            :min="0"
-            :max="100000"
-            :precision="2"
-            :step="10"
-          />
-          <span class="settings__unit">元 / 周</span>
-          <span class="settings__hint">显示在统计页支出趋势的预算线上</span>
-        </el-form-item>
-
-        <!-- 忌口：多选 + 可输入别名（例如输入「虾」，聚合时会按别名归一到基围虾） -->
+      <el-form v-else :model="form" :disabled="joining" label-width="110px" class="settings__form">
+        <!-- 忌口：多选 + 可输入别名（例如输入「虾」，推荐时会按别名归一到基围虾） -->
         <el-form-item label="忌口食材" prop="preferences">
           <el-select
             v-model="form.preferences"
@@ -420,7 +370,7 @@ async function handleSave() {
             <el-option v-for="name in preferenceOptions" :key="name" :label="name" :value="name" />
           </el-select>
           <p class="settings__help">
-            生成采购清单时会过滤掉忌口食材；支持输入别名（如「虾」= 基围虾，聚合时自动归一）
+            智能配菜会避开忌口食材。已安排菜谱的食材仍会出现在采购清单里。
           </p>
         </el-form-item>
 
@@ -444,28 +394,11 @@ async function handleSave() {
             生抽等；下拉只展示常用调料，其他调料可直接输入。这些调料不会出现在采购清单里。
           </p>
         </el-form-item>
-
-        <!-- 生效时机提醒：已确认的采购清单锁定，不会因为改设置自动变化 -->
-        <el-alert
-          type="info"
-          :closable="false"
-          show-icon
-          title="修改忌口 / 常备调料后，已确认的采购清单不会自动变化；重新生成采购清单后生效。"
-        />
       </el-form>
     </section>
 
-    <!-- 手机统计入口沿用原路径，退出登录在设置页和布局间共用原有流程。 -->
+    <!-- 退出登录沿用设置页和布局共用的流程。 -->
     <div class="settings__quick">
-      <button
-        type="button"
-        class="settings__quick-item settings__quick-item--mobile"
-        @click="goStats"
-      >
-        <el-icon class="settings__quick-icon"><DataAnalysis /></el-icon>
-        <span class="settings__quick-label">数据统计</span>
-        <el-icon class="settings__quick-arrow"><ArrowRight /></el-icon>
-      </button>
       <button type="button" class="settings__quick-item" :disabled="joining" @click="logout">
         <el-icon class="settings__quick-icon"><SwitchButton /></el-icon>
         <span class="settings__quick-label">退出登录</span>
@@ -645,20 +578,6 @@ async function handleSave() {
   width: 100%;
 }
 
-// 单位：跟在输入框右侧
-.settings__unit {
-  margin-left: $spacing-sm;
-  font-size: $font-size-base;
-  color: $text-regular;
-}
-
-// 字段说明：小字弱化，跟在控件右侧
-.settings__hint {
-  margin-left: $spacing-md;
-  font-size: $font-size-xs;
-  color: $text-secondary;
-}
-
 // 字段帮助文案：单独占一行
 .settings__help {
   width: 100%;
@@ -668,7 +587,7 @@ async function handleSave() {
   color: $text-secondary;
 }
 
-// 「我的」底部保留账号操作，手机额外提供统计页入口。
+// 「我的」底部保留账号操作。
 .settings__quick {
   display: grid;
   gap: $spacing-sm;
@@ -688,11 +607,6 @@ async function handleSave() {
   background-color: $bg-white;
   border: 1px solid $border-color-light;
   border-radius: $radius-md;
-}
-
-// 桌面隐藏手机专用入口，设置页的退出入口仍可用。
-.settings__quick-item.settings__quick-item--mobile {
-  display: none;
 }
 
 // 鼠标和键盘都能识别当前操作目标。
@@ -743,11 +657,6 @@ async function handleSave() {
     min-height: 44px;
   }
 
-  // 手机统计入口沿用原 我的 页路径。
-  .settings__quick-item.settings__quick-item--mobile {
-    display: flex;
-  }
-
   // 表单移动端化：Element Plus 默认 label 固定宽，这里改成上下结构（label 在上、控件占满整行）
   .settings__form :deep(.el-form-item) {
     display: block;
@@ -763,19 +672,6 @@ async function handleSave() {
 
   .settings__form :deep(.el-form-item__content) {
     margin-left: 0 !important;
-  }
-
-  // 数字输入框：手机上占满整行
-  .settings__form :deep(.el-input-number) {
-    width: 100%;
-  }
-
-  // 字段说明：放到控件下方，不再与控件挤同一行
-  .settings__hint {
-    display: block;
-    width: 100%;
-    margin-top: $spacing-xs;
-    margin-left: 0;
   }
 }
 </style>

@@ -1,8 +1,8 @@
 # 家庭菜篮子计划系统（vegetable-basket）
 
-> 把「这周吃什么」变成「要买什么、花多少钱」——菜谱 → 一周计划 → 采购清单 → 预算统计。
+> 把「这周吃什么」变成「要买什么」：从菜谱到周计划，再到采购清单。
 
-一个**移动优先**的家庭做饭规划工具：1000+ 道菜谱按周排餐，自动生成采购清单，采购后录入实付金额，用图表看支出与结构，并提供一套**可解释的规则推荐**（不接大模型）。项目用于毕业设计演示与前端实习简历展示。
+一个**移动优先**的家庭做饭规划工具：1000+ 道菜谱按周排餐，自动生成采购清单，在计划页查看本周用到的食材种数与烹饪方式，并按冰箱库存和家庭忌口推荐菜谱。项目用于毕业设计演示与前端实习简历展示。
 
 - 前端：Vue 3.5 + Vite + Vue Router + Pinia + Element Plus + ECharts + axios + Sass
 - 后端（R9）：Node.js + Express + MySQL（最小全栈，认证用 Node 内置 `crypto`，无 TypeScript）
@@ -22,6 +22,8 @@
 > **说明**：线上链接是 **R8 静态 + Mock 版本**（2026-11-29 部署）。R9 已把源码切到真实 Express + MySQL 后端，但后端尚未部署到公网，因此 R9 版本**以本地运行演示**为准；线上旧链接仍可体验完整前端交互（数据为内存 Mock，刷新恢复种子）。手机（375px）访问会进入底部 Tab 布局。
 
 ## 项目截图
+
+以下为第一轮界面截图，仅作历史对照。本地新版流程见下方「核心功能」。
 
 ### 桌面端
 
@@ -56,13 +58,12 @@
 - **菜谱库**：1010 道菜谱卡片；关键词（防抖 300ms）/ 烹饪方式 / 菜品分类 / 难度 / 排序；「现有食材可做」Switch（读取冰箱主料）；点击卡片打开**底部抽屉**（食材、标签、文图/视频入口、加入本周计划）。
 - **文图做法独立页**：抽屉里的「文图做法」跳独立页面，按 H2/H3 分节渲染步骤与配图（构建期解析，不引入运行时 Markdown 库）。
 - **视频做法**：内置 B 站视频跳转，无视频的菜谱按钮置灰。
-- **一周计划**：仅本周；过去日期显示但禁用；7×3 网格（手机为当天 3 餐卡片）；周预算可改并默认继承家庭设置；支持改份数 / 删除。
-- **智能配菜（规则推荐）**：按冰箱命中 ×3 + 预算 ×2 + 营养缺口 ×2 + 难度 ×1 加权打分，输出 Top7 与可读理由；支持「一键填入」从今天起填充空着的午餐/晚餐（份数 2，不覆盖已排）。
-- **采购清单**：进入页面按本周计划**自动生成**（计划指纹变化自动刷新，已确认清单锁定）；调味类「按需购买」、水类不采购、每行标注来源菜谱；支持预览确认、复制文本、导出 PDF；核算页录入实付金额、确认后写入一条支出。
+- **一周计划**：北京时间周一至周日；支持加菜、改份数和删除，过去日期仅查看。页内汇总两图：按品类统计不同主要食材种数，按烹饪方式统计计划份数，均包含过去日期。
+- **智能配菜**：避开家庭忌口，按未过期库存的命中种数优先，同等命中时工作日偏好简单菜。「一键填入」按家庭实际人数填充今天起空着的午餐和晚餐。
+- **采购清单**：按本周计划自动生成，计划变动后可自动刷新；保留按需购买、来源、改量、手动添加、删除、预览、复制和 PDF 导出。
 - **冰箱**：7 个品类折叠面板（水果/蔬菜/肉禽/蛋奶/水产/主食/其他，调味不纳入）；「按分类 / 按临期」双视图（≤3 天优先食用）；手动添加支持自由名称，保存时自动归类（字典/别名 → 关键词兜底 → 其他）。
-- **数据统计**：支出趋势（含家庭预算虚线）、品类占比（环形）、菜谱分布（柱状）3 张图；支持本周 / 近 4 周 / 近 8 周切换。
-- **我的**：查看家庭成员、户主和个人邀请码，输入邀请码可申请加入其他家庭。周预算、忌口和常备调料仍在本页设置。
-- **管理端**：菜谱管理、分类管理、食材字典和用户管理。管理员可以搜索、删除普通账号，户主删除后由最早加入的剩余成员继任。
+- **我的**：查看家庭成员、户主和个人邀请码，支持加入其他家庭、设置忌口和常备调料。
+- **管理端**：菜谱管理、食材字典和用户管理。分类字典只读；管理员可搜索、删除普通账号，户主删除后由最早加入的剩余成员继任。
 - **通用能力**：动态路由 + 角色权限、401 并发去重并回登录页、统一响应与错误拦截、Express 路由 + 中间件 + MySQL 参数化 SQL/事务、手写 `deepClone`、ESLint flat + Prettier + husky/lint-staged。
 
 ## 技术栈
@@ -112,9 +113,9 @@ pnpm build
 pnpm preview
 ```
 
-已有数据库时，先停止后端并备份。R9b 库先运行 `pnpm db:migrate:v21`，再运行 `pnpm db:migrate:v22`。已升级到 V2-1 的库直接运行 `pnpm db:migrate:v22`。原演示账号 `family` 仍是演示家庭的户主。
+已有数据库时，先停止后端并备份。R9b 库按 `pnpm db:migrate:v21`、`pnpm db:migrate:v22`、`pnpm db:migrate:v23` 顺序执行；已升级到 V2-2 的库只运行 `pnpm db:migrate:v23`。V2-3 清理已下线的预算、单价、核算和支出数据，不重置现有家庭、计划、采购或冰箱。
 
-**演示流程**：用 `family / 123456` 登录 → 菜谱库挑菜加入计划 → 智能配菜 / 一键填入 → 采购清单自动生成并确认 → 核算录入实付并确认（统计页支出 +1 条）。管理端用 `admin / 123456` 登录。
+**演示流程**：用 `family / 123456` 登录，选菜加入本周计划，在计划页查看汇总，再到采购页编辑、预览或导出清单。管理端用 `admin / 123456` 登录。
 
 也可以在登录页点击「注册新账号」。注册成功后以户主身份进入自己的家庭，计划、冰箱、采购和家庭设置独立保存。
 
@@ -123,7 +124,7 @@ pnpm preview
 - `server/` 是唯一的接口来源，前端已删除 Mock（R9b）；开发期由 Vite 代理转发 `/api`，生产期要求后端与静态站同域或配置网关。
 - 业务接口共 **49 个**，另有 `/api/health` 健康检查。接口统一响应 `{ code: 0, message: 'ok', data }`。业务校验失败返回 HTTP 200 + `code != 0`，未登录 401、无权限 403、不存在 404。
 - 种子数据可重复导入：`pnpm db:reset`（重建库）或 `pnpm db:seed`（仅清表重导）；刷新数据库后回到初始演示状态。
-- 演示数据含 2 个账号、一个单人家庭（周预算 ¥400、常备调料 27 项）、近 7 周历史支出、上周计划 6 项和冰箱 13 条。
+- 演示数据含 2 个账号、一个单人家庭（常备调料 27 项）、上周计划 6 项和冰箱 13 条。
 
 > 数据构建脚本 `pnpm catalog:build` 仅在需要重新生成数据时使用，依赖本机外部数据源（HowToCook / cook，不在仓库内）；日常开发无需执行。构建产物在 `server/db/data/`，供 `pnpm db:seed` 导入。
 
@@ -136,18 +137,19 @@ server/
 ├─ .env.example          # 环境变量模板（server/.env 不入库）
 ├─ db/
 │  ├─ pool.js            # mysql2 连接池 + withTransaction 事务封装
-│  ├─ schema.sql         # 17 张表（用户/家庭/分类/食材/菜谱/计划/采购/核算/支出/冰箱）
+│  ├─ schema.sql         # 14 张表（用户、家庭、分类、食材、菜谱、计划、采购和冰箱）
 │  ├─ migrate-v21.mjs    # 将现有 R9b 数据库升级到 V2-1
 │  ├─ migrate-v22.mjs    # 为 V2-1 的家庭账号补充邀请码和加入时间
+│  ├─ migrate-v23.mjs    # 现有库增量迁移到 V2-3
 │  ├─ reset.mjs          # pnpm db:reset：DROP → CREATE → schema → seed
 │  ├─ seed.mjs           # 从 db/data 构建产物导入全量种子数据
 │  └─ data/              # 菜谱 catalog / 食材 / 分类 / 演示账号 JSON（R0 产物，已提交）
 ├─ middleware/           # auth（Bearer token / 管理员）、response、error
-├─ routes/               # auth / recipes / dict / plans / family / users / pantry / shopping / stats / recommend / expenses
+├─ routes/               # auth / recipes / dict / plans / family / users / pantry / shopping / stats / recommend
 └─ utils/                # password、token、errors、mappers、recipeSql、business（公共数据访问）
 ```
 
-- **表关系**：`recipes` ← `recipe_ingredients` / `recipe_steps` / `recipe_sections`；`meal_plans` → `meal_plan_items`；`shopping_lists` → `shopping_items`；`shopping_accounts` → `shopping_account_items` → 确认后写 `expenses`；`pantry_items` 独立。导入菜谱 id 段 10001+，管理端新建 1–10000。
+- **表关系**：`recipes` ← `recipe_ingredients` / `recipe_steps` / `recipe_sections`；`meal_plans` → `meal_plan_items`；`shopping_lists` → `shopping_items`。冰箱、采购和计划记录按家庭隔离。导入菜谱 id 段 10001+，管理端新建 1–10000。
 - **核心算法复用**：采购聚合 `src/utils/aggregate.js`、智能推荐 `src/utils/recommend.js` 是前后端共用的纯函数（后端 `server/routes/shopping.js`、`recommend.js` 直接 import），保证「页面展示」与「接口结果」同一口径。
 - **只读数据**：导入菜谱（`source != 'local'`）与构建期生成食材（`source = 'generated'`）在管理端只读，接口层统一返回 403。
 
@@ -158,17 +160,16 @@ server/
 | `/login` | 公开 | 登录和注册（用户名 5–12 位、密码 6–18 位，支持 `?redirect=` 回跳） |
 | `/recipes` | 家庭 / 管理员 | 菜谱库（卡片 + 筛选 + 现有食材可做 + 抽屉） |
 | `/recipes/:id/text` | 家庭 / 管理员 | 文图做法独立页 |
-| `/plan` | 家庭 | 一周计划（仅本周、周预算、智能配菜、一键填入） |
-| `/shopping` | 家庭 | 采购清单 / 核算清单双 Tab |
+| `/plan` | 家庭 | 一周计划、本周汇总、智能配菜、一键填入 |
+| `/shopping` | 家庭 | 采购清单、预览及导出 |
 | `/pantry` | 家庭 | 冰箱（7 个分类折叠面板 + 临期双视图） |
-| `/stats` | 家庭 / 管理员 | 家庭查看本家庭统计，管理员查看平台上架菜谱分布 |
 | `/settings` | 家庭 | 我的（邀请码、家庭成员和设置） |
 | `/admin/recipes`、`/admin/recipes/edit/:id?` | 管理员 | 菜谱管理 / 新增编辑（导入菜谱只读） |
-| `/admin/categories`、`/admin/ingredients` | 管理员 | 分类管理 / 食材字典管理 |
+| `/admin/ingredients` | 管理员 | 食材字典管理 |
 | `/admin/users` | 管理员 | 普通用户查询 / 删除 |
 
 - **手机（≤768px）**：底部 Tab「菜谱 / 计划 / 采购 / 冰箱 / 我的」，顶部导航隐藏；「我的」进入家庭设置页。
-- **桌面（≥769px）**：顶部导航「菜谱 / 一周计划 / 采购清单 / 冰箱 / 数据统计 / 我的」+ 右上角用户下拉（退出登录）。
+- **桌面（≥769px）**：顶部导航「菜谱 / 一周计划 / 采购清单 / 冰箱 / 我的」+ 右上角用户下拉。
 - 路由采用**动态注册**：登录后按 `meta.roles` 过滤再 `addRoute`，未注册地址在路由层不存在；404 兜底最后注册。
 
 ## 采购清单聚合引擎（`src/utils/aggregate.js`）
@@ -180,30 +181,16 @@ server/
 3. **排除水类**：自来水 / 清水 / 开水 / 热水等一律不进入采购清单；
 4. **调味按需**：调味类（品类 id=6）不识别菜谱份量，归入「调味」分组并显示「按需购买」；
 5. **合并换算**：可换算单位（g/kg、ml/L）归一到最小单位并累加；计数单位（个/根/把/片…）按食材所属品类单独成行；
-6. **过滤**：常备调料、忌口食材直接排除（名称/别名归一后匹配）；
+6. **过滤**：排除常备调料；已安排菜谱的忌口食材仍保留在清单里；
 7. **分组 + 来源**：按食材品类分组、组内数量降序；每一行记录来源菜谱 `sources`，清单展示「来源：××菜」；
-8. **计价**：数量 × 均价，全程整数克/毫升 + 整数分，避免浮点误差（无用量/不可换算项不参与计价）。
 
 > 库存（冰箱）不参与采购抵扣——这是 R5 验收时用户明确要求移除的旧逻辑；冰箱只用于「现有食材可做」筛选与智能配菜打分。
 
 ## 智能配菜规则（可解释，不接大模型）
 
-打分公式（`src/utils/recommend.js`，前端展示与后端接口共用，权重集中在 `WEIGHTS` 常量）：
+`src/utils/recommend.js` 先排除忌口命中的菜谱，再按可用库存命中数排序。同一食材多批只计一次；低于今天或数量为零的库存不参与。命中数相同时，工作日优先较简单的菜，最后按 ID 稳定排序。理由仅展示实际命中的库存或工作日简单易做。
 
-```
-score = 3 × 冰箱命中食材数
-      + 2 × 预算匹配度
-      + 2 × 营养匹配度
-      + 1 × 难度匹配度
-忌口命中 → 一票否决（直接排除）
-```
-
-- **冰箱命中**：菜谱任意食材在冰箱中（数量 > 0）记 1 次命中，按食材 id 去重；自由名称条目无 `ingredientId`，不参与命中判断。
-- **预算匹配**：以「周预算 ÷ 21 餐」为每餐基准，每份成本越低分越高（成本为 0 → 1 分；等于每餐预算 → 0.5 分；达到每餐预算 2 倍 → 0 分）。
-- **营养匹配**：只对「建议摄入下限」的三个指标（蛋白质 / 碳水 / 膳食纤维）计算本周日均缺口；脂肪、钠属于上限指标，不参与加分，避免推荐重油重盐。
-- **难度匹配**：工作日偏好简单菜（简单 1 / 普通 0.67 / 困难 0.33），周末给中性分。
-- **推荐理由**：按「冰箱命中 → 营养缺口 → 预算 → 工作日难度」优先级生成 1–2 条可读理由，例如「可用掉冰箱里的番茄、鸡蛋」「本周蛋白质摄入偏少，这道菜每份含 14g」。
-- **一键填入**：从今天起把空着的午餐/晚餐按推荐顺序填入（份数默认 2，不覆盖已排、跳过本周已排菜）。
+「一键填入」跳过排过的菜，不覆盖已有餐次，按家庭实际人数填份数。
 
 ## 响应式与移动端
 
@@ -229,7 +216,7 @@ score = 3 × 冰箱命中食材数
 - 视频与视频封面来自 cook 开源数据（**MIT**）及 B 站公开内容，版权归原作者所有，仅用于非商业的学习演示；如相关权利方认为不合适，请联系删除；
 - 构建脚本 `scripts/build-catalog.mjs` + `scripts/lib/*` 负责解析 Markdown/CSV、结构化用量、生成食材字典与 B 站封面映射；脚本读取本机外部数据源，产物已提交仓库（`server/db/data/`）。
 
-## 接口契约（真实后端，共 49 个业务接口）
+## 接口契约（真实后端，共 36 个业务接口）
 
 统一响应：`{ code: 0, message: 'ok', data }`；分页：`{ list, total, page, pageSize }`；业务校验失败 HTTP 200 + code 400（前端统一提示）；`401` 未登录 / `403` 无权限 / `404` 不存在 / `500` 服务端。请求头带 `Authorization: Bearer <token>`。
 
@@ -237,34 +224,28 @@ score = 3 × 冰箱命中食材数
 | --- | --- | --- |
 | 认证 | `POST /auth/register`、`POST /auth/login`、`GET /auth/me` | 3 |
 | 菜谱 | `GET /recipes`、`GET /recipes/:id`、`POST/PUT/DELETE /recipes`、`PUT /recipes/:id/status` | 6 |
-| 字典 | `/categories`、`/ingredients` 的查询 + 管理端 CRUD（GET 传 `page` 返回分页对象） | 8 |
-| 一周计划 | `GET /plans`、`/plans/items` 增改删、`PUT /plans/budget` | 5 |
-| 采购 / 核算 | `/shopping`、`/shopping/generate`、`/shopping/account`、确认清单/核算等 | 12 |
+| 字典 | `GET /categories`、`/ingredients` 查询与管理端 CRUD | 5 |
+| 一周计划 | `GET /plans`、`/plans/items` 增改删 | 4 |
+| 采购 | `GET /shopping`、`POST /shopping/generate`、`/shopping/items` 增改删 | 5 |
 | 冰箱 | `GET /pantry`（数组）、增 / 改 / 删 | 4 |
 | 家庭设置 | `GET /family`、`PUT /family` | 2 |
 | 家庭协作 | `GET /family/members`、`POST /family/join` | 2 |
 | 用户管理 | `GET /admin/users`、`DELETE /admin/users/:id` | 2 |
-| 统计 | `/stats/expense-trend`、`/stats/category-share`、`/stats/recipe-distribution` | 3 |
+| 本周汇总 | `GET /stats/category-share`、`GET /stats/recipe-distribution`，仅家庭用户 | 2 |
 | 智能配菜 | `POST /ai/recommend` | 1 |
-| 支出 | `GET /expenses` | 1 |
 
 注册提交 `username`、`password` 和 `confirmPassword`。注册和登录返回 `{ token, userInfo }`，`userInfo` 含 `familyId` 与 `isFamilyOwner`。家庭接口通过当前账号的数据库记录确定归属，其他家庭的资源 ID 返回 404。
 
-关键约定：金额一律用「分」（整数）；用量一律整数最小单位（g / ml / 个）；周日期 `YYYY-MM-DD`，一周从周一开始；SQL 全部参数化，写操作使用事务。
+关键约定：结构化采购用量按整数处理；周日期 `YYYY-MM-DD`，以北京时间周一为起点。查询参数化，采购写入沿用事务与家庭行锁。
 
-## 构建体积（本地 `pnpm build` 实测，2026-11-29）
+## 主要构建产物（本地 `pnpm build` 实测，2026-12-01）
 
 | 产物 | 体积 | gzip | 说明 |
 | --- | --- | --- | --- |
-| 首屏入口 `index-*.js` | 134.66 kB | 50.66 kB | Vue + Router + Pinia + 路由与请求层（Mock 与菜谱数据已移除） |
-| 首屏其余公共 chunk `index.es-*.js` | 147.87 kB | 47.39 kB | Element Plus 按需组件等公共依赖 |
-| 统计页 chunk `stats-*.js` | 547.85 kB | 184.72 kB | ECharts 按需注册，仅进入统计页时加载 |
-| `html2canvas` | 194.74 kB | 45.43 kB | 导出采购清单 PDF 时才动态加载 |
-| `jspdf` | 390.32 kB | 125.91 kB | 同上 |
-| CSS 合计 | 约 259 kB | — | 按路由拆分 |
-| `dist/` 总体积 | 约 78.4 MB / 1252 文件 | — | 主要是 `public/images/` 的菜谱封面等静态资源（约 76MB） |
-
-> 相比 R8（Mock 版）首屏入口约 874 kB：删除 Mock 与构建期菜谱详情导入后，入口降到约 135 kB，菜谱详情不再打包 2.46 MB 分块（改由后端接口按需返回）。
+| 首屏入口 `index-*.js` | 120.91 kB | 46.17 kB | 登录态、路由和请求层等 |
+| 周计划图表 `ChartCard-*.js` | 508.39 kB | 172.57 kB | 周计划的异步图表分块，仍超过 Vite 的 500 kB 提示阈值 |
+| `html2canvas` | 199.40 kB | 46.74 kB | 导出采购清单 PDF 时动态加载 |
+| `jspdf` | 399.68 kB | 129.90 kB | 导出采购清单 PDF 时动态加载 |
 
 ## 部署
 
@@ -278,7 +259,7 @@ score = 3 × 冰箱命中食材数
 ```text
 vegetable-basket/
 ├─ src/
-│  ├─ api/            # 接口层：auth / recipe / dict / plan / shopping / pantry / family / stats / recommend / expense
+│  ├─ api/            # 接口层：auth / recipe / dict / plan / shopping / pantry / family / stats / recommend
 │  ├─ components/     # 公共组件：AppMenu、PageContainer、ProTable、SearchForm、RecipeCard、RecipeDetailDrawer、ChartCard、RecommendDrawer、BottomTabBar…
 │  ├─ composables/    # useTable、useDebounce、useChart、useLogout
 │  ├─ layouts/        # FamilyLayout（顶部导航 + 底部 Tab）、AdminLayout（侧栏 + 面包屑）
@@ -319,8 +300,7 @@ S0–S10 完成「能演示」的桌面优先版本后，R0–R9 做了移动优
 - 后端只在本地运行，未部署公网：线上 Vercel 链接仍是 R8 静态 + Mock 版本；本地演示需同时启动 MySQL 与 `pnpm server`。
 - 演示数据来自第三方（HowToCook / cook / B 站），仅用于学习与演示，版权归原作者；请勿用于商业用途。
 - 管理端不做手机适配（按要求保持桌面表格布局）。
-- 智能配菜为**规则算法**，不是大模型推荐；权重与口径见上文。
-- 分类改名不会追溯历史采购清单里的分类快照；食材单价 / 基准单位调整只影响之后生成的清单。
+- 智能配菜为**规则算法**，不保证现有数量足够做完整菜谱。
 - 项目没有文件上传服务：管理端封面以 dataURL 存进数据库。
 - 数据构建脚本依赖本机外部数据源（HowToCook / cook），普通运行项目不需要执行。
 

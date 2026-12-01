@@ -1,6 +1,6 @@
 -- 家庭菜篮子 · MySQL 建表脚本
 -- 约定：
--- - 字符集统一 utf8mb4（中文/emoji 可用）；金额字段以「分」为整数，用量以最小整数单位为整数
+-- - 字符集统一 utf8mb4（中文/emoji 可用）；计划份数按整数存储
 -- - 导入菜谱 id 段 10001+；管理端新建菜谱 id 段 1–10000（由后端 SELECT MAX 分配）
 -- - 外键：子表随父表删除（ON DELETE CASCADE），食材被删除时引用置空（SET NULL）
 -- - 执行方式：pnpm db:reset（drop + create + 本脚本 + seed）
@@ -27,7 +27,6 @@ CREATE TABLE users (
 CREATE TABLE family (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL DEFAULT '我的家庭',
-  week_budget_fen INT UNSIGNED NOT NULL DEFAULT 0,
   owner_user_id INT UNSIGNED NULL,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE KEY uk_family_owner (owner_user_id),
@@ -64,7 +63,6 @@ CREATE TABLE ingredients (
   name VARCHAR(100) NOT NULL,
   category_id INT UNSIGNED NOT NULL,
   unit_base VARCHAR(10) NOT NULL DEFAULT 'g',
-  price_per_unit INT UNSIGNED NOT NULL DEFAULT 0,
   aliases JSON NULL,
   shelf_life_days SMALLINT UNSIGNED NOT NULL DEFAULT 7,
   source VARCHAR(20) NOT NULL DEFAULT 'manual',
@@ -170,7 +168,6 @@ CREATE TABLE meal_plans (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   family_id INT UNSIGNED NOT NULL,
   week_start DATE NOT NULL,
-  budget_fen INT UNSIGNED NULL,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   UNIQUE KEY uk_plans_family_week (family_id, week_start),
   CONSTRAINT fk_plans_family FOREIGN KEY (family_id) REFERENCES family (id) ON DELETE CASCADE
@@ -190,16 +187,14 @@ CREATE TABLE meal_plan_items (
   CONSTRAINT fk_plan_items_recipe FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
--- 12. 采购清单（草稿/已确认）
+-- 12. 采购清单（每个家庭每周一条）
 CREATE TABLE shopping_lists (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   family_id INT UNSIGNED NOT NULL,
   week_start DATE NOT NULL,
-  status VARCHAR(20) NOT NULL DEFAULT 'draft',
-  plan_signature VARCHAR(500) NULL,
+  plan_signature TEXT NULL,
   recipe_count INT UNSIGNED NOT NULL DEFAULT 0,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  confirmed_at DATETIME NULL,
   UNIQUE KEY uk_shopping_family_week (family_id, week_start),
   CONSTRAINT fk_shopping_family FOREIGN KEY (family_id) REFERENCES family (id) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
@@ -214,7 +209,6 @@ CREATE TABLE shopping_items (
   unit VARCHAR(10) NOT NULL DEFAULT '',
   category_id INT UNSIGNED NULL,
   checked TINYINT NOT NULL DEFAULT 0,
-  price_fen INT UNSIGNED NOT NULL DEFAULT 0,
   source VARCHAR(20) NOT NULL DEFAULT '',
   note VARCHAR(300) NULL,
   is_unknown_amount TINYINT NOT NULL DEFAULT 0,
@@ -225,51 +219,7 @@ CREATE TABLE shopping_items (
   CONSTRAINT fk_shopping_items_ingredient FOREIGN KEY (ingredient_id) REFERENCES ingredients (id) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
--- 14. 核算清单（确认采购后生成）
-CREATE TABLE shopping_accounts (
-  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  family_id INT UNSIGNED NOT NULL,
-  week_start DATE NOT NULL,
-  status VARCHAR(20) NOT NULL DEFAULT 'draft',
-  summary JSON NULL,
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  confirmed_at DATETIME NULL,
-  UNIQUE KEY uk_accounts_family_week (family_id, week_start),
-  CONSTRAINT fk_accounts_family FOREIGN KEY (family_id) REFERENCES family (id) ON DELETE CASCADE
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
-
--- 15. 核算清单项
-CREATE TABLE shopping_account_items (
-  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  account_id INT UNSIGNED NOT NULL,
-  ingredient_id INT UNSIGNED NULL,
-  name VARCHAR(100) NOT NULL DEFAULT '',
-  amount DECIMAL(10, 2) NULL,
-  unit VARCHAR(10) NOT NULL DEFAULT '',
-  category_id INT UNSIGNED NULL,
-  price_fen INT UNSIGNED NOT NULL DEFAULT 0,
-  note VARCHAR(300) NULL,
-  sources JSON NULL,
-  sort INT NOT NULL DEFAULT 0,
-  KEY idx_account_items_account (account_id),
-  CONSTRAINT fk_account_items_account FOREIGN KEY (account_id) REFERENCES shopping_accounts (id) ON DELETE CASCADE,
-  CONSTRAINT fk_account_items_ingredient FOREIGN KEY (ingredient_id) REFERENCES ingredients (id) ON DELETE SET NULL
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
-
--- 16. 支出（确认核算后写入；统计页数据来源）
-CREATE TABLE expenses (
-  id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
-  family_id INT UNSIGNED NOT NULL,
-  date DATE NOT NULL,
-  amount_fen INT UNSIGNED NOT NULL DEFAULT 0,
-  category_id INT UNSIGNED NULL,
-  note VARCHAR(200) NOT NULL DEFAULT '',
-  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  KEY idx_expenses_family_date (family_id, date),
-  CONSTRAINT fk_expenses_family FOREIGN KEY (family_id) REFERENCES family (id) ON DELETE CASCADE
-) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
-
--- 17. 冰箱（原库存）：支持字典外自由名称，category_id 为保存时自动归类结果
+-- 14. 冰箱（原库存）：支持字典外自由名称，category_id 为保存时自动归类结果
 CREATE TABLE pantry_items (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   family_id INT UNSIGNED NOT NULL,

@@ -61,7 +61,6 @@ export function toIngredient(row) {
     categoryId: row.category_id,
     categoryName: row.category_name || '',
     unitBase: row.unit_base,
-    pricePerUnit: row.price_per_unit,
     aliases: parseJson(row.aliases, []),
     shelfLifeDays: row.shelf_life_days,
     source: row.source,

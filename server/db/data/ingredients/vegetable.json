@@ -8,7 +8,6 @@
       "name": "番茄",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": ["西红柿"],
       "shelfLifeDays": 7,
       "source": "seed"
@@ -18,7 +17,6 @@
       "name": "土豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 400,
       "aliases": ["马铃薯"],
       "shelfLifeDays": 30,
       "source": "seed"
@@ -28,7 +26,6 @@
       "name": "黄瓜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 500,
       "aliases": ["青瓜"],
       "shelfLifeDays": 7,
       "source": "seed"
@@ -38,7 +35,6 @@
       "name": "青椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 600,
       "aliases": ["柿子椒", "灯笼椒", "甜椒", "彩椒", "菜椒"],
       "shelfLifeDays": 10,
       "source": "seed"
@@ -48,7 +44,6 @@
       "name": "尖椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": ["辣椒"],
       "shelfLifeDays": 7,
       "source": "seed"
@@ -58,7 +53,6 @@
       "name": "西兰花",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 900,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "seed"
@@ -68,7 +62,6 @@
       "name": "茄子",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 500,
       "aliases": ["紫茄"],
       "shelfLifeDays": 7,
       "source": "seed"
@@ -78,7 +71,6 @@
       "name": "四季豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": ["豆角", "芸豆"],
       "shelfLifeDays": 5,
       "source": "seed"
@@ -88,7 +80,6 @@
       "name": "包菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 300,
       "aliases": ["卷心菜", "圆白菜"],
       "shelfLifeDays": 15,
       "source": "seed"
@@ -98,7 +89,6 @@
       "name": "白萝卜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 300,
       "aliases": ["萝卜"],
       "shelfLifeDays": 20,
       "source": "seed"
@@ -108,7 +98,6 @@
       "name": "胡萝卜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 400,
       "aliases": ["红萝卜"],
       "shelfLifeDays": 20,
       "source": "seed"
@@ -118,7 +107,6 @@
       "name": "洋葱",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 400,
       "aliases": ["圆葱"],
       "shelfLifeDays": 30,
       "source": "seed"
@@ -128,7 +116,6 @@
       "name": "韭菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 600,
       "aliases": [],
       "shelfLifeDays": 3,
       "source": "seed"
@@ -138,7 +125,6 @@
       "name": "冬瓜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 300,
       "aliases": [],
       "shelfLifeDays": 10,
       "source": "seed"
@@ -148,7 +134,6 @@
       "name": "香菇",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 1600,
       "aliases": ["冬菇"],
       "shelfLifeDays": 7,
       "source": "seed"
@@ -158,7 +143,6 @@
       "name": "金针菇",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 1200,
       "aliases": ["金菇"],
       "shelfLifeDays": 7,
       "source": "seed"
@@ -168,7 +152,6 @@
       "name": "菠菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 3,
       "source": "seed"
@@ -178,7 +161,6 @@
       "name": "南瓜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 400,
       "aliases": [],
       "shelfLifeDays": 15,
       "source": "seed"
@@ -188,7 +170,6 @@
       "name": "苦瓜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": ["凉瓜"],
       "shelfLifeDays": 7,
       "source": "seed"
@@ -198,7 +179,6 @@
       "name": "莲藕",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": ["藕"],
       "shelfLifeDays": 10,
       "source": "seed"
@@ -208,7 +188,6 @@
       "name": "芹菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 600,
       "aliases": ["西芹", "芹菜段", "芹菜丝"],
       "shelfLifeDays": 7,
       "source": "seed"
@@ -218,7 +197,6 @@
       "name": "青菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 500,
       "aliases": ["上海青", "油菜"],
       "shelfLifeDays": 3,
       "source": "seed"
@@ -228,7 +206,6 @@
       "name": "小米椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 3000,
       "aliases": ["朝天椒"],
       "shelfLifeDays": 15,
       "source": "seed"
@@ -238,7 +215,6 @@
       "name": "香菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": ["芫荽"],
       "shelfLifeDays": 3,
       "source": "seed"
@@ -248,7 +224,6 @@
       "name": "木耳",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 8000,
       "aliases": ["黑木耳"],
       "shelfLifeDays": 365,
       "source": "seed"
@@ -258,7 +233,6 @@
       "name": "蟹味菇",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 1200,
       "aliases": ["海鲜菇"],
       "shelfLifeDays": 5,
       "source": "seed"
@@ -268,7 +242,6 @@
       "name": "小米辣",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -278,7 +251,6 @@
       "name": "美人椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -288,7 +260,6 @@
       "name": "绿豆芽",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -298,7 +269,6 @@
       "name": "红椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -308,7 +278,6 @@
       "name": "子弹头辣椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -318,7 +287,6 @@
       "name": "茴香",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -328,7 +296,6 @@
       "name": "生菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 3,
       "source": "generated"
@@ -338,7 +305,6 @@
       "name": "玉米",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 800,
       "aliases": [],
       "shelfLifeDays": 3,
       "source": "generated"
@@ -348,7 +314,6 @@
       "name": "带皮玉米",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -358,7 +323,6 @@
       "name": "欧芹",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -368,7 +332,6 @@
       "name": "荔浦芋头",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -378,7 +341,6 @@
       "name": "螺丝椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -388,7 +350,6 @@
       "name": "白菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 300,
       "aliases": [],
       "shelfLifeDays": 14,
       "source": "generated"
@@ -398,7 +359,6 @@
       "name": "大白菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -408,7 +368,6 @@
       "name": "虫草花",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -418,7 +377,6 @@
       "name": "油麦菜",
       "categoryId": 1,
       "unitBase": "ml",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -428,7 +386,6 @@
       "name": "莴笋",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 7,
       "source": "generated"
@@ -438,7 +395,6 @@
       "name": "蒜苗",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -448,7 +404,6 @@
       "name": "荷兰豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -458,7 +413,6 @@
       "name": "青红椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -468,7 +422,6 @@
       "name": "青红辣椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -478,7 +431,6 @@
       "name": "美人辣",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -488,7 +440,6 @@
       "name": "茭白",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -498,7 +449,6 @@
       "name": "白芸豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -508,7 +458,6 @@
       "name": "鲜香菇",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -518,7 +467,6 @@
       "name": "梅菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -528,7 +476,6 @@
       "name": "口蘑",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -538,7 +485,6 @@
       "name": "小土豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -548,7 +494,6 @@
       "name": "小番茄",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -558,7 +503,6 @@
       "name": "娃娃菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -568,7 +512,6 @@
       "name": "红辣椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -578,7 +521,6 @@
       "name": "酸菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -588,7 +530,6 @@
       "name": "蒜苔",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -598,7 +539,6 @@
       "name": "商芝",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -608,7 +548,6 @@
       "name": "豆芽",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 300,
       "aliases": [],
       "shelfLifeDays": 2,
       "source": "generated"
@@ -618,7 +557,6 @@
       "name": "凤尾",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -628,7 +566,6 @@
       "name": "酸笋",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -638,7 +575,6 @@
       "name": "香芹",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -648,7 +584,6 @@
       "name": "干香菇",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -658,7 +593,6 @@
       "name": "东北酸菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -668,7 +602,6 @@
       "name": "红豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -678,7 +611,6 @@
       "name": "绿豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -688,7 +620,6 @@
       "name": "黄豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -698,7 +629,6 @@
       "name": "豌豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -708,7 +638,6 @@
       "name": "红腰豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -718,7 +647,6 @@
       "name": "白蘑菇",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -728,7 +656,6 @@
       "name": "山药",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -738,7 +665,6 @@
       "name": "小南瓜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -748,7 +674,6 @@
       "name": "黄花",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -758,7 +683,6 @@
       "name": "银耳",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -768,7 +692,6 @@
       "name": "胡箩卜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -778,7 +701,6 @@
       "name": "玉米粒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -788,7 +710,6 @@
       "name": "青豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -798,7 +719,6 @@
       "name": "蘑菇",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 1200,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -808,7 +728,6 @@
       "name": "西葫芦",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 7,
       "source": "generated"
@@ -818,7 +737,6 @@
       "name": "蒜薹",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -828,7 +746,6 @@
       "name": "红芸豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -838,7 +755,6 @@
       "name": "青辣椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -848,7 +764,6 @@
       "name": "干红芸豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -858,7 +773,6 @@
       "name": "冻青豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -868,7 +782,6 @@
       "name": "冻玉米粒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -878,7 +791,6 @@
       "name": "酸豆角",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -888,7 +800,6 @@
       "name": "萝卜干",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -898,7 +809,6 @@
       "name": "花椰菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -908,7 +818,6 @@
       "name": "冬笋",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -918,7 +827,6 @@
       "name": "白洋葱",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -928,7 +836,6 @@
       "name": "鹰嘴豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -938,7 +845,6 @@
       "name": "干鹰嘴豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -948,7 +854,6 @@
       "name": "菜心",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -958,7 +863,6 @@
       "name": "花菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 7,
       "source": "generated"
@@ -968,7 +872,6 @@
       "name": "白玉菇",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -978,7 +881,6 @@
       "name": "西蓝花",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -988,7 +890,6 @@
       "name": "青茄子",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -998,7 +899,6 @@
       "name": "毛豆",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1008,7 +908,6 @@
       "name": "红尖椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1018,7 +917,6 @@
       "name": "线椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1028,7 +926,6 @@
       "name": "橄榄菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1038,7 +935,6 @@
       "name": "长条青椒",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1048,7 +944,6 @@
       "name": "干木耳",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1058,7 +953,6 @@
       "name": "大白菜嫩叶",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1068,7 +962,6 @@
       "name": "闽星茶树菇",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1078,7 +971,6 @@
       "name": "空心菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 2,
       "source": "generated"
@@ -1088,7 +980,6 @@
       "name": "莴笋叶",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1098,7 +989,6 @@
       "name": "瓠瓜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1108,7 +998,6 @@
       "name": "黄洋葱",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1118,7 +1007,6 @@
       "name": "黄花菜",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"
@@ -1128,7 +1016,6 @@
       "name": "白菜心",
       "categoryId": 1,
       "unitBase": "g",
-      "pricePerUnit": 700,
       "aliases": [],
       "shelfLifeDays": 5,
       "source": "generated"

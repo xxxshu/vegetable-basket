@@ -3,8 +3,8 @@ import request from '@/utils/request'
 
 /**
  * 查询家庭设置
- * @returns {Promise<{ id, name, memberCount, weekBudgetFen, preferences: string[], defaultPantry: string[] }>}
- *   weekBudgetFen 单位是「分」；preferences/defaultPantry 存食材名称或别名
+ * @returns {Promise<{ id, name, memberCount, preferences: string[], defaultPantry: string[] }>}
+ *   忌口与常备调料均保存食材名称或别名。
  */
 export function getFamily() {
   return request.get('/family')
@@ -12,7 +12,7 @@ export function getFamily() {
 
 /**
  * 保存家庭设置（只传需要修改的字段）
- * @param {object} data 可选字段：weekBudgetFen / preferences / defaultPantry
+ * @param {object} data 可选字段：preferences / defaultPantry
  * @returns {Promise<object>} 更新后的家庭设置
  */
 export function updateFamily(data) {

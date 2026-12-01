@@ -12,43 +12,6 @@ export function getCategories(params) {
 }
 
 /**
- * 分页查询分类（管理端分类管理页 ProTable 用）
- * @param {{ keyword?: string, type?: string, page?: number, pageSize?: number }} params
- * @returns {Promise<{ list: object[], total: number, page: number, pageSize: number }>}
- */
-export function getCategoryPage(params) {
-  return request.get('/categories', { params })
-}
-
-/**
- * 新增分类
- * @param {{ name: string, type: 'ingredient'|'method', sort?: number }} data
- * @returns {Promise<object>} 新增后的分类
- */
-export function createCategory(data) {
-  return request.post('/categories', data)
-}
-
-/**
- * 编辑分类（类型不可修改；烹饪方式改名会联动更新菜谱的 method）
- * @param {number|string} id 分类 id
- * @param {{ name?: string, sort?: number }} data
- * @returns {Promise<object>} 更新后的分类
- */
-export function updateCategory(id, data) {
-  return request.put(`/categories/${id}`, data)
-}
-
-/**
- * 删除分类（被食材 / 菜谱引用时后端会拒绝）
- * @param {number|string} id 分类 id
- * @returns {Promise<{ id: number }>}
- */
-export function deleteCategory(id) {
-  return request.delete(`/categories/${id}`)
-}
-
-/**
  * 查询食材字典（含单位/别名/均价/保质期，供表单与聚合使用）
  * @returns {Promise<object[]>} 食材列表
  */
@@ -68,7 +31,7 @@ export function getIngredientPage(params) {
 
 /**
  * 新增食材
- * @param {object} data { name, categoryId, unitBase, pricePerUnit(分), aliases, shelfLifeDays }
+ * @param {object} data { name, categoryId, unitBase, aliases, shelfLifeDays }
  * @returns {Promise<object>} 新增后的食材
  */
 export function createIngredient(data) {
@@ -86,7 +49,7 @@ export function updateIngredient(id, data) {
 }
 
 /**
- * 删除食材（被菜谱 / 库存 / 采购核算引用时后端会拒绝）
+ * 删除食材（被菜谱、冰箱或采购清单引用时后端会拒绝）
  * @param {number|string} id 食材 id
  * @returns {Promise<{ id: number }>}
  */

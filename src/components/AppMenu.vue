@@ -10,11 +10,9 @@ import {
   Box,
   Calendar,
   Dish,
-  Grid,
   Refrigerator,
   Setting,
   ShoppingCart,
-  TrendCharts,
   User,
 } from '@element-plus/icons-vue'
 
@@ -40,11 +38,9 @@ const MENU_ICONS = {
   Box,
   Calendar,
   Dish,
-  Grid,
   Refrigerator,
   Setting,
   ShoppingCart,
-  TrendCharts,
   User,
 }
 

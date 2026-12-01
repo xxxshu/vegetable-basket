@@ -1,12 +1,12 @@
 // 数据库种子（R9a）
-// 数据来源：R0 数据构建产物（catalog / 8 品类食材）+ 演示数据（账号、家庭设置、历史支出、上周计划、冰箱）。
+// 数据来源：R0 数据构建产物（catalog / 8 品类食材）+ 演示数据（账号、家庭设置、上周计划、冰箱）。
 // 设计：从 server/db/data 的构建产物 JSON 一次性导入 MySQL；脚本幂等（先清空所有表再导入）。
 // 运行：pnpm db:seed（需要表已存在）或 pnpm db:reset（drop + create + schema + seed）。
 import { readFile, readdir } from 'node:fs/promises'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { DEFAULT_PANTRY } from '../../src/utils/constants.js'
-import { addDays, formatDate, getWeekStart } from '../../src/utils/date.js'
+import { addDays, getBeijingDate, getWeekStart } from '../../src/utils/date.js'
 import { pool } from './pool.js'
 import { withInviteCode } from '../utils/invite.js'
 import { hashPassword } from '../utils/password.js'
@@ -31,9 +31,6 @@ const DISH_TO_ING_CATEGORY_ID = {
   'semi-finished': 5,
   other: 7,
 }
-
-// 演示支出金额（分）：近 7 周，与 Mock 的 EXPENSE_DEMO_AMOUNTS 一致（保证统计页 4/8 周有数据）
-const EXPENSE_DEMO_AMOUNTS = [28600, 31250, 25800, 30120, 27400, 29500, 26300]
 
 // 演示上周计划：与 Mock seedLastWeekPlan 一致（按菜名找导入菜谱 id）
 const LAST_WEEK_PLAN_ITEMS = [
@@ -77,9 +74,6 @@ const ALL_TABLES = [
   'meal_plan_items',
   'shopping_lists',
   'shopping_items',
-  'shopping_accounts',
-  'shopping_account_items',
-  'expenses',
   'pantry_items',
 ]
 
@@ -166,7 +160,6 @@ export async function seedDatabase(connection) {
         name: item.name,
         categoryId: item.categoryId,
         unitBase: item.unitBase,
-        pricePerUnit: item.pricePerUnit,
         aliases: item.aliases || [],
         shelfLifeDays: item.shelfLifeDays,
         source: item.source || 'generated',
@@ -178,22 +171,12 @@ export async function seedDatabase(connection) {
   await insertRows(
     connection,
     'ingredients',
-    [
-      'id',
-      'name',
-      'category_id',
-      'unit_base',
-      'price_per_unit',
-      'aliases',
-      'shelf_life_days',
-      'source',
-    ],
+    ['id', 'name', 'category_id', 'unit_base', 'aliases', 'shelf_life_days', 'source'],
     ingredientRows.map((row) => [
       row.id,
       row.name,
       row.categoryId,
       row.unitBase,
-      row.pricePerUnit,
       JSON.stringify(row.aliases),
       row.shelfLifeDays,
       row.source,
@@ -395,10 +378,11 @@ export async function seedDatabase(connection) {
   stats.users = userList.length
 
   // 6. 家庭设置和常备调料归演示家庭，只有家庭账号关联该家庭。
-  await connection.query(
-    'INSERT INTO family (id, name, week_budget_fen, owner_user_id) VALUES (?, ?, ?, ?)',
-    [DEMO_FAMILY_ID, '我的家庭', 40000, demoOwner.id],
-  )
+  await connection.query('INSERT INTO family (id, name, owner_user_id) VALUES (?, ?, ?)', [
+    DEMO_FAMILY_ID,
+    '我的家庭',
+    demoOwner.id,
+  ])
   // 演示账号的邀请码和加入时间遵循普通账号的数据契约。
   await withInviteCode((code) =>
     connection.query(
@@ -414,26 +398,12 @@ export async function seedDatabase(connection) {
   await insertRows(connection, 'user_preference', ['family_id', 'type', 'value'], preferenceRows)
   stats.preferences = preferenceRows.length
 
-  // 7. 演示历史支出：近 7 周（不含本周），给统计页趋势图提供数据
-  const today = formatDate(new Date())
-  const currentWeekStart = getWeekStart(new Date())
-  const expenseRows = EXPENSE_DEMO_AMOUNTS.map((amountFen, index) => {
-    const weekStart = addDays(currentWeekStart, -(index + 1) * 7)
-    return [DEMO_FAMILY_ID, addDays(weekStart, 6), amountFen, null, `采购核算 ${weekStart}`]
-  })
-  await insertRows(
-    connection,
-    'expenses',
-    ['family_id', 'date', 'amount_fen', 'category_id', 'note'],
-    expenseRows,
-  )
-  stats.expenses = expenseRows.length
-
-  // 8. 演示上周计划（只给上周，保证采购/统计演示数据与 Mock 一致）
-  const lastWeekStart = addDays(currentWeekStart, -7)
+  // 保留上周演示计划，不把历史排餐混进本周汇总。
+  const today = getBeijingDate()
+  const lastWeekStart = addDays(getWeekStart(today), -7)
   const [planResult] = await connection.query(
-    'INSERT INTO meal_plans (family_id, week_start, budget_fen) VALUES (?, ?, ?)',
-    [DEMO_FAMILY_ID, lastWeekStart, null],
+    'INSERT INTO meal_plans (family_id, week_start) VALUES (?, ?)',
+    [DEMO_FAMILY_ID, lastWeekStart],
   )
   const planId = planResult.insertId
   const planItemRows = []

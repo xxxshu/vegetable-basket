@@ -150,7 +150,7 @@ textarea {
   padding-bottom: calc(#{$spacing-md} + env(safe-area-inset-bottom));
 }
 
-// 表格数据采用等宽数字，数量与金额纵向更容易比较。
+// 表格采用等宽数字，便于纵向比较数量。
 .el-table,
 .el-input-number,
 .el-pagination {

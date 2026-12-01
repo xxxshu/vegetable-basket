@@ -22,12 +22,9 @@ const AdminRecipeEdit = () => import('@/views/admin/recipes/edit.vue')
 const MealPlan = () => import('@/views/family/plan/index.vue')
 // S7 采购清单
 const ShoppingList = () => import('@/views/family/shopping/index.vue')
-// S8 数据统计（工作台已在 R3 删除）
-const StatsBoard = () => import('@/views/family/stats/index.vue')
 // S9 食材库存 + 家庭设置 + 管理端字典
 const Pantry = () => import('@/views/family/pantry/index.vue')
 const FamilySettings = () => import('@/views/family/settings/index.vue')
-const AdminCategories = () => import('@/views/admin/categories/index.vue')
 const AdminIngredients = () => import('@/views/admin/ingredients/index.vue')
 // V2-2 普通用户查询与删除由管理端独立页面承接。
 const AdminUsers = () => import('@/views/admin/users/index.vue')
@@ -84,12 +81,6 @@ export const asyncRoutes = [
         meta: { title: '冰箱', icon: 'Refrigerator', roles: ['family'] },
       },
       {
-        path: 'stats',
-        name: 'Stats',
-        component: StatsBoard,
-        meta: { title: '数据统计', icon: 'TrendCharts', roles: ['family', 'admin'] },
-      },
-      {
         path: 'settings',
         name: 'Settings',
         component: FamilySettings,
@@ -116,12 +107,6 @@ export const asyncRoutes = [
         name: 'AdminRecipeEdit',
         component: AdminRecipeEdit,
         meta: { title: '编辑菜谱', roles: ['admin'], hidden: true },
-      },
-      {
-        path: 'categories',
-        name: 'AdminCategories',
-        component: AdminCategories,
-        meta: { title: '分类管理', icon: 'Grid', roles: ['admin'] },
       },
       {
         path: 'ingredients',

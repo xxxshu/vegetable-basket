@@ -1,31 +1,29 @@
 <!--
   一周计划（R4 重构）
   - 只显示本周：删除上周/下周/回到本周/复制上周；过去日期显示但禁用
-  - 周预算：计划页可编辑（元输入/分存储），默认继承家庭设置；只写本周计划，不回写家庭设置
   - 添加/改份数/删除、生成采购清单保留；推荐抽屉迁入本页
-  - 一键填入：从今天起把空着的午餐/晚餐依次填入推荐菜（份数 2，不覆盖已排）
-  - 手机：7 天横向 chip + 选中日 3 餐卡片；桌面：7×3 网格 + 右侧汇总
+  - 一键填入：从今天起把空着的午餐/晚餐依次填入推荐菜（按家庭人数预填，不覆盖已排）
+  - 手机：7 天横向 chip + 选中日 3 餐卡片；桌面：7×3 网格；两端汇总均在计划下方
 -->
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
+import { computed, defineAsyncComponent, onMounted, reactive, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-import { addPlanItem, deletePlanItem, getPlan, updatePlanItem, updatePlanBudget } from '@/api/plan'
+import { addPlanItem, deletePlanItem, getPlan, updatePlanItem } from '@/api/plan'
 import { getRecommendations } from '@/api/recommend'
+import { getCategoryShare, getRecipeDistribution } from '@/api/stats'
 import MealCell from '@/components/MealCell.vue'
 import RecipeDetailDrawer from '@/components/RecipeDetailDrawer.vue'
 import RecipePickerDrawer from '@/components/RecipePickerDrawer.vue'
 import RecommendDrawer from '@/components/RecommendDrawer.vue'
 import { MEAL_LABEL } from '@/utils/constants'
 import {
-  formatDate,
   formatWeekRange,
+  getBeijingDate,
   getWeekDates,
   getWeekStart,
   getWeekdayLabel,
-  isToday,
 } from '@/utils/date'
-import { formatMoney } from '@/utils/format'
 
 const router = useRouter()
 
@@ -35,41 +33,112 @@ const mealTypes = ['breakfast', 'lunch', 'dinner']
 const FILL_IN_MEAL_TYPES = ['lunch', 'dinner']
 
 // 本周起始日（R4 固定为本周，不再支持周切换）
-const weekStart = getWeekStart(new Date())
+const today = getBeijingDate()
+const weekStart = getWeekStart(today)
 // 本周 7 天日期（周一 → 周日）
 const weekDates = getWeekDates(weekStart)
 // 周范围文案：2026-11-24 ~ 11-30
 const rangeText = formatWeekRange(weekStart)
-// 今天日期：用于过去日期禁用、一键填入起点
-const today = formatDate(new Date())
 
-// 计划项 / 加载状态 / 预算
+// 计划数据与真实家庭人数
 const items = ref([])
 const loading = ref(false)
-const budgetFen = ref(0)
-// 预算输入框（元）；保存时转回分
-const budgetYuan = ref(0)
+const planError = ref(false)
+const memberCount = ref(0)
 
 // 手机端当前选中的日期（默认今天）
 const selectedDate = ref(weekDates.includes(today) ? today : weekDates[0])
 
+// 沿用 ChartCard，图表依赖留在独立分块，不阻塞计划网格挂载。
+const ChartCard = defineAsyncComponent(() => import('@/components/ChartCard.vue'))
+const ingredientCounts = ref([])
+const methodCounts = ref([])
+const summaryLoading = ref(true)
+const summaryError = ref(false)
+let summaryVersion = 0
+
+/** 读取两张本周图；重叠请求时只展示最后一次的结果。 */
+async function fetchSummary() {
+  const version = ++summaryVersion
+  summaryLoading.value = true
+  summaryError.value = false
+  try {
+    // 两个请求都不带历史周参数，服务端按认证家庭和北京时间选周。
+    const [ingredients, methods] = await Promise.all([getCategoryShare(), getRecipeDistribution()])
+    if (version !== summaryVersion) return
+    ingredientCounts.value = ingredients
+    methodCounts.value = methods
+  } catch {
+    // 错误和确实没有排菜是两种状态，不用空图掩盖请求失败。
+    if (version === summaryVersion) summaryError.value = true
+  } finally {
+    if (version === summaryVersion) summaryLoading.value = false
+  }
+}
+
+// 色标和扇区共用顺序，品类名称与精确值不依赖悬停。
+const categoryColors = ['#205c45', '#946318', '#648564', '#b9473e', '#44687c', '#78665d', '#366c73']
+const ingredientChartRows = computed(() =>
+  ingredientCounts.value.map(({ categoryName, count }, index) => ({
+    name: categoryName,
+    value: count,
+    color: categoryColors[index % categoryColors.length],
+  })),
+)
+
+// 保留原环形图，各扇区比较不同食材种数。
+const ingredientOption = computed(() => ({
+  color: categoryColors,
+  tooltip: { trigger: 'item', valueFormatter: (value) => `${value} 种` },
+  series: [
+    {
+      type: 'pie',
+      radius: ['48%', '74%'],
+      label: { show: false },
+      data: ingredientChartRows.value,
+    },
+  ],
+}))
+
+// 纵轴放做法长标签，使「未标明做法」在手机上也无需旋转或截断。
+const methodOption = computed(() => ({
+  color: ['#205c45'],
+  grid: { top: 8, bottom: 24, left: 82, right: 38 },
+  tooltip: { trigger: 'axis', valueFormatter: (value) => `${value} 份` },
+  xAxis: { type: 'value', minInterval: 1 },
+  yAxis: {
+    type: 'category',
+    inverse: true,
+    axisLabel: { interval: 0 },
+    data: methodCounts.value.map((row) => row.method),
+  },
+  series: [
+    {
+      type: 'bar',
+      barMaxWidth: 18,
+      label: { show: true, position: 'right' },
+      data: methodCounts.value.map((row) => row.count),
+    },
+  ],
+}))
+
 /**
  * 拉取本周计划
- * 副作用：更新 items / budgetFen / budgetYuan / loading
+ * 副作用：刷新计划与汇总，失败时保留上一次的有效计划
  */
 async function fetchPlan() {
   loading.value = true
+  planError.value = false
   try {
     const data = await getPlan({ weekStart })
     items.value = data.items
-    // budgetFen 由后端返回：计划未单独设置时继承家庭周预算
-    budgetFen.value = data.budgetFen ?? 0
-    budgetYuan.value = budgetFen.value / 100
+    memberCount.value = data.memberCount
   } catch {
-    items.value = []
+    planError.value = true
   } finally {
     loading.value = false
   }
+  await fetchSummary()
 }
 
 onMounted(fetchPlan)
@@ -90,51 +159,6 @@ const itemsByCell = computed(() => {
   })
   return map
 })
-
-// 右栏汇总：全部由 computed 从计划项实时计算
-const summary = computed(() => {
-  // 已排餐数：计划项条数（每格可放多道菜，按"道"计数）
-  const placedCount = items.value.length
-  // 预估金额（分）：Σ 每份成本 × 份数；成本未知项按 0 计，单独统计数量提醒
-  const totalCostFen = items.value.reduce(
-    (sum, item) => sum + (item.unitCostFen || 0) * item.servings,
-    0,
-  )
-  // 成本未知的菜数：导入菜谱多数没有单价，展示时提示"按已知成本估算"
-  const costUnknownCount = items.value.filter((item) => !item.costKnown).length
-  // 总热量：Σ 每份热量 × 份数；日均 = 总热量 / 7 天
-  const totalCalories = items.value.reduce(
-    (sum, item) => sum + (item.recipe.calories || 0) * item.servings,
-    0,
-  )
-  return {
-    placedCount,
-    totalMeals: 21,
-    totalCostFen,
-    costUnknownCount,
-    totalCalories,
-    dailyCalories: Math.round(totalCalories / 7),
-    remainingBudgetFen: budgetFen.value - totalCostFen,
-  }
-})
-
-/**
- * 保存本周预算：元 → 分后调用接口
- * @param {number|undefined} value el-input-number 当前值（元）
- */
-async function handleSaveBudget(value) {
-  const nextYuan = Number(value)
-  const nextFen = Number.isFinite(nextYuan) ? Math.max(0, Math.round(nextYuan * 100)) : 0
-  try {
-    await updatePlanBudget({ weekStart, budgetFen: nextFen })
-    budgetFen.value = nextFen
-    budgetYuan.value = nextFen / 100
-    ElMessage.success('本周预算已保存')
-  } catch {
-    // 失败提示由请求层统一弹出；回滚输入框显示
-    budgetYuan.value = budgetFen.value / 100
-  }
-}
 
 // 选菜抽屉状态：记录"正在给哪一天、哪一餐选菜"
 const picker = reactive({ visible: false, date: '', mealType: 'breakfast' })
@@ -256,12 +280,12 @@ const filling = ref(false)
 
 /**
  * 一键填入：从今天起，把空着的午餐/晚餐按推荐顺序填入
- * - 推荐结果已按冰箱库存/预算/营养/忌口加权（见 utils/recommend.js）
+ * - 推荐以冰箱命中优先，工作日偏好简单做法
  * - 不覆盖已排的格子，跳过本周已在计划里的菜
- * - 份数默认 2；填满或候选用尽停止
+ * - 每餐按实际家庭人数填入；填满或候选用尽停止
  */
 async function handleAutoFill() {
-  if (filling.value) return
+  if (filling.value || loading.value || planError.value || !memberCount.value) return
 
   // 1. 收集今天及以后、午餐/晚餐还空着的格子
   const emptySlots = []
@@ -276,33 +300,29 @@ async function handleAutoFill() {
     return
   }
 
-  // 2. 拉推荐候选；过滤掉本周已经排过的菜，避免重复
-  let candidates
-  try {
-    candidates = await getRecommendations({ weekStart })
-  } catch {
-    return
-  }
-  const plannedRecipeIds = new Set(items.value.map((item) => item.recipeId))
-  candidates = candidates.filter((item) => !plannedRecipeIds.has(item.recipe.id))
-  if (candidates.length === 0) {
-    ElMessage.warning('暂时没有可用的推荐菜谱')
-    return
-  }
-
-  // 3. 按"格子数 / 候选数"较小值填入
-  const fillCount = Math.min(emptySlots.length, candidates.length)
-  const confirmed = await ElMessageBox.confirm(
-    `将用 ${fillCount} 道推荐菜填入 ${fillCount} 个空餐次（每餐 2 份），是否继续？`,
-    '一键填入',
-    { type: 'info', confirmButtonText: '开始填入', cancelButtonText: '取消' },
-  )
-    .then(() => true)
-    .catch(() => false)
-  if (!confirmed) return
-
   filling.value = true
   try {
+    // 2. 拉推荐候选；过滤掉本周已经排过的菜，避免重复
+    const recommendations = await getRecommendations({ topN: 20 })
+    const plannedRecipeIds = new Set(items.value.map((item) => item.recipeId))
+    const candidates = recommendations.filter((item) => !plannedRecipeIds.has(item.recipe.id))
+    if (candidates.length === 0) {
+      ElMessage.warning('暂时没有可用的推荐菜谱')
+      return
+    }
+
+    // 3. 按"格子数 / 候选数"较小值填入
+    const fillCount = Math.min(emptySlots.length, candidates.length)
+    const servings = memberCount.value
+    const confirmed = await ElMessageBox.confirm(
+      `将用 ${fillCount} 道推荐菜填入 ${fillCount} 个空餐次（每餐 ${servings} 份），是否继续？`,
+      '一键填入',
+      { type: 'info', confirmButtonText: '开始填入', cancelButtonText: '取消' },
+    )
+      .then(() => true)
+      .catch(() => false)
+    if (!confirmed) return
+
     // 4. 依次写入；不覆盖已排格子（emptySlots 已是空位）
     for (let index = 0; index < fillCount; index += 1) {
       const slot = emptySlots[index]
@@ -312,7 +332,7 @@ async function handleAutoFill() {
         date: slot.date,
         mealType: slot.mealType,
         recipeId: candidate.recipe.id,
-        servings: 2,
+        servings,
       })
     }
     ElMessage.success(`已填入 ${fillCount} 个餐次`)
@@ -336,7 +356,9 @@ async function handleAutoFill() {
           <span class="plan__range">{{ rangeText }}</span>
           <div class="plan__actions">
             <el-button type="primary" plain @click="recommendVisible = true">智能配菜</el-button>
-            <el-button :loading="filling" @click="handleAutoFill">一键填入</el-button>
+            <el-button :loading="filling" :disabled="loading || planError" @click="handleAutoFill"
+              >一键填入</el-button
+            >
             <el-button type="primary" @click="goShopping">采购清单</el-button>
           </div>
         </div>
@@ -344,10 +366,15 @@ async function handleAutoFill() {
     </header>
 
     <!-- 空周提示 -->
-    <p v-if="items.length === 0 && !loading" class="plan__empty-tip">
+    <p v-if="items.length === 0 && !loading && !planError" class="plan__empty-tip">
       本周还没有排餐，点击格子里的「+ 添加」开始安排吧
     </p>
 
+    <!-- 计划读取失败时与真正的空计划区分。 -->
+    <div v-if="planError" class="plan__notice" role="status">
+      <span>暂时无法加载计划。</span>
+      <el-button @click="fetchPlan">重试</el-button>
+    </div>
     <div v-loading="loading" class="plan">
       <!-- 桌面端：7×3 网格（第一列星期 + 三餐列） -->
       <div class="plan__grid plan__desktop">
@@ -358,7 +385,7 @@ async function handleAutoFill() {
 
         <template v-for="date in weekDates" :key="date">
           <!-- 星期 + 日期：今天高亮；过去日期置灰 -->
-          <div class="plan__day" :class="{ 'is-today': isToday(date), 'is-past': isPast(date) }">
+          <div class="plan__day" :class="{ 'is-today': date === today, 'is-past': isPast(date) }">
             <p class="plan__weekday">{{ getWeekdayLabel(date) }}</p>
             <p class="plan__date">{{ date.slice(5) }}</p>
           </div>
@@ -387,7 +414,7 @@ async function handleAutoFill() {
             class="plan__day-chip"
             :class="{
               'is-active': selectedDate === date,
-              'is-today': isToday(date),
+              'is-today': date === today,
               'is-past': isPast(date),
             }"
             @click="selectedDate = date"
@@ -400,7 +427,7 @@ async function handleAutoFill() {
         <div class="plan__mobile-day">
           <h3 class="plan__mobile-title">
             {{ getWeekdayLabel(selectedDate) }} {{ selectedDate.slice(5) }}
-            <span v-if="isToday(selectedDate)" class="plan__today-tag">今天</span>
+            <span v-if="selectedDate === today" class="plan__today-tag">今天</span>
           </h3>
           <div v-for="meal in mealTypes" :key="meal" class="plan__mobile-meal">
             <p class="plan__mobile-meal-label">{{ MEAL_LABEL[meal] }}</p>
@@ -416,56 +443,56 @@ async function handleAutoFill() {
           </div>
         </div>
       </div>
-
-      <!-- 汇总：桌面右侧栏 / 手机下方 -->
-      <aside class="plan__summary">
-        <h3 class="plan__summary-title">本周汇总</h3>
-
-        <!-- 本周预算：可编辑，只影响本周计划（不写家庭设置） -->
-        <div class="plan__budget">
-          <span class="plan__budget-label">本周预算</span>
-          <el-input-number
-            v-model="budgetYuan"
-            :min="0"
-            :step="10"
-            :precision="0"
-            size="small"
-            controls-position="right"
-            class="plan__budget-input"
-            @change="handleSaveBudget"
-          />
-        </div>
-
-        <div class="plan__summary-row">
-          <span>已排餐数</span>
-          <strong>{{ summary.placedCount }} / {{ summary.totalMeals }}</strong>
-        </div>
-        <div class="plan__summary-row">
-          <span>预估金额</span>
-          <strong>{{ formatMoney(summary.totalCostFen) }}</strong>
-        </div>
-        <div class="plan__summary-row">
-          <span>剩余预算</span>
-          <strong :class="{ 'is-over': summary.remainingBudgetFen < 0 }">
-            {{ formatMoney(summary.remainingBudgetFen) }}
-          </strong>
-        </div>
-        <div class="plan__summary-row">
-          <span>总热量</span>
-          <strong>{{ summary.totalCalories }} kcal</strong>
-        </div>
-        <div class="plan__summary-row">
-          <span>日均热量</span>
-          <strong>{{ summary.dailyCalories }} kcal</strong>
-        </div>
-        <p class="plan__summary-hint">
-          金额按食材均价估算（每份成本 × 份数）
-          <span v-if="summary.costUnknownCount > 0">
-            ；{{ summary.costUnknownCount }} 道菜成本未知，按 0 计
-          </span>
-        </p>
-      </aside>
     </div>
+
+    <!-- 汇总与周计划平级；窄屏按图依次阅读。 -->
+    <section class="plan__summary" aria-labelledby="plan-summary-title">
+      <header class="plan__summary-heading">
+        <h2 id="plan-summary-title">本周汇总</h2>
+        <p>统计周一至周日全部已排计划，包含过去日期。</p>
+      </header>
+      <div v-if="summaryError" class="plan__notice" role="status">
+        <span>暂时无法加载本周汇总。</span>
+        <el-button @click="fetchSummary">重试</el-button>
+      </div>
+      <div v-else class="plan__summary-grid">
+        <ChartCard
+          title="主要食材种数（按品类）"
+          :option="ingredientOption"
+          :height="224"
+          :loading="summaryLoading"
+          :empty="!ingredientCounts.length"
+          empty-text="本周没有可统计的主要食材"
+        >
+          <!-- 精确值始终可扫读，环形图仅用于比较比例。 -->
+          <ul v-if="ingredientCounts.length" class="plan__chart-values" aria-label="各品类食材种数">
+            <li v-for="row in ingredientChartRows" :key="row.name">
+              <span
+                class="plan__chart-swatch"
+                :style="{ backgroundColor: row.color }"
+                aria-hidden="true"
+              ></span>
+              {{ row.name }} <strong>{{ row.value }} 种</strong>
+            </li>
+          </ul>
+        </ChartCard>
+        <ChartCard
+          title="计划份数（按烹饪方式）"
+          :option="methodOption"
+          :height="224"
+          :loading="summaryLoading"
+          :empty="!methodCounts.length"
+          empty-text="本周还没有安排菜谱"
+        >
+          <!-- 不使用图表也能读到每种做法的实际份数。 -->
+          <ul v-if="methodCounts.length" class="plan__chart-values" aria-label="各烹饪方式计划份数">
+            <li v-for="row in methodCounts" :key="row.method">
+              {{ row.method }} <strong>{{ row.count }} 份</strong>
+            </li>
+          </ul>
+        </ChartCard>
+      </div>
+    </section>
 
     <!-- 选菜抽屉 -->
     <RecipePickerDrawer
@@ -528,7 +555,7 @@ async function handleAutoFill() {
   border-radius: $radius-sm;
 }
 
-// 主体：桌面左网格 + 右汇总；手机纵向
+// 主体只承载排餐网格，汇总移到下方以保留完整餐次宽度。
 .plan {
   display: flex;
   gap: $spacing-lg;
@@ -684,93 +711,63 @@ async function handleAutoFill() {
   color: $text-regular;
 }
 
-// 汇总作为独立白色分组，和左侧餐次平级，不再依附外层大卡片
+// 汇总与排餐分开，两张图对齐，窄屏不压缩各图可用宽度。
 .plan__summary {
-  flex-shrink: 0;
-  width: 260px;
-  padding: $spacing-lg;
-  background-color: $bg-white;
-  border: 1px solid $border-color-light;
-  border-radius: $radius-md;
+  margin-top: $spacing-xl;
 }
 
-// 汇总标题
-.plan__summary-title {
+// 标题和口径紧邻，不与图表数据争抢主次。
+.plan__summary-heading {
   margin-bottom: $spacing-md;
-  font-size: $font-size-md;
-  color: $text-primary;
+  h2 {
+    color: $text-primary;
+    font-size: $font-size-lg;
+  }
+  p {
+    margin-top: $spacing-xs;
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
 }
 
-// 预算编辑行
-.plan__budget {
+// 等宽图表保持可比的阅读空间。
+.plan__summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-md;
+}
+
+// 常驻数值列表在长标签和窄屏下换行。
+.plan__chart-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm $spacing-md;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  color: $text-regular;
+  font-size: $font-size-sm;
+}
+
+// 色标只建立与图形的对应关系，品类及数值仍用文字表达。
+.plan__chart-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: $spacing-xs;
+  border-radius: 50%;
+}
+
+// 数据加载失败时提供就地重试。
+.plan__notice {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  flex-wrap: wrap;
   gap: $spacing-sm;
-  padding-bottom: $spacing-sm;
-  margin-bottom: $spacing-sm;
-  border-bottom: 1px solid $border-color-light;
+  margin-bottom: $spacing-md;
 }
 
-// 预算文字
-.plan__budget-label {
-  font-size: $font-size-sm;
-  color: $text-regular;
-}
-
-// 预算输入框：占满剩余宽度
-.plan__budget-input {
-  width: 120px;
-}
-
-// 汇总行
-.plan__summary-row {
-  display: flex;
-  justify-content: space-between;
-  padding: $spacing-xs 0;
-  font-size: $font-size-sm;
-  color: $text-regular;
-
-  strong {
-    color: $text-primary;
-  }
-
-  strong.is-over {
-    color: var(--el-color-danger);
-  }
-}
-
-// 汇总说明
-.plan__summary-hint {
-  margin-top: $spacing-md;
-  font-size: $font-size-xs;
-  line-height: 1.6;
-  color: $text-secondary;
-}
-
-// 桌面：默认显示网格与右侧汇总
-@media (min-width: #{$bp-mobile + 1}) {
-  .plan__summary {
-    position: sticky;
-    top: 80px;
-  }
-}
-
-// 平板仍展示周网格，但汇总移到下方，避免三餐被挤成窄列。
-@media (min-width: #{$bp-mobile + 1px}) and (max-width: $bp-tablet) {
-  .plan {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  // 仅改变排布，保留预算与所有汇总数据。
-  .plan__summary {
-    position: static;
-    width: 100%;
-  }
-}
-
-// 手机断点：隐藏桌面网格，显示 day chip + 日视图；汇总下移
+// 手机断点：显示 day chip 与日视图，两张图保持单列。
 @media (max-width: $bp-mobile) {
   .plan {
     flex-direction: column;
@@ -802,8 +799,8 @@ async function handleAutoFill() {
     display: block;
   }
 
-  .plan__summary {
-    width: 100%;
+  .plan__summary-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 </style>

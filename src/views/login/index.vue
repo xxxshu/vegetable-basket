@@ -144,12 +144,10 @@ async function handleSubmit() {
     <aside class="login__brand">
       <div class="login__brand-inner">
         <h1 class="login__brand-title">这周吃什么，<br />交给计划来安排</h1>
-        <p class="login__brand-desc">
-          菜谱 → 一周计划 → 采购清单 → 预算与营养报表，一条链路全部打通。
-        </p>
+        <p class="login__brand-desc">从菜谱安排一周，再按计划准备采购清单。</p>
         <ul class="login__brand-list">
           <li>按周排餐，自动汇总要买的食材</li>
-          <li>预算、热量、营养一目了然</li>
+          <li>在计划里查看本周食材和做法</li>
           <li>采购清单按计划自动生成，少买不浪费</li>
         </ul>
       </div>

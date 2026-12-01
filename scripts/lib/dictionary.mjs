@@ -15,23 +15,12 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { dirname, join } from 'node:path'
-import {
-  CATEGORY_DEFAULT_PRICE,
-  CATEGORY_DEFAULT_PRICE_PER_ITEM,
-  DEMO_PRICE_TABLE,
-  GENERATED_INGREDIENT_ID_START,
-  ING_CATEGORY,
-} from './constants.mjs'
+import { GENERATED_INGREDIENT_ID_START, ING_CATEGORY } from './constants.mjs'
 import { classifyIngredientCategory, INGREDIENT_CATEGORY_FILES } from './ingredient-categories.mjs'
 import { isPlausibleIngredientName } from './units.mjs'
 
 const SCRIPT_ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const SEED_PATH = join(SCRIPT_ROOT, 'scripts', 'data', 'ingredients.seed.json')
-
-// 分类 id → 品类 key（用于默认价兜底）
-const CATEGORY_KEY_BY_ID = Object.fromEntries(
-  INGREDIENT_CATEGORY_FILES.map((item) => [item.id, item.key]),
-)
 
 // 液体类食材：优先按 ml 作为基准单位
 const LIQUID_NAME_REGEX = /油|酱油|醋|料酒|黄酒|酒|汁|奶|水|汤|蜂蜜|椰浆|鱼露|味淋/
@@ -172,17 +161,6 @@ function inferUnitBase(standardName, observation) {
   return 'g'
 }
 
-/** 演示单价：优先演示价目表，其次按品类默认价 */
-function inferPrice(standardName, observation, unitBase, categoryKey) {
-  const tablePrice = DEMO_PRICE_TABLE[standardName]
-  if (tablePrice) return tablePrice
-  for (const raw of observation?.raws || []) {
-    if (DEMO_PRICE_TABLE[raw]) return DEMO_PRICE_TABLE[raw]
-  }
-  if (unitBase === '个') return CATEGORY_DEFAULT_PRICE_PER_ITEM[categoryKey] || 200
-  return CATEGORY_DEFAULT_PRICE[categoryKey] || 1000
-}
-
 /** 保质期：cook 保质期表（按标准名/原始名匹配），兜底默认 5 天 */
 function inferShelfLife(standardName, observation, shelfLife) {
   const items = shelfLife?.items || {}
@@ -261,14 +239,12 @@ export function buildDictionary({ htcRecipes, cookRows, shelfLife }) {
   let generatedCount = 0
 
   const createGeneratedEntry = (name, category, observation) => {
-    const categoryKey = CATEGORY_KEY_BY_ID[category.id] || 'other'
     const unitBase = inferUnitBase(name, observation)
     const entry = {
       id: nextId++,
       name,
       categoryId: category.id,
       unitBase,
-      pricePerUnit: inferPrice(name, observation, unitBase, categoryKey),
       aliases: [],
       shelfLifeDays: inferShelfLife(name, observation, shelfLife),
       source: 'generated',

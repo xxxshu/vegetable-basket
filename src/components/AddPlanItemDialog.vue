@@ -9,7 +9,7 @@ import { computed, reactive, ref, watch } from 'vue'
 
 import { addPlanItem, getPlan } from '@/api/plan'
 import { MEAL_LABEL } from '@/utils/constants'
-import { formatDate, getWeekDates, getWeekdayLabel, getWeekStart } from '@/utils/date'
+import { getBeijingDate, getWeekDates, getWeekdayLabel, getWeekStart } from '@/utils/date'
 
 const props = defineProps({
   // 弹窗显隐（v-model）
@@ -29,7 +29,8 @@ const visible = computed({
 })
 
 // 当前周（周一日期）：加入计划都落到本周
-const weekStart = ref(getWeekStart(new Date()))
+const today = ref(getBeijingDate())
+const weekStart = ref(getWeekStart(today.value))
 // 本周已排计划项：用于计算"第一个空餐次"
 const planItems = ref([])
 const loading = ref(false)
@@ -43,12 +44,11 @@ const MEAL_OPTIONS = Object.entries(MEAL_LABEL).map(([value, label]) => ({ value
 const PLAN_MEAL_TYPES = ['breakfast', 'lunch', 'dinner']
 
 // 本周 7 天：[{ date, weekday, disabled }]；R4 起过去日期只展示不可选
-const today = formatDate(new Date())
 const weekDays = computed(() =>
   getWeekDates(weekStart.value).map((date) => ({
     date,
     weekday: getWeekdayLabel(date),
-    disabled: date < today,
+    disabled: date < today.value,
   })),
 )
 
@@ -74,7 +74,9 @@ async function prepare() {
   // 获取计划失败或从普通菜谱打开时保留原有的 2 份默认值。
   let defaultServings = 2
   try {
-    weekStart.value = getWeekStart(new Date())
+    // 弹窗可能跨天保留；打开时按北京时间重算可选日期。
+    today.value = getBeijingDate()
+    weekStart.value = getWeekStart(today.value)
     const plan = await getPlan({ weekStart: weekStart.value })
     planItems.value = plan.items
     // 只设置初始值，用户仍可按需要修改份数。

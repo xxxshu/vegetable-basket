@@ -10,6 +10,7 @@
     "server": "node server/index.js",
     "db:migrate:v21": "node server/db/migrate-v21.mjs",
     "db:migrate:v22": "node server/db/migrate-v22.mjs",
+    "db:migrate:v23": "node server/db/migrate-v23.mjs",
     "db:reset": "node server/db/reset.mjs",
     "db:seed": "node server/db/seed.mjs",
     "catalog:build": "node scripts/build-catalog.mjs",

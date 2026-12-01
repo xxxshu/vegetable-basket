@@ -1,9 +1,6 @@
 <!--
   图表卡片（S8）：统一「标题 + 图表 / 空态 + 加载态」的外壳。
-  用法：<ChartCard title="支出趋势" :option="trendOption" :loading="loading" :empty="!trend.length"
-                   empty-text="还没有支出记录" empty-action-text="去采购核算" @empty-action="goShopping" />
-  为什么单独封装：统计页 3 张图共用同一套标题、高度、空态与 loading，
-  避免每个页面重复写 ECharts 初始化与高度样式。
+  周计划汇总复用标题、高度、空态和 ECharts 生命周期；默认插槽承载图外的精确值。
 -->
 <script setup>
 import { ref, toRef } from 'vue'
@@ -28,7 +25,7 @@ const props = defineProps({
   emptyActionText: { type: String, default: '' },
 })
 
-// 空态里的引导按钮被点击时通知父组件（比如跳转去排计划 / 去核算）
+// 空态里的引导按钮被点击时通知父组件，不由图表决定跳转。
 const emit = defineEmits(['empty-action'])
 
 // 图表容器：空态时模板里不渲染它，所以容器 ref 会变成 null，useChart 据此 dispose 实例
@@ -60,6 +57,8 @@ useChart(chartRef, optionRef)
       <!-- 图表容器：占满主体高度；useChart 在容器出现后 init，option 变化时自动重绘 -->
       <div v-else ref="chartRef" class="chart-card__canvas"></div>
     </div>
+    <!-- 精确数值可用纯文本展示，避免只有画布能读取。 -->
+    <slot />
   </section>
 </template>
 

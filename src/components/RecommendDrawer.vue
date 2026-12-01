@@ -12,7 +12,6 @@ import { getRecommendations } from '@/api/recommend'
 import AddPlanItemDialog from '@/components/AddPlanItemDialog.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import RecipeCard from '@/components/RecipeCard.vue'
-import { formatMoney } from '@/utils/format'
 
 const props = defineProps({
   // 抽屉显示状态（v-model）
@@ -51,7 +50,7 @@ async function loadRecommendations() {
   }
 }
 
-// 抽屉每次打开时重新拉取：冰箱/预算/计划可能已变化，推荐结果要跟着更新
+// 抽屉每次打开时重新拉取：冰箱和家庭偏好可能已变化
 watch(
   () => props.modelValue,
   (open) => {
@@ -82,10 +81,7 @@ function goDetail(recipe) {
   <!-- 推荐抽屉：桌面宽 640，手机自动限制到视口宽度 -->
   <el-drawer v-model="visible" title="智能配菜" size="640px" class="recommend-drawer">
     <!-- 算法说明：答辩/面试时能直接解释"为什么是这些菜" -->
-    <p class="recommend__intro">
-      按「冰箱命中 ×3 + 预算 ×2 + 营养缺口 ×2 + 难度 ×1」加权打分；忌口命中一票否决。
-      规则可解释、不接大模型，每道菜都给出推荐理由。
-    </p>
+    <p class="recommend__intro">优先推荐冰箱里有食材的菜；工作日优先简单做法，避开家庭忌口。</p>
 
     <!-- 推荐列表：每项一张菜谱卡 + 分数 + 理由 + 操作 -->
     <div v-loading="loading" class="recommend__list">
@@ -98,27 +94,16 @@ function goDetail(recipe) {
           <RecipeCard :recipe="item.recipe" @click="goDetail(item.recipe)" />
         </div>
 
-        <!-- 推荐信息：分数 / 理由 / 成本 / 操作 -->
+        <!-- 推荐信息：实际命中的推荐理由与操作 -->
         <div class="recommend__info">
           <div class="recommend__title-row">
             <span class="recommend__title">{{ item.recipe.title }}</span>
-            <el-tag type="success" size="small" effect="plain">推荐分 {{ item.score }}</el-tag>
           </div>
 
-          <!-- 1~2 条可读理由（冰箱命中 / 营养缺口 / 预算 / 难度） -->
-          <ul class="recommend__reasons">
+          <!-- 有推荐依据才展示理由，不用占位理由填充 -->
+          <ul v-if="item.reasons.length" class="recommend__reasons">
             <li v-for="reason in item.reasons" :key="reason">{{ reason }}</li>
           </ul>
-
-          <p class="recommend__meta">
-            {{
-              item.costPerServingFen === null || item.costPerServingFen === undefined
-                ? '成本未知'
-                : '每份成本约 ' + formatMoney(item.costPerServingFen)
-            }}
-            · 冰箱命中
-            {{ item.scoreDetail.stockHits }} 种
-          </p>
 
           <div class="recommend__actions">
             <el-button size="small" @click="goDetail(item.recipe)">查看详情</el-button>
@@ -135,13 +120,6 @@ function goDetail(recipe) {
         description="暂时没有可推荐的菜谱，先去菜谱库看看或调整家庭设置"
       />
     </div>
-
-    <!-- 底部权重说明：方便答辩时讲清打分口径 -->
-    <template #footer>
-      <p class="recommend__footer">
-        权重：冰箱命中 3 · 预算匹配 2 · 营养缺口 2 · 难度 1；忌口命中一票否决
-      </p>
-    </template>
   </el-drawer>
 
   <!-- 加入计划弹窗：R3 起复用共享组件 AddPlanItemDialog -->
@@ -246,24 +224,11 @@ function goDetail(recipe) {
   list-style: disc;
 }
 
-// 成本 / 冰箱命中：辅助信息
-.recommend__meta {
-  font-size: $font-size-xs;
-  color: $text-secondary;
-}
-
 // 操作按钮行
 .recommend__actions {
   display: flex;
   gap: $spacing-sm;
   margin-top: $spacing-xs;
-}
-
-// 底部权重说明：小字居中
-.recommend__footer {
-  font-size: $font-size-xs;
-  color: $text-secondary;
-  text-align: center;
 }
 
 // 手机断点：推荐项纵向排列，菜谱卡占满宽度；菜名在卡片里已展示，隐藏信息区重复标题

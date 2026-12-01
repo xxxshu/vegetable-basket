@@ -4,7 +4,6 @@
     "name": "番茄",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 700,
     "aliases": ["西红柿"],
     "shelfLifeDays": 7
   },
@@ -13,7 +12,6 @@
     "name": "土豆",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 400,
     "aliases": ["马铃薯"],
     "shelfLifeDays": 30
   },
@@ -22,7 +20,6 @@
     "name": "黄瓜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 500,
     "aliases": ["青瓜"],
     "shelfLifeDays": 7
   },
@@ -31,7 +28,6 @@
     "name": "青椒",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 600,
     "aliases": ["柿子椒", "灯笼椒", "甜椒", "彩椒", "菜椒"],
     "shelfLifeDays": 10
   },
@@ -40,7 +36,6 @@
     "name": "尖椒",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 700,
     "aliases": ["辣椒"],
     "shelfLifeDays": 7
   },
@@ -49,7 +44,6 @@
     "name": "西兰花",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 900,
     "aliases": [],
     "shelfLifeDays": 5
   },
@@ -58,7 +52,6 @@
     "name": "茄子",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 500,
     "aliases": ["紫茄"],
     "shelfLifeDays": 7
   },
@@ -67,7 +60,6 @@
     "name": "四季豆",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 800,
     "aliases": ["豆角", "芸豆"],
     "shelfLifeDays": 5
   },
@@ -76,7 +68,6 @@
     "name": "包菜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 300,
     "aliases": ["卷心菜", "圆白菜"],
     "shelfLifeDays": 15
   },
@@ -85,7 +76,6 @@
     "name": "白萝卜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 300,
     "aliases": ["萝卜"],
     "shelfLifeDays": 20
   },
@@ -94,7 +84,6 @@
     "name": "胡萝卜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 400,
     "aliases": ["红萝卜"],
     "shelfLifeDays": 20
   },
@@ -103,7 +92,6 @@
     "name": "洋葱",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 400,
     "aliases": ["圆葱"],
     "shelfLifeDays": 30
   },
@@ -112,7 +100,6 @@
     "name": "韭菜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 600,
     "aliases": [],
     "shelfLifeDays": 3
   },
@@ -121,7 +108,6 @@
     "name": "冬瓜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 300,
     "aliases": [],
     "shelfLifeDays": 10
   },
@@ -130,7 +116,6 @@
     "name": "香菇",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 1600,
     "aliases": ["冬菇"],
     "shelfLifeDays": 7
   },
@@ -139,7 +124,6 @@
     "name": "金针菇",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 1200,
     "aliases": ["金菇"],
     "shelfLifeDays": 7
   },
@@ -148,7 +132,6 @@
     "name": "菠菜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 800,
     "aliases": [],
     "shelfLifeDays": 3
   },
@@ -157,7 +140,6 @@
     "name": "南瓜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 400,
     "aliases": [],
     "shelfLifeDays": 15
   },
@@ -166,7 +148,6 @@
     "name": "苦瓜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 700,
     "aliases": ["凉瓜"],
     "shelfLifeDays": 7
   },
@@ -175,7 +156,6 @@
     "name": "莲藕",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 800,
     "aliases": ["藕"],
     "shelfLifeDays": 10
   },
@@ -184,7 +164,6 @@
     "name": "芹菜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 600,
     "aliases": ["西芹", "芹菜段", "芹菜丝"],
     "shelfLifeDays": 7
   },
@@ -193,7 +172,6 @@
     "name": "青菜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 500,
     "aliases": ["上海青", "油菜"],
     "shelfLifeDays": 3
   },
@@ -202,7 +180,6 @@
     "name": "小米椒",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 3000,
     "aliases": ["朝天椒"],
     "shelfLifeDays": 15
   },
@@ -211,7 +188,6 @@
     "name": "香菜",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 800,
     "aliases": ["芫荽"],
     "shelfLifeDays": 3
   },
@@ -220,7 +196,6 @@
     "name": "猪五花",
     "categoryId": 2,
     "unitBase": "g",
-    "pricePerUnit": 3500,
     "aliases": ["五花肉"],
     "shelfLifeDays": 3
   },
@@ -229,7 +204,6 @@
     "name": "猪肉末",
     "categoryId": 2,
     "unitBase": "g",
-    "pricePerUnit": 3000,
     "aliases": ["肉馅", "猪绞肉"],
     "shelfLifeDays": 3
   },
@@ -238,7 +212,6 @@
     "name": "里脊肉",
     "categoryId": 2,
     "unitBase": "g",
-    "pricePerUnit": 3800,
     "aliases": ["猪里脊"],
     "shelfLifeDays": 3
   },
@@ -247,7 +220,6 @@
     "name": "鸡胸肉",
     "categoryId": 2,
     "unitBase": "g",
-    "pricePerUnit": 2000,
     "aliases": [],
     "shelfLifeDays": 3
   },
@@ -256,7 +228,6 @@
     "name": "鸡翅中",
     "categoryId": 2,
     "unitBase": "g",
-    "pricePerUnit": 4000,
     "aliases": ["鸡翅", "翅中"],
     "shelfLifeDays": 3
   },
@@ -265,7 +236,6 @@
     "name": "牛腩",
     "categoryId": 2,
     "unitBase": "g",
-    "pricePerUnit": 5500,
     "aliases": ["牛肋肉"],
     "shelfLifeDays": 3
   },
@@ -274,7 +244,6 @@
     "name": "排骨",
     "categoryId": 2,
     "unitBase": "g",
-    "pricePerUnit": 4000,
     "aliases": ["猪排骨"],
     "shelfLifeDays": 3
   },
@@ -283,7 +252,6 @@
     "name": "羊肉",
     "categoryId": 2,
     "unitBase": "g",
-    "pricePerUnit": 7000,
     "aliases": ["羊腿肉"],
     "shelfLifeDays": 3
   },
@@ -292,7 +260,6 @@
     "name": "鲈鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "pricePerUnit": 3000,
     "aliases": ["海鲈鱼"],
     "shelfLifeDays": 2
   },
@@ -301,7 +268,6 @@
     "name": "基围虾",
     "categoryId": 3,
     "unitBase": "g",
-    "pricePerUnit": 6000,
     "aliases": ["虾", "明虾"],
     "shelfLifeDays": 2
   },
@@ -310,7 +276,6 @@
     "name": "扇贝",
     "categoryId": 3,
     "unitBase": "g",
-    "pricePerUnit": 4000,
     "aliases": ["带子"],
     "shelfLifeDays": 2
   },
@@ -319,7 +284,6 @@
     "name": "鱿鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "pricePerUnit": 4000,
     "aliases": ["鱿鱼须"],
     "shelfLifeDays": 2
   },
@@ -328,7 +292,6 @@
     "name": "紫菜",
     "categoryId": 3,
     "unitBase": "g",
-    "pricePerUnit": 6000,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -337,7 +300,6 @@
     "name": "鸡蛋",
     "categoryId": 4,
     "unitBase": "个",
-    "pricePerUnit": 100,
     "aliases": ["蛋", "土鸡蛋"],
     "shelfLifeDays": 30
   },
@@ -346,7 +308,6 @@
     "name": "牛奶",
     "categoryId": 4,
     "unitBase": "ml",
-    "pricePerUnit": 300,
     "aliases": [],
     "shelfLifeDays": 10
   },
@@ -355,7 +316,6 @@
     "name": "大米",
     "categoryId": 5,
     "unitBase": "g",
-    "pricePerUnit": 600,
     "aliases": ["米"],
     "shelfLifeDays": 180
   },
@@ -364,7 +324,6 @@
     "name": "小米",
     "categoryId": 5,
     "unitBase": "g",
-    "pricePerUnit": 700,
     "aliases": [],
     "shelfLifeDays": 180
   },
@@ -373,7 +332,6 @@
     "name": "面粉",
     "categoryId": 5,
     "unitBase": "g",
-    "pricePerUnit": 500,
     "aliases": ["小麦粉"],
     "shelfLifeDays": 180
   },
@@ -382,7 +340,6 @@
     "name": "挂面",
     "categoryId": 5,
     "unitBase": "g",
-    "pricePerUnit": 800,
     "aliases": ["面条"],
     "shelfLifeDays": 180
   },
@@ -391,7 +348,6 @@
     "name": "馒头",
     "categoryId": 5,
     "unitBase": "个",
-    "pricePerUnit": 100,
     "aliases": [],
     "shelfLifeDays": 3
   },
@@ -400,7 +356,6 @@
     "name": "米饭",
     "categoryId": 5,
     "unitBase": "g",
-    "pricePerUnit": 300,
     "aliases": ["剩米饭", "白饭"],
     "shelfLifeDays": 1
   },
@@ -409,7 +364,6 @@
     "name": "食用油",
     "categoryId": 6,
     "unitBase": "ml",
-    "pricePerUnit": 1200,
     "aliases": ["油", "色拉油", "花生油"],
     "shelfLifeDays": 365
   },
@@ -418,7 +372,6 @@
     "name": "盐",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 300,
     "aliases": ["食盐", "食用盐", "精盐", "海盐"],
     "shelfLifeDays": 730
   },
@@ -427,7 +380,6 @@
     "name": "白糖",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 800,
     "aliases": ["糖", "白砂糖"],
     "shelfLifeDays": 730
   },
@@ -436,7 +388,6 @@
     "name": "生抽",
     "categoryId": 6,
     "unitBase": "ml",
-    "pricePerUnit": 1600,
     "aliases": ["酱油"],
     "shelfLifeDays": 730
   },
@@ -445,7 +396,6 @@
     "name": "老抽",
     "categoryId": 6,
     "unitBase": "ml",
-    "pricePerUnit": 1800,
     "aliases": [],
     "shelfLifeDays": 730
   },
@@ -454,7 +404,6 @@
     "name": "醋",
     "categoryId": 6,
     "unitBase": "ml",
-    "pricePerUnit": 1000,
     "aliases": ["香醋", "米醋"],
     "shelfLifeDays": 730
   },
@@ -463,7 +412,6 @@
     "name": "料酒",
     "categoryId": 6,
     "unitBase": "ml",
-    "pricePerUnit": 1200,
     "aliases": ["黄酒"],
     "shelfLifeDays": 730
   },
@@ -472,7 +420,6 @@
     "name": "蚝油",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 2400,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -481,7 +428,6 @@
     "name": "胡椒粉",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 15000,
     "aliases": ["白胡椒", "黑胡椒", "白胡椒粉", "黑胡椒粉"],
     "shelfLifeDays": 730
   },
@@ -490,7 +436,6 @@
     "name": "淀粉",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 1000,
     "aliases": ["生粉", "玉米淀粉"],
     "shelfLifeDays": 730
   },
@@ -499,7 +444,6 @@
     "name": "花椒",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 20000,
     "aliases": ["花椒粒"],
     "shelfLifeDays": 730
   },
@@ -508,7 +452,6 @@
     "name": "干辣椒",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 20000,
     "aliases": ["辣椒干", "干辣椒段", "辣椒段", "辣椒碎"],
     "shelfLifeDays": 730
   },
@@ -517,7 +460,6 @@
     "name": "豆瓣酱",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 3000,
     "aliases": ["郫县豆瓣"],
     "shelfLifeDays": 365
   },
@@ -526,7 +468,6 @@
     "name": "番茄酱",
     "categoryId": 6,
     "unitBase": "ml",
-    "pricePerUnit": 2500,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -535,7 +476,6 @@
     "name": "香油",
     "categoryId": 6,
     "unitBase": "ml",
-    "pricePerUnit": 4000,
     "aliases": ["芝麻油"],
     "shelfLifeDays": 365
   },
@@ -544,7 +484,6 @@
     "name": "孜然粉",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 18000,
     "aliases": [],
     "shelfLifeDays": 730
   },
@@ -553,7 +492,6 @@
     "name": "鸡精",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 5000,
     "aliases": ["鸡粉"],
     "shelfLifeDays": 730
   },
@@ -562,7 +500,6 @@
     "name": "蒸鱼豉油",
     "categoryId": 6,
     "unitBase": "ml",
-    "pricePerUnit": 2000,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -571,7 +508,6 @@
     "name": "大葱",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 500,
     "aliases": ["葱", "小葱", "香葱", "青葱", "葱白", "葱叶", "葱花", "大葱葱白"],
     "shelfLifeDays": 10
   },
@@ -580,7 +516,6 @@
     "name": "生姜",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 1600,
     "aliases": ["姜", "老姜", "姜丝", "姜末", "姜片", "姜蓉"],
     "shelfLifeDays": 30
   },
@@ -589,7 +524,6 @@
     "name": "大蒜",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 1500,
     "aliases": ["蒜", "蒜瓣", "蒜末", "蒜蓉", "大蒜粒", "蒜片"],
     "shelfLifeDays": 30
   },
@@ -598,7 +532,6 @@
     "name": "白芝麻",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 12000,
     "aliases": ["芝麻"],
     "shelfLifeDays": 365
   },
@@ -607,7 +540,6 @@
     "name": "豆腐",
     "categoryId": 7,
     "unitBase": "个",
-    "pricePerUnit": 250,
     "aliases": ["北豆腐", "南豆腐"],
     "shelfLifeDays": 3
   },
@@ -616,7 +548,6 @@
     "name": "粉丝",
     "categoryId": 5,
     "unitBase": "g",
-    "pricePerUnit": 2000,
     "aliases": ["龙口粉丝"],
     "shelfLifeDays": 365
   },
@@ -625,7 +556,6 @@
     "name": "木耳",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 8000,
     "aliases": ["黑木耳"],
     "shelfLifeDays": 365
   },
@@ -634,7 +564,6 @@
     "name": "腐竹",
     "categoryId": 7,
     "unitBase": "g",
-    "pricePerUnit": 5000,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -643,7 +572,6 @@
     "name": "红枣",
     "categoryId": 7,
     "unitBase": "g",
-    "pricePerUnit": 5000,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -652,7 +580,6 @@
     "name": "枸杞",
     "categoryId": 7,
     "unitBase": "g",
-    "pricePerUnit": 12000,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -661,7 +588,6 @@
     "name": "可乐",
     "categoryId": 7,
     "unitBase": "ml",
-    "pricePerUnit": 600,
     "aliases": [],
     "shelfLifeDays": 180
   },
@@ -670,7 +596,6 @@
     "name": "花生米",
     "categoryId": 7,
     "unitBase": "g",
-    "pricePerUnit": 1600,
     "aliases": ["花生"],
     "shelfLifeDays": 180
   },
@@ -679,7 +604,6 @@
     "name": "草鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "pricePerUnit": 1800,
     "aliases": ["鲩鱼", "草鱼段"],
     "shelfLifeDays": 2
   },
@@ -688,7 +612,6 @@
     "name": "鳕鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "pricePerUnit": 3000,
     "aliases": [],
     "shelfLifeDays": 2
   },
@@ -697,7 +620,6 @@
     "name": "带鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "pricePerUnit": 2200,
     "aliases": [],
     "shelfLifeDays": 2
   },
@@ -706,7 +628,6 @@
     "name": "三文鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "pricePerUnit": 5000,
     "aliases": [],
     "shelfLifeDays": 2
   },
@@ -715,7 +636,6 @@
     "name": "八角",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 4000,
     "aliases": ["大料"],
     "shelfLifeDays": 365
   },
@@ -724,7 +644,6 @@
     "name": "桂皮",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 3000,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -733,7 +652,6 @@
     "name": "香叶",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 5000,
     "aliases": ["月桂叶"],
     "shelfLifeDays": 365
   },
@@ -742,7 +660,6 @@
     "name": "青花椒",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 6000,
     "aliases": ["麻椒"],
     "shelfLifeDays": 365
   },
@@ -751,7 +668,6 @@
     "name": "五香粉",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 5000,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -760,7 +676,6 @@
     "name": "十三香",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 5000,
     "aliases": [],
     "shelfLifeDays": 365
   },
@@ -769,7 +684,6 @@
     "name": "海参",
     "categoryId": 3,
     "unitBase": "个",
-    "pricePerUnit": 1500,
     "aliases": ["泡发海参", "海参段"],
     "shelfLifeDays": 3
   },
@@ -778,7 +692,6 @@
     "name": "蟹味菇",
     "categoryId": 1,
     "unitBase": "g",
-    "pricePerUnit": 1200,
     "aliases": ["海鲜菇"],
     "shelfLifeDays": 5
   },
@@ -787,7 +700,6 @@
     "name": "螺蛳粉",
     "categoryId": 5,
     "unitBase": "g",
-    "pricePerUnit": 800,
     "aliases": ["袋装螺蛳粉"],
     "shelfLifeDays": 180
   },
@@ -796,7 +708,6 @@
     "name": "辣椒粉",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 4000,
     "aliases": ["paprika", "Paprika", "红辣椒粉", "干辣椒粉"],
     "shelfLifeDays": 365
   },
@@ -805,7 +716,6 @@
     "name": "咖喱粉",
     "categoryId": 6,
     "unitBase": "g",
-    "pricePerUnit": 5000,
     "aliases": ["Masala", "masala", "咖喱"],
     "shelfLifeDays": 365
   }
