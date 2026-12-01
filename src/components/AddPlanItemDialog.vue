@@ -16,6 +16,8 @@ const props = defineProps({
   modelValue: { type: Boolean, default: false },
   // 要加入计划的菜谱（摘要或详情均可，至少含 id/title）
   recipe: { type: Object, default: null },
+  // 智能配菜按真实成员人数预填，其他菜谱入口沿用现有份数。
+  useFamilyServings: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:modelValue', 'added'])
@@ -69,10 +71,16 @@ const emptySlots = computed(() => {
  */
 async function prepare() {
   loading.value = true
+  // 获取计划失败或从普通菜谱打开时保留原有的 2 份默认值。
+  let defaultServings = 2
   try {
     weekStart.value = getWeekStart(new Date())
     const plan = await getPlan({ weekStart: weekStart.value })
     planItems.value = plan.items
+    // 只设置初始值，用户仍可按需要修改份数。
+    if (props.useFamilyServings && plan.memberCount > 0) {
+      defaultServings = plan.memberCount
+    }
   } catch {
     // 失败提示由请求层统一弹出；这里保留空计划，用户仍可手动选日期
     planItems.value = []
@@ -85,7 +93,7 @@ async function prepare() {
     }
     form.date = slot.date
     form.mealType = slot.mealType
-    form.servings = 2
+    form.servings = defaultServings
     loading.value = false
   }
 }

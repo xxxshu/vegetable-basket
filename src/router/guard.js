@@ -83,18 +83,20 @@ export function setupRouterGuard(router) {
       return { path: '/login', query: { redirect: to.fullPath } }
     }
 
-    // 3. 仅有 token 或仍使用旧版用户信息时，从 /auth/me 补齐家庭身份
-    if (userStore.userInfo?.familyId === undefined) {
+    // 3. 首次进入或缺少家庭身份时查 /auth/me，刷新后以数据库中的归属为准。
+    if (!registeredRole || userStore.userInfo?.familyId === undefined) {
+      const sessionToken = userStore.token
       try {
         const userInfo = await userStore.fetchUserInfo()
-        userStore.setUser(userInfo)
+        // 查询期间切换账号时，旧响应不能覆盖新的登录态。
+        if (sessionToken === userStore.token) userStore.setUser(userInfo)
       } catch {
-        // 401 已由请求拦截器清除会话；旧缓存遇到临时网络错误可先用原角色导航
-        if (!userStore.userInfo) {
-          userStore.resetAuth()
-          resetDynamicRoutes(router)
-          return { path: '/login', query: { redirect: to.fullPath } }
-        }
+        // 401 由请求拦截器清理会话，临时网络错误时仍可使用已有登录态导航。
+      }
+      if (!userStore.token || !userStore.userInfo) {
+        userStore.resetAuth()
+        resetDynamicRoutes(router)
+        return { path: '/login', query: { redirect: to.fullPath } }
       }
     }
 

@@ -6,6 +6,7 @@ import { pool, withTransaction } from '../db/pool.js'
 import { authenticate } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import { ApiError, badRequest } from '../utils/errors.js'
+import { withInviteCode } from '../utils/invite.js'
 import { toUserInfo } from '../utils/mappers.js'
 import { hashPassword, verifyPassword } from '../utils/password.js'
 import { signToken } from '../utils/token.js'
@@ -44,34 +45,9 @@ router.post('/register', async (req, res, next) => {
 
     // 先完成哈希，减少占用数据库连接的时间。
     const passwordHash = hashPassword(password)
-    const user = await withTransaction(async (conn) => {
-      // 先建家庭，再关联用户并设置户主。任一步失败都会回滚。
-      const [family] = await conn.query('INSERT INTO family (member_count) VALUES (?)', [1])
-      const familyId = family.insertId
-      const [account] = await conn.query(
-        "INSERT INTO users (username, password_hash, nickname, role, family_id) VALUES (?, ?, ?, 'family', ?)",
-        [username, passwordHash, username, familyId],
-      )
-      await conn.query('UPDATE family SET owner_user_id = ? WHERE id = ?', [
-        account.insertId,
-        familyId,
-      ])
-
-      // 照常提供常备调料的初始选项，每个家庭可以独立调整。
-      const pantryRows = [...new Set(DEFAULT_PANTRY)].map((value) => [familyId, 'pantry', value])
-      await conn.query('INSERT INTO user_preference (family_id, type, value) VALUES ?', [
-        pantryRows,
-      ])
-      return {
-        id: account.insertId,
-        username,
-        nickname: username,
-        avatar: '',
-        role: 'family',
-        family_id: familyId,
-        owner_user_id: account.insertId,
-      }
-    })
+    const user = await withInviteCode((inviteCode) =>
+      registerFamily(username, passwordHash, inviteCode),
+    )
 
     // 家庭和户主已经提交，再将登录态交给前端。
     sendOk(res, createSession(user))
@@ -80,6 +56,43 @@ router.post('/register', async (req, res, next) => {
     next(error.code === 'ER_DUP_ENTRY' ? badRequest('用户名已被使用') : error)
   }
 })
+
+/**
+ * 在同一事务里写入新家庭与户主，并生成原有默认偏好。
+ * @param {string} username 已校验的用户名
+ * @param {string} passwordHash scrypt 哈希
+ * @param {string} inviteCode 待写入的邀请码
+ * @returns {Promise<object>} 用于创建会话的用户行
+ */
+function registerFamily(username, passwordHash, inviteCode) {
+  return withTransaction(async (conn) => {
+    // 先建家庭，再关联用户并设置户主。任一步失败都会回滚。
+    const [family] = await conn.query('INSERT INTO family () VALUES ()')
+    const familyId = family.insertId
+    const [account] = await conn.query(
+      `INSERT INTO users (username, password_hash, nickname, role, family_id, invite_code, joined_at)
+         VALUES (?, ?, ?, 'family', ?, ?, CURRENT_TIMESTAMP(6))`,
+      [username, passwordHash, username, familyId, inviteCode],
+    )
+    await conn.query('UPDATE family SET owner_user_id = ? WHERE id = ?', [
+      account.insertId,
+      familyId,
+    ])
+
+    // 照常提供常备调料的初始选项，每个家庭可以独立调整。
+    const pantryRows = [...new Set(DEFAULT_PANTRY)].map((value) => [familyId, 'pantry', value])
+    await conn.query('INSERT INTO user_preference (family_id, type, value) VALUES ?', [pantryRows])
+    return {
+      id: account.insertId,
+      username,
+      nickname: username,
+      avatar: '',
+      role: 'family',
+      family_id: familyId,
+      owner_user_id: account.insertId,
+    }
+  })
+}
 
 /**
  * 登录：校验用户名/密码 → 签发 token

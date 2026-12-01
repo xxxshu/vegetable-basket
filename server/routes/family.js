@@ -1,17 +1,44 @@
-// 家庭设置接口（R9b）：成员数 / 周预算 / 忌口食材 / 常备调料
+// 家庭协作与设置：邀请、真实成员、周预算、忌口和常备调料。
 // 存储说明：忌口写入 user_preference.type='diet'，常备调料写入 type='pantry'（重复提交时整组替换）。
 import { Router } from 'express'
 
 import { withTransaction } from '../db/pool.js'
 import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
-import { badRequest } from '../utils/errors.js'
 import { getFamilySettings } from '../utils/business.js'
+import { badRequest } from '../utils/errors.js'
+import { getFamilyMembers, joinFamily, lockFamily } from '../utils/family-members.js'
 
 const router = Router()
 
 // 设置与偏好由已认证家庭共享。
 router.use(authenticate, requireFamily)
+
+/** 查询当前账号的邀请码和同一家庭成员。 */
+router.get('/members', async (req, res, next) => {
+  try {
+    sendOk(res, await getFamilyMembers(req.user.id))
+  } catch (error) {
+    next(error)
+  }
+})
+
+/** 用户明确确认清理旧家庭后，尝试加入邀请码指向的当前家庭。 */
+router.post('/join', async (req, res, next) => {
+  try {
+    // 邀请码手动输入时允许两端空格和大小写差异。
+    const inviteCode =
+      typeof req.body?.inviteCode === 'string' ? req.body.inviteCode.trim().toUpperCase() : ''
+    if (!inviteCode) throw badRequest('请输入邀请码')
+    if (!/^[0-9A-F]{10}$/.test(inviteCode)) throw badRequest('邀请码无效')
+    if (req.body?.confirm !== true) throw badRequest('请确认清理原家庭数据后再加入')
+
+    const user = await joinFamily(req.user, inviteCode)
+    sendOk(res, user)
+  } catch (error) {
+    next(error)
+  }
+})
 
 /**
  * 把字符串数组去重并去掉空白项；非法输入返回 null（表示本次不改该字段）
@@ -35,15 +62,11 @@ router.get('/', async (req, res, next) => {
 
 /**
  * 保存家庭设置：只更新传入字段；名称数组整组替换
- * body 可选：memberCount / weekBudgetFen / preferences / defaultPantry
+ * body 可选：weekBudgetFen / preferences / defaultPantry
  */
 router.put('/', async (req, res, next) => {
   try {
     const body = req.body || {}
-    const memberCount = body.memberCount === undefined ? null : Math.round(Number(body.memberCount))
-    if (memberCount !== null && !(memberCount >= 1 && memberCount <= 10)) {
-      throw badRequest('家庭成员数需为 1-10')
-    }
     const weekBudgetFen =
       body.weekBudgetFen === undefined ? null : Math.round(Number(body.weekBudgetFen))
     if (weekBudgetFen !== null && (!Number.isFinite(weekBudgetFen) || weekBudgetFen < 0)) {
@@ -54,24 +77,13 @@ router.put('/', async (req, res, next) => {
     const familyId = req.user.familyId
 
     await withTransaction(async (conn) => {
-      // 同一家设置保存先锁家庭行，保证整组替换不会交错执行。
-      if (preferences !== null || defaultPantry !== null) {
-        await conn.query('SELECT id FROM family WHERE id = ? FOR UPDATE', [familyId])
-      }
-      // 1) 更新家庭基础字段（未传的字段保持原值）
-      const updates = []
-      const params = []
-      if (memberCount !== null) {
-        updates.push('member_count = ?')
-        params.push(memberCount)
-      }
+      // 与加入其他家庭的清理互斥，确保正在变化的旧家庭不会继续写入偏好。
+      await lockFamily(conn, familyId)
+
+      // 家庭人数由成员关系实时计算，基础设置只更新显式提供的周预算。
       if (weekBudgetFen !== null) {
-        updates.push('week_budget_fen = ?')
-        params.push(weekBudgetFen)
-      }
-      if (updates.length) {
-        await conn.query(`UPDATE family SET ${updates.join(', ')} WHERE id = ?`, [
-          ...params,
+        await conn.query('UPDATE family SET week_budget_fen = ? WHERE id = ?', [
+          weekBudgetFen,
           familyId,
         ])
       }

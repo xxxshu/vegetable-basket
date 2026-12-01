@@ -4,7 +4,7 @@ import request from '@/utils/request'
 /**
  * 查询某一周的计划
  * @param {{ weekStart: string }} params 周一日期 YYYY-MM-DD
- * @returns {Promise<{ weekStart: string, budgetFen: number, items: object[] }>}
+ * @returns {Promise<{ weekStart: string, memberCount: number, budgetFen: number, items: object[] }>}
  *   items 已 join 菜谱信息与每份成本；budgetFen 为本周计划预算（未设置时继承家庭周预算）
  */
 export function getPlan(params) {

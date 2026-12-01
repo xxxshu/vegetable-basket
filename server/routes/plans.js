@@ -29,7 +29,7 @@ const MEAL_TYPES = ['breakfast', 'lunch', 'dinner']
  * 组装某周计划响应（预算 + 已排计划项 + 菜谱摘要/每份成本）
  * @param {number} familyId 已认证的家庭 ID
  * @param {string} weekStart 周一日期
- * @returns {Promise<object>} { weekStart, budgetFen, items }
+ * @returns {Promise<object>} { weekStart, memberCount, budgetFen, items }
  */
 async function buildPlanPayload(familyId, weekStart) {
   const [family, { plan, items }] = await Promise.all([
@@ -41,6 +41,8 @@ async function buildPlanPayload(familyId, weekStart) {
   const recipeRowById = new Map(recipeRows.map((row) => [Number(row.id), row]))
   return {
     weekStart,
+    // 智能配菜的加入弹窗可按真实家庭人数预填份数。
+    memberCount: family.memberCount,
     // 计划单独设置过预算就用计划的，否则继承家庭周预算（R4 口径）
     budgetFen: plan?.budget_fen ?? family.weekBudgetFen,
     items: items.map((item) => toPlanItemResponse(item, recipeRowById, costMap)),

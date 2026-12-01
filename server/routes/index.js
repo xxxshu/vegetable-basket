@@ -11,6 +11,7 @@ import recipesRouter from './recipes.js'
 import recommendRouter from './recommend.js'
 import shoppingRouter from './shopping.js'
 import statsRouter from './stats.js'
+import usersRouter from './users.js'
 
 const apiRouter = Router()
 
@@ -22,8 +23,10 @@ apiRouter.use('/recipes', recipesRouter)
 apiRouter.use('/', dictRouter)
 // 一周计划：/api/plans
 apiRouter.use('/plans', plansRouter)
-// 家庭设置：/api/family
+// 家庭设置与协作：/api/family、/api/family/members、/api/family/join
 apiRouter.use('/family', familyRouter)
+// 用户管理：/api/admin/users
+apiRouter.use('/admin/users', usersRouter)
 // 冰箱：/api/pantry
 apiRouter.use('/pantry', pantryRouter)
 // 采购 / 核算：/api/shopping、/api/shopping/account

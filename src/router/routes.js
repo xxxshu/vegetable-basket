@@ -29,6 +29,8 @@ const Pantry = () => import('@/views/family/pantry/index.vue')
 const FamilySettings = () => import('@/views/family/settings/index.vue')
 const AdminCategories = () => import('@/views/admin/categories/index.vue')
 const AdminIngredients = () => import('@/views/admin/ingredients/index.vue')
+// V2-2 普通用户查询与删除由管理端独立页面承接。
+const AdminUsers = () => import('@/views/admin/users/index.vue')
 
 // 不需要登录即可访问的路由（具体放行逻辑在守卫里）
 export const constantRoutes = [
@@ -126,6 +128,13 @@ export const asyncRoutes = [
         name: 'AdminIngredients',
         component: AdminIngredients,
         meta: { title: '食材字典', icon: 'Box', roles: ['admin'] },
+      },
+      {
+        // 仅管理员注册本路由，侧栏沿用 meta 生成入口。
+        path: 'users',
+        name: 'AdminUsers',
+        component: AdminUsers,
+        meta: { title: '用户管理', icon: 'User', roles: ['admin'] },
       },
     ],
   },

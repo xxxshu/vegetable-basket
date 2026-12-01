@@ -8,6 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { DEFAULT_PANTRY } from '../../src/utils/constants.js'
 import { addDays, formatDate, getWeekStart } from '../../src/utils/date.js'
 import { pool } from './pool.js'
+import { withInviteCode } from '../utils/invite.js'
 import { hashPassword } from '../utils/password.js'
 
 // 数据目录：server/db/data（R0 构建产物，已提交仓库）
@@ -395,13 +396,16 @@ export async function seedDatabase(connection) {
 
   // 6. 家庭设置和常备调料归演示家庭，只有家庭账号关联该家庭。
   await connection.query(
-    'INSERT INTO family (id, name, member_count, week_budget_fen, owner_user_id) VALUES (?, ?, ?, ?, ?)',
-    [DEMO_FAMILY_ID, '我的家庭', 3, 40000, demoOwner.id],
+    'INSERT INTO family (id, name, week_budget_fen, owner_user_id) VALUES (?, ?, ?, ?)',
+    [DEMO_FAMILY_ID, '我的家庭', 40000, demoOwner.id],
   )
-  await connection.query('UPDATE users SET family_id = ? WHERE id = ?', [
-    DEMO_FAMILY_ID,
-    demoOwner.id,
-  ])
+  // 演示账号的邀请码和加入时间遵循普通账号的数据契约。
+  await withInviteCode((code) =>
+    connection.query(
+      'UPDATE users SET family_id = ?, invite_code = ?, joined_at = created_at WHERE id = ?',
+      [DEMO_FAMILY_ID, code, demoOwner.id],
+    ),
+  )
   const preferenceRows = [...new Set(DEFAULT_PANTRY)].map((value) => [
     DEMO_FAMILY_ID,
     'pantry',

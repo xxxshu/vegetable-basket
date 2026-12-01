@@ -61,8 +61,8 @@
 - **采购清单**：进入页面按本周计划**自动生成**（计划指纹变化自动刷新，已确认清单锁定）；调味类「按需购买」、水类不采购、每行标注来源菜谱；支持预览确认、复制文本、导出 PDF；核算页录入实付金额、确认后写入一条支出。
 - **冰箱**：7 个品类折叠面板（水果/蔬菜/肉禽/蛋奶/水产/主食/其他，调味不纳入）；「按分类 / 按临期」双视图（≤3 天优先食用）；手动添加支持自由名称，保存时自动归类（字典/别名 → 关键词兜底 → 其他）。
 - **数据统计**：支出趋势（含家庭预算虚线）、品类占比（环形）、菜谱分布（柱状）3 张图；支持本周 / 近 4 周 / 近 8 周切换。
-- **家庭设置**：成员数、周预算、忌口食材、常备调料；手机端「我的」Tab 进入本页，并聚合「数据统计 / 退出登录」入口。
-- **管理端**：菜谱管理（列表标注来源：导入 / 管理端新建；导入菜谱只读，编辑/上下架/删除置灰）、分类管理、食材字典（导入生成条目只读）。
+- **我的**：查看家庭成员、户主和个人邀请码，输入邀请码可申请加入其他家庭。周预算、忌口和常备调料仍在本页设置。
+- **管理端**：菜谱管理、分类管理、食材字典和用户管理。管理员可以搜索、删除普通账号，户主删除后由最早加入的剩余成员继任。
 - **通用能力**：动态路由 + 角色权限、401 并发去重并回登录页、统一响应与错误拦截、Express 路由 + 中间件 + MySQL 参数化 SQL/事务、手写 `deepClone`、ESLint flat + Prettier + husky/lint-staged。
 
 ## 技术栈
@@ -112,7 +112,7 @@ pnpm build
 pnpm preview
 ```
 
-已有 R9b 数据库时，先停止后端并备份数据库，再执行 `pnpm db:migrate:v21` 替代第 3 步。升级后，原演示账号 `family` 是原家庭的户主。
+已有数据库时，先停止后端并备份。R9b 库先运行 `pnpm db:migrate:v21`，再运行 `pnpm db:migrate:v22`。已升级到 V2-1 的库直接运行 `pnpm db:migrate:v22`。原演示账号 `family` 仍是演示家庭的户主。
 
 **演示流程**：用 `family / 123456` 登录 → 菜谱库挑菜加入计划 → 智能配菜 / 一键填入 → 采购清单自动生成并确认 → 核算录入实付并确认（统计页支出 +1 条）。管理端用 `admin / 123456` 登录。
 
@@ -121,9 +121,9 @@ pnpm preview
 **后端说明**：
 
 - `server/` 是唯一的接口来源，前端已删除 Mock（R9b）；开发期由 Vite 代理转发 `/api`，生产期要求后端与静态站同域或配置网关。
-- 接口共 **45 个**，统一响应 `{ code: 0, message: 'ok', data }`；业务校验失败返回 HTTP 200 + `code != 0`，未登录 401、无权限 403、不存在 404。
+- 业务接口共 **49 个**，另有 `/api/health` 健康检查。接口统一响应 `{ code: 0, message: 'ok', data }`。业务校验失败返回 HTTP 200 + `code != 0`，未登录 401、无权限 403、不存在 404。
 - 种子数据可重复导入：`pnpm db:reset`（重建库）或 `pnpm db:seed`（仅清表重导）；刷新数据库后回到初始演示状态。
-- 演示数据含 2 个账号、家庭设置（3 人 / 周预算 ¥400 / 常备调料 27 项）、近 7 周历史支出、上周计划 6 项、冰箱 13 条。
+- 演示数据含 2 个账号、一个单人家庭（周预算 ¥400、常备调料 27 项）、近 7 周历史支出、上周计划 6 项和冰箱 13 条。
 
 > 数据构建脚本 `pnpm catalog:build` 仅在需要重新生成数据时使用，依赖本机外部数据源（HowToCook / cook，不在仓库内）；日常开发无需执行。构建产物在 `server/db/data/`，供 `pnpm db:seed` 导入。
 
@@ -138,11 +138,12 @@ server/
 │  ├─ pool.js            # mysql2 连接池 + withTransaction 事务封装
 │  ├─ schema.sql         # 17 张表（用户/家庭/分类/食材/菜谱/计划/采购/核算/支出/冰箱）
 │  ├─ migrate-v21.mjs    # 将现有 R9b 数据库升级到 V2-1
+│  ├─ migrate-v22.mjs    # 为 V2-1 的家庭账号补充邀请码和加入时间
 │  ├─ reset.mjs          # pnpm db:reset：DROP → CREATE → schema → seed
 │  ├─ seed.mjs           # 从 db/data 构建产物导入全量种子数据
 │  └─ data/              # 菜谱 catalog / 食材 / 分类 / 演示账号 JSON（R0 产物，已提交）
 ├─ middleware/           # auth（Bearer token / 管理员）、response、error
-├─ routes/               # auth / recipes / dict / plans / family / pantry / shopping / stats / recommend / expenses
+├─ routes/               # auth / recipes / dict / plans / family / users / pantry / shopping / stats / recommend / expenses
 └─ utils/                # password、token、errors、mappers、recipeSql、business（公共数据访问）
 ```
 
@@ -161,12 +162,13 @@ server/
 | `/shopping` | 家庭 | 采购清单 / 核算清单双 Tab |
 | `/pantry` | 家庭 | 冰箱（7 个分类折叠面板 + 临期双视图） |
 | `/stats` | 家庭 / 管理员 | 家庭查看本家庭统计，管理员查看平台上架菜谱分布 |
-| `/settings` | 家庭 | 家庭设置（手机端「我的」入口） |
+| `/settings` | 家庭 | 我的（邀请码、家庭成员和设置） |
 | `/admin/recipes`、`/admin/recipes/edit/:id?` | 管理员 | 菜谱管理 / 新增编辑（导入菜谱只读） |
 | `/admin/categories`、`/admin/ingredients` | 管理员 | 分类管理 / 食材字典管理 |
+| `/admin/users` | 管理员 | 普通用户查询 / 删除 |
 
 - **手机（≤768px）**：底部 Tab「菜谱 / 计划 / 采购 / 冰箱 / 我的」，顶部导航隐藏；「我的」进入家庭设置页。
-- **桌面（≥769px）**：顶部导航「菜谱 / 一周计划 / 采购清单 / 冰箱 / 数据统计 / 家庭设置」+ 右上角用户下拉（退出登录）。
+- **桌面（≥769px）**：顶部导航「菜谱 / 一周计划 / 采购清单 / 冰箱 / 数据统计 / 我的」+ 右上角用户下拉（退出登录）。
 - 路由采用**动态注册**：登录后按 `meta.roles` 过滤再 `addRoute`，未注册地址在路由层不存在；404 兜底最后注册。
 
 ## 采购清单聚合引擎（`src/utils/aggregate.js`）
@@ -227,7 +229,7 @@ score = 3 × 冰箱命中食材数
 - 视频与视频封面来自 cook 开源数据（**MIT**）及 B 站公开内容，版权归原作者所有，仅用于非商业的学习演示；如相关权利方认为不合适，请联系删除；
 - 构建脚本 `scripts/build-catalog.mjs` + `scripts/lib/*` 负责解析 Markdown/CSV、结构化用量、生成食材字典与 B 站封面映射；脚本读取本机外部数据源，产物已提交仓库（`server/db/data/`）。
 
-## 接口契约（真实后端，共 45 个）
+## 接口契约（真实后端，共 49 个业务接口）
 
 统一响应：`{ code: 0, message: 'ok', data }`；分页：`{ list, total, page, pageSize }`；业务校验失败 HTTP 200 + code 400（前端统一提示）；`401` 未登录 / `403` 无权限 / `404` 不存在 / `500` 服务端。请求头带 `Authorization: Bearer <token>`。
 
@@ -240,6 +242,8 @@ score = 3 × 冰箱命中食材数
 | 采购 / 核算 | `/shopping`、`/shopping/generate`、`/shopping/account`、确认清单/核算等 | 12 |
 | 冰箱 | `GET /pantry`（数组）、增 / 改 / 删 | 4 |
 | 家庭设置 | `GET /family`、`PUT /family` | 2 |
+| 家庭协作 | `GET /family/members`、`POST /family/join` | 2 |
+| 用户管理 | `GET /admin/users`、`DELETE /admin/users/:id` | 2 |
 | 统计 | `/stats/expense-trend`、`/stats/category-share`、`/stats/recipe-distribution` | 3 |
 | 智能配菜 | `POST /ai/recommend` | 1 |
 | 支出 | `GET /expenses` | 1 |

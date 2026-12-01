@@ -1,5 +1,4 @@
-// 家庭设置接口（S9）
-// 数据：成员数、周预算（分）、忌口食材、常备调料；采购聚合 / 统计预算线 / 智能推荐都会读取它。
+// 家庭设置与成员接口。账号身份和家庭范围由统一请求层交给后端验证。
 import request from '@/utils/request'
 
 /**
@@ -13,9 +12,19 @@ export function getFamily() {
 
 /**
  * 保存家庭设置（只传需要修改的字段）
- * @param {object} data 可选字段：memberCount / weekBudgetFen / preferences / defaultPantry
+ * @param {object} data 可选字段：weekBudgetFen / preferences / defaultPantry
  * @returns {Promise<object>} 更新后的家庭设置
  */
 export function updateFamily(data) {
   return request.put('/family', data)
+}
+
+/** 查询自己的邀请码与当前家庭的成员身份。 */
+export function getFamilyMembers() {
+  return request.get('/family/members')
+}
+
+/** 加入邀请码指向的家庭，送出请求前须由调用方确认清理旧家庭。 */
+export function joinFamily(inviteCode) {
+  return request.post('/family/join', { inviteCode, confirm: true })
 }

@@ -15,6 +15,7 @@ import {
   buildShoppingInput,
 } from '../utils/business.js'
 import { badRequest, notFound } from '../utils/errors.js'
+import { lockFamily } from '../utils/family-members.js'
 import { parseJson } from '../utils/mappers.js'
 
 const router = Router()
@@ -22,17 +23,6 @@ const router = Router()
 // 家庭范围取自认证中间件查到的当前用户，管理员保留平台菜谱与字典入口。
 router.use(authenticate, requireFamily)
 
-/**
- * 同一家庭的采购和核算写入先锁定家庭行，即使本周还没有清单也有统一的加锁入口。
- * @param {import('mysql2/promise').PoolConnection} conn 当前事务连接
- * @param {number} familyId 认证后的家庭 id
- * @returns {Promise<void>}
- */
-async function lockFamily(conn, familyId) {
-  // 锁持有至事务结束，避免同时建单、修改已确认清单或重复写支出。
-  const [rows] = await conn.query('SELECT id FROM family WHERE id = ? FOR UPDATE', [familyId])
-  if (!rows.length) throw notFound('家庭不存在')
-}
 /**
  * 计算一条采购项金额（分）：g/ml 的单价是每 1000 单位价格，计数单位按每个价格
  * @param {object} ingredient 食材行（price_per_unit/unit_base）

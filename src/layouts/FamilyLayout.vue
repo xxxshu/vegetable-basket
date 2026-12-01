@@ -4,7 +4,7 @@
   - 内容：<router-view /> 渲染当前页面
 -->
 <script setup>
-import { computed } from 'vue'
+import { computed, onBeforeUnmount, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowDown, Food, SwitchButton } from '@element-plus/icons-vue'
 
@@ -30,6 +30,38 @@ const nickname = computed(
 const avatarText = computed(() => nickname.value.slice(0, 1))
 // 当前角色文案：展示在用户下拉里
 const roleText = computed(() => (userStore.role === 'admin' ? '管理员' : '家庭用户'))
+
+/**
+ * 同一账号在其他标签页加入家庭后，重载当前页以清除旧家庭缓存。
+ * @param {StorageEvent} event 登录态持久化变更
+ */
+function handleStoredFamilyChange(event) {
+  // 只处理当前仍有效的用户记录，跳过退出登录和已被后续写入覆盖的事件。
+  if (event.storageArea !== window.localStorage || event.key !== 'user' || !event.newValue) return
+  if (window.localStorage.getItem(event.key) !== event.newValue) return
+
+  // 登录态可能被清空或包含旧格式，只有完整的同账号家庭变更需要重载。
+  let savedUser
+  try {
+    savedUser = JSON.parse(event.newValue)?.userInfo
+  } catch {
+    return
+  }
+  const activeUser = userStore.userInfo
+  if (
+    activeUser &&
+    savedUser?.id === activeUser.id &&
+    savedUser.familyId &&
+    savedUser.familyId !== activeUser.familyId
+  ) {
+    // 重载同时释放采购状态、路由页和菜谱 keep-alive，启动时读取已保存的身份。
+    window.location.reload()
+  }
+}
+
+// 仅在家庭布局存在时监听其他标签页，切换到登录页或管理端时解除监听。
+onMounted(() => window.addEventListener('storage', handleStoredFamilyChange))
+onBeforeUnmount(() => window.removeEventListener('storage', handleStoredFamilyChange))
 
 /**
  * 点击 logo 回到角色首页：'/' 会按角色重定向（家庭 → 菜谱，管理 → 管理端）

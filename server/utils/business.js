@@ -21,8 +21,14 @@ export const MEAL_ORDER = { breakfast: 0, lunch: 1, dinner: 2 }
  * @returns {Promise<{ id:number, name:string, memberCount:number, weekBudgetFen:number, preferences:string[], defaultPantry:string[] }>}
  */
 export async function getFamilySettings(familyId, conn = pool) {
-  // 家庭与偏好使用同一个认证范围，事务调用时使用同一连接。
-  const [familyRows] = await conn.query('SELECT * FROM family WHERE id = ?', [familyId])
+  // 同一条查询读取家庭和实际成员数，统计口径仅包含已归属的普通用户。
+  const [familyRows] = await conn.query(
+    `SELECT f.id, f.name, f.week_budget_fen,
+            (SELECT COUNT(*) FROM users u WHERE u.family_id = f.id AND u.role = 'family')
+              AS member_count
+     FROM family f WHERE f.id = ?`,
+    [familyId],
+  )
   const family = familyRows[0]
   if (!family) throw notFound('家庭不存在')
   const [preferenceRows] = await conn.query(
@@ -32,7 +38,7 @@ export async function getFamilySettings(familyId, conn = pool) {
   return {
     id: family.id,
     name: family.name,
-    memberCount: family.member_count,
+    memberCount: Number(family.member_count),
     weekBudgetFen: family.week_budget_fen,
     // diet 对应前端的「忌口食材」；allergy 当前未使用；pantry 对应「常备调料」
     preferences: preferenceRows.filter((row) => row.type === 'diet').map((row) => row.value),

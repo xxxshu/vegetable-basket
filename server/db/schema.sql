@@ -15,16 +15,18 @@ CREATE TABLE users (
   avatar VARCHAR(500) NOT NULL DEFAULT '',
   role VARCHAR(20) NOT NULL DEFAULT 'family',
   family_id INT UNSIGNED NULL,
+  invite_code CHAR(10) CHARACTER SET ascii COLLATE ascii_bin NULL,
+  joined_at DATETIME(6) NULL,
   status TINYINT NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  UNIQUE KEY uk_users_username (username)
+  UNIQUE KEY uk_users_username (username),
+  UNIQUE KEY uk_users_invite_code (invite_code)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
 -- 2. 家庭设置（注册事务先创建家庭，再关联户主）
 CREATE TABLE family (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL DEFAULT '我的家庭',
-  member_count TINYINT UNSIGNED NOT NULL DEFAULT 3,
   week_budget_fen INT UNSIGNED NOT NULL DEFAULT 0,
   owner_user_id INT UNSIGNED NULL,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
