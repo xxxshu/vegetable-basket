@@ -65,7 +65,7 @@ request.interceptors.response.use(
     // 业务成功：后端统一返回 { code: 0, message, data }，这里直接把 data 交给页面
     if (code === 0) return data
     // 业务失败（HTTP 200 但 code != 0）：统一提示，并抛出错误交给页面 catch
-    ElMessage.error(message || '服务异常')
+    if (!response.config.silent) ElMessage.error(message || '服务异常')
     return Promise.reject(new Error(message || '服务异常'))
   },
   (error) => {
@@ -75,7 +75,7 @@ request.interceptors.response.use(
       return Promise.reject(error)
     }
     // 网络错误 / 其他 HTTP 非 2xx：优先展示后端返回的 message，没有则兜底"网络异常"
-    ElMessage.error(error.response?.data?.message || '网络异常')
+    if (!error.config?.silent) ElMessage.error(error.response?.data?.message || '网络异常')
     return Promise.reject(error)
   },
 )

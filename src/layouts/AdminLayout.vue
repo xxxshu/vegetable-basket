@@ -37,11 +37,11 @@ const breadcrumbs = computed(() =>
 )
 
 /**
- * 点击 logo 回到角色首页（'/' 会按角色重定向到管理端首页）
+ * 点击 Logo 回到管理首页，无参数和返回值。副作用：替换当前路由。
  */
 function goHome() {
-  // 管理首页沿用现有角色重定向。
-  router.replace('/')
+  // 管理端根路由负责跳转到默认的菜谱管理页。
+  router.replace({ name: 'AdminRoot' })
 }
 
 /**
@@ -87,9 +87,9 @@ function handleCommand(command) {
             </el-icon>
           </el-button>
 
-          <!-- 面包屑：首页 + 当前路由匹配链标题 -->
+          <!-- 面包屑：首页与 Logo 共用管理端根路由，后续项显示当前路由标题。 -->
           <el-breadcrumb separator="/">
-            <el-breadcrumb-item :to="{ path: '/' }">首页</el-breadcrumb-item>
+            <el-breadcrumb-item :to="{ name: 'AdminRoot' }">首页</el-breadcrumb-item>
             <el-breadcrumb-item v-for="title in breadcrumbs" :key="title">
               {{ title }}
             </el-breadcrumb-item>

@@ -31,13 +31,20 @@ const AdminIngredients = () => import('@/views/admin/ingredients/index.vue')
 // V2-2 普通用户查询与删除由管理端独立页面承接。
 const AdminUsers = () => import('@/views/admin/users/index.vue')
 
-// 不需要登录即可访问的路由（具体放行逻辑在守卫里）
+// 启动时即可匹配的路由，是否放行仍由守卫判断。
 export const constantRoutes = [
   {
     path: '/login',
     name: 'Login',
     component: LoginPage,
     meta: { title: '登录' },
+  },
+  {
+    // 动态业务路由注册前先匹配直达链接，注册后更具体的路由会优先命中。
+    path: '/:pathMatch(.*)*',
+    name: 'NotFound',
+    component: NotFoundPage,
+    meta: { title: '页面不存在' },
   },
 ]
 
@@ -132,11 +139,3 @@ export const asyncRoutes = [
     ],
   },
 ]
-
-// 404 兜底：不放进初始路由表，等守卫完成动态注册后最后 addRoute（保证最后匹配）
-export const notFoundRoute = {
-  path: '/:pathMatch(.*)*',
-  name: 'NotFound',
-  component: NotFoundPage,
-  meta: { title: '页面不存在' },
-}

@@ -7,8 +7,12 @@ import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import { getFamilySettings } from '../utils/business.js'
 import { badRequest } from '../utils/errors.js'
-import { getFamilyActivities } from '../utils/family-activities.js'
-import { getFamilyMembers, joinFamily, lockFamily } from '../utils/family-members.js'
+import {
+  clearFamilyActivities,
+  getFamilyActivities,
+  lockFamilyActor,
+} from '../utils/family-activities.js'
+import { getFamilyMembers, joinFamily } from '../utils/family-members.js'
 
 const router = Router()
 
@@ -19,6 +23,16 @@ router.use(authenticate, requireFamily)
 router.get('/activities', async (req, res, next) => {
   try {
     sendOk(res, await getFamilyActivities(req.user.id))
+  } catch (error) {
+    next(error)
+  }
+})
+
+/** 只清空请求账号在当前家庭中看到的动态。 */
+router.delete('/activities', async (req, res, next) => {
+  try {
+    await clearFamilyActivities(req.user)
+    sendOk(res)
   } catch (error) {
     next(error)
   }
@@ -82,8 +96,8 @@ router.put('/', async (req, res, next) => {
     const familyId = req.user.familyId
 
     await withTransaction(async (conn) => {
-      // 与加入其他家庭的清理互斥，确保正在变化的旧家庭不会继续写入偏好。
-      await lockFamily(conn, familyId)
+      // 等待家庭锁后重新校验成员归属，避免自动保存写进刚离开的家庭。
+      await lockFamilyActor(conn, req.user)
 
       // 偏好整组替换：先删该类型旧值，再批量插入新值。
       const replacePreferences = async (type, values) => {

@@ -70,14 +70,13 @@ const rows = computed(() =>
 
 /** 两种视图共享行模板，分组不改变接口给出的到期顺序。 */
 const cards = computed(() => {
-  // 保留七个分类，包括暂无库存的分类。
+  // 沿用原分类顺序，只显示有食材批次的分类。
   if (viewMode.value === 'category')
     return FOOD_CATEGORY_DISPLAY_ORDER.map((id) => ({
       key: `category-${id}`,
       title: categoryNames.value[id] || FOOD_CATEGORY_FALLBACK_NAMES[id],
       items: rows.value.filter((item) => item.categoryId === id),
-      emptyText: '暂无食材',
-    }))
+    })).filter((panel) => panel.items.length > 0)
   // 未设置归其自己的分组，不参与天数比较。
   return [
     {
@@ -106,9 +105,14 @@ const cards = computed(() => {
 })
 
 const expandedKeys = ref(cards.value.map((panel) => panel.key))
-// 切换视图默认展开当前分组，原视图的 key 不污染新视图。
-watch(viewMode, () => {
-  expandedKeys.value = cards.value.map((panel) => panel.key)
+/** 同步展开状态，参数为当前和上次的卡片。无返回值，只更新展开的卡片键。 */
+watch(cards, (current, previous) => {
+  // 首次加载、添加新分类或切换视图时展开新卡片，保留已有卡片的折叠选择。
+  expandedKeys.value = current
+    .filter(
+      ({ key }) => expandedKeys.value.includes(key) || !previous.some((panel) => panel.key === key),
+    )
+    .map(({ key }) => key)
 })
 
 /** 拉取列表；失败与空冰箱是两个状态，保留明确的重试入口。 */
@@ -275,7 +279,7 @@ onMounted(loadData)
       @action="openCreate"
     />
     <el-collapse v-else v-model="expandedKeys" class="pantry-groups">
-      <!-- 每组保留独立折叠标题、数量和空态。 -->
+      <!-- 每组可独立折叠，临期视图的空分组保留提示。 -->
       <el-collapse-item v-for="panel in cards" :key="panel.key" :name="panel.key">
         <template #title>
           <span class="panel-heading">
@@ -475,7 +479,7 @@ onMounted(loadData)
   margin-left: auto;
 }
 
-// 空分类直接陈述状态。
+// 临期分组为空时，提示该区间暂无食材。
 .panel-empty {
   padding: $spacing-sm $spacing-md;
 }

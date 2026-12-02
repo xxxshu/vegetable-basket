@@ -1,5 +1,5 @@
 // 动态只记录已经成功的业务事件，写入沿用调用者的事务。
-import { pool } from '../db/pool.js'
+import { pool, withTransaction } from '../db/pool.js'
 import { badRequest, unauthorized } from './errors.js'
 import { lockFamily } from './family-members.js'
 
@@ -36,12 +36,12 @@ export async function hasRecipeNotice(session, recipeId, conn = pool) {
   return Boolean(activity)
 }
 
-/** 同一句查询按账号当前家庭取最近 20 条，不信任客户端传入的家庭 id。 */
+/** 按账号当前家庭取清空位置之后的最近 20 条，保留共享动态。 */
 export async function getFamilyActivities(userId) {
   const [rows] = await pool.query(
     `SELECT a.id, a.actor_name, a.type, a.object_name, a.created_at
      FROM users u JOIN family_activities a ON a.family_id = u.family_id
-     WHERE u.id = ? AND u.role = 'family' AND u.status = 1
+     WHERE u.id = ? AND u.role = 'family' AND u.status = 1 AND a.id > u.activity_cleared_through
      ORDER BY a.created_at DESC, a.id DESC LIMIT 20`,
     [userId],
   )
@@ -53,4 +53,21 @@ export async function getFamilyActivities(userId) {
     objectName: row.object_name,
     createdAt: `${row.created_at.replace(' ', 'T')}Z`,
   }))
+}
+
+/** 写入当前账号已清空的最大动态 ID。家庭记录继续保留给其他成员。 */
+export async function clearFamilyActivities(session) {
+  await withTransaction(async (conn) => {
+    // 与发布动态串行，再核对操作者还在当前家庭，避免新家庭误用旧进度。
+    const actor = await lockFamilyActor(conn, session)
+    const [[latest]] = await conn.query(
+      'SELECT COALESCE(MAX(id), 0) AS lastId FROM family_activities WHERE family_id = ?',
+      [actor.family_id],
+    )
+    // 重复清空只推进自己的位置，发布在这次清空之后的动态仍会显示。
+    await conn.query(
+      'UPDATE users SET activity_cleared_through = GREATEST(activity_cleared_through, ?) WHERE id = ?',
+      [latest.lastId, actor.id],
+    )
+  })
 }

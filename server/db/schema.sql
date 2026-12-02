@@ -17,6 +17,8 @@ CREATE TABLE users (
   family_id INT UNSIGNED NULL,
   invite_code CHAR(10) CHARACTER SET ascii COLLATE ascii_bin NULL,
   joined_at DATETIME(6) NULL,
+  -- 本账号在当前家庭已清空的最大动态 ID。
+  activity_cleared_through INT UNSIGNED NOT NULL DEFAULT 0,
   status TINYINT NOT NULL DEFAULT 1,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uk_users_username (username),

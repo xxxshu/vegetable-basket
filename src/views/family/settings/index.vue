@@ -3,34 +3,38 @@
   使菜谱缓存和计划、采购等页面从新家庭重新读取数据。
 -->
 <script setup>
-import { computed, onActivated, onMounted, reactive, ref } from 'vue'
-import { ArrowRight, Dish, Refresh, SwitchButton, TakeawayBox } from '@element-plus/icons-vue'
+import { computed, onActivated, onBeforeUnmount, onMounted, reactive, ref } from 'vue'
+import { Dish, TakeawayBox } from '@element-plus/icons-vue'
 
 import { getIngredients } from '@/api/dict'
 import {
+  clearFamilyActivities,
   getFamily,
   getFamilyActivities,
   getFamilyMembers,
   joinFamily,
   updateFamily,
 } from '@/api/family'
-import { useLogout } from '@/composables/useLogout'
 import { useUserStore } from '@/stores'
 import { DEFAULT_PANTRY } from '@/utils/constants'
 
 const userStore = useUserStore()
-// 退出登录流程与布局共用同一 composable（R7 提取，避免三处重复写确认/清路由逻辑）
-const { logout } = useLogout()
 
 // 设置与成员独立读取；字典暂不可用时仍可以查看家庭成员。
 const loading = ref(true)
 const settingsError = ref(false)
 const saving = ref(false)
+const saveFeedback = ref('')
 const membersLoading = ref(true)
 const membersError = ref(false)
 const activities = ref([])
 const activityLoading = ref(false)
+const activitiesLoaded = ref(false)
 const activityError = ref(false)
+// 只在本页订阅窗口事件和定时检查，离开后释放。
+let activityTimer = 0
+const clearingActivities = ref(false)
+const activityPanels = ref(['activities'])
 const activityTime = new Intl.DateTimeFormat('zh-CN', {
   timeZone: 'Asia/Shanghai',
   month: '2-digit',
@@ -148,25 +152,69 @@ async function loadMembers() {
   }
 }
 
-/** 刷新当前家庭的最近动态；失败显示重试，不把失败当作空列表。 */
+/** 读取当前账号的可见动态。无参数和返回值，更新列表与加载反馈。 */
 async function loadActivities() {
   // onActivated 和 onMounted 在缓存场景可能连续触发，不重复发请求。
-  if (activityLoading.value || joining.value) return
+  if (document.hidden || activityLoading.value || clearingActivities.value || joining.value) return
   const familyId = currentUser.value?.familyId
   const token = userStore.token
   if (!familyId) return
   activityLoading.value = true
-  activityError.value = false
   try {
     const rows = await getFamilyActivities()
-    // 加入家庭和退出后不在旧页面展示迟到的结果。
-    if (familyId === currentUser.value?.familyId && token === userStore.token)
+    // 只有原会话仍在本家庭时，才更新页面列表。
+    if (familyId === currentUser.value?.familyId && token === userStore.token) {
       activities.value = rows
+      activityError.value = false
+    }
   } catch {
+    // 自动检查失败时保留已加载的动态，恢复后再更新。
     activityError.value = true
   } finally {
+    activitiesLoaded.value = true
     activityLoading.value = false
   }
+}
+
+/** 清空当前账号的可见动态。无参数和返回值，确认成功后补查新到的消息。 */
+async function handleClearActivities() {
+  // 首次加载、加入家庭或上一次清空还未完成时，不提交第二次操作。
+  if (
+    clearingActivities.value ||
+    activityLoading.value ||
+    joining.value ||
+    !activities.value.length
+  )
+    return
+  const token = userStore.token
+  const familyId = currentUser.value?.familyId
+  clearingActivities.value = true
+  try {
+    // 确认窗口说明影响范围，避免误以为会删除其他成员的动态。
+    const confirmed = await ElMessageBox.confirm(
+      '清空当前账号已收到的动态？其他家庭成员仍能看到这些动态。',
+      '清空家庭动态',
+      { confirmButtonText: '清空', cancelButtonText: '取消', type: 'warning' },
+    ).then(
+      () => true,
+      () => false,
+    )
+    if (!confirmed || token !== userStore.token || familyId !== currentUser.value?.familyId) return
+
+    await clearFamilyActivities()
+    // 清空途中如果切换账号，就由新页面读取新账号的动态。
+    if (token !== userStore.token || familyId !== currentUser.value?.familyId) return
+    activities.value = []
+    activityError.value = false
+    ElMessage.success('已清空你的家庭动态')
+  } catch {
+    // 失败时保留旧列表，请求层展示原因。
+    return
+  } finally {
+    clearingActivities.value = false
+  }
+  // 上一次查询已经结束，清空后补读可能在提交之后到达的动态。
+  await loadActivities()
 }
 
 /** 进入「我的」时并行查询成员、设置和动态，各自显示加载状态。 */
@@ -182,10 +230,21 @@ onMounted(() => {
   loadMembers()
   loadSettings()
   loadActivities()
+  // 页面在前台时定时读取，切回标签页或窗口时不用等待下一次检查。
+  activityTimer = window.setInterval(loadActivities, 4000)
+  window.addEventListener('focus', loadActivities)
+  document.addEventListener('visibilitychange', loadActivities)
 })
 
-// 若页面被缓存，重新激活也拉取家庭最新动态；不轮询。
+// 缓存恢复时重新读取当前账号的动态。
 onActivated(loadActivities)
+/** 离开本页时清理定时器和事件，无参数和返回值。 */
+onBeforeUnmount(() => {
+  // 其他业务页面不需要后台读取动态。
+  window.clearInterval(activityTimer)
+  window.removeEventListener('focus', loadActivities)
+  document.removeEventListener('visibilitychange', loadActivities)
+})
 
 /** 把当前账号的邀请码复制到剪贴板，无法复制时保留可选择的原文。 */
 async function copyInviteCode() {
@@ -201,7 +260,7 @@ async function copyInviteCode() {
 /** 校验邀请码并确认旧家庭清理，加入成功后更新会话并重新加载「我的」。 */
 async function handleJoin() {
   // 页面人数用于控制入口，正式加入时后端会再次核对。
-  if (!canJoin.value || joining.value || saving.value) return
+  if (!canJoin.value || joining.value || saving.value || clearingActivities.value) return
   const code = incomingCode.value.trim().toUpperCase()
   if (!code) {
     joinError.value = '请输入邀请码'
@@ -266,25 +325,27 @@ async function handleJoin() {
   }
 }
 
-/**
- * 保存设置
- * 副作用：调 PUT /family 成功后提示；忌口供推荐读取，常备调料用于采购
- */
-async function handleSave() {
-  // 只在当前家庭设置读成功且没有加入请求时保存。
+/** 保存一个偏好字段。接收字段名和选中值，更新表单与请求反馈，无返回值。 */
+async function savePreference(field, values) {
+  // 一个请求完成再允许下一次修改，避免两次保存的响应覆盖彼此。
   if (settingsError.value || loading.value || joining.value || saving.value) return
-
-  // 保存期间禁用加入操作，避免写回旧家庭。
+  const previous = form[field]
+  const token = userStore.token
+  const familyId = currentUser.value?.familyId
+  form[field] = [...values]
+  saveFeedback.value = '正在保存…'
   saving.value = true
   try {
-    // 只保存家庭偏好，成员人数继续由后端实时计算。
-    await updateFamily({
-      preferences: form.preferences,
-      defaultPantry: form.defaultPantry,
-    })
-    ElMessage.success('家庭设置已保存')
+    // 接口只替换传入的一组，与其他成员修改另一个字段互不覆盖。
+    const family = await updateFamily({ [field]: form[field] })
+    if (token !== userStore.token || familyId !== currentUser.value?.familyId) return
+    form[field] = [...family[field]]
+    saveFeedback.value = '已保存到家庭设置'
   } catch {
-    // 失败提示由请求层统一弹出
+    // 失败时恢复上一次加载或确认保存过的值，用户可以重新选择。
+    if (token !== userStore.token || familyId !== currentUser.value?.familyId) return
+    form[field] = previous
+    saveFeedback.value = '保存未确认，已恢复此前的选项。'
   } finally {
     saving.value = false
   }
@@ -293,20 +354,9 @@ async function handleSave() {
 
 <template>
   <section class="settings-page">
-    <!-- 页头保留原来的保存入口，保存范围仅限本页下方的设置表单。 -->
+    <!-- 页头只显示页面名称，偏好在选择时自动保存。 -->
     <header class="page-heading">
       <h1 class="page-title">我的</h1>
-      <!-- 数据尚未加载时禁用保存，避免提交本地默认值。 -->
-      <div class="page-actions">
-        <el-button
-          type="primary"
-          :disabled="loading || settingsError || joining"
-          :loading="saving"
-          @click="handleSave"
-        >
-          保存设置
-        </el-button>
-      </div>
     </header>
 
     <!-- 家庭分组集中显示当前账号、成员和加入操作。 -->
@@ -363,7 +413,11 @@ async function handleSave() {
                   spellcheck="false"
                   @input="joinError = ''"
                 />
-                <el-button native-type="submit" :disabled="saving || joining" :loading="joining">
+                <el-button
+                  native-type="submit"
+                  :disabled="saving || joining || clearingActivities"
+                  :loading="joining"
+                >
                   加入家庭
                 </el-button>
               </div>
@@ -397,34 +451,41 @@ async function handleSave() {
       </template>
     </section>
 
-    <!-- 独立动态列表：最新事件在前，读写家庭身份由服务端决定。 -->
-    <section aria-labelledby="activity-heading" class="settings__activity">
-      <header class="settings__activity-heading">
-        <h2 id="activity-heading">家庭动态</h2>
-        <el-button
-          :icon="Refresh"
-          :loading="activityLoading"
-          :disabled="joining"
-          @click="loadActivities"
-        >
-          刷新
-        </el-button>
-      </header>
-      <el-skeleton v-if="activityLoading && !activityRows.length" animated :rows="2" />
-      <p v-else-if="activityError" class="settings__help" role="status">
-        暂时无法加载家庭动态，请刷新重试。
-      </p>
-      <p v-else-if="!activityRows.length" class="settings__help">暂无家庭动态。</p>
-      <ul v-else class="settings__activity-list" :aria-busy="activityLoading">
-        <li v-for="activity in activityRows" :key="activity.id" class="settings__activity-row">
-          <el-icon aria-hidden="true"><component :is="activity.icon" /></el-icon>
-          <p>
-            <strong>{{ activity.actorName }}</strong> {{ activity.action }}
-            <strong>{{ activity.objectName }}</strong>
+    <!-- 家庭动态默认展开。清空放在内容区，避免干扰折叠标题的键盘操作。 -->
+    <section aria-label="家庭动态" class="settings__activity">
+      <el-collapse v-model="activityPanels" class="settings__activity-collapse">
+        <el-collapse-item title="家庭动态" name="activities">
+          <div class="settings__activity-actions">
+            <el-button
+              aria-label="清空我的家庭动态"
+              size="small"
+              :disabled="joining || activityLoading || !activityRows.length"
+              :loading="clearingActivities"
+              @click="handleClearActivities"
+            >
+              清空
+            </el-button>
+          </div>
+          <!-- 后续检查不显示首屏骨架，网络异常时保留上次收到的动态。 -->
+          <p v-if="activityError" class="settings__help" role="status">
+            暂时无法更新家庭动态，恢复连接后会自动重试。
           </p>
-          <time :datetime="activity.createdAt">{{ activity.timeLabel }}</time>
-        </li>
-      </ul>
+          <el-skeleton v-if="!activitiesLoaded" animated :rows="2" />
+          <p v-else-if="!activityRows.length && !activityError" class="settings__help">
+            暂无家庭动态。
+          </p>
+          <ul v-else-if="activityRows.length" class="settings__activity-list">
+            <li v-for="activity in activityRows" :key="activity.id" class="settings__activity-row">
+              <el-icon aria-hidden="true"><component :is="activity.icon" /></el-icon>
+              <p>
+                <strong>{{ activity.actorName }}</strong> {{ activity.action }}
+                <strong>{{ activity.objectName }}</strong>
+              </p>
+              <time :datetime="activity.createdAt">{{ activity.timeLabel }}</time>
+            </li>
+          </ul>
+        </el-collapse-item>
+      </el-collapse>
     </section>
 
     <!-- 设置数据独立重试，加入进行中禁用即将离开的家庭的设置表单。 -->
@@ -435,11 +496,18 @@ async function handleSave() {
         <p>暂时无法加载家庭设置。</p>
         <el-button @click="loadSettings">重试</el-button>
       </div>
-      <el-form v-else :model="form" :disabled="joining" label-width="110px" class="settings__form">
+      <el-form
+        v-else
+        :model="form"
+        :disabled="joining || saving"
+        label-width="110px"
+        class="settings__form"
+      >
         <!-- 忌口：多选 + 可输入别名（例如输入「虾」，推荐时会按别名归一到基围虾） -->
         <el-form-item label="忌口食材" prop="preferences">
           <el-select
-            v-model="form.preferences"
+            :model-value="form.preferences"
+            @update:model-value="savePreference('preferences', $event)"
             multiple
             filterable
             allow-create
@@ -459,7 +527,8 @@ async function handleSave() {
         <!-- 常备调料：默认已带 DEFAULT_PANTRY，不写进采购清单 -->
         <el-form-item label="常备调料" prop="defaultPantry">
           <el-select
-            v-model="form.defaultPantry"
+            :model-value="form.defaultPantry"
+            @update:model-value="savePreference('defaultPantry', $event)"
             multiple
             filterable
             allow-create
@@ -476,30 +545,15 @@ async function handleSave() {
             生抽等；下拉只展示常用调料，其他调料可直接输入。这些调料不会出现在采购清单里。
           </p>
         </el-form-item>
+        <!-- 反馈自动保存结果，读屏也能感知提交成功或失败。 -->
+        <p class="settings__help settings__save-feedback" role="status">{{ saveFeedback }}</p>
       </el-form>
     </section>
-
-    <!-- 退出登录沿用设置页和布局共用的流程。 -->
-    <div class="settings__quick">
-      <button type="button" class="settings__quick-item" :disabled="joining" @click="logout">
-        <el-icon class="settings__quick-icon"><SwitchButton /></el-icon>
-        <span class="settings__quick-label">退出登录</span>
-        <el-icon class="settings__quick-arrow"><ArrowRight /></el-icon>
-      </button>
-    </div>
   </section>
 </template>
 
 <style scoped lang="scss">
-// 家庭、偏好和退出入口沿用原页面的内容宽度与白色任务分组。
-.settings__family,
-.settings__activity,
-.settings__preferences,
-.settings__quick {
-  max-width: 880px;
-}
-
-// 两个业务分组之间保留间距，比组内操作之间的距离更明显。
+// 三张卡片铺满页面内容区，组间留白大于组内操作间距。
 .settings__family,
 .settings__activity,
 .settings__preferences {
@@ -512,18 +566,20 @@ async function handleSave() {
 
 // 分组标题遵循原项目子标题大小，不与页面标题竞争。
 .settings__family h2,
-.settings__activity h2,
 .settings__preferences h2 {
   font-size: $font-size-md;
   line-height: 1.4;
 }
 
-// 标题与刷新并列，和事件行保持相同左右边界。
-.settings__activity-heading {
+// 外层已经有边框，动态面板标题与卡片内容共用左右边缘。
+.settings__activity-collapse {
+  border: 0;
+}
+
+// 清空是当前面板的操作，与事件列表共用右边界。
+.settings__activity-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $spacing-sm;
+  justify-content: flex-end;
   margin-bottom: $spacing-sm;
 }
 
@@ -665,18 +721,21 @@ async function handleSave() {
 }
 
 // 成员面板使用已有折叠组件，主题线色与家庭面板边界一致。
-.settings__members {
+.settings__members,
+.settings__activity-collapse {
   --el-collapse-border-color: #{$border-color-light};
   --el-collapse-header-font-size: #{$font-size-base};
 }
 
 // 折叠标题在操作和名单之间承担分组作用。
-.settings__members :deep(.el-collapse-item__header) {
+.settings__members :deep(.el-collapse-item__header),
+.settings__activity-collapse :deep(.el-collapse-item__header) {
   font-weight: 600;
 }
 
 // 列表行已自带间距，去掉组件库默认的底部留白。
-.settings__members :deep(.el-collapse-item__content) {
+.settings__members :deep(.el-collapse-item__content),
+.settings__activity-collapse :deep(.el-collapse-item__content) {
   padding-bottom: 0;
 }
 
@@ -715,54 +774,9 @@ async function handleSave() {
   color: $text-secondary;
 }
 
-// 「我的」底部保留账号操作。
-.settings__quick {
-  display: grid;
-  gap: $spacing-sm;
-}
-
-// 整行可点的入口复用原「我的」布局，图标、文案和箭头对齐。
-.settings__quick-item {
-  display: flex;
-  gap: $spacing-sm;
-  align-items: center;
-  width: 100%;
-  min-height: 44px;
-  padding: $spacing-sm $spacing-md;
-  font-size: $font-size-base;
-  color: $text-primary;
-  text-align: left;
-  background-color: $bg-white;
-  border: 1px solid $border-color-light;
-  border-radius: $radius-md;
-}
-
-// 鼠标和键盘都能识别当前操作目标。
-.settings__quick-item:hover,
-.settings__quick-item:focus-visible {
-  border-color: $color-primary;
-}
-
-// 调用后端期间暂停退出操作，避免会话切换与加入同时修改状态。
-.settings__quick-item:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-// 图标沿用项目的 Element Plus 图标集与主题色。
-.settings__quick-icon {
-  font-size: $font-size-lg;
-  color: $color-primary;
-}
-
-// 入口文案推开末尾箭头，整行都留作点击区域。
-.settings__quick-label {
-  flex: 1;
-}
-
-// 箭头只提供导航提示，正文保持主要层级。
-.settings__quick-arrow {
-  color: $text-secondary;
+// 保留一行状态空间，选择调料时下方内容不会因提示抖动。
+.settings__save-feedback {
+  min-height: 1.5em;
 }
 
 // 手机端并排的两组邀请操作改为单列，保持触摸高度。

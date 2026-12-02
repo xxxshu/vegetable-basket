@@ -12,21 +12,6 @@ export const FAMILY_RECIPE_METHODS = METHODS.filter((name) => name !== '主食' 
 // R1 起新增「水果」（id=8）；顺序必须与后端 categories 表的食材品类 id 一一对应（下标 + 1）
 export const ING_CATEGORIES = ['蔬菜', '肉禽', '水产', '蛋奶', '主食', '调味', '其他', '水果']
 
-// 菜品分类（R1 新增，type='dish'）：HowToCook 10 个目录 + 其他，供 R3 菜谱页筛选与展示使用
-export const DISH_CATEGORIES = [
-  '肉菜',
-  '素菜',
-  '水产',
-  '主食',
-  '汤羹',
-  '早餐',
-  '饮品',
-  '甜品',
-  '调料',
-  '半成品',
-  '其他',
-]
-
 // 难度：数组下标 + 1 才是接口里的 difficulty 值（1 简单 / 2 普通 / 3 困难）
 export const DIFFICULTY = ['简单', '普通', '困难']
 

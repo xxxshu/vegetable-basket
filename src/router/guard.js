@@ -3,7 +3,7 @@
 import { useUserStore } from '@/stores'
 import { filterRoutesByRole, getHomePathByRole, isKnownRoutePath } from '@/utils/permission'
 
-import { asyncRoutes, constantRoutes, notFoundRoute } from './routes'
+import { asyncRoutes, constantRoutes } from './routes'
 
 // 白名单：不登录也能访问的地址
 const WHITE_LIST = ['/login']
@@ -14,7 +14,7 @@ let registeredRouteNames = []
 let registeredRole = ''
 
 /**
- * 注册常量路由（登录页）。只执行一次，放在守卫初始化时。
+ * 注册登录页和兜底路由。只执行一次，放在守卫初始化时。
  * @param {object} router 路由实例
  */
 function registerConstantRoutes(router) {
@@ -37,7 +37,7 @@ export function resetDynamicRoutes(router) {
 }
 
 /**
- * 按角色过滤并注册业务路由，最后补 404 兜底（兜底必须最后注册才能最后匹配）。
+ * 按角色过滤并注册业务路由，沿用常量路由里的 404 兜底。
  * @param {object} router 路由实例
  * @param {string} role 当前角色
  */
@@ -46,8 +46,6 @@ function registerDynamicRoutes(router, role) {
     router.addRoute(route)
     registeredRouteNames.push(route.name)
   })
-  router.addRoute(notFoundRoute)
-  registeredRouteNames.push(notFoundRoute.name)
   registeredRole = role
 }
 
@@ -65,7 +63,7 @@ function isNotFoundRoute(to) {
  * @param {object} router 路由实例
  */
 export function setupRouterGuard(router) {
-  // 初始路由表是空的，先把登录页注册进去，否则 /login 本身也匹配不到
+  // 首次导航前先注册登录页和兜底，直达业务地址时由守卫补齐业务路由。
   registerConstantRoutes(router)
 
   router.beforeEach(async (to) => {
@@ -104,7 +102,7 @@ export function setupRouterGuard(router) {
     if (registeredRole !== userStore.role) {
       resetDynamicRoutes(router)
       registerDynamicRoutes(router, userStore.role)
-      return { ...to, replace: true }
+      return { path: to.path, query: to.query, hash: to.hash, replace: true }
     }
 
     // 5. 命中 404：如果该地址在完整路由表里存在，说明是"当前角色无权访问"

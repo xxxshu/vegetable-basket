@@ -109,9 +109,10 @@ export async function joinFamily(session, inviteCode) {
     }
     if (Number(targetCount) >= MAX_FAMILY_MEMBERS) throw badRequest('目标家庭已满（最多 8 人）')
 
-    // 先移动成员解除旧家庭的用户外键引用，再用数据库级联清理旧家庭业务。
+    // 移动成员后才能清理旧家庭。清空位置随旧家庭结束，新家庭从已有动态开始读。
     await conn.query(
-      'UPDATE users SET family_id = ?, joined_at = CURRENT_TIMESTAMP(6) WHERE id = ?',
+      `UPDATE users SET family_id = ?, joined_at = CURRENT_TIMESTAMP(6), activity_cleared_through = 0
+       WHERE id = ?`,
       [target.id, actor.id],
     )
     await conn.query('DELETE FROM family WHERE id = ?', [source.id])
