@@ -215,7 +215,7 @@ server/
 | 视频做法 | **987 道** | B 站 BV 号，点击「视频做法」新窗口打开 |
 | 文图做法 | **365 道** | HowToCook 原始 Markdown 在构建期解析为结构化分节，后端按 `recipe_sections` 表返回 |
 | 食材字典 | **710 条** | 人工种子 90 + 构建期从菜谱解析生成 620，按 8 个品类拆分 JSON（蔬菜/肉禽/水产/蛋奶/主食/调味/水果/其他），入库为 `ingredients` 表 |
-| 图片资源 | **1153 个文件 / 约 76MB** | `public/images/recipes/`，B 站封面 + HowToCook 压缩封面，仓库内提交以便离线演示 |
+| 图片资源 | **945 个文件 / 约 65.2 MB** | `public/images/recipes/`，B 站封面 + HowToCook 压缩封面，仓库内提交以便离线演示 |
 
 **数据来源与许可**：
 
@@ -252,7 +252,9 @@ server/
 | JavaScript 分块 | 体积 | gzip | 用途 |
 | --- | ---: | ---: | --- |
 | `index-*.js` | 174.34 kB | 64.06 kB | 应用入口 |
-| `useChart-*.js` | 516.73 kB | 175.14 kB | 菜谱热量仪表和周计划图表共用，触发 Vite 的 500 kB 提示 |
+| ECharts 共享核心（`createSeriesDataSimply-*.js`） | 359.19 kB | 121.82 kB | 热量仪表盘与周计划图表共用 |
+| `RecipeCaloriesGauge-*.js` | 10.41 kB | 4.32 kB | 打开带热量数据的菜谱详情时加载 |
+| `ChartCard-*.js` | 153.94 kB | 53.77 kB | 打开一周计划的汇总区时加载 |
 | `html2canvas-*.js` | 199.40 kB | 46.74 kB | 点击采购清单 PDF 导出时加载 |
 | `jspdf.es.min-*.js` | 399.68 kB | 129.91 kB | 点击采购清单 PDF 导出时加载 |
 

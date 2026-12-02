@@ -1,3 +1,12 @@
+<script>
+import { GaugeChart } from 'echarts/charts'
+
+import { echarts } from '@/utils/echarts'
+
+// 菜谱详情需要显示热量时才加载仪表盘代码。
+echarts.use(GaugeChart)
+</script>
+
 <script setup>
 import { computed, ref } from 'vue'
 

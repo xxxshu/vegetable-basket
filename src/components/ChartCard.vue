@@ -2,6 +2,16 @@
   图表卡片（S8）：统一「标题 + 图表 / 空态 + 加载态」的外壳。
   周计划汇总复用标题、高度、空态和 ECharts 生命周期；默认插槽承载图外的精确值。
 -->
+<script>
+import { BarChart, PieChart } from 'echarts/charts'
+import { GridComponent, TooltipComponent } from 'echarts/components'
+
+import { echarts } from '@/utils/echarts'
+
+// 周计划加载图表卡片时注册环形图、条形图及坐标轴和提示组件。
+echarts.use([BarChart, PieChart, GridComponent, TooltipComponent])
+</script>
+
 <script setup>
 import { ref, toRef } from 'vue'
 
