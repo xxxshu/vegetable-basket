@@ -1,0 +1,274 @@
+{
+  "source": {
+    "input": "用户提供的原始 JSON（2026-12-02 核验）",
+    "reference": "https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json",
+    "workbook": "FMA-Data-v128.xlsx",
+    "version": 128,
+    "modified": "2018-09-06",
+    "sha256": "a2b59acee19ed03397eb9912da5a17c19dfc37e3a0e4170e49ef2e2c92ede7ca"
+  },
+  "foodKeeperProducts": 661,
+  "reviewedProducts": 53,
+  "reviewedChineseNames": 103,
+  "dictionaryEntries": 482,
+  "directlyMatched": 51,
+  "matchedViaReviewedAliasOnly": 1,
+  "unmatched": 430,
+  "coveragePercent": 10.79,
+  "covered": [
+    "基围虾",
+    "鱿鱼",
+    "三文鱼",
+    "活虾",
+    "鲜虾",
+    "鸡蛋",
+    "黄油",
+    "酸奶",
+    "草莓",
+    "百香果",
+    "牛油果",
+    "奇异果",
+    "苹果",
+    "芒果",
+    "猪肉末",
+    "里脊肉",
+    "鸡胸肉",
+    "牛肉末",
+    "牛排",
+    "猪里脊肉",
+    "豆腐",
+    "老豆腐",
+    "大米",
+    "面粉",
+    "普通面粉",
+    "低筋面粉",
+    "高筋面粉",
+    "面包糠",
+    "中筋面粉",
+    "全麦面粉",
+    "北方大米",
+    "番茄",
+    "土豆",
+    "黄瓜",
+    "西兰花",
+    "茄子",
+    "包菜",
+    "胡萝卜",
+    "洋葱",
+    "菠菜",
+    "南瓜",
+    "芹菜",
+    "口蘑",
+    "小土豆",
+    "小番茄",
+    "豆芽",
+    "西葫芦",
+    "白洋葱",
+    "花菜",
+    "西蓝花",
+    "青茄子",
+    "黄洋葱"
+  ],
+  "examples": [
+    {
+      "id": 21,
+      "product": "Eggs · in shell",
+      "state": "生鲜带壳鸡蛋",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 3,
+          "max": 5,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "notRecommended",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "带壳鸡蛋不建议冷冻。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 27,
+      "product": "Milk · plain or flavored",
+      "state": "需冷藏的巴氏杀菌牛奶",
+      "storage": {
+        "chilled": {
+          "kind": "package",
+          "min": null,
+          "max": null,
+          "field": "Refrigerate",
+          "note": "请以包装标注为准。",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 3,
+          "max": 3,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 210,
+      "product": "Pies · pumpkin",
+      "state": "熟制南瓜派",
+      "storage": {
+        "ambient": {
+          "kind": "hours",
+          "min": 2,
+          "max": 2,
+          "field": "Pantry",
+          "note": "仅有入库日期，无法推算具体时刻。",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 1,
+          "max": 2,
+          "field": "Freeze",
+          "note": "熟制南瓜派。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 248,
+      "product": "Apples",
+      "state": "完整鲜苹果；冻存条目要求熟制，本表未采用",
+      "storage": {
+        "ambient": {
+          "kind": "weeks",
+          "min": 3,
+          "max": 3,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "weeks",
+          "min": 4,
+          "max": 6,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 250,
+      "product": "Avocados",
+      "state": "鲜果；未记录成熟度",
+      "storage": {
+        "ambient": {
+          "kind": "ripe",
+          "min": null,
+          "max": null,
+          "field": "Pantry",
+          "note": "常温放至成熟。",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 4,
+          "field": "Refrigerate",
+          "note": "仅适用于已经成熟的果实。",
+          "conditional": true
+        },
+        "frozen": {
+          "kind": "notRecommended",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "不建议冷冻。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 284,
+      "product": "Eggplant",
+      "state": "鲜茄子",
+      "storage": {
+        "ambient": {
+          "kind": "days",
+          "min": 1,
+          "max": 1,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "days",
+          "min": 4,
+          "max": 7,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 6,
+          "max": 8,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 338,
+      "product": "Rice · white or wild",
+      "state": "生干白米，不是熟米饭或糙米",
+      "storage": {
+        "ambient": {
+          "kind": "years",
+          "min": 2,
+          "max": 2,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 662,
+      "product": "Apple cider · fresh",
+      "state": "鲜无酒精苹果西打，非醋或酒",
+      "storage": {
+        "ambient": {
+          "kind": "days",
+          "min": 2,
+          "max": 3,
+          "field": "Pantry",
+          "note": "仅适用于鲜苹果西打。",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "weeks",
+          "min": 2,
+          "max": 3,
+          "field": "Refrigerate",
+          "note": "仅适用于鲜苹果西打。",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "indefinite",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "原资料未列固定期限。",
+          "conditional": false
+        }
+      }
+    }
+  ]
+}

@@ -45,6 +45,17 @@ export function addDays(dateStr, days) {
   return formatDate(date)
 }
 
+/** 按日历加月：目标月没有原日号时停在月底，例如 1 月 31 日加一月。 */
+export function addMonths(dateStr, months) {
+  const date = parseDate(dateStr)
+  const day = date.getDate()
+  // 从月初跳转，避免 Date 先把不存在的日号滚进下一个月。
+  date.setMonth(date.getMonth() + months, 1)
+  const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate()
+  date.setDate(Math.min(day, lastDay))
+  return formatDate(date)
+}
+
 /**
  * 取某日期所在周的周一
  * @param {Date|string} [date] 默认今天

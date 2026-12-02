@@ -61,7 +61,7 @@
 - **一周计划**：北京时间周一至周日；支持加菜、改份数和删除，过去日期仅查看。页内汇总两图：按品类统计不同主要食材种数，按烹饪方式统计计划份数，均包含过去日期。
 - **智能配菜**：避开家庭忌口，按未过期库存的命中种数优先，同等命中时工作日偏好简单菜。「一键填入」按家庭实际人数填充今天起空着的午餐和晚餐。
 - **采购清单**：按本周计划自动生成，计划变动后可自动刷新；保留按需购买、来源、改量、手动添加、删除、预览、复制和 PDF 导出。
-- **冰箱**：7 个品类折叠面板（水果/蔬菜/肉禽/蛋奶/水产/主食/其他，调味不纳入）；「按分类 / 按临期」双视图（≤3 天优先食用）；手动添加支持自由名称，保存时自动归类（字典/别名 → 关键词兜底 → 其他）。
+- **冰箱**：7 个品类折叠面板和「按临期」视图，单独呈现日期未设置的批次。点击整行编辑；添加时可选冷藏、冷冻或常温，包装日期优先。已审核食材提供 FoodKeeper 存放参考，未匹配不推算日期。
 - **我的**：查看家庭成员、户主和个人邀请码，支持加入其他家庭、设置忌口和常备调料。
 - **管理端**：菜谱管理、食材字典和用户管理。分类字典只读；管理员可搜索、删除普通账号，户主删除后由最早加入的剩余成员继任。
 - **通用能力**：动态路由 + 角色权限、401 并发去重并回登录页、统一响应与错误拦截、Express 路由 + 中间件 + MySQL 参数化 SQL/事务、手写 `deepClone`、ESLint flat + Prettier + husky/lint-staged。
@@ -113,7 +113,7 @@ pnpm build
 pnpm preview
 ```
 
-已有数据库时，先停止后端并备份。R9b 库按 `pnpm db:migrate:v21`、`pnpm db:migrate:v22`、`pnpm db:migrate:v23` 顺序执行；已升级到 V2-2 的库只运行 `pnpm db:migrate:v23`。V2-3 清理已下线的预算、单价、核算和支出数据，不重置现有家庭、计划、采购或冰箱。
+已有数据库时，先停止后端并备份。R9b 库按 `pnpm db:migrate:v21`、`pnpm db:migrate:v22`、`pnpm db:migrate:v23`、`pnpm db:migrate:v24` 顺序执行；已升级到 V2-3 的库只运行 `pnpm db:migrate:v24`。V2-4 不清库：旧冰箱日期保留在 `legacy_expires_at`，不自动当成包装日期或建议日期，编辑时可重新确认。
 
 **演示流程**：用 `family / 123456` 登录，选菜加入本周计划，在计划页查看汇总，再到采购页编辑、预览或导出清单。管理端用 `admin / 123456` 登录。
 
@@ -125,6 +125,7 @@ pnpm preview
 - 业务接口共 **49 个**，另有 `/api/health` 健康检查。接口统一响应 `{ code: 0, message: 'ok', data }`。业务校验失败返回 HTTP 200 + `code != 0`，未登录 401、无权限 403、不存在 404。
 - 种子数据可重复导入：`pnpm db:reset`（重建库）或 `pnpm db:seed`（仅清表重导）；刷新数据库后回到初始演示状态。
 - 演示数据含 2 个账号、一个单人家庭（常备调料 27 项）、上周计划 6 项和冰箱 13 条。
+- `pnpm foodkeeper:build` 使用本地归档的用户提供 FoodKeeper v128 JSON 与人工审核映射。原件不纳入版本库；已有构建产物可直接启动。覆盖统计及来源见构建报告，运行时不请求外站。存放参考不是安全保证，包装标注优先。
 
 > 数据构建脚本 `pnpm catalog:build` 仅在需要重新生成数据时使用，依赖本机外部数据源（HowToCook / cook，不在仓库内）；日常开发无需执行。构建产物在 `server/db/data/`，供 `pnpm db:seed` 导入。
 
@@ -227,7 +228,7 @@ server/
 | 字典 | `GET /categories`、`/ingredients` 查询与管理端 CRUD | 5 |
 | 一周计划 | `GET /plans`、`/plans/items` 增改删 | 4 |
 | 采购 | `GET /shopping`、`POST /shopping/generate`、`/shopping/items` 增改删 | 5 |
-| 冰箱 | `GET /pantry`（数组）、增 / 改 / 删 | 4 |
+| 冰箱 | `GET /pantry`（数组）、`GET /pantry/storage-advice`、增 / 改 / 删 | 5 |
 | 家庭设置 | `GET /family`、`PUT /family` | 2 |
 | 家庭协作 | `GET /family/members`、`POST /family/join` | 2 |
 | 用户管理 | `GET /admin/users`、`DELETE /admin/users/:id` | 2 |

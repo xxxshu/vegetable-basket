@@ -1,682 +1,627 @@
-<!--
-  冰箱（R6 重构；R6 整改：更名 + 折叠面板 + 不管理调味类）
-  - 双视图：按分类（7 个品类折叠面板，默认全部展开）/ 按临期（优先食用 ≤3 天、稍后食用 >3 天）
-  - 手动添加 / 编辑：名称 + 数量 + 单位（g/ml/个）+ 购买日 + 到期日；保存后按名称自动归入 7 个品类
-  - 冰箱只记录「家里有什么」，不参与采购清单抵扣；调味类食材不纳入冰箱（常备调料在家庭设置维护）
-  - 数据来自后端 /pantry 数组接口：一次取全量，前端按品类/临期自己分组渲染折叠面板
--->
 <script setup>
 import { computed, onMounted, reactive, ref, watch } from 'vue'
-import { Delete, EditPen } from '@element-plus/icons-vue'
+import { ArrowRight, Plus } from '@element-plus/icons-vue'
 
 import { getCategories } from '@/api/dict'
-import { createPantryItem, deletePantryItem, getPantry, updatePantryItem } from '@/api/pantry'
+import {
+  createPantryItem,
+  deletePantryItem,
+  getPantry,
+  getPantryStorageAdvice,
+  updatePantryItem,
+} from '@/api/pantry'
 import EmptyState from '@/components/EmptyState.vue'
-import { addDays, formatDate } from '@/utils/date'
+import { useDebounce } from '@/composables/useDebounce'
+import { STORAGE_METHODS, UNITS } from '@/utils/constants'
+import { getBeijingDate } from '@/utils/date'
 import { FOOD_CATEGORY_DISPLAY_ORDER, FOOD_CATEGORY_FALLBACK_NAMES } from '@/utils/foodCategory'
 
-// 冰箱单位：与后端校验保持一致；冰箱不参与采购换算，只保留三种常用单位
-const UNIT_OPTIONS = ['g', 'ml', '个']
-// 临期阈值：剩余 ≤3 天归入「优先食用」（含已过期/今天到期），与 S9 旧口径一致
 const EXPIRY_SOON_DAYS = 3
-// 手动添加时到期日默认顺延 7 天，用户仍可手动改
-const DEFAULT_SHELF_LIFE_DAYS = 7
-
-// 全量冰箱数据：7 个分类面板一次取回，前端自己分组，不再走 ProTable 分页
 const items = ref([])
-// 分类字典（type=ingredient）：面板标题优先用接口名称，管理端改名后这里跟着变
-const categoryNameMap = ref({})
-// 视图切换：category=按分类（默认），expiry=按临期
+const categoryNames = ref({})
 const viewMode = ref('category')
-// 首屏加载态：先显示骨架，避免加载瞬间闪一下「暂无食材」
 const loading = ref(true)
-
-/**
- * 单条冰箱食材的到期状态文案与标签颜色
- * 规则：已过期 / 今天到期 → danger；≤3 天 → warning（临期）；其余正常
- * @param {object} row 冰箱行（含 daysLeft）
- * @returns {{ text: string, type: string }} 标签文案与 Element Plus 标签类型
- */
-function statusOf(row) {
-  // 空值保护：极端情况下传入了空行，返回空标签避免模板报错
-  if (!row || row.daysLeft === undefined) return { text: '', type: 'info' }
-  // 已过期：显示逾期天数，红色提醒
-  if (row.daysLeft < 0) return { text: `已过期 ${-row.daysLeft} 天`, type: 'danger' }
-  // 今天到期：红色提醒
-  if (row.daysLeft === 0) return { text: '今天到期', type: 'danger' }
-  // 3 天内到期：橙色「临期」
-  if (row.daysLeft <= EXPIRY_SOON_DAYS)
-    return { text: `临期 · 剩 ${row.daysLeft} 天`, type: 'warning' }
-  // 其余正常：绿色剩余天数
-  return { text: `剩 ${row.daysLeft} 天`, type: 'success' }
+const failed = ref(false)
+const formRef = ref(null)
+const advice = ref(null)
+const adviceState = ref('idle')
+const drawer = reactive({ visible: false, id: null, busy: false, legacy: false, form: {} })
+const title = computed(() => (drawer.id === null ? '添加食材' : '编辑食材'))
+const formRules = {
+  name: [{ required: true, whitespace: true, message: '请输入食材名称', trigger: 'blur' }],
+  amount: [{ required: true, message: '请输入数量', trigger: 'change' }],
+  storageMethod: [{ required: true, message: '请选择存放方式', trigger: 'change' }],
+  boughtAt: [{ required: true, message: '请选择入库日期', trigger: 'change' }],
 }
 
-/**
- * 按分类视图的 7 个折叠面板数据
- * 顺序固定为（水果→蔬菜→肉禽→蛋奶→水产→主食→其他）；调味不纳入冰箱，不展示
- * 空分类也保留面板（显示「暂无」），保证分类视图结构稳定
- */
-const categoryCards = computed(() =>
-  FOOD_CATEGORY_DISPLAY_ORDER.map((categoryId) => {
-    // 该品类下的冰箱食材：接口已按到期日升序返回，这里过滤后顺序自然保持
-    const categoryItems = items.value.filter((item) => item.categoryId === categoryId)
+/** 将批次状态与日期来源一起转为清晰的行文案，不把空天数当成 0。 */
+const rows = computed(() =>
+  items.value.map((item) => {
+    // 无有效日期独立处理；有日期再判断逾期与临期。
+    const days = item.daysLeft
+    let status = '未设置'
+    let tone = 'info'
+    if (days !== null) {
+      if (days < 0) {
+        status = `已过期 ${-days} 天`
+        tone = 'danger'
+      } else if (days === 0) {
+        status = '今天到期'
+        tone = 'warning'
+      } else if (days <= EXPIRY_SOON_DAYS) {
+        status = `临期 · 剩 ${days} 天`
+        tone = 'warning'
+      } else {
+        status = `剩 ${days} 天`
+        tone = 'success'
+      }
+    }
+    // 包装日期和建议日期均出现于详情，但列表只显示生效来源。
+    const source = item.expirySource === 'package' ? '包装到期' : '建议食用'
     return {
-      key: `category-${categoryId}`,
-      // 标题优先用分类接口名称；接口失败时用本地兜底名称，避免面板标题空白
-      title:
-        categoryNameMap.value[categoryId] || FOOD_CATEGORY_FALLBACK_NAMES[categoryId] || '其他',
-      subtitle: '',
-      // 分类视图不需要额外视觉强调
-      variant: 'default',
-      items: categoryItems,
-      emptyText: '暂无',
+      ...item,
+      tone,
+      status,
+      dateText: item.effectiveExpiresAt ? `${source} ${item.effectiveExpiresAt}` : '到期日期未设置',
+      storageText: STORAGE_METHODS[item.storageMethod] || '存放方式未确认',
     }
   }),
 )
 
-/**
- * 按临期视图的两个折叠面板数据
- * - 优先食用：已过期 / 今天到期 / 剩余 ≤3 天（含过期，过期的会排在最前面）
- * - 稍后食用：剩余 >3 天
- */
-const expiryCards = computed(() => {
-  // 先按「≤3 天」分组：items 已按到期日升序，过滤后过期项自然排最前
-  const soonItems = items.value.filter((item) => item.daysLeft <= EXPIRY_SOON_DAYS)
-  // 剩余天数更大的稍后食用
-  const laterItems = items.value.filter((item) => item.daysLeft > EXPIRY_SOON_DAYS)
+/** 两种视图共享行模板，分组不改变接口给出的到期顺序。 */
+const cards = computed(() => {
+  // 保留七个分类，包括暂无库存的分类。
+  if (viewMode.value === 'category')
+    return FOOD_CATEGORY_DISPLAY_ORDER.map((id) => ({
+      key: `category-${id}`,
+      title: categoryNames.value[id] || FOOD_CATEGORY_FALLBACK_NAMES[id],
+      items: rows.value.filter((item) => item.categoryId === id),
+      emptyText: '暂无食材',
+    }))
+  // 未设置归其自己的分组，不参与天数比较。
   return [
     {
-      key: 'expiry-soon',
+      key: 'soon',
       title: '优先食用',
-      subtitle: `剩余 ${EXPIRY_SOON_DAYS} 天以内（含已过期）`,
-      variant: 'warning',
-      items: soonItems,
+      subtitle: '3 天内（含已过期）',
+      items: rows.value.filter(
+        (item) => item.daysLeft !== null && item.daysLeft <= EXPIRY_SOON_DAYS,
+      ),
       emptyText: '暂无需要优先食用的食材',
     },
     {
-      key: 'expiry-later',
+      key: 'later',
       title: '稍后食用',
-      subtitle: `剩余超过 ${EXPIRY_SOON_DAYS} 天`,
-      variant: 'normal',
-      items: laterItems,
-      emptyText: '暂无其他食材',
+      subtitle: '超过 3 天',
+      items: rows.value.filter((item) => item.daysLeft > EXPIRY_SOON_DAYS),
+      emptyText: '暂无稍后食用的食材',
+    },
+    {
+      key: 'unknown',
+      title: '日期未设置',
+      items: rows.value.filter((item) => item.daysLeft === null),
+      emptyText: '暂无日期未设置的食材',
     },
   ]
 })
 
-// 当前视图要渲染的折叠面板：两种视图共用同一套面板模板，只是分组口径不同
-const cards = computed(() =>
-  viewMode.value === 'category' ? categoryCards.value : expiryCards.value,
-)
-
-// 折叠面板展开项：默认全部展开（按分类 7 个品类面板）
-const expandedKeys = ref(FOOD_CATEGORY_DISPLAY_ORDER.map((categoryId) => `category-${categoryId}`))
-
-// 视图切换后面板 key 全变了：重置为当前视图的全部 key，保持「默认展开」
+const expandedKeys = ref(cards.value.map((panel) => panel.key))
+// 切换视图默认展开当前分组，原视图的 key 不污染新视图。
 watch(viewMode, () => {
-  expandedKeys.value = cards.value.map((card) => card.key)
+  expandedKeys.value = cards.value.map((panel) => panel.key)
 })
 
-// 手动添加 / 编辑弹窗状态：mode 区分新增与编辑；form 承载全部字段
-const dialog = reactive({
-  visible: false,
-  mode: 'create',
-  submitting: false,
-  form: {
-    name: '',
-    amount: 1,
-    unit: 'g',
-    boughtAt: '',
-    expireAt: '',
-  },
-})
-
-// 弹窗标题：新增/编辑两种文案
-const dialogTitle = computed(() => (dialog.mode === 'create' ? '手动添加食材' : '编辑食材'))
-
-// 表单校验：名称与购买日必填；数量用输入框的 min=1 + 保存前二次校验兜底
-const formRules = {
-  name: [{ required: true, message: '请输入食材名称', trigger: 'blur' }],
-  amount: [{ required: true, message: '请输入数量', trigger: 'change' }],
-  boughtAt: [{ required: true, message: '请选择购买日期', trigger: 'change' }],
-}
-
-// 表单实例：保存前调用 validate()
-const formRef = ref(null)
-// 编辑中的冰箱行 id：新增时为 null，保存时据此决定调 create 还是 update
-let editingId = null
-
-// 购买日期变化：新增模式下自动把到期日顺延 7 天；
-// 编辑模式不覆盖（用户可能已经手动改过到期日）
-watch(
-  () => dialog.form.boughtAt,
-  (boughtAt) => {
-    // 只处理「新增 + 已选日期」的场景
-    if (dialog.mode !== 'create' || !boughtAt) return
-    // 到期日 = 购买日 + 默认保质期，用户之后仍可改
-    dialog.form.expireAt = addDays(boughtAt, DEFAULT_SHELF_LIFE_DAYS)
-  },
-)
-
-/**
- * 拉取冰箱数据与分类字典
- * 副作用：更新 items / categoryNameMap / loading；请求失败由 request 拦截器统一提示
- */
+/** 拉取列表；失败与空冰箱是两个状态，保留明确的重试入口。 */
 async function loadData() {
   loading.value = true
+  failed.value = false
   try {
-    // 并行请求：冰箱列表用于分组，分类字典用于面板标题
-    const [pantryList, categoryList] = await Promise.all([
+    // 分类字典失败时仍可用本地标题显示真实库存。
+    const [list, categories] = await Promise.all([
       getPantry(),
-      getCategories({ type: 'ingredient' }),
+      getCategories({ type: 'ingredient' }).catch(() => []),
     ])
-    // 冰箱数组按接口返回顺序使用（已按到期日升序）
-    items.value = pantryList
-    // 分类 id → 名称映射，面板标题从这里取
-    categoryNameMap.value = Object.fromEntries(categoryList.map((item) => [item.id, item.name]))
+    items.value = list
+    categoryNames.value = Object.fromEntries(categories.map(({ id, name }) => [id, name]))
   } catch {
-    // 失败时保持空列表，页面会落到空态，不会卡在加载骨架
-    items.value = []
+    failed.value = true
   } finally {
     loading.value = false
   }
 }
 
-/** 打开「手动添加」弹窗：重置表单，购买日=今天、到期日=今天+7 天 */
+/** 新增只预填冷藏和北京当天，留空包装日期。 */
 function openCreate() {
-  editingId = null
-  dialog.mode = 'create'
-  // 统一以 YYYY-MM-DD 字符串在页面/接口间传递，避免时区偏移
-  const today = formatDate(new Date())
-  dialog.form = {
+  drawer.id = null
+  drawer.legacy = false
+  drawer.form = {
     name: '',
     amount: 1,
     unit: 'g',
-    boughtAt: today,
-    expireAt: addDays(today, DEFAULT_SHELF_LIFE_DAYS),
+    storageMethod: 'chilled',
+    boughtAt: getBeijingDate(),
+    packageExpiresAt: null,
   }
-  dialog.visible = true
+  drawer.visible = true
 }
 
-/**
- * 打开编辑弹窗：回填当前冰箱行（名称也允许改，保存后按新名称重新归类）
- * @param {object} row 当前冰箱行
- */
+/** 编辑只回填所选批次；旧存放方式不猜，要求用户确认。 */
 function openEdit(row) {
-  editingId = row.id
-  dialog.mode = 'edit'
-  dialog.form = {
+  drawer.id = row.id
+  drawer.legacy = row.hasLegacyExpiry && !row.storageMethod
+  drawer.form = {
     name: row.name,
     amount: row.amount,
     unit: row.unit,
+    storageMethod: row.storageMethod,
     boughtAt: row.boughtAt,
-    expireAt: row.expireAt,
+    packageExpiresAt: row.packageExpiresAt,
   }
-  dialog.visible = true
+  drawer.visible = true
 }
 
-/**
- * 保存冰箱食材（新增或编辑）
- * 副作用：调接口成功后关闭弹窗、刷新列表并提示自动归类结果
- */
-async function handleSubmit() {
-  // 表单基础校验（Element Plus 会滚动到第一个错误项）
-  const valid = await formRef.value?.validate().catch(() => false)
-  if (!valid) return
-
-  // 名称二次校验：防止用户输入纯空格绕过 required
-  const name = dialog.form.name.trim()
-  if (!name) {
-    ElMessage.warning('请输入食材名称')
-    return
-  }
-  // 数量二次校验：输入框 min=1，但手动输入仍可能被清空
-  if (!(Number(dialog.form.amount) > 0)) {
-    ElMessage.warning('数量必须大于 0')
-    return
-  }
-
-  dialog.submitting = true
+/** 防抖预览：只有最新表单的响应可以更新建议。 */
+const preview = useDebounce(async (params, isCurrent) => {
   try {
-    // 到期日为空时不传，交给后端按「购买日 + 字典保质期（默认 7 天）」兜底
-    const payload = {
-      name,
-      amount: dialog.form.amount,
-      unit: dialog.form.unit,
-      boughtAt: dialog.form.boughtAt,
-      expireAt: dialog.form.expireAt || undefined,
+    // 慢请求可能在用户切换批次或关闭之后返回。
+    const result = await getPantryStorageAdvice(params)
+    if (isCurrent()) {
+      advice.value = result
+      adviceState.value = 'ready'
     }
-    // 新增与编辑走不同接口，返回的都是最新冰箱行（含自动归类后的 categoryName）
-    const saved =
-      dialog.mode === 'create'
-        ? await createPantryItem(payload)
-        : await updatePantryItem(editingId, payload)
-    // 提示里带上自动归类结果，让「保存后自动落面板」一眼可见
-    ElMessage.success(
-      dialog.mode === 'create' ? `已添加，自动归入「${saved.categoryName}」` : '已更新',
-    )
-    dialog.visible = false
-    // 刷新全量列表：新增/改名后分类面板要跟着变
-    await loadData()
   } catch {
-    // 失败提示由请求层统一弹出，这里只负责解除 loading
-  } finally {
-    dialog.submitting = false
+    // 建议请求失败不锁住原表单；保存仍由后端重新算参考日期。
+    if (isCurrent()) adviceState.value = 'failed'
   }
-}
+})
 
-/**
- * 删除冰箱食材：二次确认 → 调接口 → 刷新列表
- * @param {object} row 当前冰箱行
- */
-async function handleDelete(row) {
-  const confirmed = await ElMessageBox.confirm(`确定删除「${row.name}」这条记录吗？`, '删除确认', {
-    type: 'warning',
-    confirmButtonText: '删除',
-    cancelButtonText: '取消',
-  })
-    .then(() => true)
-    .catch(() => false)
-  // 用户点了取消：直接返回
-  if (!confirmed) return
+watch(
+  () => [drawer.visible, drawer.form.name, drawer.form.storageMethod, drawer.form.boughtAt],
+  ([visible, name, storageMethod, boughtAt], _, onCleanup) => {
+    let active = true
+    // 清理旧建议和排队请求；已经发出的旧响应会被 active 丢弃。
+    advice.value = null
+    adviceState.value = 'idle'
+    onCleanup(() => {
+      active = false
+      preview.cancel()
+    })
+    if (!visible || !name?.trim() || !storageMethod || !boughtAt || boughtAt > getBeijingDate())
+      return
+    adviceState.value = 'loading'
+    preview.run({ name: name.trim(), storageMethod, boughtAt }, () => active)
+  },
+)
 
+/** 保存当前表单，成功后重新拉批次与日期；没有包装日期时显式传 null。 */
+async function save() {
+  if (drawer.busy) return
+  drawer.busy = true
   try {
-    await deletePantryItem(row.id)
-    ElMessage.success('已删除')
-    // 删除后重新拉取，分类面板计数与临期分组同步更新
+    // 校验和提交占用同一忙碌态，防止双击重复新增。
+    if (!(await formRef.value?.validate().catch(() => false))) return
+    const { name, ...fields } = drawer.form
+    const payload = { ...fields, packageExpiresAt: fields.packageExpiresAt || null }
+    const creating = drawer.id === null
+    const saved = creating
+      ? await createPantryItem({ ...payload, name: name.trim() })
+      : await updatePantryItem(drawer.id, payload)
+    ElMessage.success(
+      creating
+        ? saved.merged
+          ? '已合并到同一批次'
+          : `已添加至「${saved.categoryName}」`
+        : '已保存',
+    )
+    drawer.visible = false
     await loadData()
   } catch {
-    // 失败提示由请求层统一弹出
+    // 请求层负责错误提示，保留表单便于改正。
+  } finally {
+    drawer.busy = false
   }
 }
 
-// 页面挂载：拉取冰箱数据 + 分类字典
+/** 二次确认后仅移除当前批次，取消时保持原抽屉。 */
+async function removeItem() {
+  if (drawer.busy || drawer.id === null) return
+  drawer.busy = true
+  try {
+    await ElMessageBox.confirm(`删除「${drawer.form.name}」的这一个批次？`, '删除食材', {
+      type: 'warning',
+      confirmButtonText: '删除',
+      cancelButtonText: '取消',
+    })
+    await deletePantryItem(drawer.id)
+    ElMessage.success('已删除')
+    drawer.visible = false
+    await loadData()
+  } catch {
+    // 确认取消或请求失败时均保留原批次与表单。
+  } finally {
+    drawer.busy = false
+  }
+}
+
 onMounted(loadData)
 </script>
 
 <template>
-  <!-- R6 整改：页面更名「冰箱」 -->
+  <!-- 冰箱保留原有分类／临期入口，添加始终可达。 -->
   <section class="pantry-page">
-    <!-- 页头由本页拥有：标题与原 extra 操作保持对应 -->
     <header class="page-heading">
       <h1 class="page-title">冰箱</h1>
-      <!-- 右上角：视图切换 + 手动添加入口 -->
       <div class="page-actions">
-        <!-- 视图切换：按分类（7 个品类折叠面板）/ 按临期（优先食用 + 稍后食用） -->
-        <el-radio-group v-model="viewMode" size="small">
+        <el-radio-group v-model="viewMode" size="small" aria-label="冰箱分组方式">
           <el-radio-button value="category">按分类</el-radio-button>
           <el-radio-button value="expiry">按临期</el-radio-button>
         </el-radio-group>
-        <el-button type="primary" @click="openCreate">手动添加</el-button>
+        <el-button type="primary" :icon="Plus" @click="openCreate">添加食材</el-button>
       </div>
     </header>
 
-    <!-- 加载中：骨架屏占位，避免先闪一下空态 -->
-    <div v-if="loading" class="pantry__loading">
-      <el-skeleton animated :rows="4" />
-    </div>
-
-    <!-- 冰箱为空：引导手动添加 -->
+    <!-- 加载、失败与空态分开呈现。 -->
+    <el-skeleton v-if="loading" animated :rows="4" />
+    <EmptyState
+      v-else-if="failed"
+      description="冰箱加载失败"
+      action-text="重试"
+      @action="loadData"
+    />
     <EmptyState
       v-else-if="!items.length"
-      description="冰箱还是空的，先把家里现有的食材记下来吧"
-      action-text="手动添加"
+      description="冰箱还没有食材"
+      action-text="添加食材"
       @action="openCreate"
     />
-
-    <!-- 折叠面板：分类视图 7 个面板、临期视图 2 个面板；默认全部展开 -->
-    <el-collapse
-      v-else
-      v-model="expandedKeys"
-      class="pantry__collapse"
-      :class="`pantry__collapse--${viewMode}`"
-    >
+    <el-collapse v-else v-model="expandedKeys" class="pantry-groups">
+      <!-- 每组保留独立折叠标题、数量和空态。 -->
       <el-collapse-item v-for="panel in cards" :key="panel.key" :name="panel.key">
-        <!-- 面板头：分类名 / 分组名 + 临期说明 + 条目数 -->
         <template #title>
-          <div class="pantry-panel__head">
-            <div class="pantry-panel__title-group">
-              <span
-                class="pantry-panel__title"
-                :class="{ 'pantry-panel__title--warning': panel.variant === 'warning' }"
-              >
-                {{ panel.title }}
-              </span>
-              <!-- 临期视图才有副标题（说明分组口径） -->
-              <span v-if="panel.subtitle" class="pantry-panel__subtitle">
-                {{ panel.subtitle }}
-              </span>
-            </div>
-            <span class="pantry-panel__count">{{ panel.items.length }} 项</span>
-          </div>
+          <span class="panel-heading">
+            <strong>{{ panel.title }}</strong>
+            <small v-if="panel.subtitle">{{ panel.subtitle }}</small>
+            <small class="panel-count">{{ panel.items.length }} 项</small>
+          </span>
         </template>
-
-        <!-- 空分类 / 空分组：保留面板但提示暂无，保证视图结构稳定 -->
-        <p v-if="!panel.items.length" class="pantry-panel__empty">{{ panel.emptyText }}</p>
-
-        <!-- 冰箱食材条目：第一行名称/数量，第二行到期状态 + 圆形图标操作按钮 -->
-        <ul v-else class="pantry-panel__list">
-          <li v-for="row in panel.items" :key="row.id" class="pantry-item">
-            <!-- 第一行：食材名（左）+ 数量展示（右） -->
-            <div class="pantry-item__main">
-              <span class="pantry-item__name">{{ row.name }}</span>
-              <span class="pantry-item__amount">{{ row.display }}</span>
-            </div>
-            <!-- 第二行：左侧到期状态与日期，右侧编辑/删除圆形图标按钮（沿用采购清单的按钮样式） -->
-            <div class="pantry-item__meta">
-              <div class="pantry-item__status">
-                <el-tag :type="statusOf(row).type" size="small" effect="plain">
-                  {{ statusOf(row).text }}
-                </el-tag>
-                <span class="pantry-item__date">到期 {{ row.expireAt }}</span>
-              </div>
-              <div class="pantry-item__actions">
-                <el-button
-                  type="primary"
-                  plain
-                  circle
-                  title="编辑"
-                  aria-label="编辑"
-                  :icon="EditPen"
-                  @click="openEdit(row)"
-                />
-                <el-button
-                  type="danger"
-                  plain
-                  circle
-                  title="删除"
-                  aria-label="删除"
-                  :icon="Delete"
-                  @click="handleDelete(row)"
-                />
-              </div>
-            </div>
+        <p v-if="!panel.items.length" class="panel-empty">{{ panel.emptyText }}</p>
+        <ul v-else class="batch-list">
+          <!-- 整行是原生按钮，键盘可打开；不在行内放编辑、删除按钮。 -->
+          <li v-for="row in panel.items" :key="row.id">
+            <button type="button" class="batch-row" aria-haspopup="dialog" @click="openEdit(row)">
+              <span class="batch-name">{{ row.name }}</span>
+              <span class="batch-amount">{{ row.display }}</span>
+              <el-icon class="batch-arrow" aria-hidden="true"><ArrowRight /></el-icon>
+              <span class="batch-meta">
+                <strong class="batch-status" :class="`batch-status--${row.tone}`">{{
+                  row.status
+                }}</strong>
+                <span>{{ row.storageText }}</span>
+                <span v-if="row.effectiveExpiresAt">{{ row.dateText }}</span>
+              </span>
+            </button>
           </li>
         </ul>
       </el-collapse-item>
     </el-collapse>
 
-    <!-- 手动添加 / 编辑弹窗 -->
-    <el-dialog v-model="dialog.visible" :title="dialogTitle" width="min(520px, 92vw)">
-      <el-form ref="formRef" :model="dialog.form" :rules="formRules" label-width="88px">
-        <!-- 食材名称：自由输入，保存时由后端自动归类 -->
+    <!-- 一个底部抽屉承载创建和编辑，内容区滚动而操作按钮固定可达。 -->
+    <el-drawer
+      v-model="drawer.visible"
+      :title="title"
+      direction="btt"
+      size="min(90%, 690px)"
+      append-to-body
+      class="pantry-drawer"
+      destroy-on-close
+      :close-on-click-modal="!drawer.busy"
+      :close-on-press-escape="!drawer.busy"
+      :show-close="!drawer.busy"
+    >
+      <el-form
+        ref="formRef"
+        :model="drawer.form"
+        :rules="formRules"
+        label-position="top"
+        :disabled="drawer.busy"
+        @submit.prevent="save"
+      >
+        <!-- 已存在批次的食材身份不能在编辑时被替换。 -->
         <el-form-item label="食材名称" prop="name">
           <el-input
-            v-model="dialog.form.name"
+            v-model="drawer.form.name"
+            :readonly="drawer.id !== null"
             maxlength="20"
-            show-word-limit
-            placeholder="例如：番茄、鸡蛋、苹果"
+            placeholder="例如：苹果"
           />
-          <p class="pantry-dialog__help">
-            保存后按名称自动归入 7 个品类（调味类不纳入冰箱），识别不了归入「其他」
+        </el-form-item>
+        <!-- 数量与单位配对；各自有可见标签且单位不能隐式换算。 -->
+        <div class="pantry-form-pair">
+          <el-form-item label="数量" prop="amount">
+            <el-input-number
+              v-model="drawer.form.amount"
+              :min="1"
+              :max="4294967295"
+              :precision="0"
+              controls-position="right"
+            />
+          </el-form-item>
+          <el-form-item label="单位" prop="unit">
+            <el-select v-model="drawer.form.unit">
+              <el-option v-for="unit in UNITS" :key="unit" :label="unit" :value="unit" />
+            </el-select>
+          </el-form-item>
+        </div>
+        <!-- 不知道旧存放方式时，明确保留未确认而不是默认推断。 -->
+        <el-form-item label="存放方式" prop="storageMethod">
+          <el-radio-group v-model="drawer.form.storageMethod" aria-label="存放方式">
+            <el-radio-button
+              v-for="(label, method) in STORAGE_METHODS"
+              :key="method"
+              :value="method"
+              >{{ label }}</el-radio-button
+            >
+          </el-radio-group>
+          <p v-if="drawer.legacy" class="form-note">
+            旧记录的到期来源未确认。请选择实际存放方式，并按包装重新确认日期。
           </p>
         </el-form-item>
-
-        <!-- 数量 + 单位：单位下拉只有 g / ml / 个 -->
-        <el-form-item label="数量" prop="amount">
-          <div class="pantry-dialog__qty">
-            <el-input-number
-              v-model="dialog.form.amount"
-              :min="1"
-              :precision="0"
-              :step="1"
-              class="pantry-dialog__number"
+        <!-- 日期控件按本地日历输入，提交 YYYY-MM-DD，不向用户索要生产日期。 -->
+        <div class="pantry-form-pair pantry-form-pair--dates">
+          <el-form-item label="入库日期" prop="boughtAt">
+            <el-date-picker
+              v-model="drawer.form.boughtAt"
+              type="date"
+              value-format="YYYY-MM-DD"
+              placeholder="选择日期"
+              :clearable="false"
             />
-            <el-select v-model="dialog.form.unit" class="pantry-dialog__unit">
-              <el-option v-for="unit in UNIT_OPTIONS" :key="unit" :label="unit" :value="unit" />
-            </el-select>
-          </div>
-        </el-form-item>
-
-        <!-- 购买日期：默认今天，改动后新增模式会自动顺延到期日 -->
-        <el-form-item label="购买日期" prop="boughtAt">
-          <el-date-picker
-            v-model="dialog.form.boughtAt"
-            type="date"
-            value-format="YYYY-MM-DD"
-            placeholder="选择购买日期"
-            class="pantry-dialog__date"
-          />
-        </el-form-item>
-
-        <!-- 到期日期：默认购买日 + 7 天，可手动调整 -->
-        <el-form-item label="到期日期">
-          <el-date-picker
-            v-model="dialog.form.expireAt"
-            type="date"
-            value-format="YYYY-MM-DD"
-            placeholder="默认购买日期 + 7 天"
-            class="pantry-dialog__date"
-          />
-        </el-form-item>
+          </el-form-item>
+          <el-form-item label="包装到期日（选填）" prop="packageExpiresAt">
+            <el-date-picker
+              v-model="drawer.form.packageExpiresAt"
+              type="date"
+              value-format="YYYY-MM-DD"
+              placeholder="未设置"
+            />
+          </el-form-item>
+        </div>
+        <!-- 建议和包装日期始终分开；无定量依据不显示日期。 -->
+        <section class="storage-advice" aria-live="polite" aria-label="存放建议">
+          <h3>存放建议</h3>
+          <p v-if="adviceState === 'loading'">正在核对存放建议…</p>
+          <p v-else-if="adviceState === 'failed'">暂时无法加载存放建议。</p>
+          <template v-else-if="advice">
+            <p>{{ advice.text }}</p>
+            <p v-if="advice.note" class="form-note">{{ advice.note }}</p>
+            <p v-if="advice.suggestedAt">
+              建议食用日期：<strong>{{ advice.suggestedAt }}</strong>
+            </p>
+            <p v-if="advice.ruleSource" class="form-note">
+              FoodKeeper v128 · {{ advice.state }}。仅供存放参考，以包装标注为准。
+            </p>
+          </template>
+          <p v-else class="form-note">待确认食材名称、实际存放方式和入库日期。</p>
+        </section>
       </el-form>
-
+      <!-- 单列移动端也能触及保存；破坏性操作独立在左侧。 -->
       <template #footer>
-        <el-button @click="dialog.visible = false">取消</el-button>
-        <el-button type="primary" :loading="dialog.submitting" @click="handleSubmit">
-          保存
-        </el-button>
+        <div class="drawer-actions">
+          <el-button
+            v-if="drawer.id !== null"
+            type="danger"
+            plain
+            :disabled="drawer.busy"
+            @click="removeItem"
+            >删除</el-button
+          >
+          <el-button type="primary" :loading="drawer.busy" @click="save">{{
+            drawer.id === null ? '加入冰箱' : '保存'
+          }}</el-button>
+        </div>
       </template>
-    </el-dialog>
+    </el-drawer>
   </section>
 </template>
 
 <style scoped lang="scss">
-// 加载骨架：面板区域内留白，避免贴边
-.pantry__loading {
-  padding: $spacing-sm 0;
-}
+@use '@/styles/variables' as *;
 
-// 折叠面板容器：网格排布让面板并排（桌面 3 列 / 平板 2 列 / 手机 1 列），不再每个面板独占一行
-.pantry__collapse {
+// 分类面板沿用任务页的白底与等边距，避免最后一行被拉长。
+.pantry-groups {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
-  gap: $spacing-md;
-  // 面板高度不拉平：内容少的面板不被强行撑高，减少空白
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: start;
-  // 去掉 Element Plus 默认的上下边框，用面板自身的描边区分
-  border-top: none;
-  border-bottom: none;
+  gap: $spacing-md;
+  border: 0;
 }
 
-// 按临期视图固定 2 列：只有两个面板，避免第 3 列留空（分类视图自动 3 列）
-.pantry__collapse--expiry {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-// 手机：面板单列铺满，间距收窄
-@media (max-width: $bp-mobile) {
-  .pantry__collapse {
-    grid-template-columns: 1fr;
-    gap: $spacing-sm;
-  }
-}
-
-// 单个折叠面板：描边圆角，内容不溢出
-.pantry__collapse :deep(.el-collapse-item) {
+// 面板只有一个外框，内部通过细分隔线组织信息。
+.pantry-groups :deep(.el-collapse-item) {
   overflow: hidden;
-  background-color: $bg-white;
   border: 1px solid $border-color-light;
   border-radius: $radius-md;
+  background: $bg-white;
 }
 
-// 去掉面板默认分隔线：改用每个面板自己的描边区分
-.pantry__collapse :deep(.el-collapse-item__header),
-.pantry__collapse :deep(.el-collapse-item__wrap) {
-  border-bottom: none;
-}
-
-// 分组标题和食材共用白底，以边线与字重区分层次
-.pantry__collapse :deep(.el-collapse-item__header) {
-  height: auto;
-  min-height: 52px;
+// 与条目保持相同的水平边缘。
+.pantry-groups :deep(.el-collapse-item__header) {
   padding: 0 $spacing-md;
-  background-color: $bg-white;
-  border-bottom: 1px solid $border-color-light;
 }
 
-// 面板内容：去掉 Element Plus 默认底部留白，间距交给每个条目
-.pantry__collapse :deep(.el-collapse-item__content) {
+// 内边距由条目本身负责，空分组也遵循同一基线。
+.pantry-groups :deep(.el-collapse-item__content) {
   padding-bottom: 0;
 }
 
-// 面板头：左侧标题 + 右侧条目数；header 本身是 flex，标题区撑满剩余宽度
-.pantry-panel__head {
+// 标题占据箭头左侧空间，计数靠右，辅助信息允许换行。
+.panel-heading {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: $spacing-sm;
-  width: 100%;
-  min-width: 0;
+  align-items: baseline;
+  flex-wrap: wrap;
+  flex: 1;
+  gap: 0 $spacing-sm;
+  padding-right: $spacing-sm;
 }
 
-// 标题组：标题与副标题同一行（空间不够时自动换行）
-.pantry-panel__title-group {
+// 副标题和计数服从标题层级，但保留可读对比。
+.panel-heading small,
+.panel-empty {
+  color: $text-secondary;
+}
+
+// 计数贴近展开指示，不挤压标题。
+.panel-count {
+  margin-left: auto;
+}
+
+// 空分类直接陈述状态。
+.panel-empty {
+  padding: $spacing-sm $spacing-md;
+}
+
+// 批次用信息行排列，不引入嵌套卡片或项目符号。
+.batch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+// 只给相邻批次加分界，保持整行可点。
+.batch-list li + li {
+  border-top: 1px solid $border-color-light;
+}
+
+// 两行网格让名称、数量和右箭头在批次间对齐。
+.batch-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: $spacing-xs $spacing-sm;
+  width: 100%;
+  padding: $spacing-sm $spacing-md;
+  border: 0;
+  background: $bg-white;
+  color: $text-primary;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+// 点击反馈和键盘焦点作用于整条记录。
+.batch-row:hover {
+  background: $bg-page;
+}
+.batch-row:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: -3px;
+}
+
+// 长食材名换行，数量仍完整靠右显示。
+.batch-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.batch-amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.batch-arrow {
+  color: $text-secondary;
+}
+
+// 日期来源和实际存放方式在窄屏可换行且不会撑出面板。
+.batch-meta {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px $spacing-sm;
-  min-width: 0;
+  gap: $spacing-xs $spacing-sm;
+  align-items: center;
+  color: $text-secondary;
+  font-size: $font-size-xs;
 }
 
-// 面板标题：分类名 / 分组名
-.pantry-panel__title {
-  font-size: $font-size-md;
+// Teleport 后仍明确限定到冰箱底部抽屉，桌面居中、手机全宽。
+:global(.pantry-drawer.el-drawer) {
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+
+// 覆盖组件默认标题间距，给窄屏表单和建议区腾出首屏空间。
+:global(.pantry-drawer .el-drawer__header) {
+  margin-bottom: 0;
+}
+
+// 临期与逾期有显式文字和语义色，不依赖标签主题的透明背景。
+.batch-status {
   font-weight: 600;
-  color: $text-primary;
 }
-
-// 优先食用面板：标题用提醒橙，和普通分类面板区分
-.pantry-panel__title--warning {
+.batch-status--warning {
   color: $color-accent;
 }
-
-// 分组副标题：临期视图说明分组口径
-.pantry-panel__subtitle {
-  font-size: $font-size-xs;
-  color: $text-secondary;
+.batch-status--danger {
+  color: $color-danger;
 }
 
-// 条目数：弱化小字
-.pantry-panel__count {
-  flex-shrink: 0;
-  font-size: $font-size-xs;
-  color: $text-secondary;
+// 表单两字段等宽，保持日期以及数字不越界。
+.pantry-form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $spacing-sm;
+}
+.pantry-form-pair :deep(.el-input-number),
+.pantry-form-pair :deep(.el-date-editor) {
+  width: 100%;
 }
 
-// 空分类提示：左右留出与条目一致的内边距
-.pantry-panel__empty {
-  padding: $spacing-md;
-  font-size: $font-size-sm;
-  color: $text-placeholder;
-  text-align: center;
-}
-
-// 条目列表
-.pantry-panel__list {
-  display: flex;
-  flex-direction: column;
-}
-
-// 单条冰箱食材：两行结构（名称/数量 + 状态/操作），左右内边距避免文字贴边框
-.pantry-item {
-  display: flex;
-  flex-direction: column;
-  gap: $spacing-xs;
+// 参考信息和表单分组，不使用强警示色暗示安全承诺。
+.storage-advice {
   padding: $spacing-sm $spacing-md;
-  border-bottom: 1px solid $border-color-light;
+  border: 1px solid $border-color-light;
+  border-radius: $radius-sm;
+  background: $bg-page;
+  color: $text-regular;
+}
+.storage-advice h3 {
+  margin-bottom: $spacing-xs;
+  font-size: $font-size-base;
+  color: $text-primary;
+}
+.storage-advice p + p {
+  margin-top: $spacing-xs;
+}
+.form-note {
+  color: $text-secondary;
+  font-size: $font-size-xs;
+  line-height: 1.5;
+}
 
-  // 最后一条：去掉分隔线，保留底部内边距
-  &:last-child {
-    padding-bottom: $spacing-md;
-    border-bottom: none;
+// 保存贴右，删除只在编辑时出现且与保存分开。
+.drawer-actions {
+  display: flex;
+  gap: $spacing-sm;
+}
+.drawer-actions .el-button--primary {
+  margin-left: auto;
+  min-width: 110px;
+}
+
+@media (max-width: $bp-tablet) {
+  // 中等宽度留足每组两行内容的空间。
+  .pantry-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-// 第一行：名称与数量两端对齐
-.pantry-item__main {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: $spacing-sm;
-}
-
-// 食材名：过长时省略，避免撑破面板
-.pantry-item__name {
-  min-width: 0;
-  overflow: hidden;
-  font-size: $font-size-base;
-  color: $text-primary;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-// 数量：弱化颜色，与名称区分
-.pantry-item__amount {
-  flex-shrink: 0;
-  font-size: $font-size-sm;
-  color: $text-regular;
-}
-
-// 第二行：左侧到期状态/日期，右侧图标操作按钮
-.pantry-item__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: $spacing-xs $spacing-sm;
-}
-
-// 到期状态与日期：同一行排列
-.pantry-item__status {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $spacing-xs;
-}
-
-// 到期日期：小字辅助信息
-.pantry-item__date {
-  font-size: $font-size-xs;
-  color: $text-secondary;
-}
-
-// 操作按钮组：编辑/删除圆形图标按钮，右对齐
-.pantry-item__actions {
-  display: flex;
-  align-items: center;
-  gap: $spacing-xs;
-}
-
-// 弹窗说明文字：独占一行的小字
-.pantry-dialog__help {
-  width: 100%;
-  margin-top: $spacing-xs;
-  font-size: $font-size-xs;
-  line-height: 1.4;
-  color: $text-secondary;
-}
-
-// 数量与单位同一行
-.pantry-dialog__qty {
-  display: flex;
-  align-items: center;
-  gap: $spacing-sm;
-  width: 100%;
-}
-
-// 数量输入框：固定宽度
-.pantry-dialog__number {
-  width: 150px;
-}
-
-// 单位下拉：固定宽度
-.pantry-dialog__unit {
-  width: 90px;
-}
-
-// 日期控件：占满整行
-.pantry-dialog__date {
-  width: 100%;
+@media (max-width: $bp-mobile) {
+  // 手机用一列；日期上下排确保中文标签和完整日期可读。
+  .pantry-groups {
+    grid-template-columns: 1fr;
+    gap: $spacing-sm;
+  }
+  .pantry-form-pair--dates {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
 }
 </style>

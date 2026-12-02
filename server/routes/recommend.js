@@ -27,8 +27,9 @@ router.post('/recommend', authenticate, requireFamily, async (req, res, next) =>
       getFamilySettings(familyId),
       getIngredientMap(),
       pool.query(
-        `SELECT ingredient_id, name, amount, expire_at FROM pantry_items
-         WHERE family_id = ? AND amount > 0 AND (expire_at IS NULL OR expire_at >= ?)`,
+        `SELECT ingredient_id, name, amount, COALESCE(package_expires_at, suggested_at) AS effective_expires_at
+         FROM pantry_items WHERE family_id = ? AND amount > 0
+         AND (COALESCE(package_expires_at, suggested_at) IS NULL OR COALESCE(package_expires_at, suggested_at) >= ?)`,
         [familyId, today],
       ),
     ])
@@ -53,7 +54,7 @@ router.post('/recommend', authenticate, requireFamily, async (req, res, next) =>
           ingredientId: row.ingredient_id,
           name: row.name,
           amount: row.amount,
-          expireAt: row.expire_at,
+          expireAt: row.effective_expires_at,
         })),
         preferences: family.preferences,
         today,

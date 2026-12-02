@@ -10,6 +10,7 @@ import { addDays, getBeijingDate, getWeekStart } from '../../src/utils/date.js'
 import { pool } from './pool.js'
 import { withInviteCode } from '../utils/invite.js'
 import { hashPassword } from '../utils/password.js'
+import { getStorageAdvice } from '../utils/pantry.js'
 
 // 数据目录：server/db/data（R0 构建产物，已提交仓库）
 const DATA_DIR = fileURLToPath(new URL('./data/', import.meta.url))
@@ -44,19 +45,19 @@ const LAST_WEEK_PLAN_ITEMS = [
 
 // 演示冰箱 13 条（R6 口径：7 个非调味品类，调味类不纳入冰箱）
 const PANTRY_SEED = [
-  { name: '番茄', amount: 600, unit: 'g', expireInDays: 5 },
-  { name: '土豆', amount: 800, unit: 'g', expireInDays: 20 },
-  { name: '鸡蛋', amount: 6, unit: '个', expireInDays: 25 },
-  { name: '黄瓜', amount: 300, unit: 'g', expireInDays: 2 },
-  { name: '青椒', amount: 200, unit: 'g', expireInDays: 6 },
-  { name: '洋葱', amount: 300, unit: 'g', expireInDays: 15 },
-  { name: '猪五花', amount: 500, unit: 'g', expireInDays: 3 },
-  { name: '里脊肉', amount: 400, unit: 'g', expireInDays: 2 },
-  { name: '鲈鱼', amount: 500, unit: 'g', expireInDays: 2 },
-  { name: '大米', amount: 2000, unit: 'g', expireInDays: 150 },
-  { name: '豆腐', amount: 2, unit: '个', expireInDays: 2 },
-  { name: '苹果', amount: 3, unit: '个', expireInDays: 5 },
-  { name: '橙子', amount: 4, unit: '个', expireInDays: 4 },
+  { name: '番茄', amount: 600, unit: 'g', storageMethod: 'ambient' },
+  { name: '土豆', amount: 800, unit: 'g', storageMethod: 'ambient' },
+  { name: '鸡蛋', amount: 6, unit: '个' },
+  { name: '黄瓜', amount: 300, unit: 'g' },
+  { name: '青椒', amount: 200, unit: 'g' },
+  { name: '洋葱', amount: 300, unit: 'g', storageMethod: 'ambient' },
+  { name: '猪五花', amount: 500, unit: 'g' },
+  { name: '里脊肉', amount: 400, unit: 'g' },
+  { name: '鲈鱼', amount: 500, unit: 'g' },
+  { name: '大米', amount: 2000, unit: 'g', storageMethod: 'ambient' },
+  { name: '豆腐', amount: 2, unit: '个', packageInDays: 2 },
+  { name: '苹果', amount: 3, unit: '个' },
+  { name: '橙子', amount: 4, unit: '个' },
 ]
 
 // 需要清空的数据表（与 schema.sql 对应；FK 校验关闭后可按任意顺序 TRUNCATE）
@@ -427,11 +428,14 @@ export async function seedDatabase(connection) {
   )
   stats.planItems = planItemRows.length
 
-  // 9. 演示冰箱：购买日=昨天、到期日=今天+N 天（临期数据可直接验收「按临期」视图）
+  // 9. 用演示包装日期、实际可计算的建议和未知日期覆盖三类展示。
   const pantryRows = []
   PANTRY_SEED.forEach((item) => {
     const ingredient = ingredientByName.get(item.name)
     if (!ingredient) return
+    const boughtAt = addDays(today, -1)
+    const storageMethod = item.storageMethod ?? 'chilled'
+    const { suggestedAt, ruleSource } = getStorageAdvice(item.name, storageMethod, boughtAt)
     pantryRows.push([
       DEMO_FAMILY_ID,
       ingredient.id,
@@ -439,8 +443,11 @@ export async function seedDatabase(connection) {
       ingredient.categoryId,
       item.amount,
       item.unit,
-      addDays(today, -1),
-      addDays(today, item.expireInDays ?? ingredient.shelfLifeDays ?? 7),
+      boughtAt,
+      storageMethod,
+      item.packageInDays === undefined ? null : addDays(today, item.packageInDays),
+      suggestedAt,
+      ruleSource,
     ])
   })
   await insertRows(
@@ -454,7 +461,10 @@ export async function seedDatabase(connection) {
       'amount',
       'unit',
       'bought_at',
-      'expire_at',
+      'storage_method',
+      'package_expires_at',
+      'suggested_at',
+      'storage_rule',
     ],
     pantryRows,
   )

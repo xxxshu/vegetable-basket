@@ -30,6 +30,9 @@ export const DIFFICULTY = ['简单', '普通', '困难']
 // 食材用量单位：菜谱编辑页「食材动态行」的单位下拉；不可互相换算的单位（根/把/片/只）S7 单独分组
 export const UNITS = ['g', 'ml', '个', '根', '片', '把', '只']
 
+// 冰箱表单和接口共用同一组存放枚举，历史未确认批次保留为 null。
+export const STORAGE_METHODS = { chilled: '冷藏', frozen: '冷冻', ambient: '常温' }
+
 // 餐次：一周计划表格的列头文案
 export const MEAL_LABEL = { breakfast: '早餐', lunch: '午餐', dinner: '晚餐' }
 

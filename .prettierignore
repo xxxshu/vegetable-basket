@@ -5,5 +5,8 @@
 server/db/data/catalog/
 server/db/data/ingredients/
 
+# 保留用户提供的原始字节，便于校验来源。
+scripts/data/foodkeeper-v128.json
+
 # 构建脚本缓存（不提交）
 scripts/.cache/

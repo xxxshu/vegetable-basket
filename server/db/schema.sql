@@ -229,10 +229,13 @@ CREATE TABLE pantry_items (
   amount INT UNSIGNED NOT NULL DEFAULT 0,
   unit VARCHAR(10) NOT NULL DEFAULT 'g',
   bought_at DATE NOT NULL,
-  expire_at DATE NOT NULL,
+  legacy_expires_at DATE NULL DEFAULT NULL,
+  storage_method VARCHAR(10) NULL,
+  package_expires_at DATE NULL,
+  suggested_at DATE NULL,
+  storage_rule VARCHAR(64) NULL,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   KEY idx_pantry_family (family_id),
-  KEY idx_pantry_expire (expire_at),
   CONSTRAINT fk_pantry_family FOREIGN KEY (family_id) REFERENCES family (id) ON DELETE CASCADE,
   CONSTRAINT fk_pantry_ingredient FOREIGN KEY (ingredient_id) REFERENCES ingredients (id) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;

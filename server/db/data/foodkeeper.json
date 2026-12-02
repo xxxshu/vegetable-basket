@@ -1,0 +1,1297 @@
+{
+  "version": 128,
+  "names": {
+    "黄油": 1,
+    "鸡蛋": 21,
+    "土鸡蛋": 21,
+    "巴氏杀菌牛奶": 27,
+    "酸奶": 33,
+    "牛排": 40,
+    "牛肉末": 43,
+    "牛绞肉": 43,
+    "猪里脊肉": 67,
+    "猪里脊": 67,
+    "猪肉末": 73,
+    "猪绞肉": 73,
+    "鸡胸肉": 117,
+    "鸡肉罐头": 142,
+    "三文鱼": 146,
+    "大西洋鲑": 146,
+    "鲜虾": 151,
+    "基围虾": 151,
+    "活虾": 151,
+    "鲜小龙虾": 151,
+    "鲜鱿鱼": 152,
+    "鱿鱼": 152,
+    "豆腐": 168,
+    "北豆腐": 168,
+    "南豆腐": 168,
+    "老豆腐": 168,
+    "南瓜派": 210,
+    "玉米淀粉": 220,
+    "面粉": 222,
+    "普通面粉": 222,
+    "中筋面粉": 222,
+    "低筋面粉": 222,
+    "高筋面粉": 222,
+    "全麦面粉": 223,
+    "全麦粉": 223,
+    "苹果": 248,
+    "牛油果": 250,
+    "鳄梨": 250,
+    "香蕉": 251,
+    "蓝莓": 254,
+    "葡萄": 261,
+    "奇异果": 263,
+    "猕猴桃": 263,
+    "芒果": 265,
+    "木瓜": 265,
+    "百香果": 265,
+    "梨": 266,
+    "桃子": 266,
+    "油桃": 266,
+    "李子": 266,
+    "芦笋": 271,
+    "西兰花": 276,
+    "西蓝花": 276,
+    "绿花椰菜": 276,
+    "卷心菜": 278,
+    "圆白菜": 278,
+    "包菜": 278,
+    "洋白菜": 278,
+    "胡萝卜": 279,
+    "花菜": 280,
+    "菜花": 280,
+    "白花菜": 280,
+    "白花椰菜": 280,
+    "芹菜": 281,
+    "西芹": 281,
+    "玉米棒": 282,
+    "玉米棒子": 282,
+    "黄瓜": 283,
+    "茄子": 284,
+    "青茄子": 284,
+    "罗马生菜": 290,
+    "结球生菜": 290,
+    "菠菜": 291,
+    "叶用生菜": 291,
+    "口蘑": 292,
+    "鲜口蘑": 292,
+    "洋葱": 294,
+    "白洋葱": 294,
+    "黄洋葱": 294,
+    "紫洋葱": 294,
+    "土豆": 297,
+    "马铃薯": 297,
+    "小土豆": 297,
+    "南瓜": 298,
+    "番茄": 306,
+    "西红柿": 306,
+    "大米": 338,
+    "白米": 338,
+    "北方大米": 338,
+    "糙米": 339,
+    "原包装薯片": 392,
+    "薯片": 392,
+    "草莓": 481,
+    "西葫芦": 547,
+    "豆芽": 549,
+    "小番茄": 600,
+    "圣女果": 600,
+    "樱桃番茄": 600,
+    "椰奶罐头": 602,
+    "罐装椰奶": 602,
+    "冷冻毛豆": 641,
+    "面包糠": 643,
+    "鲜苹果西打": 662
+  },
+  "rules": [
+    {
+      "id": 1,
+      "product": "Butter",
+      "state": "原包装黄油",
+      "storage": {
+        "chilled": {
+          "kind": "months",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 6,
+          "max": 9,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 21,
+      "product": "Eggs · in shell",
+      "state": "生鲜带壳鸡蛋",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 3,
+          "max": 5,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "notRecommended",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "带壳鸡蛋不建议冷冻。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 27,
+      "product": "Milk · plain or flavored",
+      "state": "需冷藏的巴氏杀菌牛奶",
+      "storage": {
+        "chilled": {
+          "kind": "package",
+          "min": null,
+          "max": null,
+          "field": "Refrigerate",
+          "note": "请以包装标注为准。",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 3,
+          "max": 3,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 33,
+      "product": "Yogurt",
+      "state": "购买后未开封的酸奶",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 1,
+          "max": 2,
+          "field": "Freeze",
+          "note": "仅适用于未开封的酸奶。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 40,
+      "product": "Beef · steaks",
+      "state": "生的整切牛排，非熟制或重组",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 5,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 4,
+          "max": 12,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 43,
+      "product": "Beef · ground",
+      "state": "生牛绞肉",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 3,
+          "max": 4,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 67,
+      "product": "Pork · tenderloin",
+      "state": "生猪里脊，不把未指明品种的里脊纳入",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 5,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 4,
+          "max": 12,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 73,
+      "product": "Pork · ground",
+      "state": "生猪绞肉，非已调制肉馅",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 3,
+          "max": 4,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 117,
+      "product": "Chicken parts · breast halves, boneless",
+      "state": "生去骨鸡胸肉",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 9,
+          "max": 9,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 142,
+      "product": "Canned chicken",
+      "state": "商业罐装未开封鸡肉",
+      "storage": {
+        "ambient": {
+          "kind": "years",
+          "min": 5,
+          "max": 5,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 146,
+      "product": "Fatty fish · bluefish, catfish, mackerel, mullet, salmon, tuna, etc.",
+      "state": "鲜生鲑鱼，非腌制或烟熏",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 2,
+          "max": 3,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 151,
+      "product": "Shrimp, crayfish",
+      "state": "鲜生虾，非熟制、虾泥或预制品",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 1,
+          "max": 3,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 6,
+          "max": 18,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 152,
+      "product": "Squid",
+      "state": "鲜生鱿鱼，非干货或熟制",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 1,
+          "max": 3,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 6,
+          "max": 18,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 168,
+      "product": "Tofu",
+      "state": "鲜原味豆腐，非油炸、调味、蛋豆腐或干豆腐",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 1,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 5,
+          "max": 5,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 210,
+      "product": "Pies · pumpkin",
+      "state": "熟制南瓜派",
+      "storage": {
+        "ambient": {
+          "kind": "hours",
+          "min": 2,
+          "max": 2,
+          "field": "Pantry",
+          "note": "仅有入库日期，无法推算具体时刻。",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 1,
+          "max": 2,
+          "field": "Freeze",
+          "note": "熟制南瓜派。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 220,
+      "product": "Cornstarch",
+      "state": "干玉米淀粉",
+      "storage": {
+        "ambient": {
+          "kind": "months",
+          "min": 18,
+          "max": 24,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 222,
+      "product": "Flour · white",
+      "state": "干白小麦粉，非全麦及预调粉",
+      "storage": {
+        "ambient": {
+          "kind": "months",
+          "min": 6,
+          "max": 12,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 223,
+      "product": "Flour · whole wheat",
+      "state": "干全麦小麦粉",
+      "storage": {
+        "ambient": {
+          "kind": "months",
+          "min": 3,
+          "max": 6,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 248,
+      "product": "Apples",
+      "state": "完整鲜苹果；冻存条目要求熟制，本表未采用",
+      "storage": {
+        "ambient": {
+          "kind": "weeks",
+          "min": 3,
+          "max": 3,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "weeks",
+          "min": 4,
+          "max": 6,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 250,
+      "product": "Avocados",
+      "state": "鲜果；未记录成熟度",
+      "storage": {
+        "ambient": {
+          "kind": "ripe",
+          "min": null,
+          "max": null,
+          "field": "Pantry",
+          "note": "常温放至成熟。",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 4,
+          "field": "Refrigerate",
+          "note": "仅适用于已经成熟的果实。",
+          "conditional": true
+        },
+        "frozen": {
+          "kind": "notRecommended",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "不建议冷冻。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 251,
+      "product": "Bananas",
+      "state": "鲜香蕉；未记录成熟度",
+      "storage": {
+        "ambient": {
+          "kind": "ripe",
+          "min": null,
+          "max": null,
+          "field": "Pantry",
+          "note": "常温放至成熟。",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 3,
+          "field": "Refrigerate",
+          "note": "仅适用于已经成熟的香蕉，果皮可能变黑。",
+          "conditional": true
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 2,
+          "max": 3,
+          "field": "Freeze",
+          "note": "香蕉冷冻存放参考。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 254,
+      "product": "Blueberries",
+      "state": "鲜蓝莓，非果干",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 8,
+          "max": 12,
+          "field": "Freeze",
+          "note": "鲜蓝莓冷冻存放参考。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 261,
+      "product": "Grapes",
+      "state": "完整鲜葡萄，非葡萄干",
+      "storage": {
+        "ambient": {
+          "kind": "days",
+          "min": 1,
+          "max": 1,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 1,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 1,
+          "max": 1,
+          "field": "Freeze",
+          "note": "仅适用于完整葡萄。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 263,
+      "product": "Kiwi fruit",
+      "state": "鲜果；未记录成熟度",
+      "storage": {
+        "ambient": {
+          "kind": "ripe",
+          "min": null,
+          "max": null,
+          "field": "Pantry",
+          "note": "常温放至成熟。",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 6,
+          "field": "Refrigerate",
+          "note": "仅适用于已经成熟的果实。",
+          "conditional": true
+        },
+        "frozen": {
+          "kind": "notRecommended",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "不建议冷冻。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 265,
+      "product": "Papaya, mango, feijoa, passionfruit, casaha melon",
+      "state": "原表明确列出的完整鲜果，非果干或切果",
+      "storage": {
+        "ambient": {
+          "kind": "days",
+          "min": 3,
+          "max": 5,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 1,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 266,
+      "product": "Peaches, nectarines, plums, pears, sapote",
+      "state": "原表列出的完整鲜果；不采用处理后冷冻期限",
+      "storage": {
+        "ambient": {
+          "kind": "ripe",
+          "min": null,
+          "max": null,
+          "field": "Pantry",
+          "note": "放至成熟后，原表另参考 1–2 天。",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 5,
+          "field": "Refrigerate",
+          "note": "仅适用于已经成熟的果实。",
+          "conditional": true
+        }
+      }
+    },
+    {
+      "id": 271,
+      "product": "Asparagus",
+      "state": "鲜芦笋",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 4,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 5,
+          "max": 5,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 276,
+      "product": "Broccoli and broccoli raab (rapini)",
+      "state": "鲜西兰花",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 5,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 10,
+          "max": 12,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 278,
+      "product": "Cabbage",
+      "state": "鲜结球甘蓝，不扩展到大白菜",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 10,
+          "max": 12,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 279,
+      "product": "Carrots, parsnips",
+      "state": "普通鲜胡萝卜，不套用迷你胡萝卜",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 2,
+          "max": 3,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 10,
+          "max": 12,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 280,
+      "product": "Cauliflower",
+      "state": "鲜白花椰菜",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 5,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 10,
+          "max": 12,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 281,
+      "product": "Celery",
+      "state": "鲜茎用芹菜，非根芹",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 10,
+          "max": 12,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 282,
+      "product": "Corn on the cob",
+      "state": "带芯鲜玉米，非干玉米或玉米粒",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 8,
+          "max": 8,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 283,
+      "product": "Cucumbers",
+      "state": "鲜黄瓜，非腌黄瓜",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 4,
+          "max": 6,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "notRecommended",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "不建议冷冻。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 284,
+      "product": "Eggplant",
+      "state": "鲜茄子",
+      "storage": {
+        "ambient": {
+          "kind": "days",
+          "min": 1,
+          "max": 1,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "days",
+          "min": 4,
+          "max": 7,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 6,
+          "max": 8,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 290,
+      "product": "Lettuce · iceberg, romaine",
+      "state": "鲜罗马或结球生菜，不从泛称推断",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "notRecommended",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "不建议冷冻。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 291,
+      "product": "Lettuce · leaf, spinach",
+      "state": "鲜菠菜或散叶生菜",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 7,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "notRecommended",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "不建议冷冻。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 292,
+      "product": "Mushrooms",
+      "state": "鲜口蘑，不套用于干菇或其他未核对品种",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 3,
+          "max": 7,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 10,
+          "max": 12,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 294,
+      "product": "Onions · yellow, white, red, etc.",
+      "state": "完整鲜洋葱，非小葱或洋葱粉",
+      "storage": {
+        "ambient": {
+          "kind": "months",
+          "min": 1,
+          "max": 1,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "months",
+          "min": 2,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 10,
+          "max": 12,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 297,
+      "product": "Potatoes",
+      "state": "完整生土豆；不采用熟制薯泥冷冻时长",
+      "storage": {
+        "ambient": {
+          "kind": "months",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 2,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 298,
+      "product": "Pumpkins",
+      "state": "完整鲜南瓜，非切开或熟制",
+      "storage": {
+        "ambient": {
+          "kind": "months",
+          "min": 2,
+          "max": 3,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "months",
+          "min": 3,
+          "max": 5,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 306,
+      "product": "Tomatoes",
+      "state": "完整鲜番茄，不套用樱桃番茄期限",
+      "storage": {
+        "ambient": {
+          "kind": "ripe",
+          "min": null,
+          "max": null,
+          "field": "Pantry",
+          "note": "放至成熟后，原表另参考 7 天。",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 2,
+          "max": 2,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 338,
+      "product": "Rice · white or wild",
+      "state": "生干白米，不是熟米饭或糙米",
+      "storage": {
+        "ambient": {
+          "kind": "years",
+          "min": 2,
+          "max": 2,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 339,
+      "product": "Rice · brown",
+      "state": "生干糙米",
+      "storage": {
+        "ambient": {
+          "kind": "years",
+          "min": 1,
+          "max": 1,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 392,
+      "product": "Potato chips",
+      "state": "商业包装的未开封薯片，包装标注优先",
+      "storage": {
+        "ambient": {
+          "kind": "months",
+          "min": 2,
+          "max": 2,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 481,
+      "product": "Strawberries",
+      "state": "鲜草莓",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 2,
+          "max": 3,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 8,
+          "max": 12,
+          "field": "Freeze",
+          "note": "鲜草莓冷冻存放参考。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 547,
+      "product": "Zucchini · fresh, whole",
+      "state": "完整鲜西葫芦",
+      "storage": {
+        "chilled": {
+          "kind": "weeks",
+          "min": 1,
+          "max": 1,
+          "field": "Refrigerate",
+          "note": "仅适用于完整鲜西葫芦。",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "months",
+          "min": 10,
+          "max": 10,
+          "field": "Freeze",
+          "note": "鲜西葫芦冷冻存放参考。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 549,
+      "product": "Bean sprouts",
+      "state": "原表通用鲜豆芽条目，不套用特别处理的绿豆芽条目",
+      "storage": {
+        "chilled": {
+          "kind": "days",
+          "min": 5,
+          "max": 10,
+          "field": "DOP_Refrigerate",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 600,
+      "product": "Cherry tomatoes",
+      "state": "鲜樱桃番茄",
+      "storage": {
+        "ambient": {
+          "kind": "days",
+          "min": 10,
+          "max": 10,
+          "field": "Pantry",
+          "note": "鲜樱桃番茄常温存放参考。",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "days",
+          "min": 5,
+          "max": 5,
+          "field": "Refrigerate",
+          "note": "鲜樱桃番茄冷藏存放参考。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 602,
+      "product": "Coconut milk · canned",
+      "state": "商业罐装未开封椰奶，不推断开封状态",
+      "storage": {
+        "ambient": {
+          "kind": "years",
+          "min": 2,
+          "max": 5,
+          "field": "DOP_Pantry",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 641,
+      "product": "Edamame · frozen",
+      "state": "以冷冻状态购买的毛豆",
+      "storage": {
+        "frozen": {
+          "kind": "years",
+          "min": 2,
+          "max": 2,
+          "field": "DOP_Freeze",
+          "note": "",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 643,
+      "product": "Breadcrumbs · commercial",
+      "state": "商业袋装干面包糠，非自制鲜面包屑",
+      "storage": {
+        "ambient": {
+          "kind": "months",
+          "min": 6,
+          "max": 6,
+          "field": "Pantry",
+          "note": "仅适用于商业袋装干面包糠。",
+          "conditional": false
+        }
+      }
+    },
+    {
+      "id": 662,
+      "product": "Apple cider · fresh",
+      "state": "鲜无酒精苹果西打，非醋或酒",
+      "storage": {
+        "ambient": {
+          "kind": "days",
+          "min": 2,
+          "max": 3,
+          "field": "Pantry",
+          "note": "仅适用于鲜苹果西打。",
+          "conditional": false
+        },
+        "chilled": {
+          "kind": "weeks",
+          "min": 2,
+          "max": 3,
+          "field": "Refrigerate",
+          "note": "仅适用于鲜苹果西打。",
+          "conditional": false
+        },
+        "frozen": {
+          "kind": "indefinite",
+          "min": null,
+          "max": null,
+          "field": "Freeze",
+          "note": "原资料未列固定期限。",
+          "conditional": false
+        }
+      }
+    }
+  ]
+}
