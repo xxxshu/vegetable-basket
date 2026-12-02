@@ -29,8 +29,12 @@ const difficultyLabel = computed(() => `难度 ${difficultyStars.value} 星，�
 const methodLabel = computed(() => getRecipeMethodLabel(detail.value))
 const kcal = computed(() => getRecipeKcal(detail.value))
 // 来源只允许已知的计划入口，直接打开文图页时仍回菜谱库。
-const fromPlan = computed(() => route.query.from === 'plan')
-const backText = computed(() => (fromPlan.value ? '返回计划' : '返回菜谱'))
+const backRoute = computed(() => {
+  if (route.query.from === 'plan-week' || route.query.from === 'plan') return 'PlanWeek'
+  if (route.query.from === 'plan-current') return 'PlanCurrent'
+  return 'Recipes'
+})
+const backText = computed(() => (backRoute.value === 'Recipes' ? '返回菜谱' : '返回计划'))
 
 /**
  * 拉取菜谱详情
@@ -61,7 +65,7 @@ watch(
 
 /** 按来路返回已知业务页，不把 query 当作任意跳转地址。 */
 function goBack() {
-  router.push({ name: fromPlan.value ? 'Plan' : 'Recipes' })
+  router.push({ name: backRoute.value })
 }
 </script>
 

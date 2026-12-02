@@ -53,7 +53,12 @@ const menus = computed(() => {
 
 // 当前高亮菜单：跟随地址栏变化（el-menu 的 :default-active 是响应式的）
 // 文图页复用菜谱入口，隐藏的阅读页也保留明确的桌面导航位置。
-const activePath = computed(() => (route.path.startsWith('/recipes/') ? '/recipes' : route.path))
+const activePath = computed(() => {
+  // 详情和两个计划子页高亮所属模块，不新增桌面菜单项。
+  if (route.path.startsWith('/recipes/')) return '/recipes'
+  if (route.path.startsWith('/plan/')) return '/plan'
+  return route.path
+})
 
 /**
  * 根据路由 meta.icon 取图标组件

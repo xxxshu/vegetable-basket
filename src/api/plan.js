@@ -38,3 +38,13 @@ export function updatePlanItem(id, data) {
 export function deletePlanItem(id) {
   return request.delete(`/plans/items/${id}`)
 }
+
+/** 读取本次未做份数、主要食材建议量和可用库存。 */
+export function getCookingDraft(id) {
+  return request.get(`/plans/items/${id}/cooking`)
+}
+
+/** 按预览版本提交逐项实际用量，服务器原子记录已做和批次扣减。 */
+export function confirmCooking(id, data) {
+  return request.post(`/plans/items/${id}/cooking`, data)
+}

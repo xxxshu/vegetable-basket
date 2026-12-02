@@ -1,8 +1,9 @@
 // 一周计划：按家庭读取，按北京时间限制新增日期，份数 1–10。
 import { Router } from 'express'
 
+import { MEAL_LABEL } from '../../src/utils/constants.js'
 import { addDays, getBeijingDate, getWeekStart } from '../../src/utils/date.js'
-import { pool } from '../db/pool.js'
+import { withTransaction } from '../db/pool.js'
 import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import { badRequest, notFound } from '../utils/errors.js'
@@ -12,14 +13,13 @@ import {
   getWeekPlanItems,
   toPlanItemResponse,
 } from '../utils/business.js'
+import { lockFamilyActor } from '../utils/family-activities.js'
+import { buildDeductions, loadCookingDraft } from '../utils/plan-cooking.js'
 
 const router = Router()
 
 // 所有计划操作只使用已经认证的家庭归属。
 router.use(authenticate, requireFamily)
-
-// 餐次白名单：与前端计划页/数据模型一致
-const MEAL_TYPES = ['breakfast', 'lunch', 'dinner']
 
 /**
  * 组装某周计划响应，含实际家庭人数和菜谱摘要。
@@ -48,14 +48,46 @@ async function buildPlanPayload(familyId, weekStart) {
  * @param {string} weekStart 周一日期
  * @returns {Promise<number>} 家庭周计划 ID
  */
-async function ensurePlan(familyId, weekStart) {
+async function ensurePlan(conn, familyId, weekStart) {
   // 借家庭与周的唯一键复用已存在的周计划，并发创建也会返回同一个 ID。
-  const [result] = await pool.query(
+  const [result] = await conn.query(
     `INSERT INTO meal_plans (family_id, week_start) VALUES (?, ?)
      ON DUPLICATE KEY UPDATE id = LAST_INSERT_ID(id)`,
     [familyId, weekStart],
   )
   return result.insertId
+}
+
+/** 一律从父计划获取家庭归属；正在修改时锁住现有行直到事务结束。 */
+async function loadItem(conn, familyId, id, lock = false) {
+  if (!Number.isSafeInteger(id) || id < 1) throw notFound('计划项不存在')
+  const [[item]] = await conn.query(
+    `SELECT i.*, p.week_start FROM meal_plan_items i JOIN meal_plans p ON p.id = i.plan_id
+     WHERE i.id = ? AND p.family_id = ?${lock ? ' FOR UPDATE' : ''}`,
+    [id, familyId],
+  )
+  if (!item) throw notFound('计划项不存在')
+  return item
+}
+
+/** 新增与修改共用 1–10 的整数限制；不截断用户输入。 */
+function parseServings(value) {
+  const servings = Number(value)
+  if (
+    !['number', 'string'].includes(typeof value) ||
+    !Number.isInteger(servings) ||
+    servings < 1 ||
+    servings > 10
+  ) {
+    throw badRequest('份数须为 1–10 的整数')
+  }
+  return servings
+}
+
+/** 按需组装单项返回值，不重新拉取整周。 */
+async function itemResponse(item, conn) {
+  const rows = await getRecipeSummaryRows([item.recipe_id], conn)
+  return toPlanItemResponse(item, new Map(rows.map((row) => [Number(row.id), row])))
 }
 
 /**
@@ -81,36 +113,53 @@ router.post('/items', async (req, res, next) => {
     const weekStart = String(body.weekStart || '').trim()
     if (!weekStart) throw badRequest('缺少周起始日期')
     if (!body.date || !body.mealType || !body.recipeId) throw badRequest('计划项参数不完整')
-    if (!MEAL_TYPES.includes(body.mealType)) throw badRequest('餐次不合法')
-
-    // R4：只允许安排本周、今天及以后的日期（服务端再校验一次，防止绕过前端）
-    const today = getBeijingDate()
-    const currentWeekStart = getWeekStart(today)
+    if (!Object.hasOwn(MEAL_LABEL, body.mealType)) throw badRequest('餐次不合法')
     const date = String(body.date)
-    if (weekStart !== currentWeekStart) throw badRequest('只能安排本周的计划')
-    if (date < today) throw badRequest('不能安排过去的日期')
-    if (date < weekStart || date > addDays(weekStart, 6)) throw badRequest('日期不在本周内')
-
-    // 家庭新增计划只选当前上架菜谱，已有历史计划依照原记录展示。
-    const [recipeRows] = await pool.query('SELECT id FROM recipes WHERE id = ? AND status = 1', [
-      Number(body.recipeId),
-    ])
-    if (!recipeRows[0]) throw notFound('菜谱不存在')
-
-    // 份数限制 1–10，与前端 el-input-number 一致
-    const servings = Math.max(1, Math.min(10, Number(body.servings) || 1))
+    const servings = parseServings(body.servings)
+    const recipeId = Number(body.recipeId)
+    if (!Number.isSafeInteger(recipeId) || recipeId < 1) throw badRequest('菜谱 ID 不合法')
     const familyId = req.user.familyId
-    const planId = await ensurePlan(familyId, weekStart)
-    const [result] = await pool.query(
-      'INSERT INTO meal_plan_items (plan_id, date, meal_type, recipe_id, servings, sort) VALUES (?, ?, ?, ?, ?, ?)',
-      [planId, date, body.mealType, Number(body.recipeId), servings, 0],
-    )
-    // 返回新增后的完整计划项，页面可立即展示菜谱摘要。
-    const payload = await buildPlanPayload(familyId, weekStart)
-    sendOk(
-      res,
-      payload.items.find((item) => item.id === Number(result.insertId)),
-    )
+    const saved = await withTransaction(async (conn) => {
+      // 与成员、冰箱的事务使用同一加锁顺序；等待锁后再判断实际日期。
+      await lockFamilyActor(conn, req.user)
+      const today = getBeijingDate()
+      if (weekStart !== getWeekStart(today)) throw badRequest('只能安排本周的计划')
+      if (date < today) throw badRequest('不能安排过去的日期')
+      if (
+        date > addDays(weekStart, 6) ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        addDays(date, 0) !== date
+      ) {
+        throw badRequest('日期不在本周内')
+      }
+      const [[recipe]] = await conn.query(
+        'SELECT id FROM recipes WHERE id = ? AND status = 1 FOR SHARE',
+        [recipeId],
+      )
+      if (!recipe) throw notFound('菜谱不存在')
+
+      // 数据库唯一键定义同格同菜；锁内判断上限，并保留已做份数。
+      const planId = await ensurePlan(conn, familyId, weekStart)
+      const [[existing]] = await conn.query(
+        `SELECT * FROM meal_plan_items WHERE plan_id = ? AND date = ? AND meal_type = ?
+         AND recipe_id = ? FOR UPDATE`,
+        [planId, date, body.mealType, recipeId],
+      )
+      if (existing) {
+        if (existing.servings + servings > 10) throw badRequest('同一餐的同一道菜最多安排 10 份')
+        await conn.query(
+          'UPDATE meal_plan_items SET servings = servings + ?, version = version + 1 WHERE id = ?',
+          [servings, existing.id],
+        )
+        return itemResponse(await loadItem(conn, familyId, existing.id), conn)
+      }
+      const [result] = await conn.query(
+        'INSERT INTO meal_plan_items (plan_id, date, meal_type, recipe_id, servings) VALUES (?, ?, ?, ?, ?)',
+        [planId, date, body.mealType, recipeId, servings],
+      )
+      return itemResponse(await loadItem(conn, familyId, result.insertId), conn)
+    })
+    sendOk(res, saved)
   } catch (error) {
     next(error)
   }
@@ -122,28 +171,23 @@ router.post('/items', async (req, res, next) => {
 router.put('/items/:id', async (req, res, next) => {
   try {
     const id = Number(req.params.id)
-    const familyId = req.user.familyId
-    // 计划项只有 plan_id，由父计划决定归属，也直接拿到响应所需的周。
-    const [rows] = await pool.query(
-      `SELECT i.servings, p.week_start FROM meal_plan_items i
-       JOIN meal_plans p ON p.id = i.plan_id WHERE i.id = ? AND p.family_id = ?`,
-      [id, familyId],
-    )
-    const item = rows[0]
-    if (!item) throw notFound('计划项不存在')
-
-    const servings = Math.max(1, Math.min(10, Number(req.body?.servings) || item.servings))
-    const [result] = await pool.query(
-      `UPDATE meal_plan_items i JOIN meal_plans p ON p.id = i.plan_id
-       SET i.servings = ? WHERE i.id = ? AND p.family_id = ?`,
-      [servings, id, familyId],
-    )
-    if (!result.affectedRows) throw notFound('计划项不存在')
-    const payload = await buildPlanPayload(familyId, item.week_start)
-    sendOk(
-      res,
-      payload.items.find((row) => row.id === id),
-    )
+    const servings = parseServings(req.body?.servings)
+    const { familyId } = req.user
+    const updated = await withTransaction(async (conn) => {
+      await lockFamilyActor(conn, req.user)
+      const item = await loadItem(conn, familyId, id, true)
+      if (item.date < getBeijingDate()) throw badRequest('不能修改过去的计划')
+      if (servings < item.cooked_servings) throw badRequest('计划份数不能低于已做份数')
+      // 修改目标份数会使之前开启的扣减抽屉失效。
+      if (servings !== item.servings) {
+        await conn.query(
+          'UPDATE meal_plan_items SET servings = ?, version = version + 1 WHERE id = ?',
+          [servings, id],
+        )
+      }
+      return itemResponse(await loadItem(conn, familyId, id), conn)
+    })
+    sendOk(res, updated)
   } catch (error) {
     next(error)
   }
@@ -155,14 +199,71 @@ router.put('/items/:id', async (req, res, next) => {
 router.delete('/items/:id', async (req, res, next) => {
   try {
     const id = Number(req.params.id)
-    // 一条 SQL 同时检查父计划归属并删除，只允许操作当前家庭的项。
-    const [result] = await pool.query(
-      `DELETE i FROM meal_plan_items i JOIN meal_plans p ON p.id = i.plan_id
-       WHERE i.id = ? AND p.family_id = ?`,
-      [id, req.user.familyId],
-    )
-    if (!result.affectedRows) throw notFound('计划项不存在')
+    await withTransaction(async (conn) => {
+      await lockFamilyActor(conn, req.user)
+      const item = await loadItem(conn, req.user.familyId, id, true)
+      if (item.date < getBeijingDate()) throw badRequest('不能删除过去的计划')
+      if (item.cooked_servings > 0) throw badRequest('已有做菜记录，不能删除这条计划')
+      await conn.query('DELETE FROM meal_plan_items WHERE id = ?', [id])
+    })
     sendOk(res, { id })
+  } catch (error) {
+    next(error)
+  }
+})
+
+/** 读取本次未做份数的主要食材；只返回可用数字，不暴露其他家庭或底层批次。 */
+router.get('/items/:id/cooking', async (req, res, next) => {
+  try {
+    const { familyId } = req.user
+    const draft = await withTransaction(async (conn) => {
+      const item = await loadItem(conn, familyId, Number(req.params.id))
+      return loadCookingDraft(conn, item, familyId, getBeijingDate())
+    })
+    sendOk(res, {
+      ...draft,
+      rows: draft.rows.map(({ key, name, unit, suggestedAmount, available, incompatible }) => ({
+        key,
+        name,
+        unit,
+        suggestedAmount,
+        available,
+        incompatible,
+      })),
+    })
+  } catch (error) {
+    next(error)
+  }
+})
+
+/** 以抽屉打开时的版本为准；扣量及登记在同一事务内成功或一起回滚。 */
+router.post('/items/:id/cooking', async (req, res, next) => {
+  try {
+    const id = Number(req.params.id)
+    const { familyId } = req.user
+    const { version, rows } = req.body || {}
+    if (!Number.isSafeInteger(version) || version < 0) throw badRequest('缺少有效计划版本')
+    const result = await withTransaction(async (conn) => {
+      await lockFamilyActor(conn, req.user)
+      const item = await loadItem(conn, familyId, id, true)
+      if (item.version !== version) throw badRequest('计划已变化，请刷新用量后重试')
+      const today = getBeijingDate()
+      const draft = await loadCookingDraft(conn, item, familyId, today, true)
+      const changes = buildDeductions(draft, rows)
+      if (getBeijingDate() !== today) throw badRequest('已跨天，请返回当前计划刷新')
+      for (const change of changes) {
+        await conn.query(
+          'UPDATE pantry_items SET amount = ?, unit = ? WHERE id = ? AND family_id = ?',
+          [change.amount, change.unit, change.id, familyId],
+        )
+      }
+      await conn.query(
+        'UPDATE meal_plan_items SET cooked_servings = servings, version = version + 1 WHERE id = ?',
+        [id],
+      )
+      return { id, cookedServings: item.servings, version: version + 1 }
+    })
+    sendOk(res, result)
   } catch (error) {
     next(error)
   }

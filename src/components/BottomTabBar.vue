@@ -35,7 +35,8 @@ function isActive(tab) {
   // 文图页仍属于菜谱入口，保持原来的前缀匹配。
   if (tab.path === '/recipes')
     return route.path === '/recipes' || route.path.startsWith('/recipes/')
-  // 其他入口暂时只有一个业务页面，不提前接入后续计划子路由。
+  // 当前计划与一周计划共享主 Tab。
+  if (tab.path === '/plan') return route.path === '/plan' || route.path.startsWith('/plan/')
   return route.path === tab.path
 }
 </script>

@@ -23,6 +23,17 @@ export function getBeijingDate(date = new Date()) {
   return new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10)
 }
 
+/** 计算北京时间当前餐次，以及距离下一餐或明天 00:00 的毫秒数。 */
+export function getBeijingMealTime(date = new Date()) {
+  // 将北京时间映射到 UTC 的时钟字段，避免浏览器时区和夏令时影响边界。
+  const clock = new Date(date.getTime() + 8 * 60 * 60 * 1000)
+  const hour = clock.getUTCHours()
+  const mealType = hour < 11 ? 'breakfast' : hour < 17 ? 'lunch' : 'dinner'
+  const nextHour = hour < 11 ? 11 : hour < 17 ? 17 : 24
+  clock.setUTCHours(nextHour, 0, 0, 0)
+  return { mealType, delay: clock.getTime() - date.getTime() - 8 * 60 * 60 * 1000 }
+}
+
 /**
  * 把 YYYY-MM-DD 解析为本地时区的 Date（当天 00:00:00）
  * @param {string} dateStr YYYY-MM-DD

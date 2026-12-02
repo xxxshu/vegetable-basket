@@ -106,7 +106,8 @@ export function getAllRoutePaths(routes, parentPath = '') {
   const paths = []
   routes.forEach((route) => {
     const fullPath = resolvePath(parentPath, route.path)
-    // 有 children 的布局路由只收集叶子，布局本身不是可访问地址
+    // 纯布局只收集叶子；有重定向的模块入口也是用户可访问的权限路径。
+    if (route.children && route.redirect && fullPath !== '/') paths.push(fullPath)
     if (route.children) paths.push(...getAllRoutePaths(route.children, fullPath))
     else paths.push(fullPath)
   })

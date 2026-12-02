@@ -11,7 +11,7 @@ import { normalize, toDisplay } from '../../src/utils/unit.js'
 import { badRequest, notFound } from '../utils/errors.js'
 import { getIngredientLookup } from '../utils/business.js'
 import { lockFamilyActor, recordFamilyActivity } from '../utils/family-activities.js'
-import { getStorageAdvice, isCompatibleBatch } from '../utils/pantry.js'
+import { getEffectiveExpiry, getStorageAdvice, isCompatibleBatch } from '../utils/pantry.js'
 
 const router = Router()
 
@@ -29,7 +29,7 @@ const MAX_AMOUNT = 4294967295
 function toPantryRow(row) {
   // DATE 是北京时间日历日；按 UTC 零点做差，不受服务器夏令时影响。
   const today = getBeijingDate()
-  const effectiveExpiresAt = row.package_expires_at ?? row.suggested_at
+  const effectiveExpiresAt = getEffectiveExpiry(row)
   const categoryId = row.category_id ?? row.ingredient_category_id ?? FOOD_CATEGORY_ID.other
   return {
     id: Number(row.id),

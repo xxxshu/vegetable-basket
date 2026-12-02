@@ -99,6 +99,7 @@ export async function getRecipeIngredientRowsMap(recipeIds, conn = pool) {
   if (ids.length === 0) return map
   const [rows] = await conn.query(
     `SELECT ri.recipe_id, ri.ingredient_id, ri.name, ri.standard_name, ri.amount, ri.unit,
+            ri.per_servings, ri.optional,
             i.name AS ingredient_name, i.unit_base
      FROM recipe_ingredients ri
      LEFT JOIN ingredients i ON i.id = ri.ingredient_id
@@ -226,6 +227,8 @@ export function toPlanItemResponse(item, recipeRowById) {
     mealType: item.meal_type,
     recipeId: Number(item.recipe_id),
     servings: Number(item.servings),
+    cookedServings: Number(item.cooked_servings),
+    version: Number(item.version),
     recipe: recipe
       ? {
           id: Number(recipe.id),

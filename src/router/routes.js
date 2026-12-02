@@ -18,8 +18,10 @@ const RecipeText = () => import('@/views/family/recipes/text.vue')
 // S5 管理端菜谱：列表 + 新增/编辑
 const AdminRecipeList = () => import('@/views/admin/recipes/index.vue')
 const AdminRecipeEdit = () => import('@/views/admin/recipes/edit.vue')
-// S6 一周计划
-const MealPlan = () => import('@/views/family/plan/index.vue')
+// 主计划入口承接两张子页，默认显示今天当前餐次。
+const PlanLayout = () => import('@/views/family/plan/PlanLayout.vue')
+const CurrentPlan = () => import('@/views/family/plan/CurrentPlan.vue')
+const WeekPlan = () => import('@/views/family/plan/index.vue')
 // S7 采购清单
 const ShoppingList = () => import('@/views/family/shopping/index.vue')
 // S9 食材库存 + 家庭设置 + 管理端字典
@@ -64,8 +66,14 @@ export const asyncRoutes = [
       {
         path: 'plan',
         name: 'Plan',
-        component: MealPlan,
-        meta: { title: '一周计划', icon: 'Calendar', roles: ['family'] },
+        component: PlanLayout,
+        redirect: { name: 'PlanCurrent' },
+        meta: { title: '计划', icon: 'Calendar', roles: ['family'] },
+        // 子页通过计划内部导航切换，不额外占两个全局入口。
+        children: [
+          { path: 'current', name: 'PlanCurrent', component: CurrentPlan, meta: { hidden: true } },
+          { path: 'week', name: 'PlanWeek', component: WeekPlan, meta: { hidden: true } },
+        ],
       },
       {
         path: 'shopping',

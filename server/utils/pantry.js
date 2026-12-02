@@ -18,6 +18,11 @@ const conditions = {
 }
 const unknown = '请按包装标注及食材实际状态选择存放方式；暂无该食材的可靠保存时长建议。'
 
+/** 包装日期优先，旧留底日期不作为可用库存的依据。 */
+export function getEffectiveExpiry(row) {
+  return row.package_expires_at ?? row.suggested_at
+}
+
 /** 根据已审核名称、实际存放方式和入库日返回参考、日期及可追溯的规则。 */
 export function getStorageAdvice(name, storageMethod, boughtAt) {
   const label = normalizeFoodName(name)

@@ -198,8 +198,10 @@ CREATE TABLE meal_plan_items (
   meal_type VARCHAR(20) NOT NULL,
   recipe_id BIGINT UNSIGNED NULL,
   servings SMALLINT UNSIGNED NOT NULL DEFAULT 2,
+  cooked_servings SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  version INT UNSIGNED NOT NULL DEFAULT 0,
   sort INT NOT NULL DEFAULT 0,
-  KEY idx_plan_items_plan (plan_id, date, meal_type),
+  UNIQUE KEY uk_plan_items_slot_recipe (plan_id, date, meal_type, recipe_id),
   CONSTRAINT fk_plan_items_plan FOREIGN KEY (plan_id) REFERENCES meal_plans (id) ON DELETE CASCADE,
   CONSTRAINT fk_plan_items_recipe FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;

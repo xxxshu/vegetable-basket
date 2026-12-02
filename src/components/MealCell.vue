@@ -12,20 +12,18 @@ defineProps({
   mealType: { type: String, required: true },
   // 该格子里的计划项（已 join 菜谱信息）
   items: { type: Array, default: () => [] },
-  // 是否禁用（R4）：过去日期只能查看，不能添加/修改/删除
-  disabled: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
 </script>
 
 <template>
-  <!-- 格子容器：虚线边框区分每一餐；过去日期整体置灰禁用 -->
-  <div class="meal-cell" :class="{ 'is-disabled': disabled }">
+  <!-- 格子容器：只渲染今天及以后；虚线区分每一餐。 -->
+  <div class="meal-cell">
     <!-- 已排的菜：菜名 + 份数 + 操作 -->
     <template v-if="items.length > 0">
       <div v-for="item in items" :key="item.id" class="meal-cell__item">
-        <!-- 过去日期也能查做法；只有已失去菜谱引用的计划项没有详情入口。 -->
+        <!-- 只有已失去菜谱引用的计划项没有详情入口。 -->
         <button
           v-if="item.recipeId"
           type="button"
@@ -37,38 +35,29 @@ const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
         <span v-else class="meal-cell__title">{{ item.recipe.title }}</span>
         <span class="meal-cell__servings">×{{ item.servings }}</span>
         <span class="meal-cell__actions">
-          <el-button
-            link
-            type="primary"
-            size="small"
-            :disabled="disabled"
-            @click="emit('edit', item)"
-          >
-            改
-          </el-button>
+          <el-button link type="primary" size="small" @click="emit('edit', item)"> 改 </el-button>
           <el-button
             link
             type="danger"
             size="small"
-            :disabled="disabled"
+            v-if="!item.cookedServings"
             @click="emit('remove', item)"
           >
             删
           </el-button>
         </span>
+        <!-- 有已做记录不展示删除，文字说明操作为何不可用。 -->
+        <span v-if="item.cookedServings" class="meal-cell__cooked">
+          已做 {{ item.cookedServings }} 份 · 不可删除
+        </span>
       </div>
     </template>
 
-    <!-- 空格子提示：过期格子显示不可添加 -->
-    <p v-else class="meal-cell__empty">{{ disabled ? '已过期' : '未安排' }}</p>
+    <!-- 未安排的格子明确显示状态，保留添加入口。 -->
+    <p v-else class="meal-cell__empty">未安排</p>
 
-    <!-- 添加入口：过去日期不显示（R4 只允许今天及以后） -->
-    <el-button
-      v-if="!disabled"
-      link
-      class="meal-cell__add"
-      @click="emit('add', { date, mealType })"
-    >
+    <!-- 添加入口：当前餐格的日期和餐次一并交给选菜抽屉。 -->
+    <el-button link class="meal-cell__add" @click="emit('add', { date, mealType })">
       + 添加
     </el-button>
   </div>
@@ -81,7 +70,8 @@ const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
   flex-direction: column;
   gap: $spacing-xs;
   min-height: 92px;
-  padding: $spacing-sm $spacing-md;
+  min-width: 0;
+  padding: $spacing-sm;
   background-color: $bg-white;
   border: 1px dashed $border-color;
   border-radius: $radius-sm;
@@ -96,17 +86,17 @@ const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
 .meal-cell__item {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: $spacing-xs;
   font-size: $font-size-sm;
 }
 
 // 菜名：超出省略
 .meal-cell__title {
-  flex: 1;
-  overflow: hidden;
+  flex: 1 1 50%;
+  min-width: 0;
+  overflow-wrap: anywhere;
   color: $text-primary;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 // 菜名本身是详情入口，不增加独立按钮挤占餐格空间。
@@ -138,16 +128,11 @@ const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
   color: $text-placeholder;
 }
 
-// 过去日期禁用态：浅灰底 + 降低透明度，只允许查看
-.meal-cell.is-disabled {
-  background-color: $bg-page;
-  border-style: solid;
-  border-color: $border-color-light;
-  opacity: 0.72;
-
-  &:hover {
-    border-color: $border-color-light;
-  }
+// 已做是家庭历史记录，单独一行，避免挤占菜名和份数位置。
+.meal-cell__cooked {
+  flex-basis: 100%;
+  color: $text-secondary;
+  font-size: $font-size-xs;
 }
 
 // 添加入口：小号链接按钮

@@ -1,12 +1,12 @@
 <!--
   一周计划（R4 重构）
-  - 只显示本周：删除上周/下周/回到本周/复制上周；过去日期显示但禁用
+  - 排餐只显示今天到周日，本周汇总仍计周一到周日
   - 添加/改份数/删除、生成采购清单保留；推荐抽屉迁入本页
   - 一键填入：从今天起把空着的午餐/晚餐依次填入推荐菜（按家庭人数预填，不覆盖已排）
-  - 手机：7 天横向 chip + 选中日 3 餐卡片；桌面：7×3 网格；两端汇总均在计划下方
+  - 手机：日期选择加三餐列表；桌面：网格与汇总左右排列
 -->
 <script setup>
-import { computed, defineAsyncComponent, onMounted, reactive, ref } from 'vue'
+import { computed, defineAsyncComponent, reactive, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
 import { addPlanItem, deletePlanItem, getPlan, updatePlanItem } from '@/api/plan'
@@ -16,38 +16,36 @@ import MealCell from '@/components/MealCell.vue'
 import RecipeDetailDrawer from '@/components/RecipeDetailDrawer.vue'
 import RecipePickerDrawer from '@/components/RecipePickerDrawer.vue'
 import RecommendDrawer from '@/components/RecommendDrawer.vue'
+import { usePlanClock } from '@/composables/usePlanClock'
 import { MEAL_LABEL } from '@/utils/constants'
-import {
-  formatWeekRange,
-  getBeijingDate,
-  getWeekDates,
-  getWeekStart,
-  getWeekdayLabel,
-} from '@/utils/date'
+import { formatWeekRange, getWeekDates, getWeekdayLabel } from '@/utils/date'
 
 const router = useRouter()
 
 // 餐次顺序：桌面网格与手机日视图共用
-const mealTypes = ['breakfast', 'lunch', 'dinner']
+const mealTypes = Object.keys(MEAL_LABEL)
 // 一键填入只处理午餐/晚餐（早餐通常简单，不占用推荐名额）
 const FILL_IN_MEAL_TYPES = ['lunch', 'dinner']
 
-// 本周起始日（R4 固定为本周，不再支持周切换）
-const today = getBeijingDate()
-const weekStart = getWeekStart(today)
-// 本周 7 天日期（周一 → 周日）
-const weekDates = getWeekDates(weekStart)
-// 周范围文案：2026-11-24 ~ 11-30
-const rangeText = formatWeekRange(weekStart)
+// 跨天自动减少可选日期；统计仍由接口按完整周计算。
+const { today, weekStart } = usePlanClock()
+const weekDates = computed(() =>
+  getWeekDates(weekStart.value).filter((date) => date >= today.value),
+)
+const rangeText = computed(() => formatWeekRange(weekStart.value))
 
 // 计划数据与真实家庭人数
 const items = ref([])
 const loading = ref(false)
 const planError = ref(false)
 const memberCount = ref(0)
+let planVersion = 0
 
 // 手机端当前选中的日期（默认今天）
-const selectedDate = ref(weekDates.includes(today) ? today : weekDates[0])
+const selectedDate = ref(today.value)
+const visibleDate = computed(() =>
+  weekDates.value.includes(selectedDate.value) ? selectedDate.value : today.value,
+)
 
 // 沿用 ChartCard，图表依赖留在独立分块，不阻塞计划网格挂载。
 const ChartCard = defineAsyncComponent(() => import('@/components/ChartCard.vue'))
@@ -127,31 +125,33 @@ const methodOption = computed(() => ({
  * 副作用：刷新计划与汇总，失败时保留上一次的有效计划
  */
 async function fetchPlan() {
+  const version = ++planVersion
   loading.value = true
   planError.value = false
   try {
-    const data = await getPlan({ weekStart })
+    const data = await getPlan({ weekStart: weekStart.value })
+    if (version !== planVersion) return
     items.value = data.items
     memberCount.value = data.memberCount
   } catch {
-    planError.value = true
+    if (version === planVersion) planError.value = true
   } finally {
-    loading.value = false
+    if (version === planVersion) loading.value = false
   }
-  await fetchSummary()
+  if (version === planVersion) await fetchSummary()
 }
 
-onMounted(fetchPlan)
+watch(today, fetchPlan, { immediate: true })
 
-/** 是否过去日期：过去只允许查看，不能添加/修改/删除 */
+/** 日期已经隐藏；弹窗在跨天后提交时仍用新日期兜底。 */
 function isPast(date) {
-  return date < today
+  return date < today.value
 }
 
 // 按「日期 + 餐次」组织数据，模板直接取 itemsByCell[date][mealType]
 const itemsByCell = computed(() => {
   const map = {}
-  weekDates.forEach((date) => {
+  weekDates.value.forEach((date) => {
     map[date] = { breakfast: [], lunch: [], dinner: [] }
   })
   items.value.forEach((item) => {
@@ -180,7 +180,7 @@ function handleAdd({ date, mealType }) {
 async function handlePickerConfirm({ recipe, servings }) {
   try {
     await addPlanItem({
-      weekStart,
+      weekStart: weekStart.value,
       date: picker.date,
       mealType: picker.mealType,
       recipeId: recipe.id,
@@ -201,8 +201,12 @@ async function handleEdit(item) {
   if (isPast(item.date)) return
   const value = await ElMessageBox.prompt(`修改「${item.recipe.title}」的份数`, '修改份数', {
     inputValue: String(item.servings),
-    inputPattern: /^([1-9]|10)$/,
-    inputErrorMessage: '请输入 1-10 的整数',
+    inputValidator: (input) => {
+      // 已做份数是这一条计划的最低值，避免保存时改写历史事实。
+      if (!/^([1-9]|10)$/.test(input || '')) return '请输入 1–10 的整数'
+      if (Number(input) < item.cookedServings) return `不能少于已做的 ${item.cookedServings} 份`
+      return true
+    },
     confirmButtonText: '保存',
     cancelButtonText: '取消',
   })
@@ -224,7 +228,7 @@ async function handleEdit(item) {
  * @param {object} item 计划项
  */
 async function handleRemove(item) {
-  if (isPast(item.date)) return
+  if (isPast(item.date) || item.cookedServings > 0) return
   const confirmed = await ElMessageBox.confirm(`确定移除「${item.recipe.title}」吗？`, '移除提示', {
     type: 'warning',
     confirmButtonText: '移除',
@@ -283,7 +287,7 @@ async function handleRecommendAdded() {
 /** 详情抽屉点「文图做法」：跳转文图页（返回后计划页重新加载，不做状态缓存） */
 function handleDetailOpenText(recipeId) {
   detailVisible.value = false
-  router.push({ name: 'RecipeText', params: { id: recipeId }, query: { from: 'plan' } })
+  router.push({ name: 'RecipeText', params: { id: recipeId }, query: { from: 'plan-week' } })
 }
 
 // 一键填入执行中：避免重复点击
@@ -300,8 +304,7 @@ async function handleAutoFill() {
 
   // 1. 收集今天及以后、午餐/晚餐还空着的格子
   const emptySlots = []
-  weekDates.forEach((date) => {
-    if (date < today) return
+  weekDates.value.forEach((date) => {
     FILL_IN_MEAL_TYPES.forEach((mealType) => {
       if (itemsByCell.value[date][mealType].length === 0) emptySlots.push({ date, mealType })
     })
@@ -324,7 +327,7 @@ async function handleAutoFill() {
 
     // 3. 按"格子数 / 候选数"较小值填入
     const fillCount = Math.min(emptySlots.length, candidates.length)
-    const servings = memberCount.value
+    const servings = Math.min(memberCount.value, 10)
     const confirmed = await ElMessageBox.confirm(
       `将用 ${fillCount} 道推荐菜填入 ${fillCount} 个空餐次（每餐 ${servings} 份），是否继续？`,
       '一键填入',
@@ -339,7 +342,7 @@ async function handleAutoFill() {
       const slot = emptySlots[index]
       const candidate = candidates[index]
       await addPlanItem({
-        weekStart,
+        weekStart: weekStart.value,
         date: slot.date,
         mealType: slot.mealType,
         recipeId: candidate.recipe.id,
@@ -386,126 +389,134 @@ async function handleAutoFill() {
       <span>暂时无法加载计划。</span>
       <el-button @click="fetchPlan">重试</el-button>
     </div>
-    <div v-loading="loading" class="plan">
-      <!-- 桌面端：7×3 网格（第一列星期 + 三餐列） -->
-      <div class="plan__grid plan__desktop">
-        <div class="plan__corner"></div>
-        <div v-for="meal in mealTypes" :key="meal" class="plan__head">
-          {{ MEAL_LABEL[meal] }}
-        </div>
-
-        <template v-for="date in weekDates" :key="date">
-          <!-- 星期 + 日期：今天高亮；过去日期置灰 -->
-          <div class="plan__day" :class="{ 'is-today': date === today, 'is-past': isPast(date) }">
-            <p class="plan__weekday">{{ getWeekdayLabel(date) }}</p>
-            <p class="plan__date">{{ date.slice(5) }}</p>
+    <div class="plan__body">
+      <div v-loading="loading" class="plan">
+        <!-- 桌面端：只渲染今天起的餐格，日期历史仍保存在数据库。 -->
+        <div class="plan__grid plan__desktop">
+          <div class="plan__corner"></div>
+          <div v-for="meal in mealTypes" :key="meal" class="plan__head">
+            {{ MEAL_LABEL[meal] }}
           </div>
-          <!-- 某天的三餐格子：过去日期禁用 -->
-          <MealCell
-            v-for="meal in mealTypes"
-            :key="`${date}-${meal}`"
-            :date="date"
-            :meal-type="meal"
-            :items="itemsByCell[date][meal]"
-            :disabled="isPast(date)"
-            @add="handleAdd"
-            @edit="handleEdit"
-            @remove="handleRemove"
-            @view-detail="handlePlannedDetail"
-          />
-        </template>
-      </div>
 
-      <!-- 手机端：7 天横向 chip + 选中日三餐卡片 -->
-      <div class="plan__mobile">
-        <div class="plan__days">
-          <button
-            v-for="date in weekDates"
-            :key="date"
-            type="button"
-            class="plan__day-chip"
-            :class="{
-              'is-active': selectedDate === date,
-              'is-today': date === today,
-              'is-past': isPast(date),
-            }"
-            @click="selectedDate = date"
-          >
-            <span class="plan__day-chip-weekday">{{ getWeekdayLabel(date) }}</span>
-            <span class="plan__day-chip-date">{{ date.slice(5) }}</span>
-          </button>
-        </div>
-
-        <div class="plan__mobile-day">
-          <h3 class="plan__mobile-title">
-            {{ getWeekdayLabel(selectedDate) }} {{ selectedDate.slice(5) }}
-            <span v-if="selectedDate === today" class="plan__today-tag">今天</span>
-          </h3>
-          <div v-for="meal in mealTypes" :key="meal" class="plan__mobile-meal">
-            <p class="plan__mobile-meal-label">{{ MEAL_LABEL[meal] }}</p>
+          <template v-for="date in weekDates" :key="date">
+            <!-- 星期 + 日期：今天高亮。 -->
+            <div class="plan__day" :class="{ 'is-today': date === today }">
+              <p class="plan__weekday">{{ getWeekdayLabel(date) }}</p>
+              <p class="plan__date">{{ date.slice(5) }}</p>
+            </div>
+            <!-- 某天的三餐格子：已做状态由共用餐格显示。 -->
             <MealCell
-              :date="selectedDate"
+              v-for="meal in mealTypes"
+              :key="`${date}-${meal}`"
+              :date="date"
               :meal-type="meal"
-              :items="itemsByCell[selectedDate][meal]"
-              :disabled="isPast(selectedDate)"
+              :items="itemsByCell[date][meal]"
               @add="handleAdd"
               @edit="handleEdit"
               @remove="handleRemove"
               @view-detail="handlePlannedDetail"
             />
+          </template>
+        </div>
+
+        <!-- 手机端：从今天起的日期选择加单日三餐。 -->
+        <div class="plan__mobile">
+          <div class="plan__days">
+            <button
+              v-for="date in weekDates"
+              :key="date"
+              type="button"
+              class="plan__day-chip"
+              :class="{
+                'is-active': visibleDate === date,
+                'is-today': date === today,
+              }"
+              :aria-pressed="visibleDate === date"
+              @click="selectedDate = date"
+            >
+              <span class="plan__day-chip-weekday">{{ getWeekdayLabel(date) }}</span>
+              <span class="plan__day-chip-date">{{ date.slice(5) }}</span>
+            </button>
+          </div>
+
+          <div class="plan__mobile-day">
+            <h3 class="plan__mobile-title">
+              {{ getWeekdayLabel(visibleDate) }} {{ visibleDate.slice(5) }}
+              <span v-if="visibleDate === today" class="plan__today-tag">今天</span>
+            </h3>
+            <div v-for="meal in mealTypes" :key="meal" class="plan__mobile-meal">
+              <p class="plan__mobile-meal-label">{{ MEAL_LABEL[meal] }}</p>
+              <MealCell
+                :date="visibleDate"
+                :meal-type="meal"
+                :items="itemsByCell[visibleDate][meal]"
+                @add="handleAdd"
+                @edit="handleEdit"
+                @remove="handleRemove"
+                @view-detail="handlePlannedDetail"
+              />
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <!-- 汇总与周计划平级；窄屏按图依次阅读。 -->
-    <section class="plan__summary" aria-labelledby="plan-summary-title">
-      <header class="plan__summary-heading">
-        <h2 id="plan-summary-title">本周汇总</h2>
-        <p>统计周一至周日全部已排计划，包含过去日期。</p>
-      </header>
-      <div v-if="summaryError" class="plan__notice" role="status">
-        <span>暂时无法加载本周汇总。</span>
-        <el-button @click="fetchSummary">重试</el-button>
-      </div>
-      <div v-else class="plan__summary-grid">
-        <ChartCard
-          title="主要食材种数（按品类）"
-          :option="ingredientOption"
-          :height="224"
-          :loading="summaryLoading"
-          :empty="!ingredientCounts.length"
-          empty-text="本周没有可统计的主要食材"
-        >
-          <!-- 精确值始终可扫读，环形图仅用于比较比例。 -->
-          <ul v-if="ingredientCounts.length" class="plan__chart-values" aria-label="各品类食材种数">
-            <li v-for="row in ingredientChartRows" :key="row.name">
-              <span
-                class="plan__chart-swatch"
-                :style="{ backgroundColor: row.color }"
-                aria-hidden="true"
-              ></span>
-              {{ row.name }} <strong>{{ row.value }} 种</strong>
-            </li>
-          </ul>
-        </ChartCard>
-        <ChartCard
-          title="计划份数（按烹饪方式）"
-          :option="methodOption"
-          :height="224"
-          :loading="summaryLoading"
-          :empty="!methodCounts.length"
-          empty-text="本周还没有安排菜谱"
-        >
-          <!-- 不使用图表也能读到每种做法的实际份数。 -->
-          <ul v-if="methodCounts.length" class="plan__chart-values" aria-label="各烹饪方式计划份数">
-            <li v-for="row in methodCounts" :key="row.method">
-              {{ row.method }} <strong>{{ row.count }} 份</strong>
-            </li>
-          </ul>
-        </ChartCard>
-      </div>
-    </section>
+      <!-- 汇总与周计划平级；窄屏按图依次阅读。 -->
+      <section class="plan__summary" aria-labelledby="plan-summary-title">
+        <header class="plan__summary-heading">
+          <h2 id="plan-summary-title">本周汇总</h2>
+          <p>统计周一至周日全部已排计划，包含过去日期。</p>
+        </header>
+        <div v-if="summaryError" class="plan__notice" role="status">
+          <span>暂时无法加载本周汇总。</span>
+          <el-button @click="fetchSummary">重试</el-button>
+        </div>
+        <div v-else class="plan__summary-grid">
+          <ChartCard
+            title="主要食材种数（按品类）"
+            :option="ingredientOption"
+            :height="224"
+            :loading="summaryLoading"
+            :empty="!ingredientCounts.length"
+            empty-text="本周没有可统计的主要食材"
+          >
+            <!-- 精确值始终可扫读，环形图仅用于比较比例。 -->
+            <ul
+              v-if="ingredientCounts.length"
+              class="plan__chart-values"
+              aria-label="各品类食材种数"
+            >
+              <li v-for="row in ingredientChartRows" :key="row.name">
+                <span
+                  class="plan__chart-swatch"
+                  :style="{ backgroundColor: row.color }"
+                  aria-hidden="true"
+                ></span>
+                {{ row.name }} <strong>{{ row.value }} 种</strong>
+              </li>
+            </ul>
+          </ChartCard>
+          <ChartCard
+            title="计划份数（按烹饪方式）"
+            :option="methodOption"
+            :height="224"
+            :loading="summaryLoading"
+            :empty="!methodCounts.length"
+            empty-text="本周还没有安排菜谱"
+          >
+            <!-- 不使用图表也能读到每种做法的实际份数。 -->
+            <ul
+              v-if="methodCounts.length"
+              class="plan__chart-values"
+              aria-label="各烹饪方式计划份数"
+            >
+              <li v-for="row in methodCounts" :key="row.method">
+                {{ row.method }} <strong>{{ row.count }} 份</strong>
+              </li>
+            </ul>
+          </ChartCard>
+        </div>
+      </section>
+    </div>
 
     <!-- 选菜抽屉 -->
     <RecipePickerDrawer
@@ -569,7 +580,15 @@ async function handleAutoFill() {
   border-radius: $radius-sm;
 }
 
-// 主体只承载排餐网格，汇总移到下方以保留完整餐次宽度。
+// 宽屏排餐在左、汇总在右；窄屏按同一阅读顺序自然换行。
+.plan__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 29%);
+  gap: $spacing-lg;
+  align-items: start;
+}
+
+// 网格可缩至容器宽度，列本身不被长菜名撑开。
 .plan {
   display: flex;
   gap: $spacing-lg;
@@ -610,12 +629,6 @@ async function handleAutoFill() {
 .plan__day.is-today {
   color: $color-primary-dark;
   background-color: rgba($color-primary, 0.12);
-}
-
-// 过去日期：降低存在感
-.plan__day.is-past {
-  color: $text-placeholder;
-  opacity: 0.72;
 }
 
 // 星期文案
@@ -680,11 +693,6 @@ async function handleAutoFill() {
   color: $color-primary;
 }
 
-// 过去日期 chip：置灰
-.plan__day-chip.is-past {
-  opacity: 0.6;
-}
-
 // chip 内星期
 .plan__day-chip-weekday {
   font-weight: 600;
@@ -725,9 +733,9 @@ async function handleAutoFill() {
   color: $text-regular;
 }
 
-// 汇总与排餐分开，两张图对齐，窄屏不压缩各图可用宽度。
+// 汇总与网格顶端对齐，避免右栏占用餐格的内部空间。
 .plan__summary {
-  margin-top: $spacing-xl;
+  min-width: 0;
 }
 
 // 标题和口径紧邻，不与图表数据争抢主次。
@@ -744,10 +752,10 @@ async function handleAutoFill() {
   }
 }
 
-// 等宽图表保持可比的阅读空间。
+// 宽屏右栏图表竖排，保持长轴标签的可读宽度。
 .plan__summary-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: $spacing-md;
 }
 
@@ -781,7 +789,17 @@ async function handleAutoFill() {
   margin-bottom: $spacing-md;
 }
 
-// 手机断点：显示 day chip 与日视图，两张图保持单列。
+// 平板保留桌面餐格；图表移到后面横排，不压缩餐次列。
+@media (max-width: $bp-tablet) {
+  .plan__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plan__summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+// 手机断点：显示日视图，两张图保持单列。
 @media (max-width: $bp-mobile) {
   .plan {
     flex-direction: column;
