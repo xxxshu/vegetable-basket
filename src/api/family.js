@@ -24,6 +24,11 @@ export function getFamilyMembers() {
   return request.get('/family/members')
 }
 
+/** 读取当前家庭最近的动态，家庭归属不由前端指定。 */
+export function getFamilyActivities() {
+  return request.get('/family/activities')
+}
+
 /** 加入邀请码指向的家庭，送出请求前须由调用方确认清理旧家庭。 */
 export function joinFamily(inviteCode) {
   return request.post('/family/join', { inviteCode, confirm: true })

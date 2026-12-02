@@ -18,7 +18,7 @@ import RecipeDetailDrawer from '@/components/RecipeDetailDrawer.vue'
 import SearchForm from '@/components/SearchForm.vue'
 import { useDebounce } from '@/composables/useDebounce'
 import { useUserStore } from '@/stores'
-import { DIFFICULTY, METHODS } from '@/utils/constants'
+import { DIFFICULTY, FAMILY_RECIPE_METHODS } from '@/utils/constants'
 
 // 组件名用于 keep-alive 缓存：从文图做法页返回时保留筛选/页码/详情抽屉状态
 defineOptions({ name: 'RecipeListPage' })
@@ -48,8 +48,8 @@ const sortOptions = [
   { label: '热量从低到高', value: 'calories-asc' },
   { label: '热量从高到低', value: 'calories-desc' },
 ]
-// 烹饪方式选项：来自全局常量（R1 起含「其他」）
-const methodOptions = METHODS.map((name) => ({ label: name, value: name }))
+// 家庭菜谱只列真实做法；同名的「主食」「其他」仍可在菜品分类筛选。
+const methodOptions = FAMILY_RECIPE_METHODS.map((name) => ({ label: name, value: name }))
 // 难度选项
 const difficultyOptions = DIFFICULTY.map((name, index) => ({ label: name, value: index + 1 }))
 // 菜品分类选项：来自接口（type='dish'），异步加载
@@ -83,6 +83,8 @@ const page = ref(1)
 const pageSize = ref(12)
 const loading = ref(false)
 const loadFailed = ref(false)
+let listRequest = 0
+let listReady = false
 
 // 详情抽屉：当前查看的菜谱 id
 const drawerVisible = ref(false)
@@ -97,6 +99,8 @@ let savedListScrollTop = 0
  * 副作用：更新 list / total / loading / loadFailed
  */
 async function fetchList() {
+  // 防抖搜索、切页和从「我的」返回可能交错，旧响应不能盖掉最新结果。
+  const requestId = ++listRequest
   loading.value = true
   loadFailed.value = false
   try {
@@ -106,15 +110,17 @@ async function fetchList() {
       page: page.value,
       pageSize: pageSize.value,
     })
+    if (requestId !== listRequest) return
     list.value = data.list
     total.value = data.total
   } catch {
     // 错误提示已由 request.js 响应拦截器统一弹出，这里只负责展示重试入口
+    if (requestId !== listRequest) return
     list.value = []
     total.value = 0
     loadFailed.value = true
   } finally {
-    loading.value = false
+    if (requestId === listRequest) loading.value = false
   }
 }
 
@@ -232,7 +238,11 @@ watch(
 
 // 从文图页返回菜谱页（keep-alive 激活）时：恢复列表状态 + 自动打开原菜谱抽屉 + 恢复滚动位置
 onActivated(() => {
-  if (!pendingTextRecipeId.value) return
+  // 可能刚从「我的」修改忌口，沿用当前筛选与页码重新查询。
+  if (!pendingTextRecipeId.value) {
+    if (listReady) fetchList()
+    return
+  }
   activeRecipeId.value = pendingTextRecipeId.value
   drawerVisible.value = true
   pendingTextRecipeId.value = null
@@ -245,6 +255,7 @@ onActivated(() => {
 // 首次进入页面：先加载菜品分类，再拉列表（keep-alive 缓存后不会重复执行）
 onMounted(async () => {
   await loadDishCategories()
+  listReady = true
   fetchList()
 })
 </script>

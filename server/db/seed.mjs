@@ -64,6 +64,7 @@ const PANTRY_SEED = [
 const ALL_TABLES = [
   'users',
   'family',
+  'family_activities',
   'user_preference',
   'categories',
   'ingredients',

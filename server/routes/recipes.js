@@ -6,10 +6,23 @@
 import { Router } from 'express'
 
 import { pool, withTransaction } from '../db/pool.js'
-import { authenticate, requireAdmin } from '../middleware/auth.js'
+import { authenticate, requireAdmin, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import { DIFFICULTY, METHODS, UNITS } from '../../src/utils/constants.js'
+import { buildIngredientIndex } from '../../src/utils/aggregate.js'
+import { createPreferenceMatcher } from '../../src/utils/recommend.js'
+import {
+  getFamilySettings,
+  getIngredientMap,
+  getRecipeIngredientRowsMap,
+  toRecipePreferenceIngredients,
+} from '../utils/business.js'
 import { badRequest, forbidden, notFound } from '../utils/errors.js'
+import {
+  hasRecipeNotice,
+  lockFamilyActor,
+  recordFamilyActivity,
+} from '../utils/family-activities.js'
 import { parseJson, toRecipeSummary } from '../utils/mappers.js'
 import { RECIPE_SUMMARY_SELECT } from '../utils/recipeSql.js'
 
@@ -69,13 +82,13 @@ async function getPantryNameSet(familyId) {
  * 「现有食材可做」过滤：菜谱主料全部能在库存名称集合中找到
  * @param {object[]} list 菜谱摘要列表
  * @param {Set<string>} pantryNames 库存名称集合
- * @param {Map<string,string>} standardNameByAlias 别名→标准名
+ * @param {Map<string,object>} byName 别名与标准名索引
  * @returns {object[]}
  */
-function filterRecipesByStock(list, pantryNames, standardNameByAlias) {
+function filterRecipesByStock(list, pantryNames, byName) {
   return list.filter((recipe) => {
     const required = (recipe.mainIngredients || [])
-      .map((name) => standardNameByAlias.get(name) || name)
+      .map((name) => byName.get(name)?.name || name)
       .filter(Boolean)
     // 没有主料信息的菜谱不参与「现有食材可做」
     if (required.length === 0) return false
@@ -150,38 +163,50 @@ function buildListWhere(query, user) {
  */
 router.get('/', authenticate, async (req, res, next) => {
   try {
-    const page = Math.max(1, Number(req.query.page) || 1)
-    const pageSize = Math.max(1, Math.min(100, Number(req.query.pageSize) || 10))
+    // 页码和每页条数最终传入 SQL，先收敛为整数。
+    const page = Math.max(1, Math.min(1e6, Math.trunc(Number(req.query.page)) || 1))
+    const pageSize = Math.max(1, Math.min(100, Math.trunc(Number(req.query.pageSize)) || 10))
     const { whereSql, params } = buildListWhere(req.query, req.user)
-    const orderSql = SORT_SQL[String(req.query.sort)] || SORT_SQL.default
+    const sort = String(req.query.sort)
+    const orderSql = Object.hasOwn(SORT_SQL, sort) ? SORT_SQL[sort] : SORT_SQL.default
     const stockOnly = req.query.stockOnly === '1' || req.query.stockOnly === 'true'
+    if (stockOnly && !req.user.familyId) throw forbidden('需要家庭账号')
+    const preferences = req.user.familyId
+      ? (await getFamilySettings(req.user.familyId)).preferences
+      : []
+    const start = (page - 1) * pageSize
 
-    // 「现有食材可做」需要在 JS 里按库存名称过滤：先取全部候选，过滤后再分页
-    if (stockOnly) {
-      if (!req.user.familyId) throw forbidden('需要家庭账号')
-      const [rows] = await pool.query(
-        `${RECIPE_SUMMARY_SELECT} ${whereSql} ORDER BY ${orderSql}`,
-        params,
-      )
-      const [ingredientRows] = await pool.query('SELECT name, aliases FROM ingredients')
-      const standardNameByAlias = new Map()
-      ingredientRows.forEach((row) => {
-        standardNameByAlias.set(row.name, row.name)
-        parseJson(row.aliases, []).forEach((alias) => standardNameByAlias.set(alias, row.name))
-      })
-      const pantryNames = await getPantryNameSet(req.user.familyId)
-      const filtered = filterRecipesByStock(
-        rows.map(toRecipeSummary),
-        pantryNames,
-        standardNameByAlias,
-      )
-      const start = (page - 1) * pageSize
-      sendOk(res, {
-        list: filtered.slice(start, start + pageSize),
-        total: filtered.length,
-        page,
-        pageSize,
-      })
+    // 只有涉及库存或忌口时才取整批候选；先用 SQL 排好组内顺序，再划组和分页。
+    if (stockOnly || preferences.length) {
+      const [[rows], ingredientMap] = await Promise.all([
+        pool.query(`${RECIPE_SUMMARY_SELECT} ${whereSql} ORDER BY ${orderSql}`, params),
+        getIngredientMap(),
+      ])
+      let list = rows.map(toRecipeSummary)
+      if (stockOnly) {
+        const { byName } = buildIngredientIndex(ingredientMap)
+        const pantryNames = await getPantryNameSet(req.user.familyId)
+        list = filterRecipesByStock(list, pantryNames, byName)
+      }
+
+      if (preferences.length) {
+        const isAvoided = createPreferenceMatcher(preferences, ingredientMap)
+        const ingredientsByRecipe = await getRecipeIngredientRowsMap(list.map((row) => row.id))
+        const sourceById = new Map(rows.map((row) => [Number(row.id), row]))
+        const regular = []
+        const avoided = []
+        // 依次追加到对应分组，不改变任一组的用户排序和 id 顺序。
+        list.forEach((recipe) => {
+          const ingredients = toRecipePreferenceIngredients(
+            sourceById.get(recipe.id),
+            ingredientsByRecipe,
+          )
+          const matches = ingredients.some(isAvoided)
+          ;(matches ? avoided : regular).push({ ...recipe, matchesPreferences: matches })
+        })
+        list = [...regular, ...avoided]
+      }
+      sendOk(res, { list: list.slice(start, start + pageSize), total: list.length, page, pageSize })
       return
     }
 
@@ -192,7 +217,7 @@ router.get('/', authenticate, async (req, res, next) => {
     )
     const [rows] = await pool.query(
       `${RECIPE_SUMMARY_SELECT} ${whereSql} ORDER BY ${orderSql} LIMIT ? OFFSET ?`,
-      [...params, pageSize, (page - 1) * pageSize],
+      [...params, pageSize, start],
     )
     sendOk(res, {
       list: rows.map(toRecipeSummary),
@@ -200,6 +225,29 @@ router.get('/', authenticate, async (req, res, next) => {
       page,
       pageSize,
     })
+  } catch (error) {
+    next(error)
+  }
+})
+
+/** 通知当前家庭想吃菜谱；重复提交返回相同成功结果，不写第二条动态。 */
+router.post('/:id/want-to-eat', authenticate, requireFamily, async (req, res, next) => {
+  try {
+    const id = Number(req.params.id)
+    if (!Number.isSafeInteger(id) || id <= 0) throw badRequest('菜谱 id 不合法')
+
+    await withTransaction(async (conn) => {
+      // 并发提交先按家庭排队，也避免菜谱正被下架或删除时创建无效通知。
+      const actor = await lockFamilyActor(conn, req.user)
+      const [[recipe]] = await conn.query(
+        'SELECT title FROM recipes WHERE id = ? AND status = 1 FOR SHARE',
+        [id],
+      )
+      if (!recipe) throw notFound('菜谱不存在或已下架')
+      if (await hasRecipeNotice(req.user, id, conn)) return
+      await recordFamilyActivity(conn, actor, 'want_recipe', recipe.title, id)
+    })
+    sendOk(res, { notified: true })
   } catch (error) {
     next(error)
   }
@@ -247,6 +295,7 @@ router.get('/:id', authenticate, async (req, res, next) => {
 
     sendOk(res, {
       ...toRecipeSummary(row),
+      wantNotified: req.user.familyId ? await hasRecipeNotice(req.user, id) : false,
       protein: Number(row.protein) || 0,
       fat: Number(row.fat) || 0,
       carb: Number(row.carb) || 0,

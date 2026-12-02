@@ -1,6 +1,27 @@
 // 家庭配菜的纯规则：忌口先排除，再按库存命中和工作日难度排序。
 import { buildIngredientIndex } from './aggregate.js'
 import { getBeijingDate, parseDate } from './date.js'
+import { normalizeFoodName } from './foodCategory.js'
+
+/** 编译家庭忌口：有字典身份按 id；字典外的配方项按归一后的完整名称。 */
+export function createPreferenceMatcher(preferences, ingredientMap) {
+  const { byId, byName } = buildIngredientIndex(ingredientMap, normalizeFoodName)
+  const names = new Set(preferences.map(normalizeFoodName).filter(Boolean))
+  const ids = new Set(
+    [...names]
+      .map((name) => byName.get(name)?.id)
+      .filter(Boolean)
+      .map(Number),
+  )
+  return (row) => {
+    // 配方 ID 比原始名字可靠；无 ID 时再查标准名和登记别名。
+    const name = normalizeFoodName(row.name)
+    const standard = normalizeFoodName(row.standardName)
+    const ingredient =
+      byId.get(Number(row.ingredientId)) || byName.get(standard) || byName.get(name)
+    return ingredient ? ids.has(Number(ingredient.id)) : names.has(name) || names.has(standard)
+  }
+}
 
 /** 从菜谱、字典、库存和家庭偏好计算推荐，不读写外部状态。 */
 export function recommendRecipes({
@@ -12,10 +33,7 @@ export function recommendRecipes({
   topN = 7,
 } = {}) {
   const { byId, byName } = buildIngredientIndex(ingredientMap)
-  const preferenceNames = new Set(preferences.map((name) => String(name).trim()).filter(Boolean))
-  const preferenceIds = new Set(
-    [...preferenceNames].map((name) => Number(byName.get(name)?.id)).filter(Boolean),
-  )
+  const isAvoided = createPreferenceMatcher(preferences, ingredientMap)
   const stockIds = new Set()
 
   // 到期日当天仍计入，早于今天的批次不进入可用库存，同食材多批只记一次。
@@ -33,14 +51,13 @@ export function recommendRecipes({
     if (Number(recipe.status) !== 1) return
     const hits = new Set()
     const allowed = recipe.ingredients.every((row) => {
-      // 先信明确 ID，再用标准名与原名匹配；字典外食材也可按忌口名称排除。
+      // 与菜谱库使用同一套匹配口径；推荐排除命中食材的菜，普通列表仍保留它们。
+      if (isAvoided(row)) return false
       const name = String(row.name || '').trim()
       const standardName = String(row.standardName || '').trim()
       const ingredient =
         byId.get(Number(row.ingredientId)) || byName.get(standardName) || byName.get(name)
       const id = Number(ingredient?.id)
-      if (preferenceIds.has(id) || preferenceNames.has(name) || preferenceNames.has(standardName))
-        return false
       if (stockIds.has(id)) hits.add(id)
       return true
     })

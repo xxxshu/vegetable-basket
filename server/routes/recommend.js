@@ -10,8 +10,9 @@ import {
   getFamilySettings,
   getIngredientMap,
   getRecipeIngredientRowsMap,
+  toRecipePreferenceIngredients,
 } from '../utils/business.js'
-import { parseJson, toRecipeSummary } from '../utils/mappers.js'
+import { toRecipeSummary } from '../utils/mappers.js'
 import { RECIPE_SUMMARY_SELECT } from '../utils/recipeSql.js'
 
 const router = Router()
@@ -34,16 +35,10 @@ router.post('/recommend', authenticate, requireFamily, async (req, res, next) =>
       ),
     ])
     const ingredientsByRecipe = await getRecipeIngredientRowsMap(recipeRows.map((row) => row.id))
-    const recipes = recipeRows.map((row) => {
-      // 有详细食材时用完整配方判断忌口，无配方的导入菜谱回退到索引主料。
-      const ingredients =
-        ingredientsByRecipe.get(Number(row.id))?.map((item) => ({
-          ingredientId: item.ingredient_id,
-          name: item.name || item.ingredient_name,
-          standardName: item.standard_name,
-        })) || parseJson(row.main_ingredients, []).map((name) => ({ name }))
-      return { ...toRecipeSummary(row), ingredients }
-    })
+    const recipes = recipeRows.map((row) => ({
+      ...toRecipeSummary(row),
+      ingredients: toRecipePreferenceIngredients(row, ingredientsByRecipe),
+    }))
 
     sendOk(
       res,

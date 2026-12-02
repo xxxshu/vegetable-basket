@@ -3,11 +3,17 @@
   使菜谱缓存和计划、采购等页面从新家庭重新读取数据。
 -->
 <script setup>
-import { computed, onMounted, reactive, ref } from 'vue'
-import { ArrowRight, SwitchButton } from '@element-plus/icons-vue'
+import { computed, onActivated, onMounted, reactive, ref } from 'vue'
+import { ArrowRight, Dish, Refresh, SwitchButton, TakeawayBox } from '@element-plus/icons-vue'
 
 import { getIngredients } from '@/api/dict'
-import { getFamily, getFamilyMembers, joinFamily, updateFamily } from '@/api/family'
+import {
+  getFamily,
+  getFamilyActivities,
+  getFamilyMembers,
+  joinFamily,
+  updateFamily,
+} from '@/api/family'
 import { useLogout } from '@/composables/useLogout'
 import { useUserStore } from '@/stores'
 import { DEFAULT_PANTRY } from '@/utils/constants'
@@ -22,6 +28,27 @@ const settingsError = ref(false)
 const saving = ref(false)
 const membersLoading = ref(true)
 const membersError = ref(false)
+const activities = ref([])
+const activityLoading = ref(false)
+const activityError = ref(false)
+const activityTime = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: 'Asia/Shanghai',
+  month: '2-digit',
+  day: '2-digit',
+  hour: '2-digit',
+  minute: '2-digit',
+  hourCycle: 'h23',
+})
+
+// 保留接口顺序；仅把已知事件映射为要展示的动词、图标与北京时间。
+const activityRows = computed(() =>
+  activities.value.map((activity) => ({
+    ...activity,
+    action: activity.type === 'want_recipe' ? '想吃' : '入库了',
+    icon: activity.type === 'want_recipe' ? Dish : TakeawayBox,
+    timeLabel: activityTime.format(new Date(activity.createdAt)),
+  })),
+)
 
 // 用实际成员确定当前身份与加入资格，不依赖旧的手填人数。
 const familyName = ref('我的家庭')
@@ -121,7 +148,28 @@ async function loadMembers() {
   }
 }
 
-/** 进入「我的」时并行查询成员和设置，两块各自显示加载状态。 */
+/** 刷新当前家庭的最近动态；失败显示重试，不把失败当作空列表。 */
+async function loadActivities() {
+  // onActivated 和 onMounted 在缓存场景可能连续触发，不重复发请求。
+  if (activityLoading.value || joining.value) return
+  const familyId = currentUser.value?.familyId
+  const token = userStore.token
+  if (!familyId) return
+  activityLoading.value = true
+  activityError.value = false
+  try {
+    const rows = await getFamilyActivities()
+    // 加入家庭和退出后不在旧页面展示迟到的结果。
+    if (familyId === currentUser.value?.familyId && token === userStore.token)
+      activities.value = rows
+  } catch {
+    activityError.value = true
+  } finally {
+    activityLoading.value = false
+  }
+}
+
+/** 进入「我的」时并行查询成员、设置和动态，各自显示加载状态。 */
 onMounted(() => {
   // 加入成功会重载当前页，从历史条目读取一次提示标记并立即清除。
   const { joinedFamilyId, ...routeState } = window.history.state || {}
@@ -130,10 +178,14 @@ onMounted(() => {
     if (joinedFamilyId === currentUser.value?.familyId) ElMessage.success('已加入新家庭')
   }
 
-  // 两块数据各自加载，单处故障不会阻挡另一块。
+  // 各组独立加载，单处故障不会阻挡其他组。
   loadMembers()
   loadSettings()
+  loadActivities()
 })
+
+// 若页面被缓存，重新激活也拉取家庭最新动态；不轮询。
+onActivated(loadActivities)
 
 /** 把当前账号的邀请码复制到剪贴板，无法复制时保留可选择的原文。 */
 async function copyInviteCode() {
@@ -345,6 +397,36 @@ async function handleSave() {
       </template>
     </section>
 
+    <!-- 独立动态列表：最新事件在前，读写家庭身份由服务端决定。 -->
+    <section aria-labelledby="activity-heading" class="settings__activity">
+      <header class="settings__activity-heading">
+        <h2 id="activity-heading">家庭动态</h2>
+        <el-button
+          :icon="Refresh"
+          :loading="activityLoading"
+          :disabled="joining"
+          @click="loadActivities"
+        >
+          刷新
+        </el-button>
+      </header>
+      <el-skeleton v-if="activityLoading && !activityRows.length" animated :rows="2" />
+      <p v-else-if="activityError" class="settings__help" role="status">
+        暂时无法加载家庭动态，请刷新重试。
+      </p>
+      <p v-else-if="!activityRows.length" class="settings__help">暂无家庭动态。</p>
+      <ul v-else class="settings__activity-list" :aria-busy="activityLoading">
+        <li v-for="activity in activityRows" :key="activity.id" class="settings__activity-row">
+          <el-icon aria-hidden="true"><component :is="activity.icon" /></el-icon>
+          <p>
+            <strong>{{ activity.actorName }}</strong> {{ activity.action }}
+            <strong>{{ activity.objectName }}</strong>
+          </p>
+          <time :datetime="activity.createdAt">{{ activity.timeLabel }}</time>
+        </li>
+      </ul>
+    </section>
+
     <!-- 设置数据独立重试，加入进行中禁用即将离开的家庭的设置表单。 -->
     <section aria-labelledby="preferences-heading" class="settings__preferences">
       <h2 id="preferences-heading">家庭设置</h2>
@@ -370,7 +452,7 @@ async function handleSave() {
             <el-option v-for="name in preferenceOptions" :key="name" :label="name" :value="name" />
           </el-select>
           <p class="settings__help">
-            智能配菜会避开忌口食材。已安排菜谱的食材仍会出现在采购清单里。
+            命中忌口的菜谱排在末尾，智能配菜会避开。已安排菜谱的食材仍会出现在采购清单里。
           </p>
         </el-form-item>
 
@@ -411,6 +493,7 @@ async function handleSave() {
 <style scoped lang="scss">
 // 家庭、偏好和退出入口沿用原页面的内容宽度与白色任务分组。
 .settings__family,
+.settings__activity,
 .settings__preferences,
 .settings__quick {
   max-width: 880px;
@@ -418,6 +501,7 @@ async function handleSave() {
 
 // 两个业务分组之间保留间距，比组内操作之间的距离更明显。
 .settings__family,
+.settings__activity,
 .settings__preferences {
   margin-bottom: $spacing-md;
   padding: $spacing-lg;
@@ -428,9 +512,53 @@ async function handleSave() {
 
 // 分组标题遵循原项目子标题大小，不与页面标题竞争。
 .settings__family h2,
+.settings__activity h2,
 .settings__preferences h2 {
   font-size: $font-size-md;
   line-height: 1.4;
+}
+
+// 标题与刷新并列，和事件行保持相同左右边界。
+.settings__activity-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  margin-bottom: $spacing-sm;
+}
+
+// 一组列表共用分隔线、不叠加内卡边框。
+.settings__activity-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+// 图标、事件、时间分栏，长名称在中间列换行而不挤到时间。
+.settings__activity-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: $spacing-sm;
+  padding: $spacing-sm 0;
+  border-top: 1px solid $border-color-light;
+  color: $text-primary;
+  font-size: $font-size-sm;
+  overflow-wrap: anywhere;
+}
+
+// 图标辅助浏览，文案仍完整说明事件。
+.settings__activity-row .el-icon {
+  align-self: start;
+  margin-top: 3px;
+  color: $color-primary;
+}
+
+// 时间不受事件长短影响，保持可快速比较的等宽数字。
+.settings__activity-row time {
+  color: $text-secondary;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 // 家庭名称和实际成员总数各占一端，长名称可换行。
@@ -641,6 +769,7 @@ async function handleSave() {
 @media (max-width: $bp-mobile) {
   // 设置分组与全局移动端横向间距匹配。
   .settings__family,
+  .settings__activity,
   .settings__preferences {
     padding: $spacing-md;
   }

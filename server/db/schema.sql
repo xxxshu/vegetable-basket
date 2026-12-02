@@ -139,6 +139,23 @@ CREATE TABLE recipe_ingredients (
   CONSTRAINT fk_recipe_ingredients_ingredient FOREIGN KEY (ingredient_id) REFERENCES ingredients (id) ON DELETE SET NULL
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
 
+-- 家庭动态保留当时的用户名和对象名称，账号或菜谱删除时不抹去历史。
+CREATE TABLE IF NOT EXISTS family_activities (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  family_id INT UNSIGNED NOT NULL,
+  actor_id INT UNSIGNED NULL,
+  actor_name VARCHAR(50) NOT NULL,
+  type VARCHAR(20) NOT NULL,
+  recipe_id BIGINT UNSIGNED NULL,
+  object_name VARCHAR(255) NOT NULL,
+  created_at DATETIME(6) NOT NULL,
+  UNIQUE KEY uk_family_activity_want (family_id, actor_id, type, recipe_id),
+  KEY idx_family_activity_latest (family_id, created_at, id),
+  CONSTRAINT fk_activity_family FOREIGN KEY (family_id) REFERENCES family (id) ON DELETE CASCADE,
+  CONSTRAINT fk_activity_actor FOREIGN KEY (actor_id) REFERENCES users (id) ON DELETE SET NULL,
+  CONSTRAINT fk_activity_recipe FOREIGN KEY (recipe_id) REFERENCES recipes (id) ON DELETE SET NULL
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4 COLLATE = utf8mb4_unicode_ci;
+
 -- 8. 菜谱步骤行
 CREATE TABLE recipe_steps (
   id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,

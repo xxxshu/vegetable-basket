@@ -7,6 +7,7 @@
 <script setup>
 import { computed } from 'vue'
 import { Timer } from '@element-plus/icons-vue'
+import { getRecipeKcal, getRecipeMethodLabel, getRecipeStars } from '@/utils/recipeDisplay'
 
 const props = defineProps({
   // 列表接口返回的菜谱摘要
@@ -22,12 +23,14 @@ const categoryText = computed(
   () => props.recipe.dishCategoryName || props.recipe.categoryName || '未分类',
 )
 // 难度星级：导入菜谱有 difficultyStars(1-5)；管理端新建菜谱用 difficulty(1-3) 近似映射
-const difficultyStars = computed(() => {
-  const stars = Number(props.recipe.difficultyStars)
-  if (stars >= 1 && stars <= 5) return stars
-  return [2, 3, 4][(Number(props.recipe.difficulty) || 1) - 1] || 2
+const difficultyStars = computed(() => getRecipeStars(props.recipe))
+const difficultyLabel = computed(() => `难度 ${difficultyStars.value} 星，共 5 星`)
+const methodLabel = computed(() => getRecipeMethodLabel(props.recipe))
+const caloriesLabel = computed(() => {
+  // 卡片仅列真实热量，来源和区间在详情内说明。
+  const kcal = getRecipeKcal(props.recipe)
+  return kcal === null ? '热量未知' : `${kcal} kcal`
 })
-const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
 </script>
 
 <template>
@@ -49,12 +52,11 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
 
       <!-- 难度 + 热量 + 耗时（导入菜谱可能缺热量/耗时，缺失时显示"未知"而不是 0） -->
       <div class="recipe-card__meta">
-        <el-tag size="small" effect="plain" class="recipe-card__difficulty">
-          难度 {{ difficultyStarsText }}
-        </el-tag>
-        <span class="recipe-card__meta-item">
-          {{ recipe.calories ? `${recipe.calories} kcal` : '热量未知' }}
-        </span>
+        <div class="recipe-card__difficulty">
+          <span aria-hidden="true">难度</span>
+          <el-rate :model-value="difficultyStars" disabled :aria-label="difficultyLabel" />
+        </div>
+        <span class="recipe-card__meta-item">{{ caloriesLabel }}</span>
         <span class="recipe-card__meta-item">
           <el-icon><Timer /></el-icon>
           {{ recipe.timeMin ? `${recipe.timeMin} 分钟` : '耗时未知' }}
@@ -64,13 +66,12 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
       <!-- 标签：菜品分类 + 烹饪方式（同名时只显示一次） -->
       <div class="recipe-card__tags">
         <el-tag size="small" type="info" effect="plain">{{ categoryText }}</el-tag>
-        <el-tag
-          v-if="recipe.method && recipe.method !== categoryText"
-          size="small"
-          type="success"
-          effect="plain"
-        >
-          {{ recipe.method }}
+        <el-tag v-if="methodLabel" size="small" type="success" effect="plain">
+          {{ methodLabel }}
+        </el-tag>
+        <!-- 允许浏览包含忌口食材的菜，不把结果当作过敏筛查。 -->
+        <el-tag v-if="recipe.matchesPreferences" size="small" type="warning" effect="plain">
+          含忌口食材
         </el-tag>
       </div>
     </div>
@@ -185,10 +186,21 @@ const difficultyStarsText = computed(() => '★'.repeat(difficultyStars.value))
   color: $text-secondary;
 }
 
-// 难度标签：星级用暖色，区别于分类/做法标签
+// 紧凑 Rate：手机双列卡片也能完整显示五颗星，颜色沿用暖色提示。
 .recipe-card__difficulty {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
   color: $color-accent;
-  border-color: rgba($color-accent, 0.4);
+  font-size: $font-size-xs;
+
+  :deep(.el-rate) {
+    --el-rate-icon-size: 13px;
+    --el-rate-icon-margin: 1px;
+    --el-rate-fill-color: #{$color-accent};
+
+    height: auto;
+  }
 }
 
 // 标签行：品类 + 烹饪方式

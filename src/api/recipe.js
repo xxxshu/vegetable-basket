@@ -21,6 +21,11 @@ export function getRecipeDetail(id) {
   return request.get(`/recipes/${id}`)
 }
 
+/** 通知当前家庭，同一成员对同一道菜重复提交仍返回已通知。 */
+export function notifyRecipeWant(id) {
+  return request.post(`/recipes/${id}/want-to-eat`)
+}
+
 // ---------- 管理端 CRUD（S5）----------
 
 /**

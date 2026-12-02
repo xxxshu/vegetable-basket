@@ -114,6 +114,17 @@ export async function getRecipeIngredientRowsMap(recipeIds, conn = pool) {
   return map
 }
 
+/** 没有详细配方的导入菜谱仍可按索引主料识别，列表和配菜使用同一批名称。 */
+export function toRecipePreferenceIngredients(row, ingredientsByRecipe) {
+  const items = ingredientsByRecipe.get(Number(row.id))
+  if (!items?.length) return parseJson(row.main_ingredients, []).map((name) => ({ name }))
+  return items.map((item) => ({
+    ingredientId: item.ingredient_id,
+    name: item.name || item.ingredient_name,
+    standardName: item.standard_name,
+  }))
+}
+
 /**
  * 读取某一周的计划项（原始行）
  * @param {number} familyId 已认证的家庭 ID

@@ -3,22 +3,28 @@
   - 底部弹出：手机全屏宽度，桌面限宽 960px 居中；高度随内容自适应（无大片空白）
   - 内容：封面/emoji、完整简介、美化标签、食材名称清单、做法入口
   - 「文图做法」跳转独立详情页 /recipes/:id/text；「视频做法」新窗口打开 B 站
-  - 底部操作：加入本周计划（收藏功能已按验收意见移除）
+  - 家庭操作：想吃通知；已在计划里的场景可隐藏加入按钮
 -->
 <script setup>
-import { computed, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { Close } from '@element-plus/icons-vue'
 
-import { getRecipeDetail } from '@/api/recipe'
+import { getRecipeDetail, notifyRecipeWant } from '@/api/recipe'
 import AddPlanItemDialog from '@/components/AddPlanItemDialog.vue'
 import EmptyState from '@/components/EmptyState.vue'
 import { useUserStore } from '@/stores'
+import { getRecipeKcal, getRecipeMethodLabel, getRecipeStars } from '@/utils/recipeDisplay'
+
+// 只有可见且有热量的详情才加载仪表盘，不把图表带进菜谱首屏。
+const RecipeCaloriesGauge = defineAsyncComponent(() => import('./RecipeCaloriesGauge.vue'))
 
 const props = defineProps({
   // 抽屉显隐（v-model）
   modelValue: { type: Boolean, default: false },
   // 要查看的菜谱 id
   recipeId: { type: [Number, String], default: null },
+  // 已安排的菜可以复用详情而不露出重复加入入口，推荐详情仍可加入。
+  showAddToPlan: { type: Boolean, default: true },
 })
 
 const emit = defineEmits(['update:modelValue', 'added', 'open-text'])
@@ -26,6 +32,7 @@ const emit = defineEmits(['update:modelValue', 'added', 'open-text'])
 // 共享菜谱详情也可由管理员查看，只有家庭账号能排餐。
 const userStore = useUserStore()
 const hasFamily = computed(() => Boolean(userStore.userInfo?.familyId))
+const canAddToPlan = computed(() => hasFamily.value && props.showAddToPlan)
 
 // v-model 包装
 const visible = computed({
@@ -37,51 +44,100 @@ const visible = computed({
 const loading = ref(false)
 const loadFailed = ref(false)
 const detail = ref(null)
+let detailRequest = 0
+const confirming = ref(false)
+const notifying = ref(false)
 // 加入计划弹窗
 const addVisible = ref(false)
 
 // 难度星级（1–5）：导入菜谱用 difficultyStars；管理端新建菜谱用 difficulty(1–3) 近似映射
-const difficultyStars = computed(() => {
-  const stars = Number(detail.value?.difficultyStars)
-  if (stars >= 1 && stars <= 5) return stars
-  return [2, 3, 4][(Number(detail.value?.difficulty) || 1) - 1] || 2
-})
-// 难度标签文案：例「难度(3/5)：★★★」
-const difficultyText = computed(
-  () => `难度(${difficultyStars.value}/5)：${'★'.repeat(difficultyStars.value)}`,
-)
+const difficultyStars = computed(() => getRecipeStars(detail.value))
+const difficultyLabel = computed(() => `难度 ${difficultyStars.value} 星，共 5 星`)
+const methodLabel = computed(() => getRecipeMethodLabel(detail.value))
+const kcal = computed(() => getRecipeKcal(detail.value))
+const canNotify = computed(() => hasFamily.value && detail.value && !detail.value.wantNotified)
 // B 站视频地址：BV/av 号都走 /video/ 路径
 const videoUrl = computed(() =>
   detail.value?.videoBv ? `https://www.bilibili.com/video/${detail.value.videoBv}` : '',
 )
 
 /**
- * 拉取菜谱详情
+ * 拉取菜谱详情和当前成员的通知状态；更新抽屉的加载与失败状态。
  * @param {number|string} id 菜谱 id
  */
 async function fetchDetail(id) {
+  // 切菜、切家庭或关闭抽屉后，迟到的响应不得替换当前内容。
+  const requestId = ++detailRequest
   loading.value = true
   loadFailed.value = false
   detail.value = null
   try {
-    detail.value = await getRecipeDetail(id)
+    const data = await getRecipeDetail(id)
+    if (requestId === detailRequest) detail.value = data
   } catch {
     // 错误提示由请求层统一弹出，这里只展示重试入口
-    loadFailed.value = true
+    if (requestId === detailRequest) loadFailed.value = true
   } finally {
-    loading.value = false
+    if (requestId === detailRequest) loading.value = false
   }
 }
 
-// 打开时按 id 加载；同一条菜谱重新打开（例如从文图页返回）时复用已加载详情，避免闪加载
+// 重新打开同一道菜也确认后端状态，其他标签页已经发送时不会继续显示爱心。
 watch(
-  () => [props.modelValue, props.recipeId],
+  () => [props.modelValue, props.recipeId, userStore.userInfo?.familyId, userStore.userInfo?.id],
   ([open, id]) => {
-    if (!open || !id) return
-    if (detail.value && Number(detail.value.id) === Number(id)) return
+    if (!open || !id) {
+      detailRequest += 1
+      addVisible.value = false
+      return
+    }
     fetchDetail(id)
   },
+  { immediate: true },
 )
+
+/** 确认后发送通知；取消不发请求，失败不隐藏入口，成功同步当前详情。 */
+async function confirmRecipeWant() {
+  // 确认框尚未回应时也拦下重复点击；快照用于防止切菜或换家庭后误发。
+  if (!canNotify.value || confirming.value || notifying.value) return
+  const { id } = detail.value
+  const familyId = userStore.userInfo.familyId
+  const token = userStore.token
+  const requestId = detailRequest
+  confirming.value = true
+  try {
+    await ElMessageBox.confirm('通知家人想吃这道菜？', '想吃', {
+      confirmButtonText: '通知家人',
+      cancelButtonText: '取消',
+    })
+  } catch {
+    // 取消或关闭不产生任何业务请求。
+    return
+  } finally {
+    confirming.value = false
+  }
+
+  // 同一会话与同一详情仍在显示时，确认才有效。
+  if (
+    !visible.value ||
+    requestId !== detailRequest ||
+    token !== userStore.token ||
+    familyId !== userStore.userInfo?.familyId
+  )
+    return
+
+  notifying.value = true
+  try {
+    await notifyRecipeWant(id)
+    if (token !== userStore.token || familyId !== userStore.userInfo?.familyId) return
+    if (detail.value?.id === id) detail.value.wantNotified = true
+    ElMessage.success('已通知家人')
+  } catch {
+    // 请求层负责错误提示；保留现有状态供重试。
+  } finally {
+    notifying.value = false
+  }
+}
 
 /**
  * 打开 B 站视频做法：新窗口打开，避免离开当前页面
@@ -160,33 +216,52 @@ function handleAdded(item) {
           </div>
 
           <div class="recipe-drawer__info">
-            <h2 class="recipe-drawer__title">{{ detail.title }}</h2>
+            <!-- 菜名旁的爱心是一次家庭通知，不是收藏开关。 -->
+            <div class="recipe-drawer__title-row">
+              <h2 class="recipe-drawer__title">{{ detail.title }}</h2>
+              <el-button
+                v-if="canNotify"
+                class="recipe-drawer__want"
+                plain
+                :loading="notifying"
+                :disabled="confirming"
+                @click="confirmRecipeWant"
+              >
+                <el-icon v-if="!notifying" aria-hidden="true">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8Z"
+                    />
+                  </svg>
+                </el-icon>
+                {{ notifying ? '发送中' : '想吃' }}
+              </el-button>
+            </div>
             <p class="recipe-drawer__desc">{{ detail.description }}</p>
 
-            <!-- 标签：菜品分类 / 做法 / 难度星级 / 热量 / 耗时（不再显示来源标签） -->
+            <!-- 分开呈现分类、真实做法和耗时；难度用可读的只读星级。 -->
             <div class="recipe-drawer__tags">
               <el-tag type="info" effect="plain" round>
                 {{ detail.dishCategoryName || detail.categoryName }}
               </el-tag>
               <!-- 做法与菜品分类同名时（如「汤羹」）只显示一个，避免标签重复 -->
-              <el-tag
-                v-if="
-                  detail.method &&
-                  detail.method !== (detail.dishCategoryName || detail.categoryName)
-                "
-                type="success"
-                effect="plain"
-                round
-              >
-                {{ detail.method }}
-              </el-tag>
-              <el-tag type="warning" effect="plain" round>{{ difficultyText }}</el-tag>
-              <el-tag v-if="detail.calories" type="info" effect="plain" round>
-                {{ detail.calories }} kcal
+              <el-tag v-if="methodLabel" type="success" effect="plain" round>
+                {{ methodLabel }}
               </el-tag>
               <el-tag v-if="detail.timeMin" type="info" effect="plain" round>
                 {{ detail.timeMin }} 分钟
               </el-tag>
+            </div>
+            <div class="recipe-drawer__rating">
+              <span aria-hidden="true">难度</span>
+              <el-rate :model-value="difficultyStars" disabled :aria-label="difficultyLabel" />
             </div>
 
             <!-- 做法入口：文图做法跳独立页面，视频做法新窗口打开 B 站 -->
@@ -208,25 +283,36 @@ function handleAdded(item) {
           </div>
         </header>
 
-        <!-- 食材清单：只展示名称（验收意见：不显示份量） -->
-        <section class="recipe-drawer__section">
-          <h3 class="recipe-drawer__section-title">
-            食材清单
-            <span class="recipe-drawer__section-hint">（{{ detail.ingredients.length }} 项）</span>
-          </h3>
-          <ul class="recipe-drawer__ingredients">
-            <li
-              v-for="(ingredient, index) in detail.ingredients"
-              :key="`${ingredient.name}-${index}`"
-              class="recipe-drawer__ingredient"
-            >
-              {{ ingredient.name }}
-            </li>
-          </ul>
-        </section>
+        <!-- 关闭抽屉时卸载仪表盘；没有热量时不给图表一个虚假的 0。 -->
+        <div class="recipe-drawer__details">
+          <section class="recipe-drawer__section" aria-label="热量">
+            <h3 class="recipe-drawer__section-title">菜谱预估热量</h3>
+            <RecipeCaloriesGauge v-if="visible && kcal !== null" :kcal="kcal" />
+            <p v-else-if="kcal === null" class="recipe-drawer__section-hint">暂无热量数据</p>
+          </section>
 
-        <!-- 底部操作：加入本周计划（收藏已移除） -->
-        <footer v-if="hasFamily" class="recipe-drawer__footer">
+          <!-- 食材清单：只展示名称（验收意见：不显示份量） -->
+          <section class="recipe-drawer__section">
+            <h3 class="recipe-drawer__section-title">
+              食材清单
+              <span class="recipe-drawer__section-hint"
+                >（{{ detail.ingredients.length }} 项）</span
+              >
+            </h3>
+            <ul class="recipe-drawer__ingredients">
+              <li
+                v-for="(ingredient, index) in detail.ingredients"
+                :key="`${ingredient.name}-${index}`"
+                class="recipe-drawer__ingredient"
+              >
+                {{ ingredient.name }}
+              </li>
+            </ul>
+          </section>
+        </div>
+
+        <!-- 计划内的菜可关掉重复加入入口，文图和视频仍保留。 -->
+        <footer v-if="canAddToPlan" class="recipe-drawer__footer">
           <el-button type="primary" @click="addVisible = true">加入本周计划</el-button>
         </footer>
       </template>
@@ -234,7 +320,7 @@ function handleAdded(item) {
 
     <!-- 加入计划弹窗：append-to-body 避免被抽屉层级盖住 -->
     <AddPlanItemDialog
-      v-if="hasFamily"
+      v-if="canAddToPlan"
       v-model="addVisible"
       :recipe="detail"
       @added="handleAdded"
@@ -349,10 +435,55 @@ function handleAdded(item) {
   min-width: 0;
 }
 
+// 菜名与单次通知操作各自占位，长菜名可换行。
+.recipe-drawer__title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+
+// 固定按钮宽度，等待发送时不让标题跳动。
+.recipe-drawer__want {
+  flex: none;
+  min-width: 88px;
+  min-height: 44px;
+  color: $color-primary;
+
+  // Element Plus 用 span 包住默认插槽，间距应加在图标本身。
+  .el-icon {
+    margin-right: $spacing-xs;
+  }
+}
+
+// 难度独立于分类标签；星星只供读取。
+.recipe-drawer__rating {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  color: $text-regular;
+  font-size: $font-size-sm;
+
+  // 用主题强调色显示已填星级，避免亮色在白底不易辨认。
+  :deep(.el-rate) {
+    --el-rate-fill-color: #{$color-accent};
+
+    height: auto;
+  }
+}
+
+// 大屏把热量与食材并排，避免延长抽屉；小屏回到单列。
+.recipe-drawer__details {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) minmax(0, 2fr);
+  gap: $spacing-md;
+}
+
 // 菜名
 .recipe-drawer__title {
   font-size: $font-size-lg;
   color: $text-primary;
+  overflow-wrap: anywhere;
 }
 
 // 简介：完整展示（验收意见：不截断）
@@ -424,6 +555,10 @@ function handleAdded(item) {
 
 // 手机断点：头部改为纵向、封面全宽、按钮占满一行
 @media (max-width: $bp-mobile) {
+  // 手机优先逐组阅读，两区不争抢有限宽度。
+  .recipe-drawer__details {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .recipe-drawer__hero {
     flex-direction: column;
   }

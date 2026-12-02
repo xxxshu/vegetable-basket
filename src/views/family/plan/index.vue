@@ -250,18 +250,29 @@ function goShopping() {
   router.push('/shopping')
 }
 
-// 智能配菜抽屉 / 推荐详情抽屉
+// 推荐和已安排计划项共用一个详情抽屉；只有推荐可再次加入计划。
 const recommendVisible = ref(false)
-const recommendDetailVisible = ref(false)
-const recommendRecipeId = ref(null)
+const detailVisible = ref(false)
+const detailRecipeId = ref(null)
+const showDetailAdd = ref(true)
 
 /**
  * 推荐抽屉点「查看详情」：关闭推荐抽屉，打开菜谱详情抽屉
  * @param {object} recipe 菜谱摘要
  */
 function handleRecommendViewDetail(recipe) {
-  recommendRecipeId.value = recipe.id
-  recommendDetailVisible.value = true
+  // 推荐菜还未加入，保留原有加入操作。
+  showDetailAdd.value = true
+  detailRecipeId.value = recipe.id
+  detailVisible.value = true
+}
+
+/** 查看已安排项的完整做法；仅打开共享抽屉，不改计划项数据。 */
+function handlePlannedDetail(item) {
+  // 此菜已经在当前计划里，详情不重复提供加入入口。
+  showDetailAdd.value = false
+  detailRecipeId.value = item.recipeId
+  detailVisible.value = true
 }
 
 /** 推荐里加入计划成功：刷新本周计划与汇总 */
@@ -271,8 +282,8 @@ async function handleRecommendAdded() {
 
 /** 详情抽屉点「文图做法」：跳转文图页（返回后计划页重新加载，不做状态缓存） */
 function handleDetailOpenText(recipeId) {
-  recommendDetailVisible.value = false
-  router.push({ name: 'RecipeText', params: { id: recipeId } })
+  detailVisible.value = false
+  router.push({ name: 'RecipeText', params: { id: recipeId }, query: { from: 'plan' } })
 }
 
 // 一键填入执行中：避免重复点击
@@ -400,6 +411,7 @@ async function handleAutoFill() {
             @add="handleAdd"
             @edit="handleEdit"
             @remove="handleRemove"
+            @view-detail="handlePlannedDetail"
           />
         </template>
       </div>
@@ -439,6 +451,7 @@ async function handleAutoFill() {
               @add="handleAdd"
               @edit="handleEdit"
               @remove="handleRemove"
+              @view-detail="handlePlannedDetail"
             />
           </div>
         </div>
@@ -509,10 +522,11 @@ async function handleAutoFill() {
       @view-detail="handleRecommendViewDetail"
     />
 
-    <!-- 推荐菜谱详情抽屉：支持查看文图页/加入计划 -->
+    <!-- 同一详情抽屉处理推荐和计划内菜谱。 -->
     <RecipeDetailDrawer
-      v-model="recommendDetailVisible"
-      :recipe-id="recommendRecipeId"
+      v-model="detailVisible"
+      :recipe-id="detailRecipeId"
+      :show-add-to-plan="showDetailAdd"
       @added="handleRecommendAdded"
       @open-text="handleDetailOpenText"
     />

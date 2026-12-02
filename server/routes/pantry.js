@@ -10,6 +10,7 @@ import { FOOD_CATEGORY_ID, classifyFoodName } from '../../src/utils/foodCategory
 import { normalize, toDisplay } from '../../src/utils/unit.js'
 import { badRequest, notFound } from '../utils/errors.js'
 import { getIngredientLookup } from '../utils/business.js'
+import { lockFamilyActor, recordFamilyActivity } from '../utils/family-activities.js'
 import { getStorageAdvice, isCompatibleBatch } from '../utils/pantry.js'
 
 const router = Router()
@@ -210,11 +211,8 @@ router.post('/', async (req, res, next) => {
     const payload = await normalizePantryPayload(req.body || {})
     const familyId = req.user.familyId
     const saved = await withTransaction(async (conn) => {
-      // 空批次没有可锁的行，先锁家庭再找候选，确保并发新增按顺序判断。
-      const [[family]] = await conn.query('SELECT id FROM family WHERE id = ? FOR UPDATE', [
-        familyId,
-      ])
-      if (!family) throw notFound('家庭不存在')
+      // 空批次没有可锁的行；先锁家庭，也核对动态的操作者仍属于该家庭。
+      const actor = await lockFamilyActor(conn, req.user)
       const [rows] = await conn.query(
         `SELECT * FROM pantry_items WHERE family_id = ? AND bought_at = ?
          AND storage_method = ? AND ingredient_id <=> ? ORDER BY id FOR UPDATE`,
@@ -230,6 +228,8 @@ router.post('/', async (req, res, next) => {
           'UPDATE pantry_items SET amount = ?, unit = ? WHERE family_id = ? AND id = ?',
           [amount, previous.unit, familyId, batch.id],
         )
+        // 手动追加同样是一次入库，记录批次的实际显示名称。
+        await recordFamilyActivity(conn, actor, 'pantry_added', batch.name)
         return { ...(await getPantryRowById(familyId, batch.id, conn)), merged: true }
       }
       const [result] = await conn.query(
@@ -250,6 +250,8 @@ router.post('/', async (req, res, next) => {
           payload.ruleSource,
         ],
       )
+      // 与新增同一事务；失败时冰箱数量和动态一起回滚。
+      await recordFamilyActivity(conn, actor, 'pantry_added', payload.name)
       return { ...(await getPantryRowById(familyId, result.insertId, conn)), merged: false }
     })
     sendOk(res, saved)

@@ -10,6 +10,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import { getRecipeDetail } from '@/api/recipe'
 import EmptyState from '@/components/EmptyState.vue'
+import { getRecipeKcal, getRecipeMethodLabel, getRecipeStars } from '@/utils/recipeDisplay'
 
 // 组件名显式声明为多单词（文件名 text.vue 由路由使用，避免 lint 多单词告警）
 defineOptions({ name: 'RecipeTextPage' })
@@ -23,14 +24,13 @@ const loadFailed = ref(false)
 const detail = ref(null)
 
 // 难度星级（1–5）：与管理端新建菜谱的 difficulty(1–3) 兜底映射
-const difficultyStars = computed(() => {
-  const stars = Number(detail.value?.difficultyStars)
-  if (stars >= 1 && stars <= 5) return stars
-  return [2, 3, 4][(Number(detail.value?.difficulty) || 1) - 1] || 2
-})
-const difficultyText = computed(
-  () => `难度(${difficultyStars.value}/5)：${'★'.repeat(difficultyStars.value)}`,
-)
+const difficultyStars = computed(() => getRecipeStars(detail.value))
+const difficultyLabel = computed(() => `难度 ${difficultyStars.value} 星，共 5 星`)
+const methodLabel = computed(() => getRecipeMethodLabel(detail.value))
+const kcal = computed(() => getRecipeKcal(detail.value))
+// 来源只允许已知的计划入口，直接打开文图页时仍回菜谱库。
+const fromPlan = computed(() => route.query.from === 'plan')
+const backText = computed(() => (fromPlan.value ? '返回计划' : '返回菜谱'))
 
 /**
  * 拉取菜谱详情
@@ -59,9 +59,9 @@ watch(
   { immediate: true },
 )
 
-/** 返回菜谱列表 */
+/** 按来路返回已知业务页，不把 query 当作任意跳转地址。 */
 function goBack() {
-  router.push('/recipes')
+  router.push({ name: fromPlan.value ? 'Plan' : 'Recipes' })
 }
 </script>
 
@@ -71,7 +71,7 @@ function goBack() {
     <header class="page-heading">
       <h1 class="page-title">文图做法</h1>
       <div class="page-actions">
-        <el-button @click="goBack">返回菜谱</el-button>
+        <el-button @click="goBack">{{ backText }}</el-button>
       </div>
     </header>
 
@@ -90,7 +90,7 @@ function goBack() {
     <EmptyState
       v-else-if="detail && !detail.hasText"
       description="该菜谱暂无文图做法，可以回到详情抽屉看视频做法"
-      action-text="返回菜谱"
+      :action-text="backText"
       @action="goBack"
     />
 
@@ -118,24 +118,18 @@ function goBack() {
               {{ detail.dishCategoryName || detail.categoryName }}
             </el-tag>
             <!-- 做法与菜品分类同名时只显示一个，避免标签重复 -->
-            <el-tag
-              v-if="
-                detail.method && detail.method !== (detail.dishCategoryName || detail.categoryName)
-              "
-              type="success"
-              effect="plain"
-              round
-            >
-              {{ detail.method }}
+            <el-tag v-if="methodLabel" type="success" effect="plain" round>
+              {{ methodLabel }}
             </el-tag>
-            <el-tag type="warning" effect="plain" round>{{ difficultyText }}</el-tag>
-            <el-tag v-if="detail.calories" type="info" effect="plain" round>
-              {{ detail.calories }} kcal
+            <el-tag v-if="kcal !== null" type="info" effect="plain" round>
+              预估 {{ kcal }} kcal
             </el-tag>
             <el-tag v-if="detail.timeMin" type="info" effect="plain" round>
               {{ detail.timeMin }} 分钟
             </el-tag>
           </div>
+          <!-- 和抽屉沿用同一难度值，文图页不重复加载热量图。 -->
+          <el-rate :model-value="difficultyStars" disabled :aria-label="difficultyLabel" />
         </div>
       </header>
 

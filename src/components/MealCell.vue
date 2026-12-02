@@ -16,7 +16,7 @@ defineProps({
   disabled: { type: Boolean, default: false },
 })
 
-const emit = defineEmits(['add', 'edit', 'remove'])
+const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
 </script>
 
 <template>
@@ -25,7 +25,16 @@ const emit = defineEmits(['add', 'edit', 'remove'])
     <!-- 已排的菜：菜名 + 份数 + 操作 -->
     <template v-if="items.length > 0">
       <div v-for="item in items" :key="item.id" class="meal-cell__item">
-        <span class="meal-cell__title">{{ item.recipe.title }}</span>
+        <!-- 过去日期也能查做法；只有已失去菜谱引用的计划项没有详情入口。 -->
+        <button
+          v-if="item.recipeId"
+          type="button"
+          class="meal-cell__title meal-cell__detail"
+          @click="emit('view-detail', item)"
+        >
+          {{ item.recipe.title }}
+        </button>
+        <span v-else class="meal-cell__title">{{ item.recipe.title }}</span>
         <span class="meal-cell__servings">×{{ item.servings }}</span>
         <span class="meal-cell__actions">
           <el-button
@@ -98,6 +107,19 @@ const emit = defineEmits(['add', 'edit', 'remove'])
   color: $text-primary;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+// 菜名本身是详情入口，不增加独立按钮挤占餐格空间。
+.meal-cell__detail {
+  padding: $spacing-xs 0;
+  border: 0;
+  background: transparent;
+  color: $color-primary;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
 }
 
 // 份数：主色强调

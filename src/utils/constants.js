@@ -5,6 +5,9 @@
 // R1 起新增「其他」：导入菜谱里 cook 有 24 种做法，映射不到现有 8 类的归入「其他」
 export const METHODS = ['炒', '炖煮', '蒸', '炸煎', '烤', '凉拌', '汤羹', '主食', '其他']
 
+// 家庭端只筛选真正的烹饪方式；同名菜品分类与管理端原数据不变。
+export const FAMILY_RECIPE_METHODS = METHODS.filter((name) => name !== '主食' && name !== '其他')
+
 // 食材品类：菜谱分类筛选、采购清单分组、库存分类共用同一套顺序
 // R1 起新增「水果」（id=8）；顺序必须与后端 categories 表的食材品类 id 一一对应（下标 + 1）
 export const ING_CATEGORIES = ['蔬菜', '肉禽', '水产', '蛋奶', '主食', '调味', '其他', '水果']

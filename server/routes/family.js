@@ -7,12 +7,22 @@ import { authenticate, requireFamily } from '../middleware/auth.js'
 import { sendOk } from '../middleware/response.js'
 import { getFamilySettings } from '../utils/business.js'
 import { badRequest } from '../utils/errors.js'
+import { getFamilyActivities } from '../utils/family-activities.js'
 import { getFamilyMembers, joinFamily, lockFamily } from '../utils/family-members.js'
 
 const router = Router()
 
 // 设置与偏好由已认证家庭共享。
 router.use(authenticate, requireFamily)
+
+/** 只返回已认证账号当前家庭的最近动态。 */
+router.get('/activities', async (req, res, next) => {
+  try {
+    sendOk(res, await getFamilyActivities(req.user.id))
+  } catch (error) {
+    next(error)
+  }
+})
 
 /** 查询当前账号的邀请码和同一家庭成员。 */
 router.get('/members', async (req, res, next) => {

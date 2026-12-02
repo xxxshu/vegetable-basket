@@ -113,7 +113,7 @@ pnpm build
 pnpm preview
 ```
 
-已有数据库时，先停止后端并备份。R9b 库按 `pnpm db:migrate:v21`、`pnpm db:migrate:v22`、`pnpm db:migrate:v23`、`pnpm db:migrate:v24` 顺序执行；已升级到 V2-3 的库只运行 `pnpm db:migrate:v24`。V2-4 不清库：旧冰箱日期保留在 `legacy_expires_at`，不自动当成包装日期或建议日期，编辑时可重新确认。
+已有数据库时，先停止后端并备份。R9b 库按 `pnpm db:migrate:v21`、`pnpm db:migrate:v22`、`pnpm db:migrate:v23`、`pnpm db:migrate:v24`、`pnpm db:migrate:v25` 顺序执行；已升级的库只运行尚未执行的迁移。V2-4 保留旧冰箱日期，V2-5 仅新增家庭动态表；均不清库。不要用 `db:reset` 或 `db:seed` 代替迁移。
 
 **演示流程**：用 `family / 123456` 登录，选菜加入本周计划，在计划页查看汇总，再到采购页编辑、预览或导出清单。管理端用 `admin / 123456` 登录。
 
@@ -122,7 +122,7 @@ pnpm preview
 **后端说明**：
 
 - `server/` 是唯一的接口来源，前端已删除 Mock（R9b）；开发期由 Vite 代理转发 `/api`，生产期要求后端与静态站同域或配置网关。
-- 业务接口共 **49 个**，另有 `/api/health` 健康检查。接口统一响应 `{ code: 0, message: 'ok', data }`。业务校验失败返回 HTTP 200 + `code != 0`，未登录 401、无权限 403、不存在 404。
+- 另有 `/api/health` 健康检查。接口统一响应 `{ code: 0, message: 'ok', data }`。业务校验失败返回 HTTP 200 + `code != 0`，未登录 401、无权限 403、不存在 404。
 - 种子数据可重复导入：`pnpm db:reset`（重建库）或 `pnpm db:seed`（仅清表重导）；刷新数据库后回到初始演示状态。
 - 演示数据含 2 个账号、一个单人家庭（常备调料 27 项）、上周计划 6 项和冰箱 13 条。
 - `pnpm foodkeeper:build` 使用本地归档的用户提供 FoodKeeper v128 JSON 与人工审核映射。原件不纳入版本库；已有构建产物可直接启动。覆盖统计及来源见构建报告，运行时不请求外站。存放参考不是安全保证，包装标注优先。
@@ -138,10 +138,12 @@ server/
 ├─ .env.example          # 环境变量模板（server/.env 不入库）
 ├─ db/
 │  ├─ pool.js            # mysql2 连接池 + withTransaction 事务封装
-│  ├─ schema.sql         # 14 张表（用户、家庭、分类、食材、菜谱、计划、采购和冰箱）
+│  ├─ schema.sql         # 用户、家庭、动态、分类、食材、菜谱、计划、采购和冰箱
 │  ├─ migrate-v21.mjs    # 将现有 R9b 数据库升级到 V2-1
 │  ├─ migrate-v22.mjs    # 为 V2-1 的家庭账号补充邀请码和加入时间
 │  ├─ migrate-v23.mjs    # 现有库增量迁移到 V2-3
+│  ├─ migrate-v24.mjs    # 新增冰箱批次存放与日期字段
+│  ├─ migrate-v25.mjs    # 新增家庭动态表
 │  ├─ reset.mjs          # pnpm db:reset：DROP → CREATE → schema → seed
 │  ├─ seed.mjs           # 从 db/data 构建产物导入全量种子数据
 │  └─ data/              # 菜谱 catalog / 食材 / 分类 / 演示账号 JSON（R0 产物，已提交）
@@ -217,20 +219,20 @@ server/
 - 视频与视频封面来自 cook 开源数据（**MIT**）及 B 站公开内容，版权归原作者所有，仅用于非商业的学习演示；如相关权利方认为不合适，请联系删除；
 - 构建脚本 `scripts/build-catalog.mjs` + `scripts/lib/*` 负责解析 Markdown/CSV、结构化用量、生成食材字典与 B 站封面映射；脚本读取本机外部数据源，产物已提交仓库（`server/db/data/`）。
 
-## 接口契约（真实后端，共 36 个业务接口）
+## 接口契约（真实后端）
 
 统一响应：`{ code: 0, message: 'ok', data }`；分页：`{ list, total, page, pageSize }`；业务校验失败 HTTP 200 + code 400（前端统一提示）；`401` 未登录 / `403` 无权限 / `404` 不存在 / `500` 服务端。请求头带 `Authorization: Bearer <token>`。
 
 | 模块 | 接口（部分示例） | 数量 |
 | --- | --- | --- |
 | 认证 | `POST /auth/register`、`POST /auth/login`、`GET /auth/me` | 3 |
-| 菜谱 | `GET /recipes`、`GET /recipes/:id`、`POST/PUT/DELETE /recipes`、`PUT /recipes/:id/status` | 6 |
+| 菜谱 | `GET /recipes`、`GET /recipes/:id`、`POST/PUT/DELETE /recipes`、`PUT /recipes/:id/status`、`POST /recipes/:id/want-to-eat` | 7 |
 | 字典 | `GET /categories`、`/ingredients` 查询与管理端 CRUD | 5 |
 | 一周计划 | `GET /plans`、`/plans/items` 增改删 | 4 |
 | 采购 | `GET /shopping`、`POST /shopping/generate`、`/shopping/items` 增改删 | 5 |
 | 冰箱 | `GET /pantry`（数组）、`GET /pantry/storage-advice`、增 / 改 / 删 | 5 |
 | 家庭设置 | `GET /family`、`PUT /family` | 2 |
-| 家庭协作 | `GET /family/members`、`POST /family/join` | 2 |
+| 家庭协作 | `GET /family/members`、`POST /family/join`、`GET /family/activities` | 3 |
 | 用户管理 | `GET /admin/users`、`DELETE /admin/users/:id` | 2 |
 | 本周汇总 | `GET /stats/category-share`、`GET /stats/recipe-distribution`，仅家庭用户 | 2 |
 | 智能配菜 | `POST /ai/recommend` | 1 |

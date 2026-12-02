@@ -207,3 +207,12 @@ export function classifyFoodName(rawName) {
   // 12. 都识别不了：归「其他」，保证库存能正常落卡
   return FOOD_CATEGORY_ID.other
 }
+
+/** 归一手录食材，仍要求完整名称相等，不将子串视作同一种食材。 */
+export function normalizeFoodName(name) {
+  return String(name ?? '')
+    .normalize('NFKC')
+    .trim()
+    .replace(/\s+/g, ' ')
+    .toLowerCase()
+}

@@ -23,19 +23,21 @@ export const CONDIMENT_CATEGORY_ID = 6
 /**
  * 构建「名称/别名 → 标准食材」索引：用于把 "西红柿" 这类别名归一成标准食材「番茄」
  * @param {object} ingredientMap id → 食材对象
+ * @param {Function} [normalizeName] 忌口可按字符归一；原采购和库存索引保持精确原名
  * @returns {{ byName: Map<string, object>, byId: Map<number, object> }}
  */
-export function buildIngredientIndex(ingredientMap) {
+export function buildIngredientIndex(ingredientMap, normalizeName = (name) => name) {
   const byName = new Map()
   const byId = new Map()
   Object.values(ingredientMap).forEach((ingredient) => {
     byId.set(Number(ingredient.id), ingredient)
     // 同名别名保留先登记值；下方标准名覆盖别名，避免歧义。
     ingredient.aliases?.forEach((alias) => {
-      if (!byName.has(alias)) byName.set(alias, ingredient)
+      const name = normalizeName(alias)
+      if (name && !byName.has(name)) byName.set(name, ingredient)
     })
   })
-  byId.forEach((ingredient) => byName.set(ingredient.name, ingredient))
+  byId.forEach((ingredient) => byName.set(normalizeName(ingredient.name), ingredient))
   return { byName, byId }
 }
 

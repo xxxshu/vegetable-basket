@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs'
 
 import { addDays, addMonths } from '../../src/utils/date.js'
+import { normalizeFoodName } from '../../src/utils/foodCategory.js'
 import { canMerge } from '../../src/utils/unit.js'
 
 const catalog = JSON.parse(
@@ -17,14 +18,9 @@ const conditions = {
 }
 const unknown = '请按包装标注及食材实际状态选择存放方式；暂无该食材的可靠保存时长建议。'
 
-/** 名称仅做字符和空白归一；不能用模糊名称或大类推断食品状态。 */
-function normalizeName(name) {
-  return String(name).normalize('NFKC').trim().replace(/\s+/g, ' ').toLowerCase()
-}
-
 /** 根据已审核名称、实际存放方式和入库日返回参考、日期及可追溯的规则。 */
 export function getStorageAdvice(name, storageMethod, boughtAt) {
-  const label = normalizeName(name)
+  const label = normalizeFoodName(name)
   const product = Object.hasOwn(catalog.names, label) ? byId.get(catalog.names[label]) : null
   const rule =
     product && Object.hasOwn(product.storage, storageMethod) ? product.storage[storageMethod] : null
@@ -55,7 +51,7 @@ export function isCompatibleBatch(row, item) {
   // 没有字典身份时才比较原名称；不把不明食材偷偷并到新识别的字典食材。
   const sameIngredient =
     item.ingredientId === null
-      ? row.ingredient_id === null && normalizeName(row.name) === normalizeName(item.name)
+      ? row.ingredient_id === null && normalizeFoodName(row.name) === normalizeFoodName(item.name)
       : Number(row.ingredient_id) === Number(item.ingredientId)
   // 同字典的不同状态可能有不同规则，即使碰巧同天到期也不应覆盖来源。
   return (
