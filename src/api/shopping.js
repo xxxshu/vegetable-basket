@@ -1,31 +1,31 @@
 import request from '@/utils/request'
 
 /**
- * 查询某一周的采购清单（未生成时返回 null）
+ * 读取清单与生成提示；清单不存在时 list 为 null。
  * @param {{ weekStart: string }} params 周一日期 YYYY-MM-DD
- * @returns {Promise<object|null>}
+ * @returns {Promise<{list: object|null, canGenerate: boolean, needsRebuild: boolean}>}
  */
 export function getShoppingList(params) {
   return request.get('/shopping', { params })
 }
 
 /**
- * 生成 / 重新生成某一周的采购清单（清单已确认时后端会拒绝）
- * @param {{ weekStart: string }} data
- * @returns {Promise<object>} 采购清单（含 groups / unmergeableGroup / summary）
+ * 首次生成；只有确认后才传 rebuild 并替换旧清单。
+ * @param {{ weekStart: string, rebuild?: boolean }} data
+ * @returns {Promise<object|null>} 采购清单；无待做计划时可以为空
  */
 export function generateShoppingList(data) {
   return request.post('/shopping/generate', data)
 }
 
 /**
- * 修改采购清单某一项的分量（建议量只是初始值，用户可自由修改）
+ * 保存选中状态或实际数量单位。
  * @param {number|string} id 清单项 id
- * @param {number} amount 新的分量（整数最小单位）
- * @returns {Promise<object>} 更新后的清单项（包含显示用分量）
+ * @param {{ checked: boolean }|{ amount: number, unit: string }} data
+ * @returns {Promise<object>} 更新后的清单
  */
-export function updateShoppingItem(id, amount) {
-  return request.patch(`/shopping/items/${id}`, { amount })
+export function updateShoppingItem(id, data) {
+  return request.patch(`/shopping/items/${id}`, data)
 }
 
 /**
@@ -40,8 +40,13 @@ export function addShoppingItem(data) {
 /**
  * 删除一条采购清单项
  * @param {number|string} id 清单项 id
- * @returns {Promise<{ id: number, summary: object }>}
+ * @returns {Promise<object>} 更新后的清单
  */
 export function deleteShoppingItem(id) {
   return request.delete(`/shopping/items/${id}`)
+}
+
+/** 只清除所选行，或按所选存放方式入库后清除。 */
+export function completeShopping(data) {
+  return request.post('/shopping/complete', data)
 }

@@ -7,19 +7,21 @@ import { sendOk } from '../middleware/response.js'
 import { STORAGE_METHODS, UNITS } from '../../src/utils/constants.js'
 import { addDays, getBeijingDate } from '../../src/utils/date.js'
 import { FOOD_CATEGORY_ID, classifyFoodName } from '../../src/utils/foodCategory.js'
-import { normalize, toDisplay } from '../../src/utils/unit.js'
+import { toDisplay } from '../../src/utils/unit.js'
 import { badRequest, notFound } from '../utils/errors.js'
 import { getIngredientLookup } from '../utils/business.js'
 import { lockFamilyActor, recordFamilyActivity } from '../utils/family-activities.js'
-import { getEffectiveExpiry, getStorageAdvice, isCompatibleBatch } from '../utils/pantry.js'
+import {
+  addPantryBatch,
+  getEffectiveExpiry,
+  getStorageAdvice,
+  MAX_PANTRY_AMOUNT,
+} from '../utils/pantry.js'
 
 const router = Router()
 
 // 冰箱的列表、分页与写操作都使用当前家庭。
 router.use(authenticate, requireFamily)
-
-// 与数据库 INT UNSIGNED 对齐，拒绝数值溢出而不是交给 SQL 隐式截断。
-const MAX_AMOUNT = 4294967295
 
 /**
  * 冰箱行 → 前端字段（join 食材字典与品类，算剩余天数）
@@ -127,7 +129,7 @@ async function normalizePantryPayload(body, current = null) {
   const rawAmount = body.amount === undefined ? current?.amount : body.amount
   const amount =
     typeof rawAmount === 'number' || typeof rawAmount === 'string' ? Number(rawAmount) : NaN
-  if (!Number.isInteger(amount) || amount <= 0 || amount > MAX_AMOUNT)
+  if (!Number.isInteger(amount) || amount <= 0 || amount > MAX_PANTRY_AMOUNT)
     throw badRequest('数量须为有效的正整数')
   const unit = String(body.unit ?? current?.unit ?? 'g')
   if (!UNITS.includes(unit)) throw badRequest('食材单位不合法')
@@ -213,46 +215,10 @@ router.post('/', async (req, res, next) => {
     const saved = await withTransaction(async (conn) => {
       // 空批次没有可锁的行；先锁家庭，也核对动态的操作者仍属于该家庭。
       const actor = await lockFamilyActor(conn, req.user)
-      const [rows] = await conn.query(
-        `SELECT * FROM pantry_items WHERE family_id = ? AND bought_at = ?
-         AND storage_method = ? AND ingredient_id <=> ? ORDER BY id FOR UPDATE`,
-        [familyId, payload.boughtAt, payload.storageMethod, payload.ingredientId],
-      )
-      const batch = rows.find((row) => isCompatibleBatch(row, payload))
-      if (batch) {
-        // 复用数量换算；不改批次身份、原入库日期或到期来源。
-        const previous = normalize(batch.amount, batch.unit)
-        const amount = previous.amount + payload.amount
-        if (amount > MAX_AMOUNT) throw badRequest('合并后的数量超出上限')
-        await conn.query(
-          'UPDATE pantry_items SET amount = ?, unit = ? WHERE family_id = ? AND id = ?',
-          [amount, previous.unit, familyId, batch.id],
-        )
-        // 手动追加同样是一次入库，记录批次的实际显示名称。
-        await recordFamilyActivity(conn, actor, 'pantry_added', batch.name)
-        return { ...(await getPantryRowById(familyId, batch.id, conn)), merged: true }
-      }
-      const [result] = await conn.query(
-        `INSERT INTO pantry_items (family_id, ingredient_id, name, category_id, amount, unit,
-          bought_at, storage_method, package_expires_at, suggested_at, storage_rule)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-        [
-          familyId,
-          payload.ingredientId,
-          payload.name,
-          payload.categoryId,
-          payload.amount,
-          payload.unit,
-          payload.boughtAt,
-          payload.storageMethod,
-          payload.packageExpiresAt,
-          payload.suggestedAt,
-          payload.ruleSource,
-        ],
-      )
-      // 与新增同一事务；失败时冰箱数量和动态一起回滚。
-      await recordFamilyActivity(conn, actor, 'pantry_added', payload.name)
-      return { ...(await getPantryRowById(familyId, result.insertId, conn)), merged: false }
+      const batch = await addPantryBatch(conn, familyId, payload)
+      // 手动新增或追加也记录一次实际入库，失败时一起回滚。
+      await recordFamilyActivity(conn, actor, 'pantry_added', batch.name)
+      return { ...(await getPantryRowById(familyId, batch.id, conn)), merged: batch.merged }
     })
     sendOk(res, saved)
   } catch (error) {

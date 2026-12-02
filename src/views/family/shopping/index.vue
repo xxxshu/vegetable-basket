@@ -1,258 +1,233 @@
-<!-- 本周采购：按计划生成，可补充、改量、删除、预览与导出。 -->
+<!-- 本周采购：独立勾选、编辑与完成采购。 -->
 <script setup>
-import { computed, nextTick, onMounted, reactive, ref, watch } from 'vue'
-import { useRouter } from 'vue-router'
-import { Delete } from '@element-plus/icons-vue'
+import { computed, nextTick, reactive, ref, watch } from 'vue'
+import { ArrowRight, DocumentCopy, Download, Plus, RefreshRight } from '@element-plus/icons-vue'
 
 import { getIngredients } from '@/api/dict'
-import { getPlan } from '@/api/plan'
 import EmptyState from '@/components/EmptyState.vue'
-import { useShoppingStore, useUserStore } from '@/stores'
-import { UNITS } from '@/utils/constants'
-import { formatWeekRange, getBeijingDate, getWeekStart } from '@/utils/date'
+import { usePlanClock } from '@/composables/usePlanClock'
+import { useShoppingStore } from '@/stores'
+import { STORAGE_METHODS, UNITS } from '@/utils/constants'
+import { formatWeekRange } from '@/utils/date'
 import { exportElementToPdf } from '@/utils/exportPdf'
+import { canMerge } from '@/utils/unit'
 
-const router = useRouter()
-const shoppingStore = useShoppingStore()
-const userStore = useUserStore()
-
-// 本周起始日：与周计划共用北京时间
-const weekStart = getWeekStart(getBeijingDate())
-// 周范围文案
-const rangeText = formatWeekRange(weekStart)
-// 计划信息：条目数 / 计划指纹 / 加载态（R5 自动生成采购清单用）
-const planItemCount = ref(0)
-const planSignature = ref('')
-const planLoading = ref(false)
-// 自动生成中：控制骨架屏与避免重复请求
-const autoGenerating = ref(false)
-
-// 当前家庭的采购清单由 Store 保持
-const purchaseList = computed(() => shoppingStore.purchaseList)
-const manualDialog = reactive({
-  visible: false,
-  submitting: false,
-  form: { ingredientId: '', amount: 500, unit: 'g', note: '' },
-})
-const ingredientOptions = ref([])
-const unitOptions = UNITS.map((unit) => ({ label: unit, value: unit }))
-// 选中食材后自动带出它的基准单位（如牛奶=ml、番茄=g），减少手动选单位的出错
-watch(
-  () => manualDialog.form.ingredientId,
-  (ingredientId) => {
-    const ingredient = ingredientOptions.value.find((item) => item.value === ingredientId)
-    if (ingredient) manualDialog.form.unit = ingredient.unitBase
-  },
-)
-
-// 导出 PDF 状态与离屏打印区域
+const store = useShoppingStore()
+const { today, weekStart } = usePlanClock()
+const rangeText = computed(() => formatWeekRange(weekStart.value))
+const loadFailed = ref(false)
+const loading = ref(true)
+const writing = ref(false)
 const exporting = ref(false)
 const printRef = ref(null)
+const ingredientOptions = ref([])
+const editVisible = ref(false)
+const completionVisible = ref(false)
+const edit = reactive({ item: null, ingredientId: null, unit: '', amount: undefined, note: '' })
+const completionRows = ref([])
 
-// 预览清单弹窗：预览只读，不会锁定清单
-const previewVisible = ref(false)
-
-/** 打开预览清单弹窗 */
-function openPreviewDialog() {
-  previewVisible.value = true
-}
-
-/** 生成计划指纹：与后端 buildPlanSignature 保持完全一致（用于判断清单是否需自动刷新） */
-function buildPlanSignature(items) {
-  return items
-    .map((item) => `${item.date}|${item.mealType}|${item.recipeId}|${item.servings}`)
-    .sort()
-    .join(';')
-}
-
-/**
- * 只拉取本周计划信息（R5 删除前端预聚合：清单统一由后端聚合接口生成）
- * 副作用：更新计划条目数、指纹与加载状态
- */
-async function loadPlanInfo() {
-  planLoading.value = true
-  try {
-    const plan = await getPlan({ weekStart })
-    planItemCount.value = plan.items.length
-    planSignature.value = buildPlanSignature(plan.items)
-    return true
-  } catch {
-    planItemCount.value = 0
-    planSignature.value = ''
-    return false
-  } finally {
-    planLoading.value = false
-  }
-}
-
-/**
- * 自动生成/刷新采购清单（R5）：
- * - 没有清单且本周有排餐 → 自动生成；
- * - 计划指纹变化时沿用自动刷新。
- */
-async function autoGenerateIfNeeded() {
-  if (autoGenerating.value || planItemCount.value === 0) return
-  const list = shoppingStore.purchaseList
-  if (list) {
-    if (list.planSignature === planSignature.value) return
-  }
-  autoGenerating.value = true
-  try {
-    await shoppingStore.generate(weekStart)
-  } catch {
-    // 失败提示由请求层统一弹出，页面保留空态/骨架
-  } finally {
-    autoGenerating.value = false
-  }
-}
-
-/**
- * 同时读取计划与采购清单，两者成功才允许自动生成。
- * 副作用：更新页面数据，并可能请求服务端生成采购清单。
- */
-async function loadAll() {
-  // 请求期间若退出或换家庭，旧计划的返回结果不能触发新家庭的生成流程
-  const token = userStore.token
-  const familyId = userStore.userInfo?.familyId
-  const [hasPlanResponse, hasListResponse] = await Promise.all([
-    loadPlanInfo(),
-    shoppingStore.fetchPurchaseList(weekStart),
-  ])
-  if (
-    hasPlanResponse &&
-    hasListResponse &&
-    token === userStore.token &&
-    familyId === userStore.userInfo?.familyId
-  ) {
-    await autoGenerateIfNeeded()
-  }
-}
-
-// 首次进入：加载数据 + 手动添加的食材选项（采购清单由计划自动生成，无需手动点按钮）
-onMounted(async () => {
-  await loadAll()
-  try {
-    const ingredientList = await getIngredients()
-    ingredientOptions.value = ingredientList.map((item) => ({
-      label: item.name,
-      value: item.id,
-      unitBase: item.unitBase,
-    }))
-  } catch {
-    ingredientOptions.value = []
-  }
+// 已补数量的行由服务端移回所属分类，未知项仍保留一个单独的分组。
+const groups = computed(() => {
+  const list = store.purchaseList
+  if (!list) return []
+  const unknown = list.unmergeableGroup
+  return unknown.items.length
+    ? [...list.groups, { ...unknown, categoryId: 'unknown' }]
+    : list.groups
+})
+const selected = computed(() =>
+  groups.value.flatMap((group) => group.items.filter((item) => item.checked)),
+)
+const needsAmount = computed(() => completionRows.value.some((item) => item.needsAmount))
+const manualIngredient = computed(() =>
+  ingredientOptions.value.find((item) => item.id === edit.ingredientId),
+)
+const unitOptions = computed(() => {
+  if (edit.item || !manualIngredient.value) return UNITS
+  return UNITS.filter((unit) => canMerge(unit, manualIngredient.value.unitBase))
 })
 
-/** 去一周计划页排菜 */
-function goPlan() {
-  router.push('/plan')
-}
-
-/**
- * 修改采购项分量（成功后更新显示分量，失败时回滚）
- * @param {object} item 采购项
- * @param {number} value 新分量
- * @param {number} oldValue 修改前的分量
- */
-async function handlePurchaseAmountChange(item, value, oldValue) {
-  const amount = Math.round(Number(value) || 0)
-  if (amount <= 0) {
-    item.amount = oldValue
-    ElMessage.warning('分量必须大于 0')
-    return
-  }
+/** 读取当前周并按服务端提示首次生成；读取失败不能当成清单不存在。 */
+async function loadAll() {
+  // 捕获本次日期，旧日期的读取不能关闭新请求的加载状态。
+  const day = today.value
+  loading.value = true
+  loadFailed.value = false
   try {
-    await shoppingStore.updatePurchaseAmount(item, amount)
+    let loaded = await store.fetchPurchaseList(weekStart.value)
+    if (day !== today.value) return
+    if (loaded && store.canGenerate) loaded = await store.generate()
+    if (day === today.value) loadFailed.value = !loaded
   } catch {
-    item.amount = oldValue
-  }
-}
-
-/** 删除采购项（二次确认） */
-async function handleRemovePurchaseItem(item) {
-  const confirmed = await ElMessageBox.confirm(
-    `确定从采购清单删除「${item.name}」吗？`,
-    '删除提示',
-    {
-      type: 'warning',
-      confirmButtonText: '删除',
-      cancelButtonText: '取消',
-    },
-  )
-    .then(() => true)
-    .catch(() => false)
-  if (!confirmed) return
-  try {
-    await shoppingStore.removePurchaseItem(item)
-    ElMessage.success('已删除')
-  } catch {
-    // 失败提示由请求层统一弹出
-  }
-}
-
-/**
- * 打开手动添加弹窗
- */
-function openManualDialog() {
-  Object.assign(manualDialog.form, { ingredientId: '', amount: 500, unit: 'g', note: '' })
-  manualDialog.visible = true
-}
-
-/** 手动添加确认：校验后保存采购项，成功再关闭 */
-async function handleManualConfirm() {
-  if (!manualDialog.form.ingredientId) {
-    ElMessage.warning('请选择食材')
-    return
-  }
-  if (!(Number(manualDialog.form.amount) > 0)) {
-    ElMessage.warning('分量必须大于 0')
-    return
-  }
-  manualDialog.submitting = true
-  try {
-    const payload = {
-      ingredientId: manualDialog.form.ingredientId,
-      amount: manualDialog.form.amount,
-      unit: manualDialog.form.unit,
-      note: manualDialog.form.note,
-    }
-    // 后端返回新的完整清单，Store 会替换当前家庭的缓存。
-    await shoppingStore.addPurchaseItem(payload)
-    ElMessage.success('已添加')
-    manualDialog.visible = false
-  } catch {
-    // 失败提示由请求层统一弹出
+    // 请求层已显示具体原因，页面保留重试入口。
+    if (day === today.value) loadFailed.value = true
   } finally {
-    manualDialog.submitting = false
+    if (day === today.value) loading.value = false
   }
 }
 
-/**
- * 生成采购清单纯文本（复制用）：采购清单包含食材名、分量和来源
- * @returns {string}
- */
+// 第一次进入和北京时间变日都重读；跨周不沿用上周抽屉或勾选快照。
+watch(today, loadAll, { immediate: true })
+watch(weekStart, () => {
+  editVisible.value = false
+  completionVisible.value = false
+})
+
+/** 勾选等待数据库确认；失败时 DOM 恢复到上次已保存状态。 */
+async function toggleItem(item, event) {
+  const input = event.target
+  const checked = input.checked
+  input.checked = item.checked
+  if (writing.value) return
+  writing.value = true
+  try {
+    await store.updatePurchaseItem(item, { checked })
+  } catch {
+    // 保留原状态，错误由请求层提示。
+  } finally {
+    writing.value = false
+  }
+}
+
+/** 点击食材正文打开编辑；只带入确实存在的数量和单位。 */
+function openEdit(item) {
+  if (writing.value) return
+  Object.assign(edit, {
+    item,
+    ingredientId: null,
+    unit: UNITS.includes(item.unit) ? item.unit : '',
+    amount: item.isUnknownAmount || !(item.amount > 0) ? undefined : item.amount,
+    note: '',
+  })
+  editVisible.value = true
+}
+
+/** 手动添加不要求先排餐；字典只在需要时加载，失败可关闭后重试。 */
+async function openManual() {
+  Object.assign(edit, { item: null, ingredientId: null, amount: undefined, unit: '', note: '' })
+  editVisible.value = true
+  if (ingredientOptions.value.length) return
+  try {
+    ingredientOptions.value = await getIngredients()
+  } catch {
+    // 不用错误数据填充选项；请求层会反馈加载失败。
+  }
+}
+
+/** 新选食材时带出字典的基准单位，已有行的编辑不重新套用字典单位。 */
+function chooseIngredient() {
+  edit.unit = manualIngredient.value?.unitBase ?? ''
+}
+
+/** 保存抽屉的本地草稿；取消时不发请求。 */
+async function saveEdit() {
+  if (writing.value) return
+  if (!edit.item && !edit.ingredientId) return ElMessage.warning('请选择食材')
+  if (!Number.isInteger(edit.amount) || edit.amount < 1 || !unitOptions.value.includes(edit.unit))
+    return ElMessage.warning('请输入正整数数量并选择单位')
+  writing.value = true
+  try {
+    const data = { amount: edit.amount, unit: edit.unit }
+    if (edit.item) await store.updatePurchaseItem(edit.item, data)
+    else await store.addPurchaseItem({ ...data, ingredientId: edit.ingredientId, note: edit.note })
+    editVisible.value = false
+  } catch {
+    // 保存失败保留用户输入，不显示假成功。
+  } finally {
+    writing.value = false
+  }
+}
+
+/** 显式移除抽屉中的原食材；不会删除其他行或改变冰箱。 */
+async function removeItem() {
+  if (writing.value || !edit.item) return
+  try {
+    await ElMessageBox.confirm(`从本周采购清单移除「${edit.item.name}」？`, '移除食材', {
+      type: 'warning',
+      confirmButtonText: '移除',
+      cancelButtonText: '取消',
+    })
+  } catch {
+    return
+  }
+  writing.value = true
+  try {
+    await store.removePurchaseItem(edit.item)
+    editVisible.value = false
+  } catch {
+    // 未能移除时保留原清单和抽屉。
+  } finally {
+    writing.value = false
+  }
+}
+
+/** 唯一可覆盖手动修改的入口，确认前不发送重建请求。 */
+async function rebuildList() {
+  if (writing.value) return
+  try {
+    await ElMessageBox.confirm(
+      '手动修改和勾选会重置，已清除的食材可能重新出现。',
+      '按最新计划重建？',
+      { type: 'warning', confirmButtonText: '确认重建', cancelButtonText: '取消' },
+    )
+  } catch {
+    return
+  }
+  writing.value = true
+  try {
+    if (await store.generate(true)) ElMessage.success('已按最新计划重建')
+    else loadFailed.value = true
+  } catch {
+    // 请求层已反馈错误，保留旧清单。
+  } finally {
+    writing.value = false
+  }
+}
+
+/** 冻结本次所选行；调整存放方式只编辑抽屉中的副本。 */
+function openCompletion() {
+  if (writing.value || !selected.value.length) return
+  completionRows.value = selected.value.map((item) => ({ ...item }))
+  completionVisible.value = true
+}
+
+/** 有缺量的非调味行复用原行抽屉，不在完成流程内另造编辑表单。 */
+function editMissing(item) {
+  completionVisible.value = false
+  openEdit(item)
+}
+
+/** 使用明确模式处理本次选中的 ID，成功后以事务结果更新界面。 */
+async function complete(mode) {
+  if (writing.value || (mode === 'pantry' && needsAmount.value)) return
+  writing.value = true
+  try {
+    const items = completionRows.value.map(({ id, storageMethod }) => ({ id, storageMethod }))
+    const result = await store.completePurchase(mode, items)
+    completionVisible.value = false
+    ElMessage.success(
+      result.storedCount
+        ? `已入库 ${result.storedCount} 项，清除 ${result.clearedCount} 项`
+        : `已清除 ${result.clearedCount} 项`,
+    )
+  } catch {
+    // 并发冲突或入库失败时不做本地清除。
+  } finally {
+    writing.value = false
+  }
+}
+
+/** 生成当前采购清单的纯文本，复制内容与屏幕分组一致。 */
 function buildListText() {
-  if (!purchaseList.value) return ''
-  const lines = ['家庭菜篮子 · 采购清单', `周期：${rangeText}`, '']
-  purchaseList.value.groups.forEach((group) => {
+  const lines = ['家庭菜篮子 · 采购清单', `周期：${rangeText.value}`, '']
+  groups.value.forEach((group) => {
     lines.push(`【${group.categoryName}】`)
     group.items.forEach((item) => {
-      // 分类食材同样把来源菜谱写入复制文本
-      const sourceText = item.sources?.length ? `（来源：${item.sources.join('、')}）` : ''
-      lines.push(`  ${item.name}  ${item.display}${sourceText}`)
+      const source = item.sources.length ? `（来源：${item.sources.join('、')}）` : ''
+      lines.push(`${item.checked ? '[已购] ' : ''}${item.name}  ${item.display}${source}`)
     })
   })
-  const unmergeable = purchaseList.value.unmergeableGroup
-  if (unmergeable.items.length) {
-    lines.push(`【${unmergeable.categoryName}】`)
-    unmergeable.items.forEach((item) => {
-      // R5：按需购买组把来源菜谱一起写进复制文本，便于对照是哪道菜缺用量
-      const sourceText = item.sources?.length ? `（来源：${item.sources.join('、')}）` : ''
-      const displayText = item.isUnknownAmount ? '按需购买' : `${item.display}  按需购买`
-      lines.push(`  ${item.name}  ${displayText}${sourceText}`)
-    })
-  }
-  lines.push('', `共 ${shoppingStore.purchaseItemCount} 项`)
+  lines.push('', `共 ${store.purchaseItemCount} 项`)
   return lines.join('\n')
 }
 
@@ -273,7 +248,7 @@ function fallbackCopy(text) {
 /** 复制采购清单文本到剪贴板 */
 async function handleCopy() {
   const text = buildListText()
-  if (!text) {
+  if (!store.purchaseItemCount) {
     ElMessage.warning('当前没有可复制的采购清单')
     return
   }
@@ -293,7 +268,7 @@ async function handleExportPdf() {
   exporting.value = true
   try {
     await nextTick()
-    await exportElementToPdf(printRef.value, `采购清单-${weekStart}.pdf`)
+    await exportElementToPdf(printRef.value, `采购清单-${weekStart.value}.pdf`)
     ElMessage.success('PDF 已导出')
   } catch (error) {
     console.warn('[采购清单] PDF 导出失败：', error)
@@ -302,726 +277,553 @@ async function handleExportPdf() {
     exporting.value = false
   }
 }
-
-/** 离屏打印区域的行数据：采购清单按品类分组（只含食材名与分量） */
-const printRows = computed(() => {
-  const rows = []
-  if (!purchaseList.value) return rows
-  purchaseList.value.groups.forEach((group) => {
-    rows.push({ type: 'group', key: `g-${group.categoryId}`, text: group.categoryName })
-    group.items.forEach((item) => {
-      rows.push({ type: 'item', key: `i-${item.id}`, name: item.name, display: item.display })
-    })
-  })
-  const unmergeable = purchaseList.value.unmergeableGroup
-  if (unmergeable.items.length) {
-    rows.push({ type: 'group', key: 'g-unmergeable', text: unmergeable.categoryName })
-    unmergeable.items.forEach((item) => {
-      rows.push({ type: 'item', key: `u-${item.id}`, name: item.name, display: item.display })
-    })
-  }
-  return rows
-})
 </script>
 
 <template>
-  <!-- 页面容器：仅本周（R5 删除周切换） -->
   <section class="shopping-page">
-    <!-- 页头由本页拥有：标题与原 extra 操作保持对应 -->
-    <header class="page-heading">
-      <h1 class="page-title">采购清单</h1>
-      <div class="page-actions">
-        <div class="shopping__extra">
-          <span class="shopping__range">{{ rangeText }}</span>
-        </div>
+    <!-- 标题、周范围以及随时可用的手动添加。 -->
+    <header class="page-heading shopping-heading">
+      <div>
+        <h1 class="page-title">采购清单</h1>
+        <p class="shopping-range">{{ rangeText }}</p>
+      </div>
+      <div class="shopping-tools">
+        <el-tooltip content="复制清单" :disabled="!store.purchaseItemCount">
+          <el-button
+            :icon="DocumentCopy"
+            :disabled="!store.purchaseItemCount"
+            aria-label="复制清单"
+            @click="handleCopy"
+          />
+        </el-tooltip>
+        <el-tooltip content="导出 PDF" :disabled="!store.purchaseItemCount">
+          <el-button
+            :icon="Download"
+            :disabled="!store.purchaseItemCount"
+            :loading="exporting"
+            aria-label="导出 PDF"
+            @click="handleExportPdf"
+          />
+        </el-tooltip>
+        <el-button :icon="Plus" :disabled="loading || writing || loadFailed" @click="openManual"
+          >添加食材</el-button
+        >
       </div>
     </header>
 
-    <!-- 加载中：计划信息 + 自动生成清单 -->
-    <div v-if="planLoading || autoGenerating || shoppingStore.loading" class="shopping__loading">
-      <el-skeleton animated :rows="6" />
-    </div>
-
-    <!-- 本周没排餐且未生成清单：引导去排计划 -->
+    <!-- 读取失败和确实没有采购项分开；只有已保存清单才显示重建。 -->
+    <el-skeleton v-if="loading" animated :rows="6" />
     <EmptyState
-      v-else-if="!purchaseList && planItemCount === 0"
-      description="本周还没有排餐，先去一周计划排好菜，采购清单会自动生成"
-      action-text="去排计划"
-      @action="goPlan"
-    />
-
-    <!-- 有排餐但清单生成失败：给一个重试入口（正常会自动生成，不会看到这个空态） -->
-    <EmptyState
-      v-else-if="!purchaseList"
-      description="采购清单生成失败，请稍后重试"
+      v-else-if="loadFailed"
+      description="暂时无法读取采购清单"
       action-text="重新加载"
       @action="loadAll"
     />
-
-    <!-- 清单主体 -->
     <template v-else>
-      <EmptyState
-        v-if="!shoppingStore.purchaseItemCount"
-        description="清单暂无采购项，可以手动添加食材"
-      />
-      <!-- 按品类分组的清单 -->
-      <div class="shopping__groups">
-        <section
-          v-for="group in purchaseList.groups"
-          :key="group.categoryId"
-          class="shopping__group"
+      <aside v-if="store.needsRebuild" class="shopping-rebuild">
+        <span>本周待做计划与清单不一致，已保留当前采购项。</span>
+        <el-button :icon="RefreshRight" :disabled="writing" @click="rebuildList"
+          >按最新计划重建</el-button
         >
-          <header class="shopping__group-head">
-            <h3 class="shopping__group-title">{{ group.categoryName }}</h3>
-            <span class="shopping__group-count">{{ group.items.length }} 项</span>
-          </header>
-          <div v-for="item in group.items" :key="item.id" class="shopping__row">
-            <!-- 左侧：食材名 + 来源菜谱（分类食材同样备注来源） -->
-            <div class="shopping__name-group">
-              <span class="shopping__name">{{ item.name }}</span>
-              <em v-if="item.sources && item.sources.length" class="shopping__source">
-                来源：{{ item.sources.join('\n') }}
-              </em>
-            </div>
-            <!-- 右侧：第一行数量表单/单位，第二行建议与状态标签（换行显示） -->
-            <div class="shopping__qty-group">
-              <div class="shopping__qty-line">
-                <!-- 调味类按需购买：不识别用量，显示文字提示 -->
-                <span v-if="item.isUnknownAmount" class="shopping__need">按需购买</span>
-                <el-input-number
-                  v-else
-                  :model-value="item.amount"
-                  :min="1"
-                  :max="100000"
-                  size="small"
-                  class="shopping__amount-input"
-                  @change="(value, oldValue) => handlePurchaseAmountChange(item, value, oldValue)"
-                />
-                <span class="shopping__unit">
-                  {{ item.isUnknownAmount ? '' : item.unit }}
-                </span>
-              </div>
-              <div v-if="item.source === 'manual'" class="shopping__meta-line">
-                <el-tag type="info" size="small" effect="plain">手动</el-tag>
-              </div>
-            </div>
-            <div class="shopping__row-actions">
-              <el-button
-                type="danger"
-                plain
-                circle
-                title="删除"
-                aria-label="删除"
-                :icon="Delete"
-                @click="handleRemovePurchaseItem(item)"
-              />
-            </div>
-          </div>
-        </section>
+      </aside>
+      <EmptyState
+        v-if="!store.purchaseItemCount"
+        :description="
+          store.purchaseList ? '当前没有待处理的采购项' : '本周没有待做计划，可以手动添加采购食材'
+        "
+      />
 
-        <!-- 不可换算/无用量分组：左侧名称+来源，右侧按需购买/分量表单换行 + 删除按钮 -->
-        <section v-if="purchaseList.unmergeableGroup.items.length > 0" class="shopping__group">
-          <header class="shopping__group-head">
-            <h3 class="shopping__group-title">
-              {{ purchaseList.unmergeableGroup.categoryName }}
-            </h3>
-            <span class="shopping__group-hint"> 菜谱未提供用量，购买时自行决定 </span>
-            <span class="shopping__group-count">
-              {{ purchaseList.unmergeableGroup.items.length }} 项
-            </span>
+      <!-- 已知品类和未知用量共用一组行；勾选与行编辑是独立的可聚焦控件。 -->
+      <div v-else class="shopping-groups">
+        <section v-for="group in groups" :key="group.categoryId" class="shopping-group">
+          <header class="shopping-group-head">
+            <h2>{{ group.categoryName }}</h2>
+            <span>{{ group.items.length }} 项</span>
           </header>
-          <div
-            v-for="item in purchaseList.unmergeableGroup.items"
-            :key="item.id"
-            class="shopping__row"
-          >
-            <!-- 左侧：食材名称 + 来源菜谱（多处来源按行展示） -->
-            <span class="shopping__name">
-              {{ item.name }}
-              <em v-if="item.sources && item.sources.length" class="shopping__source">
-                来源：{{ item.sources.join('\n') }}
-              </em>
-            </span>
-            <!-- 右侧：有数量的显示表单，无用量统一显示「按需购买」 -->
-            <div class="shopping__qty-group">
-              <div class="shopping__qty-line">
-                <span v-if="item.isUnknownAmount" class="shopping__need">按需购买</span>
-                <el-input-number
-                  v-else
-                  :model-value="item.amount"
-                  :min="1"
-                  :max="100000"
-                  size="small"
-                  class="shopping__amount-input"
-                  @change="(value, oldValue) => handlePurchaseAmountChange(item, value, oldValue)"
+          <ul class="shopping-rows">
+            <li
+              v-for="item in group.items"
+              :key="item.id"
+              class="shopping-row"
+              :class="{ 'is-checked': item.checked }"
+            >
+              <label class="shopping-check" @click.stop>
+                <input
+                  :aria-label="`已购：${item.name}`"
+                  type="checkbox"
+                  :checked="item.checked"
+                  :disabled="writing"
+                  @change="toggleItem(item, $event)"
                 />
-                <span class="shopping__unit">
-                  {{ item.isUnknownAmount ? '' : item.unit }}
+              </label>
+              <button
+                class="shopping-item"
+                type="button"
+                :disabled="writing"
+                :aria-label="`编辑：${item.name}`"
+                @click="openEdit(item)"
+              >
+                <span class="shopping-item-info">
+                  <span class="shopping-name">{{ item.name }}</span>
+                  <span v-if="item.sources.length" class="shopping-source"
+                    >来源：{{ item.sources.join('、') }}</span
+                  >
                 </span>
-              </div>
-            </div>
-            <div class="shopping__row-actions">
-              <el-button
-                type="danger"
-                plain
-                circle
-                title="删除"
-                aria-label="删除"
-                :icon="Delete"
-                @click="handleRemovePurchaseItem(item)"
-              />
-            </div>
-          </div>
+                <span class="shopping-amount">{{ item.display }}</span>
+                <el-icon aria-hidden="true"><ArrowRight /></el-icon>
+              </button>
+            </li>
+          </ul>
         </section>
       </div>
     </template>
-    <!-- 底部操作栏：没有排餐时也可手动补充食材。 -->
-    <div
-      v-if="!planLoading && !autoGenerating && !shoppingStore.loading"
-      class="shopping__footer-fixed"
+
+    <!-- 向屏幕阅读器和用户同步报告已选数，零项时禁用完成。 -->
+    <footer v-if="!loading && !loadFailed" class="shopping-footer">
+      <span aria-live="polite"
+        >已选 <strong>{{ selected.length }}</strong> / {{ store.purchaseItemCount }} 项</span
+      >
+      <el-button type="primary" :disabled="!selected.length || writing" @click="openCompletion">
+        完成采购（{{ selected.length }}）
+      </el-button>
+    </footer>
+
+    <!-- 行编辑只显示数量和单位；手动创建时才选择食材。 -->
+    <el-drawer
+      v-model="editVisible"
+      :title="edit.item ? edit.item.name : '添加食材'"
+      direction="btt"
+      size="auto"
+      append-to-body
+      destroy-on-close
+      class="shopping-drawer"
+      :show-close="!writing"
+      :close-on-click-modal="!writing"
+      :close-on-press-escape="!writing"
     >
-      <div class="shopping__footer">
-        <span class="shopping__footer-item">共 {{ shoppingStore.purchaseItemCount }} 项</span>
-        <div class="shopping__footer-actions">
-          <el-button @click="openManualDialog">手动添加</el-button>
-          <el-button
-            type="primary"
-            :disabled="!shoppingStore.purchaseItemCount"
-            @click="openPreviewDialog"
-            >预览清单</el-button
-          >
-        </div>
-      </div>
-    </div>
-
-    <!-- 离屏打印区域：导出采购清单 PDF（只含食材名与分量） -->
-    <div ref="printRef" class="shopping__print">
-      <h2 class="shopping__print-title">家庭菜篮子 · 采购清单</h2>
-      <p class="shopping__print-meta">周期：{{ rangeText }}</p>
-      <table class="shopping__print-table">
-        <thead>
-          <tr>
-            <th>食材</th>
-            <th>分量</th>
-          </tr>
-        </thead>
-        <tbody>
-          <template v-for="row in printRows" :key="row.key">
-            <tr v-if="row.type === 'group'">
-              <td colspan="2" class="shopping__print-group">{{ row.text }}</td>
-            </tr>
-            <tr v-else>
-              <td>{{ row.name }}</td>
-              <td>{{ row.display }}</td>
-            </tr>
-          </template>
-        </tbody>
-      </table>
-      <p class="shopping__print-total">共 {{ shoppingStore.purchaseItemCount }} 项</p>
-    </div>
-
-    <!-- 预览清单弹窗：不锁定清单，复制和导出在预览中提供 -->
-    <el-dialog
-      v-model="previewVisible"
-      title="预览采购清单"
-      width="640px"
-      :close-on-click-modal="false"
-      class="shopping__preview-dialog"
-    >
-      <div v-if="purchaseList" class="shopping__preview-dialog-body">
-        <p class="shopping__preview-dialog-meta">
-          周期：{{ rangeText }} · 共 {{ shoppingStore.purchaseItemCount }} 项
-        </p>
-        <!-- 按品类分组展示（只读） -->
-        <div
-          v-for="group in purchaseList.groups"
-          :key="group.categoryId"
-          class="shopping__preview-dialog-group"
-        >
-          <h4 class="shopping__preview-dialog-title">{{ group.categoryName }}</h4>
-          <div v-for="item in group.items" :key="item.id" class="shopping__preview-dialog-row">
-            <span class="shopping__preview-dialog-name">{{ item.name }}</span>
-            <span class="shopping__preview-dialog-amount">{{ item.display }}</span>
-            <!-- 预览只展示食材与分量与手动标记 -->
-            <el-tag v-if="item.source === 'manual'" type="info" size="small" effect="plain">
-              手动
-            </el-tag>
-          </div>
-        </div>
-        <!-- 不可换算分组同样在预览里展示 -->
-        <div
-          v-if="purchaseList.unmergeableGroup.items.length > 0"
-          class="shopping__preview-dialog-group"
-        >
-          <h4 class="shopping__preview-dialog-title">
-            {{ purchaseList.unmergeableGroup.categoryName }}
-          </h4>
-          <div
-            v-for="item in purchaseList.unmergeableGroup.items"
-            :key="item.id"
-            class="shopping__preview-dialog-row"
-          >
-            <span class="shopping__preview-dialog-name">{{ item.name }}</span>
-            <span class="shopping__preview-dialog-amount">{{ item.display }}</span>
-          </div>
-        </div>
-      </div>
-      <!-- 预览、复制和导出都不会改变清单。 -->
-      <template #footer>
-        <el-button @click="handleCopy">复制清单</el-button>
-        <el-button type="primary" :loading="exporting" @click="handleExportPdf">导出 PDF</el-button>
-      </template>
-    </el-dialog>
-
-    <!-- 手动添加弹窗：沿用原采购表单补充食材 -->
-    <el-dialog v-model="manualDialog.visible" width="420px">
-      <el-form label-width="72px">
-        <el-form-item label="食材">
+      <el-form label-position="top" @submit.prevent="saveEdit">
+        <el-form-item v-if="!edit.item" label="食材">
           <el-select
-            v-model="manualDialog.form.ingredientId"
-            placeholder="请选择食材"
+            v-model="edit.ingredientId"
             filterable
-            class="shopping__dialog-field"
+            placeholder="搜索食材"
+            @change="chooseIngredient"
           >
             <el-option
               v-for="item in ingredientOptions"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
+              :key="item.id"
+              :label="item.name"
+              :value="item.id"
             />
           </el-select>
         </el-form-item>
-        <el-form-item label="分量">
-          <el-input-number v-model="manualDialog.form.amount" :min="1" :max="100000" />
-        </el-form-item>
-        <el-form-item label="单位">
-          <el-select v-model="manualDialog.form.unit" class="shopping__dialog-unit">
-            <el-option
-              v-for="item in unitOptions"
-              :key="item.value"
-              :label="item.label"
-              :value="item.value"
-            />
-          </el-select>
-        </el-form-item>
-        <el-form-item label="备注">
-          <el-input v-model="manualDialog.form.note" placeholder="可填写品牌 / 规格等" />
+        <div class="shopping-edit-fields">
+          <el-form-item label="数量">
+            <el-input-number v-model="edit.amount" :controls="false" placeholder="填写数量" />
+          </el-form-item>
+          <el-form-item label="单位">
+            <el-select v-model="edit.unit" placeholder="选择单位">
+              <el-option v-for="unit in unitOptions" :key="unit" :label="unit" :value="unit" />
+            </el-select>
+          </el-form-item>
+        </div>
+        <el-form-item v-if="!edit.item" label="备注（选填）">
+          <el-input v-model="edit.note" maxlength="300" />
         </el-form-item>
       </el-form>
       <template #footer>
-        <el-button @click="manualDialog.visible = false">取消</el-button>
-        <el-button type="primary" :loading="manualDialog.submitting" @click="handleManualConfirm">
-          添加
-        </el-button>
+        <div class="shopping-drawer-actions">
+          <el-button v-if="edit.item" type="danger" plain :disabled="writing" @click="removeItem"
+            >移除</el-button
+          >
+          <el-button v-else :disabled="writing" @click="editVisible = false">取消</el-button>
+          <el-button type="primary" :loading="writing" @click="saveEdit">保存</el-button>
+        </div>
       </template>
-    </el-dialog>
+    </el-drawer>
+
+    <!-- 完成抽屉只列本次所选；入库量来自食材行，存放方式在提交前可修改。 -->
+    <el-drawer
+      v-model="completionVisible"
+      :title="`完成采购（${completionRows.length} 项）`"
+      direction="btt"
+      size="auto"
+      append-to-body
+      destroy-on-close
+      class="shopping-drawer"
+      :show-close="!writing"
+      :close-on-click-modal="!writing"
+      :close-on-press-escape="!writing"
+    >
+      <p v-if="needsAmount" class="shopping-drawer-hint">
+        补齐标注的数量与单位后才能加入冰箱，也可以仅清除已购项。
+      </p>
+      <ul class="shopping-completion-list">
+        <li v-for="item in completionRows" :key="item.id" class="shopping-completion-row">
+          <div class="shopping-item-info">
+            <strong>{{ item.name }}</strong>
+            <span class="shopping-source">{{
+              item.isCondiment ? '调味 · 不入库' : item.display
+            }}</span>
+          </div>
+          <el-button v-if="item.needsAmount" :disabled="writing" @click="editMissing(item)"
+            >补填数量</el-button
+          >
+          <div v-else-if="!item.isCondiment" class="shopping-storage">
+            <span>{{ item.hasStorageAdvice ? '存放方式（建议）' : '存放方式（默认可改）' }}</span>
+            <el-select
+              v-model="item.storageMethod"
+              :aria-label="`${item.name}的存放方式`"
+              :disabled="writing"
+            >
+              <el-option
+                v-for="(label, method) in STORAGE_METHODS"
+                :key="method"
+                :label="label"
+                :value="method"
+              />
+            </el-select>
+          </div>
+        </li>
+      </ul>
+      <template #footer>
+        <div class="shopping-drawer-actions">
+          <el-button :disabled="writing" @click="complete('clear')">仅清除已购</el-button>
+          <el-button type="primary" :disabled="needsAmount || writing" @click="complete('pantry')"
+            >加入食材并清除</el-button
+          >
+        </div>
+      </template>
+    </el-drawer>
+
+    <!-- 复制/PDF 保留；打印内容不含核算、金额，也不暴露为页面标题。 -->
+    <div v-if="store.purchaseItemCount" ref="printRef" class="shopping-print" aria-hidden="true">
+      <h2>家庭菜篮子 · 采购清单</h2>
+      <p>周期：{{ rangeText }} · 共 {{ store.purchaseItemCount }} 项</p>
+      <table>
+        <thead>
+          <tr>
+            <th>食材</th>
+            <th>数量</th>
+            <th>采购状态</th>
+          </tr>
+        </thead>
+        <tbody v-for="group in groups" :key="group.categoryId">
+          <tr>
+            <th colspan="3">{{ group.categoryName }}</th>
+          </tr>
+          <tr v-for="item in group.items" :key="item.id">
+            <td>{{ item.name }}</td>
+            <td>{{ item.display }}</td>
+            <td>{{ item.checked ? '已购' : '待购' }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </section>
 </template>
 
 <style scoped lang="scss">
-// 页头：本周日期范围。
-.shopping__extra {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: $spacing-sm;
-}
-
-// 周范围文字
-.shopping__range {
-  font-size: $font-size-base;
-  color: $text-regular;
-}
-
-// 页面给固定操作栏留空间。
+// 页面底部给采购操作和移动端导航留出独立空间。
 .shopping-page {
   padding-bottom: 96px;
 }
 
-// 加载容器：给骨架屏留内边距
-.shopping__loading {
-  padding: $spacing-lg;
+// 周范围在标题下自然排列，工具组可在窄屏另起一行。
+.shopping-heading {
+  align-items: flex-start;
+  flex-wrap: wrap;
 }
-
-// 分组容器
-.shopping__groups {
+// 周期是切换到新一周时的范围提示，不与标题争主次。
+.shopping-range {
+  margin: $spacing-xs 0 0;
+  color: $text-regular;
+  font-size: $font-size-sm;
+}
+// 三个辅助操作在窄屏可以换行，不挤压日期或影响底部主要动作。
+.shopping-tools {
   display: flex;
-  flex-direction: column;
-  gap: $spacing-md;
-}
-
-// 清单以白色分类分组承载，来源与数量直接在行内展示
-.shopping__group {
-  padding: $spacing-md $spacing-lg;
-  background-color: $bg-white;
-  border: 1px solid $border-color-light;
-  border-radius: $radius-md;
-}
-
-// 分组头部：品类名 + 条目数
-.shopping__group-head {
-  display: flex;
-  align-items: baseline;
+  flex-wrap: wrap;
   gap: $spacing-sm;
-  padding-bottom: $spacing-sm;
-  margin-bottom: $spacing-sm;
-  border-bottom: 1px solid $border-color-light;
+}
+// 重置组件默认按钮间距，工具组统一使用 gap。
+.shopping-tools :deep(.el-button + .el-button) {
+  margin-left: 0;
+}
+// 图标工具保留统一的指针命中区域。
+.shopping-tools :deep(.el-button) {
+  min-width: 44px;
+  min-height: 40px;
 }
 
-// 分组标题
-.shopping__group-title {
-  font-size: $font-size-md;
-  color: $text-primary;
-}
-
-// 分组条目数
-.shopping__group-count {
-  font-size: $font-size-xs;
-  color: $text-secondary;
-}
-
-// 不可换算提示文字
-.shopping__group-hint {
-  font-size: $font-size-xs;
-  color: $color-accent;
-}
-
-// 清单项：左侧食材名；右侧数量表单；删除按钮贴右
-.shopping__row {
-  display: grid;
-  grid-template-columns: minmax(160px, 1fr) auto 36px;
-  gap: $spacing-md;
-  align-items: center;
-  padding: $spacing-sm 0;
-  font-size: $font-size-sm;
-  border-bottom: 1px solid rgba($border-color-light, 0.6);
-
-  &:last-child {
-    border-bottom: none;
-  }
-}
-
-// 右侧数量区：第一行表单/单位，第二行建议与标签
-.shopping__qty-group {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 4px;
-  min-width: 190px;
-}
-
-// 数量表单行
-.shopping__qty-line {
+// 重建提示单独占一行，不把次要动作和完成采购并列。
+.shopping-rebuild {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
-  gap: $spacing-xs;
-}
-
-// 数量区第二行：手动标记 / 按需购买等附加信息（换行显示）
-.shopping__meta-line {
-  display: flex;
+  justify-content: space-between;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: $spacing-xs;
-}
-
-// 无用量「按需购买」：右侧文字提示
-.shopping__need {
-  font-size: $font-size-sm;
-  color: $text-secondary;
-  white-space: nowrap;
-}
-
-// 删除按钮列：贴右
-.shopping__row-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-}
-
-// 食材名 + 来源菜谱：一个单元格内纵向排列，避免来源被当成独立网格列
-.shopping__name-group {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
-// 食材名：占剩余宽度
-.shopping__name {
-  min-width: 0;
-  color: $text-primary;
-}
-
-// 分量输入框宽度
-.shopping__amount-input {
-  width: 130px;
-}
-
-// 单位文字
-.shopping__unit {
-  min-width: 32px;
-  color: $text-secondary;
-}
-
-// 备注：显示在食材名下方，小号弱化
-.shopping__note {
-  display: block;
-  font-size: $font-size-xs;
-  font-style: normal;
-  color: $text-secondary;
-}
-
-// 按需购买的来源菜谱：显示在食材名下方，多处来源按行展示
-.shopping__source {
-  display: block;
-  margin-top: 2px;
-  font-size: $font-size-xs;
-  font-style: normal;
-  color: $text-secondary;
-  white-space: pre-line;
-}
-
-// 固定操作区用边线分隔，避免和内容卡片重复叠加阴影
-.shopping__footer {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-lg;
-  align-items: center;
-  padding: $spacing-md $spacing-lg;
-  background-color: $bg-white;
-  border-top: 1px solid $border-color-light;
-}
-
-// 合计项文字
-.shopping__footer-item {
-  font-size: $font-size-sm;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  margin-bottom: $spacing-md;
+  background: $bg-white;
+  border: 1px solid $border-color;
+  border-radius: $radius-sm;
   color: $text-regular;
 }
 
-// 底部操作按钮
-.shopping__footer-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: $spacing-sm;
-  align-items: center;
-  margin-left: auto;
+// 分组自上而下显示；桌面与手机都保持相同的扫描顺序和对齐线。
+.shopping-groups {
+  display: grid;
+  gap: $spacing-md;
 }
-
-// 固定底部栏容器：固定在视口底部，左右与页面内边距对齐
-.shopping__footer-fixed {
-  position: fixed;
-  right: max(#{$spacing-xl}, calc((100% - #{$content-max-width}) / 2));
-  bottom: 0;
-  left: max(#{$spacing-xl}, calc((100% - #{$content-max-width}) / 2));
-  z-index: 20;
-  border-radius: $radius-md $radius-md 0 0;
+// 边界只用来识别品类，不给每个食材再包一层面板。
+.shopping-group {
+  min-width: 0;
+  border: 1px solid $border-color-light;
+  border-radius: $radius-md;
   overflow: hidden;
+  background: $bg-white;
+}
+// 组名与计数共用基线，最后紧邻组内食材。
+.shopping-group-head {
+  display: flex;
+  align-items: baseline;
+  gap: $spacing-sm;
+  padding: 10px $spacing-md;
+  border-bottom: 1px solid $border-color-light;
+  color: $text-secondary;
+}
+// 品类标题略高于计数，让用户先看见食材类别。
+.shopping-group-head h2 {
+  margin: 0;
+  color: $text-primary;
+  font-size: $font-size-md;
+}
+// 项数保持次要层级，不抢主操作的选中数。
+.shopping-group-head span {
+  font-size: $font-size-sm;
 }
 
-// 弹窗下拉宽度
-.shopping__dialog-field {
+// 每行使用独立原生勾选和正文按钮，键盘无需通过双重点击触发编辑。
+.shopping-rows,
+.shopping-completion-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+// 选框占固定列，食材名可折行但不改变各组选择位置。
+.shopping-row {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  min-height: 50px;
+}
+// 组内只用细线分隔，避免密集重复边框。
+.shopping-row + .shopping-row,
+.shopping-completion-row + .shopping-completion-row {
+  border-top: 1px solid $border-color-light;
+}
+// 选框扩大可点击面积但不抢占正文编辑按钮。
+.shopping-check {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  cursor: pointer;
+}
+// 保持浏览器原生选中反馈和系统键盘交互。
+.shopping-check input {
+  width: 19px;
+  height: 19px;
+  margin: 0;
+  accent-color: $color-primary;
+  cursor: pointer;
+}
+// 数量与进入箭头留在右侧，长来源在左侧折行。
+.shopping-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: 8px $spacing-md 8px 0;
+  border: 0;
+  background: none;
+  color: $text-regular;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  min-width: 0;
+}
+// 仅能编辑时反馈悬停。
+.shopping-item:not(:disabled):hover .shopping-name {
+  color: $color-primary;
+}
+// 键盘操作可分别看出当前聚焦的是勾选还是编辑。
+.shopping-item:focus-visible,
+.shopping-check input:focus-visible {
+  outline: 2px solid $color-primary;
+  outline-offset: -2px;
+}
+// 食材名与来源同列，过长名称不能撑出面板。
+.shopping-item-info {
+  display: grid;
+  min-width: 0;
+  gap: $spacing-xs;
+  overflow-wrap: anywhere;
+}
+// 食材名是每行首要信息。
+.shopping-name {
+  color: $text-primary;
+  font-size: $font-size-md;
+  font-weight: 600;
+}
+// 次要来源仍然保留足够文字对比。
+.shopping-source {
+  color: $text-secondary;
+  font-size: $font-size-sm;
+  line-height: 1.35;
+}
+// 让行内数字取相同字宽，方便对比。
+.shopping-amount {
+  color: $text-regular;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+// 已购同时以勾选与删除线表达，不只依赖颜色。
+.is-checked .shopping-name {
+  color: $text-secondary;
+  text-decoration: line-through;
+}
+// 已选项用浅底，与未买项区分但不降低点击范围。
+.is-checked {
+  background: $bg-page;
+}
+
+// 固定操作区和内容共边，始终保留主要按钮的点击高度。
+.shopping-footer {
+  position: fixed;
+  z-index: 20;
+  right: max(#{$spacing-lg}, calc((100% - #{$content-max-width}) / 2));
+  left: max(#{$spacing-lg}, calc((100% - #{$content-max-width}) / 2));
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  color: $text-regular;
+  background: $bg-white;
+  border: 1px solid $border-color;
+  border-radius: $radius-md $radius-md 0 0;
+}
+// 固定操作按钮与抽屉页脚使用同样的触摸高度。
+.shopping-footer :deep(.el-button),
+.shopping-drawer-actions :deep(.el-button) {
+  min-height: 44px;
+}
+
+// 抽屉与冰箱面板一致：手机全宽、桌面限宽，内容滚动且页脚常驻。
+:global(.shopping-drawer.el-drawer) {
+  width: min(100%, 560px);
+  max-height: 90%;
+  margin: 0 auto;
+}
+// 标题和表单之间以内容区的内边距分隔。
+:global(.shopping-drawer .el-drawer__header) {
+  margin-bottom: 0;
+}
+// 全宽抽屉在带底部手势区的手机上不遮挡操作按钮。
+:global(.shopping-drawer .el-drawer__footer) {
+  padding-bottom: max(16px, env(safe-area-inset-bottom));
+}
+// 主操作保持靠右，清除或移除不与它混排。
+.shopping-drawer-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: $spacing-sm;
+}
+// 数量与单位相邻，用户一次扫读两个必须字段。
+.shopping-edit-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $spacing-md;
+}
+// 让组件输入框匹配当前列宽度。
+.shopping-edit-fields :deep(.el-input-number) {
   width: 100%;
 }
-
-// 弹窗单位宽度
-.shopping__dialog-unit {
-  width: 120px;
+// 完成项左侧列数量，右侧放补填动作或存放选择。
+.shopping-completion-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm 0;
+}
+// 每条存放选择保持同宽，不挤出右侧边缘。
+.shopping-storage {
+  flex: 0 0 128px;
+  color: $text-regular;
+  font-size: $font-size-sm;
+}
+// 标签与其选择框形成单个字段组。
+.shopping-storage .el-select {
+  margin-top: $spacing-xs;
+}
+// 缺量说明先于具体食材，避免把禁用误认为故障。
+.shopping-drawer-hint {
+  color: $color-accent;
+  margin: 0 0 $spacing-md;
 }
 
-// 离屏打印区域：固定在屏幕外，供 html2canvas 截图（页面不可见）
-.shopping__print {
+// 打印区位于视口外，导出沿用既有 HTML 转 PDF 工具。
+.shopping-print {
   position: fixed;
   top: 0;
   left: -10000px;
   width: 760px;
   padding: 24px;
-  color: #333;
-  background-color: #fff;
+  color: $text-primary;
+  background: $bg-white;
 }
-
-// 打印标题
-.shopping__print-title {
-  margin-bottom: 8px;
-  font-size: 22px;
-  text-align: center;
+// 显式设置行高和间距，保证截图生成的表头不覆盖日期印字。
+.shopping-print h2 {
+  margin: 0 0 8px;
+  line-height: 1.4;
 }
-
-// 打印周期
-.shopping__print-meta {
-  margin-bottom: 16px;
-  font-size: 12px;
-  color: #666;
-  text-align: center;
+.shopping-print p {
+  margin: 0 0 16px;
+  line-height: 1.6;
 }
-
-// 打印表格
-.shopping__print-table {
+// PDF 表格占满纸面区域，避免重复边框。
+.shopping-print table {
   width: 100%;
-  font-size: 13px;
   border-collapse: collapse;
-
-  th,
-  td {
-    padding: 6px 8px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-  }
-
-  th {
-    font-weight: 600;
-    background-color: #f5f7fa;
-  }
+}
+// 输出单元格按统一左边缘排版。
+.shopping-print th,
+.shopping-print td {
+  text-align: left;
+  padding: 8px;
+  border-bottom: 1px solid $border-color-light;
+}
+// 输出表头保留轻底色，即使打印灰度也能识别。
+.shopping-print th {
+  background: $bg-page;
 }
 
-// 打印分组行
-.shopping__print-group {
-  font-weight: 600;
-  background-color: #fafafa;
-}
-
-// 打印合计行
-.shopping__print-total {
-  margin-top: 16px;
-  font-size: 15px;
-  font-weight: 600;
-  text-align: right;
-}
-
-// 预览弹窗内容区：限制高度并允许上下滚动，保证长清单也能完整预览
-.shopping__preview-dialog-body {
-  max-height: 52vh;
-  padding-right: $spacing-xs;
-  overflow-y: auto;
-}
-
-// 预览弹窗顶部信息
-.shopping__preview-dialog-meta {
-  padding-bottom: $spacing-sm;
-  margin-bottom: $spacing-sm;
-  font-size: $font-size-xs;
-  color: $text-secondary;
-  border-bottom: 1px dashed $border-color;
-}
-
-// 预览分组
-.shopping__preview-dialog-group {
-  margin-bottom: $spacing-md;
-}
-
-// 预览分组标题
-.shopping__preview-dialog-title {
-  margin-bottom: $spacing-xs;
-  font-size: $font-size-sm;
-  font-weight: 600;
-  color: $text-primary;
-}
-
-// 预览行：食材名 + 分量 + 标签
-.shopping__preview-dialog-row {
-  display: flex;
-  gap: $spacing-sm;
-  align-items: center;
-  padding: $spacing-xs 0;
-  font-size: $font-size-sm;
-  border-bottom: 1px solid rgba($border-color-light, 0.6);
-
-  &:last-child {
-    border-bottom: none;
-  }
-}
-
-// 预览食材名
-.shopping__preview-dialog-name {
-  flex: 1;
-  color: $text-regular;
-}
-
-// 预览分量
-.shopping__preview-dialog-amount {
-  min-width: 96px;
-  color: $text-primary;
-}
-
-// 手机断点（R5）：分组单列、行内换行、固定底部栏避开底部 Tab
 @media (max-width: $bp-mobile) {
-  // 清单内容避开固定操作栏与底部导航。
+  // 手机底部操作放在导航的上方，最后一行不被遮住。
   .shopping-page {
-    padding-bottom: 170px;
+    padding-bottom: 130px;
   }
-
-  .shopping__group {
-    padding: $spacing-md;
-  }
-
-  .shopping__group-head {
-    flex-wrap: wrap;
-  }
-
-  // 采购行：第一行食材名/来源，第二行右侧数量与删除按钮，建议/标签在数量下方换行
-  .shopping__row {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 36px;
-    align-items: center;
-    gap: $spacing-xs;
-    padding: $spacing-sm 0;
-  }
-
-  .shopping__name {
-    grid-column: 1 / -1;
-    flex: 1 1 100%;
-    min-width: 0;
-  }
-
-  // 数量区：第一行表单+单位，第二行建议/标签，整体靠右
-  .shopping__qty-group {
-    grid-column: 1;
-    min-width: 0;
-    width: 100%;
-  }
-
-  .shopping__qty-line {
-    justify-content: flex-end;
-    flex-wrap: wrap;
-  }
-
-  .shopping__meta-line {
-    justify-content: flex-end;
-  }
-
-  .shopping__row-actions {
-    grid-column: 2;
-    flex-shrink: 0;
-  }
-
-  // 数量输入为单位和删除按钮留空间。
-  .shopping__amount-input {
-    width: 100px;
-  }
-
-  // 固定合计栏：抬到底部 Tab 之上，左右留 16px
-  .shopping__footer-fixed {
-    right: $spacing-md;
+  // 固定栏与移动页面的 16px 边距对齐。
+  .shopping-footer {
     left: $spacing-md;
+    right: $spacing-md;
     bottom: calc(#{$bottom-tab-height} + env(safe-area-inset-bottom));
   }
-
-  .shopping__footer {
-    gap: $spacing-sm;
-    padding: $spacing-sm $spacing-md;
-  }
-
-  .shopping__footer-actions {
-    width: 100%;
-    margin-left: 0;
-  }
-
-  // 底部按钮保持足够的触摸面积。
-  .shopping__footer-actions :deep(.el-button) {
+  // 手机工具按钮同样保持至少 44px 的点击高度。
+  .shopping-tools :deep(.el-button) {
     min-height: 44px;
-    margin-left: 0;
   }
 }
 </style>

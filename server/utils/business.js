@@ -1,6 +1,7 @@
 // 后端业务公共数据访问（R9b）
 // 计划 / 采购 / 统计 / 推荐 / 冰箱都依赖同一批基础数据（家庭设置、食材字典、菜谱配方、成本），
 // 统一在这一层查询与组装，避免各路由各写一套导致口径不一致。
+import { addDays } from '../../src/utils/date.js'
 import { pool } from '../db/pool.js'
 import { notFound } from './errors.js'
 import { parseJson } from './mappers.js'
@@ -157,22 +158,35 @@ export async function getWeekPlanItems(familyId, weekStart, conn = pool) {
 }
 
 /**
- * 构造组装采购聚合的输入（与前端 aggregateShoppingList 的入参契约一致）
+ * 读取采购范围内尚未做的份数，周汇总继续使用未过滤的 getWeekPlanItems。
  * @param {number} familyId 已认证的家庭 ID
  * @param {string} weekStart 周一日期
- * @param {object} [conn] 调用方已有事务时使用该连接
- * @returns {Promise<object>} { weekItems, recipeMap, ingredientMap, categories, defaultPantry }
+ * @param {string} today 请求开始时的北京时间日期
+ * @param {object} conn 当前连接
+ * @returns {Promise<object[]>} 仅用于采购的计划项
  */
-export async function buildShoppingInput(familyId, weekStart, conn = pool) {
-  // 采购使用本家庭计划与常备调料，并沿用平台共享的菜谱和食材字典。
+export async function getPendingShoppingItems(familyId, weekStart, today, conn) {
+  // 已做完、已失去菜谱或已过去的计划都不再产生采购需求。
   const { items } = await getWeekPlanItems(familyId, weekStart, conn)
-  const weekItems = items.map((item) => ({
-    recipeId: Number(item.recipe_id),
-    servings: Number(item.servings),
-    date: item.date,
-    mealType: item.meal_type,
-  }))
+  const sunday = addDays(weekStart, 6)
+  return items
+    .filter(
+      (item) =>
+        item.recipe_id &&
+        item.date >= today &&
+        item.date <= sunday &&
+        item.servings > item.cooked_servings,
+    )
+    .map((item) => ({
+      recipeId: Number(item.recipe_id),
+      servings: Number(item.servings) - Number(item.cooked_servings),
+      date: item.date,
+      mealType: item.meal_type,
+    }))
+}
 
+/** 已筛好的采购计划与本家庭常备调料，组成原聚合函数的输入。 */
+export async function buildShoppingInput(familyId, weekItems, conn) {
   const recipeRows = await getRecipeSummaryRows(
     weekItems.map((item) => item.recipeId),
     conn,
@@ -248,13 +262,14 @@ export function toPlanItemResponse(item, recipeRowById) {
 }
 
 /**
- * 计算本周计划指纹：与前端 buildPlanSignature 完全一致（日期|餐次|菜谱|份数 排序拼接）
+ * 记录生成时的未做份数。前缀区分新旧口径，旧清单仍保留到用户确认重建。
  * @param {object[]} weekItems buildShoppingInput 的 weekItems
  * @returns {string}
  */
 export function buildPlanSignature(weekItems) {
-  return weekItems
+  const snapshot = weekItems
     .map((item) => `${item.date}|${item.mealType}|${item.recipeId}|${item.servings}`)
     .sort()
     .join(';')
+  return `v2-7:${snapshot}`
 }
