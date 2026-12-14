@@ -3,7 +3,12 @@ import { pool, withTransaction } from '../db/pool.js'
 import { badRequest, unauthorized } from './errors.js'
 import { lockFamily } from './family-members.js'
 
-/** 锁住家庭和操作者，避免请求与加入其他家庭、删除账号交错时写进旧家庭。 */
+/**
+ * 鉴权到正式写入有时间差，因此在事务内重新确认用户仍属于该家庭。
+ * @param {object} conn 调用方事务连接
+ * @param {object} session 已认证的用户身份快照
+ * @returns {Promise<object>} 已锁定的操作者；身份变化则抛错，由事务释放锁
+ */
 export async function lockFamilyActor(conn, session) {
   // 和成员操作保持相同的加锁顺序：家庭在前、用户在后。
   await lockFamily(conn, session.familyId)
@@ -36,7 +41,11 @@ export async function hasRecipeNotice(session, recipeId, conn = pool) {
   return Boolean(activity)
 }
 
-/** 按账号当前家庭取清空位置之后的最近 20 条，保留共享动态。 */
+/**
+ * 读取个人清空位置之后最新的 20 条共享动态。
+ * @param {number} userId 当前认证账号 ID
+ * @returns {Promise<object[]>} 属于账号当前家庭的动态；不会修改查看位置
+ */
 export async function getFamilyActivities(userId) {
   const [rows] = await pool.query(
     `SELECT a.id, a.actor_name, a.type, a.object_name, a.created_at
@@ -55,7 +64,11 @@ export async function getFamilyActivities(userId) {
   }))
 }
 
-/** 写入当前账号已清空的最大动态 ID。家庭记录继续保留给其他成员。 */
+/**
+ * 用当前最大动态 ID 作个人分界线，不删除用于共享和想吃去重的事件。
+ * @param {object} session 当前认证用户的 id 与 familyId
+ * @returns {Promise<void>} 事务内只推进当前账号的清空位置
+ */
 export async function clearFamilyActivities(session) {
   await withTransaction(async (conn) => {
     // 与发布动态串行，再核对操作者还在当前家庭，避免新家庭误用旧进度。

@@ -219,6 +219,7 @@ function handleAdded(item) {
             <!-- 菜名旁的爱心是一次家庭通知，不是收藏开关。 -->
             <div class="recipe-drawer__title-row">
               <h2 class="recipe-drawer__title">{{ detail.title }}</h2>
+              <!-- 只有家庭成员且本账号尚未为该菜发送通知时才显示。 -->
               <el-button
                 v-if="canNotify"
                 class="recipe-drawer__want"

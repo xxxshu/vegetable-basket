@@ -75,6 +75,7 @@ defineExpose({ reload: getList })
         :width="column.width"
         :min-width="column.minWidth"
       >
+        <!-- 自定义列交给父页，普通列按 prop 自动取值。 -->
         <template v-if="column.slot" #default="scope">
           <slot :name="column.slot" v-bind="scope" />
         </template>
@@ -135,6 +136,7 @@ defineExpose({ reload: getList })
   justify-content: flex-end;
 }
 
+// 窄屏仍保留分页操作，优先收缩外框留白。
 @media (max-width: $bp-mobile) {
   // 后台手机侧栏占用一列，缩小表格外框的留白以保留分页操作。
   .pro-table {

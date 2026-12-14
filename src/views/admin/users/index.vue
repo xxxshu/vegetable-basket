@@ -177,6 +177,7 @@ async function handleDelete(row) {
   font-size: $font-size-sm;
 }
 
+// 侧栏压缩正文时把账号元数据改为纵排，删除入口保持可触达。
 @media (max-width: $bp-tablet) {
   // 内容区被侧栏收窄时纵向排列信息，保留右侧操作入口。
   .user-account {

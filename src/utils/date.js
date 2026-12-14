@@ -17,18 +17,27 @@ export function formatDate(date) {
   return `${target.getFullYear()}-${pad(target.getMonth() + 1)}-${pad(target.getDate())}`
 }
 
-/** 业务日期统一用北京时间，不依赖浏览器或服务器的系统时区。 */
+/**
+ * 取一个时刻在北京对应的日期，不依赖进程所在的时区。
+ * @param {Date} [date] 待换算时刻，省略时用当前时间
+ * @returns {string} 北京日期 YYYY-MM-DD
+ */
 export function getBeijingDate(date = new Date()) {
   // 偏移到东八区后取日历部分，沿用前后端 YYYY-MM-DD 契约。
   return new Date(date.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10)
 }
 
-/** 计算北京时间当前餐次，以及距离下一餐或明天 00:00 的毫秒数。 */
+/**
+ * 返回当前餐次和下次切换时机，供计划页预约更新。
+ * @param {Date} [date] 待换算时刻，省略时用当前时间
+ * @returns {object} mealType 和到下一段的毫秒数 delay
+ */
 export function getBeijingMealTime(date = new Date()) {
   // 将北京时间映射到 UTC 的时钟字段，避免浏览器时区和夏令时影响边界。
   const clock = new Date(date.getTime() + 8 * 60 * 60 * 1000)
   const hour = clock.getUTCHours()
   const mealType = hour < 11 ? 'breakfast' : hour < 17 ? 'lunch' : 'dinner'
+  // 早餐到 11 点、午餐到 17 点；24 点交给 Date 进位为次日 00:00。
   const nextHour = hour < 11 ? 11 : hour < 17 ? 17 : 24
   clock.setUTCHours(nextHour, 0, 0, 0)
   return { mealType, delay: clock.getTime() - date.getTime() - 8 * 60 * 60 * 1000 }
@@ -115,13 +124,4 @@ export function getWeekdayLabel(dateStr) {
   const date = parseDate(dateStr)
   // getDay() 周日=0，转成"周一开始"的下标：周一=0 … 周日=6
   return WEEKDAY_LABELS[(date.getDay() + 6) % 7]
-}
-
-/**
- * 判断日期是否是今天（周计划里高亮当天行用）
- * @param {string} dateStr YYYY-MM-DD
- * @returns {boolean}
- */
-export function isToday(dateStr) {
-  return dateStr === formatDate(new Date())
 }

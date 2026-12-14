@@ -1,8 +1,8 @@
 /**
  * R0 数据底座 · cook 数据读取与菜谱对齐
  * 输入：F:\cook-refs\cook\packages\data 下的 recipe.csv / food.json / aliases.json /
- *       shelf-life.json / recipe-text.json
- * 输出：cook 菜谱行、食材 emoji 词典、别名、保质期、正文配图映射；以及 link ↔ HowToCook 文件的匹配器。
+ *       recipe-text.json
+ * 输出 cook 菜谱行、食材 emoji 词典、别名、正文配图映射和 link ↔ HowToCook 文件的匹配器。
  */
 import { readFileSync } from 'node:fs'
 import { COOK_DATA_ROOT, ING_CATEGORY, DISH_CATEGORY_BY_DIR } from './constants.mjs'
@@ -106,11 +106,6 @@ export function loadCookFood() {
 /** 读取 cook 别名表（别名 → 标准名） */
 export function loadCookAliases() {
   return readJson(`${COOK_DATA_ROOT}\\aliases.json`)
-}
-
-/** 读取 cook 保质期表 */
-export function loadCookShelfLife() {
-  return readJson(`${COOK_DATA_ROOT}\\shelf-life.json`)
 }
 
 /** 读取 cook 的 HowToCook 正文快照，返回配图映射（cook id → 图片 src 列表）与图片基址 */

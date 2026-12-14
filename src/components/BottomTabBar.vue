@@ -44,6 +44,7 @@ function isActive(tab) {
 <template>
   <!-- 底部导航：固定定位，仅手机显示（display 由样式媒体查询控制） -->
   <nav class="bottom-tab" aria-label="移动端底部导航">
+    <!-- 循环的是当前角色可以看到的入口；激活态跟随当前路由。 -->
     <router-link
       v-for="tab in visibleTabs"
       :key="tab.path"

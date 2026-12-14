@@ -23,21 +23,31 @@ function resolvePath(parentPath, path) {
  * @returns {Array} 当前角色可注册的路由表（新数组，不修改原表）
  */
 export function filterRoutesByRole(routes, role) {
+  // 用新数组收集允许的记录，不直接删原路由表。
   const result = []
+  // 逐条检查当前层的候选记录；回调内的 return 只跳过这一条。
   routes.forEach((route) => {
     // 没有声明 roles 的路由默认所有角色可见（例如以后的公共页面）
+    // meta 是路由的附加信息；没有 meta 时安全得到 undefined，而不是抛错。
     const roles = route.meta?.roles
+    // 只有明确列了允许角色且没有当前角色才跳过；没声明 roles 不在这里拦。
     if (roles && !roles.includes(role)) return
 
     // 浅拷贝当前路由：避免把过滤后的 children 写回原路由表，导致二次过滤出错
+    // 展开复制当前记录，因为下一步需要替换 children，不能把过滤结果写回原始候选表。
     const nextRoute = { ...route }
+    // 当这是一条包着子页的布局/模块记录，子记录也要做同样检查。
     if (route.children) {
+      // 对下一层再执行一次同样的筛选，把结果只写到副本上。
       nextRoute.children = filterRoutesByRole(route.children, role)
       // 父路由只是"布局壳"，子路由全被过滤后没有存在的意义
+      // 子页全被筛掉时也跳过父壳，避免注册一个没有可访问页面的入口。
       if (nextRoute.children.length === 0) return
     }
+    // 当前记录通过检查，收进这次角色专用的路由表。
     result.push(nextRoute)
   })
+  // 将筛选结果交给 guard.js，让它逐条 addRoute。
   return result
 }
 
@@ -132,5 +142,6 @@ export function isKnownRoutePath(routes, path) {
  * @returns {string} 首页路径
  */
 export function getHomePathByRole(role) {
+  // 三元表达式：只有 admin 去后台菜谱；家庭账号以及其他值都走默认菜谱页。
   return role === 'admin' ? '/admin/recipes' : '/recipes'
 }

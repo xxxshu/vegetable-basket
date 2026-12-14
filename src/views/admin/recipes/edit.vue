@@ -388,6 +388,7 @@ async function handleSubmit() {
       <!-- 食材动态行 -->
       <el-divider content-position="left">食材清单</el-divider>
       <div class="recipe-edit__rows">
+        <!-- 每行独立记录食材、单位和用量，增删只改表单草稿。 -->
         <div
           v-for="(row, index) in form.ingredients"
           :key="`ingredient-${index}`"
@@ -430,6 +431,7 @@ async function handleSubmit() {
       <!-- 步骤动态列表：支持上移 / 下移 / 删除 -->
       <el-divider content-position="left">烹饪步骤</el-divider>
       <div class="recipe-edit__steps">
+        <!-- 步骤顺序取自表单数组；提交后才保存到接口。 -->
         <div v-for="(step, index) in form.steps" :key="`step-${index}`" class="recipe-edit__step">
           <span class="recipe-edit__step-order">{{ index + 1 }}</span>
           <el-input

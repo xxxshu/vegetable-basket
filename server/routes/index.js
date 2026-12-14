@@ -30,7 +30,7 @@ apiRouter.use('/admin/users', usersRouter)
 apiRouter.use('/pantry', pantryRouter)
 // 采购：/api/shopping
 apiRouter.use('/shopping', shoppingRouter)
-// 统计：/api/stats/*
+// 本周计划汇总：两张图共用 /api/stats 前缀，没有独立统计页面。
 apiRouter.use('/stats', statsRouter)
 // 智能配菜：/api/ai/recommend
 apiRouter.use('/ai', recommendRouter)

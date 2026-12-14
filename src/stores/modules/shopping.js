@@ -58,7 +58,11 @@ export const useShoppingStore = defineStore('shopping', () => {
     return purchaseList.value?.summary.itemCount ?? 0
   })
 
-  /** 读取指定周的采购清单；成功才允许页面接着自动生成。 */
+  /**
+   * 读取当前家庭指定周的清单及服务端的重建状态。
+   * @param {string} week 周一日期
+   * @returns {Promise<boolean>} 本次状态是否已应用；读取失败不代表该周没有清单
+   */
   async function fetchPurchaseList(week) {
     // 后发请求与切换登录态都会使旧的读取失效
     const version = ++loadVersion
@@ -66,6 +70,7 @@ export const useShoppingStore = defineStore('shopping', () => {
     loading.value = true
     try {
       const state = await getShoppingList({ weekStart: week })
+      // 请求期间切换账号或发起了更新的读取：不再写缓存和加载状态。
       if (version !== loadVersion) return false
       if (!saveList(state.list)) purchaseList.value = null
       canGenerate.value = state.canGenerate

@@ -1,5 +1,5 @@
 // 采购清单：沿用计划自动生成和手动编辑，所有写入按家庭串行。
-// 聚合口径：直接复用前端同款纯函数 src/utils/aggregate.js，保证「前后端双算」结果一致。
+// 聚合口径：调用 src/utils/aggregate.js 纯函数；库存与日期由路由外的输入组装层提供。
 import { Router } from 'express'
 
 import {
@@ -236,8 +236,10 @@ router.post('/generate', async (req, res, next) => {
       if (!existing && !weekItems.length) return null
       const planSignature = buildPlanSignature(weekItems)
 
-      // 沿用聚合纯函数，计划和常备调料均来自认证家庭。
-      const aggregation = aggregateShoppingList(await buildShoppingInput(familyId, weekItems, conn))
+      // 沿用聚合纯函数；计划、可用库存和常备调料都限定在认证家庭。
+      const aggregation = aggregateShoppingList(
+        await buildShoppingInput(familyId, weekItems, today, conn),
+      )
       let listId
       if (existing) {
         // 父清单已按家庭和周定位，可以在事务内替换其全部明细。
@@ -517,6 +519,7 @@ router.post('/complete', async (req, res, next) => {
       // 不返回其他家庭的数据；如果其中一项已清除或取消勾选，整批拒绝。
       if (selected.length !== ids.length) throw badRequest('选中的采购项已变化，请重新加载清单')
 
+      // 仅清除模式直接走删除；入库模式才处理冰箱并记录动态。
       const names = []
       if (mode === 'pantry') {
         const choices = new Map(items.map(({ id, storageMethod }) => [id, storageMethod]))
@@ -547,6 +550,7 @@ router.post('/complete', async (req, res, next) => {
             },
           ]
         })
+        // 复用手动入库的批次规则，跟动态及清单删除一起提交。
         for (const payload of payloads) {
           const batch = await addPantryBatch(conn, familyId, payload)
           names.push(batch.name)

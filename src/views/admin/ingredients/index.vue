@@ -1,7 +1,7 @@
 <!--
   管理端 · 食材字典管理（S9；R7：标注来源，导入生成条目只读）
   - 列表：ProTable + 搜索（名称/别名、品类），分页
-  - 新增/编辑：名称、品类、基准单位、保质期、别名
+  - 新增/编辑：名称、品类、基准单位、别名
   - 删除：被菜谱 / 冰箱 / 采购清单引用时后端拒绝
   - R7：source=generated（构建期从菜谱解析生成）的条目只读，编辑/删除置灰
 -->
@@ -57,7 +57,6 @@ const columns = [
   { prop: 'name', label: '食材名称', minWidth: 140 },
   { prop: 'categoryName', label: '品类', width: 100 },
   { prop: 'unitBase', label: '基准单位', width: 100 },
-  { prop: 'shelfLifeDays', label: '保质期(天)', width: 110 },
   { label: '别名', minWidth: 180, slot: 'aliases' },
   { label: '来源', width: 120, slot: 'source' },
   { label: '操作', width: 150, slot: 'actions' },
@@ -71,7 +70,6 @@ const dialog = reactive({
     name: '',
     categoryId: '',
     unitBase: 'g',
-    shelfLifeDays: 7,
     aliasesText: '',
   },
 })
@@ -82,12 +80,11 @@ let editingId = null
 // 弹窗标题
 const dialogTitle = computed(() => (dialog.mode === 'create' ? '新增食材' : '编辑食材'))
 
-// 表单校验规则：名称/品类/基准单位/保质期必填
+// 名称用于识别食材，品类用于分组，基准单位用于汇总用量，别名可以留空。
 const formRules = {
   name: [{ required: true, message: '请输入食材名称', trigger: 'blur' }],
   categoryId: [{ required: true, message: '请选择食材品类', trigger: 'change' }],
   unitBase: [{ required: true, message: '请选择基准单位', trigger: 'change' }],
-  shelfLifeDays: [{ required: true, message: '请输入保质期天数', trigger: 'change' }],
 }
 
 const formRef = ref(null)
@@ -114,32 +111,32 @@ function sourceTagType(row) {
   return 'success'
 }
 
-/** 打开新增弹窗：默认单位 g、保质期 7 天 */
+/** 打开新增弹窗并清空上次编辑内容，默认按克计量。 */
 function openCreate() {
+  // 清掉编辑 ID，提交时走新增接口。
   editingId = null
   dialog.mode = 'create'
   dialog.form = {
     name: '',
     categoryId: '',
     unitBase: 'g',
-    shelfLifeDays: 7,
     aliasesText: '',
   }
   dialog.visible = true
 }
 
 /**
- * 打开编辑弹窗：把分转成元、别名数组转成逗号分隔文本
+ * 打开编辑弹窗并回填这条食材，别名数组用逗号连接，方便在一个输入框内编辑。
  * @param {object} row 当前食材行
  */
 function openEdit(row) {
+  // 记住食材 ID，保存时只更新这一条记录。
   editingId = row.id
   dialog.mode = 'edit'
   dialog.form = {
     name: row.name,
     categoryId: row.categoryId,
     unitBase: row.unitBase,
-    shelfLifeDays: row.shelfLifeDays,
     aliasesText: (row.aliases || []).join('，'),
   }
   dialog.visible = true
@@ -158,18 +155,20 @@ function parseAliases(text) {
  * 副作用：成功后关闭弹窗并刷新表格
  */
 async function handleSubmit() {
+  // 表单校验失败时留在弹窗内，用户可以直接修改标红的字段。
   const valid = await formRef.value?.validate().catch(() => false)
   if (!valid) return
 
   dialog.submitting = true
   try {
+    // 页面把别名视为一段文本，提交给字典接口时恢复成数组。
     const payload = {
       name: dialog.form.name,
       categoryId: dialog.form.categoryId,
       unitBase: dialog.form.unitBase,
-      shelfLifeDays: dialog.form.shelfLifeDays,
       aliases: parseAliases(dialog.form.aliasesText),
     }
+    // 新增由后端分配 ID，编辑使用打开弹窗时记录的 ID。
     if (dialog.mode === 'create') {
       await createIngredient(payload)
       ElMessage.success('食材已新增')
@@ -177,11 +176,13 @@ async function handleSubmit() {
       await updateIngredient(editingId, payload)
       ElMessage.success('食材已更新')
     }
+    // 写入成功后重新读取当前页，让用户看到后端保存的结果。
     dialog.visible = false
     tableRef.value?.reload()
   } catch {
     // 失败提示由请求层统一弹出（例如"已被菜谱引用，不能修改基准单位"）
   } finally {
+    // 请求结束后恢复保存按钮，失败时可以重新提交。
     dialog.submitting = false
   }
 }
@@ -325,16 +326,7 @@ onMounted(async () => {
           <p class="dialog-help">已被菜谱引用的食材不能修改基准单位（会把历史用量口径改坏）</p>
         </el-form-item>
 
-        <el-form-item label="保质期(天)" prop="shelfLifeDays">
-          <el-input-number
-            v-model="dialog.form.shelfLifeDays"
-            :min="1"
-            :max="3650"
-            :step="1"
-            :precision="0"
-          />
-        </el-form-item>
-
+        <!-- 别名供采购时将同一种食材的不同叫法归到一起。 -->
         <el-form-item label="别名" prop="aliasesText">
           <el-input
             v-model="dialog.form.aliasesText"

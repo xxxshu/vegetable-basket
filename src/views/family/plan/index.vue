@@ -129,7 +129,7 @@ async function fetchPlan() {
   loading.value = true
   planError.value = false
   try {
-    const data = await getPlan({ weekStart: weekStart.value })
+    const data = await getPlan()
     if (version !== planVersion) return
     items.value = data.items
     memberCount.value = data.memberCount
@@ -198,13 +198,12 @@ async function handlePickerConfirm({ recipe, servings }) {
  * @param {object} item 计划项
  */
 async function handleEdit(item) {
-  if (isPast(item.date)) return
+  // 已做计划是家庭共享记录，界面事件也不允许再进入编辑流程。
+  if (isPast(item.date) || item.cookedServings > 0) return
   const value = await ElMessageBox.prompt(`修改「${item.recipe.title}」的份数`, '修改份数', {
     inputValue: String(item.servings),
     inputValidator: (input) => {
-      // 已做份数是这一条计划的最低值，避免保存时改写历史事实。
       if (!/^([1-9]|10)$/.test(input || '')) return '请输入 1–10 的整数'
-      if (Number(input) < item.cookedServings) return `不能少于已做的 ${item.cookedServings} 份`
       return true
     },
     confirmButtonText: '保存',
@@ -398,6 +397,7 @@ async function handleAutoFill() {
             {{ MEAL_LABEL[meal] }}
           </div>
 
+          <!-- 桌面每个日期用同一套餐次；日期范围与下面整周汇总的统计范围不同。 -->
           <template v-for="date in weekDates" :key="date">
             <!-- 星期 + 日期：今天高亮。 -->
             <div class="plan__day" :class="{ 'is-today': date === today }">
@@ -444,6 +444,7 @@ async function handleAutoFill() {
               {{ getWeekdayLabel(visibleDate) }} {{ visibleDate.slice(5) }}
               <span v-if="visibleDate === today" class="plan__today-tag">今天</span>
             </h3>
+            <!-- 移动端仅展开选中日期，添加和编辑仍使用桌面端同一个餐格组件。 -->
             <div v-for="meal in mealTypes" :key="meal" class="plan__mobile-meal">
               <p class="plan__mobile-meal-label">{{ MEAL_LABEL[meal] }}</p>
               <MealCell

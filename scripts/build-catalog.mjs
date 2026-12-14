@@ -39,7 +39,6 @@ import {
   loadCookAliases,
   loadCookCsv,
   loadCookFood,
-  loadCookShelfLife,
   loadRecipeText,
   mapCookDifficulty,
   mapCookMethods,
@@ -180,7 +179,6 @@ async function main() {
   const cookRows = loadCookCsv()
   const food = loadCookFood()
   const aliases = loadCookAliases()
-  const shelfLife = loadCookShelfLife()
   const recipeText = loadRecipeText()
   stats.cookRows = cookRows.length
   stats.cookVideoRows = cookRows.filter((row) => Boolean(row.bv)).length
@@ -213,11 +211,7 @@ async function main() {
   }
 
   // 4. 构建分类食材字典（种子 + 按品类生成；R5 数据重构）
-  const dictionary = buildDictionary({
-    htcRecipes,
-    cookRows,
-    shelfLife,
-  })
+  const dictionary = buildDictionary({ htcRecipes, cookRows })
   stats.ingredientDict = {
     seed: dictionary.stats.seedCount,
     generated: dictionary.stats.generatedCount,

@@ -15,6 +15,7 @@ import { canMerge } from '@/utils/unit'
 const store = useShoppingStore()
 const { today, weekStart } = usePlanClock()
 const rangeText = computed(() => formatWeekRange(weekStart.value))
+// 分开记录列表读取、数据库写入和导出，不把导出中的页面误判为正在保存清单。
 const loadFailed = ref(false)
 const loading = ref(true)
 const writing = ref(false)
@@ -35,6 +36,7 @@ const groups = computed(() => {
     ? [...list.groups, { ...unknown, categoryId: 'unknown' }]
     : list.groups
 })
+// 从服务端回传的 checked 得出勾选项；这里不另存第二份勾选状态。
 const selected = computed(() =>
   groups.value.flatMap((group) => group.items.filter((item) => item.checked)),
 )
@@ -73,10 +75,16 @@ watch(weekStart, () => {
   completionVisible.value = false
 })
 
-/** 勾选等待数据库确认；失败时 DOM 恢复到上次已保存状态。 */
+/**
+ * 把用户的新选择交给服务端；响应前仍呈现上次已保存值。
+ * @param {object} item 当前采购行
+ * @param {Event} event 原生复选框 change 事件
+ * @returns {Promise<void>} 请求成功后由 store 替换清单，失败维持旧状态
+ */
 async function toggleItem(item, event) {
   const input = event.target
   const checked = input.checked
+  // 原生 change 已经改变勾选外观，先还原；真正成功后再由响应式数据驱动外观。
   input.checked = item.checked
   if (writing.value) return
   writing.value = true
@@ -89,7 +97,11 @@ async function toggleItem(item, event) {
   }
 }
 
-/** 点击食材正文打开编辑；只带入确实存在的数量和单位。 */
+/**
+ * 把已知数量和单位复制到草稿，避免没点保存就改变列表。
+ * @param {object} item 选中的采购行
+ * @returns {void} 打开编辑抽屉；不提交请求
+ */
 function openEdit(item) {
   if (writing.value) return
   Object.assign(edit, {
@@ -197,11 +209,16 @@ function editMissing(item) {
   openEdit(item)
 }
 
-/** 使用明确模式处理本次选中的 ID，成功后以事务结果更新界面。 */
+/**
+ * 仅清除或入库后清除，仍由服务端校验这批项是否都保持勾选。
+ * @param {'clear'|'pantry'} mode 用户选中的完成方式
+ * @returns {Promise<void>} 成功关闭抽屉并显示结果，失败不移除本地条目
+ */
 async function complete(mode) {
   if (writing.value || (mode === 'pantry' && needsAmount.value)) return
   writing.value = true
   try {
+    // 只提交行 ID 和存放选择，数量和勾选状态从数据库取，不能以抽屉快照为准。
     const items = completionRows.value.map(({ id, storageMethod }) => ({ id, storageMethod }))
     const result = await store.completePurchase(mode, items)
     completionVisible.value = false
@@ -267,6 +284,7 @@ async function handleExportPdf() {
   if (!printRef.value) return
   exporting.value = true
   try {
+    // 先让离屏打印区反映本次清单，再把真实 DOM 交给 PDF 工具。
     await nextTick()
     await exportElementToPdf(printRef.value, `采购清单-${weekStart.value}.pdf`)
     ElMessage.success('PDF 已导出')
@@ -320,12 +338,14 @@ async function handleExportPdf() {
       @action="loadAll"
     />
     <template v-else>
+      <!-- 服务端标记来源变化后只提示重建，不能自动覆盖已勾选或手动改过的清单。 -->
       <aside v-if="store.needsRebuild" class="shopping-rebuild">
         <span>本周待做计划与清单不一致，已保留当前采购项。</span>
         <el-button :icon="RefreshRight" :disabled="writing" @click="rebuildList"
           >按最新计划重建</el-button
         >
       </aside>
+      <!-- 已有空清单可能是处理完了；没有清单才属于未初始化。 -->
       <EmptyState
         v-if="!store.purchaseItemCount"
         :description="
@@ -455,10 +475,12 @@ async function handleExportPdf() {
       :close-on-click-modal="!writing"
       :close-on-press-escape="!writing"
     >
+      <!-- 缺量只阻止入库，不阻止仅清除；调味从始至终不入库。 -->
       <p v-if="needsAmount" class="shopping-drawer-hint">
         补齐标注的数量与单位后才能加入冰箱，也可以仅清除已购项。
       </p>
       <ul class="shopping-completion-list">
+        <!-- 逐行展示打开抽屉时勾选的批次候选，最终以服务端校验为准。 -->
         <li v-for="item in completionRows" :key="item.id" class="shopping-completion-row">
           <div class="shopping-item-info">
             <strong>{{ item.name }}</strong>
@@ -579,7 +601,7 @@ async function handleExportPdf() {
 // 边界只用来识别品类，不给每个食材再包一层面板。
 .shopping-group {
   min-width: 0;
-  border: 1px solid $border-color-light;
+  border: 4px solid $border-color-light;
   border-radius: $radius-md;
   overflow: hidden;
   background: $bg-white;
@@ -616,6 +638,10 @@ async function handleExportPdf() {
   display: grid;
   grid-template-columns: 48px minmax(0, 1fr);
   min-height: 50px;
+  transition: 0.3s all;
+}
+.shopping-row:hover {
+  background: $bg-page;
 }
 // 组内只用细线分隔，避免密集重复边框。
 .shopping-row + .shopping-row,
@@ -789,6 +815,7 @@ async function handleExportPdf() {
   margin: 0 0 8px;
   line-height: 1.4;
 }
+// 打印区保持统一的正文行高，不复用面向触摸操作的界面行。
 .shopping-print p {
   margin: 0 0 16px;
   line-height: 1.6;
@@ -810,6 +837,7 @@ async function handleExportPdf() {
   background: $bg-page;
 }
 
+// 手机缩减分组并排与页头留白，优先保留采购行的可读宽度。
 @media (max-width: $bp-mobile) {
   // 手机底部操作放在导航的上方，最后一行不被遮住。
   .shopping-page {

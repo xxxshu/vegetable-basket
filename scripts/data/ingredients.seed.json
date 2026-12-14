@@ -4,719 +4,629 @@
     "name": "番茄",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["西红柿"],
-    "shelfLifeDays": 7
+    "aliases": ["西红柿"]
   },
   {
     "id": 2,
     "name": "土豆",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["马铃薯"],
-    "shelfLifeDays": 30
+    "aliases": ["马铃薯"]
   },
   {
     "id": 3,
     "name": "黄瓜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["青瓜"],
-    "shelfLifeDays": 7
+    "aliases": ["青瓜"]
   },
   {
     "id": 4,
     "name": "青椒",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["柿子椒", "灯笼椒", "甜椒", "彩椒", "菜椒"],
-    "shelfLifeDays": 10
+    "aliases": ["柿子椒", "灯笼椒", "甜椒", "彩椒", "菜椒"]
   },
   {
     "id": 5,
     "name": "尖椒",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["辣椒"],
-    "shelfLifeDays": 7
+    "aliases": ["辣椒"]
   },
   {
     "id": 6,
     "name": "西兰花",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 5
+    "aliases": []
   },
   {
     "id": 7,
     "name": "茄子",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["紫茄"],
-    "shelfLifeDays": 7
+    "aliases": ["紫茄"]
   },
   {
     "id": 8,
     "name": "四季豆",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["豆角", "芸豆"],
-    "shelfLifeDays": 5
+    "aliases": ["豆角", "芸豆"]
   },
   {
     "id": 9,
     "name": "包菜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["卷心菜", "圆白菜"],
-    "shelfLifeDays": 15
+    "aliases": ["卷心菜", "圆白菜"]
   },
   {
     "id": 10,
     "name": "白萝卜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["萝卜"],
-    "shelfLifeDays": 20
+    "aliases": ["萝卜"]
   },
   {
     "id": 11,
     "name": "胡萝卜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["红萝卜"],
-    "shelfLifeDays": 20
+    "aliases": ["红萝卜"]
   },
   {
     "id": 12,
     "name": "洋葱",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["圆葱"],
-    "shelfLifeDays": 30
+    "aliases": ["圆葱"]
   },
   {
     "id": 13,
     "name": "韭菜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 3
+    "aliases": []
   },
   {
     "id": 14,
     "name": "冬瓜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 10
+    "aliases": []
   },
   {
     "id": 15,
     "name": "香菇",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["冬菇"],
-    "shelfLifeDays": 7
+    "aliases": ["冬菇"]
   },
   {
     "id": 16,
     "name": "金针菇",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["金菇"],
-    "shelfLifeDays": 7
+    "aliases": ["金菇"]
   },
   {
     "id": 17,
     "name": "菠菜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 3
+    "aliases": []
   },
   {
     "id": 18,
     "name": "南瓜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 15
+    "aliases": []
   },
   {
     "id": 19,
     "name": "苦瓜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["凉瓜"],
-    "shelfLifeDays": 7
+    "aliases": ["凉瓜"]
   },
   {
     "id": 20,
     "name": "莲藕",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["藕"],
-    "shelfLifeDays": 10
+    "aliases": ["藕"]
   },
   {
     "id": 21,
     "name": "芹菜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["西芹", "芹菜段", "芹菜丝"],
-    "shelfLifeDays": 7
+    "aliases": ["西芹", "芹菜段", "芹菜丝"]
   },
   {
     "id": 22,
     "name": "青菜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["上海青", "油菜"],
-    "shelfLifeDays": 3
+    "aliases": ["上海青", "油菜"]
   },
   {
     "id": 23,
     "name": "小米椒",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["朝天椒"],
-    "shelfLifeDays": 15
+    "aliases": ["朝天椒"]
   },
   {
     "id": 24,
     "name": "香菜",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["芫荽"],
-    "shelfLifeDays": 3
+    "aliases": ["芫荽"]
   },
   {
     "id": 25,
     "name": "猪五花",
     "categoryId": 2,
     "unitBase": "g",
-    "aliases": ["五花肉"],
-    "shelfLifeDays": 3
+    "aliases": ["五花肉"]
   },
   {
     "id": 26,
     "name": "猪肉末",
     "categoryId": 2,
     "unitBase": "g",
-    "aliases": ["肉馅", "猪绞肉"],
-    "shelfLifeDays": 3
+    "aliases": ["肉馅", "猪绞肉"]
   },
   {
     "id": 27,
     "name": "里脊肉",
     "categoryId": 2,
     "unitBase": "g",
-    "aliases": ["猪里脊"],
-    "shelfLifeDays": 3
+    "aliases": ["猪里脊"]
   },
   {
     "id": 28,
     "name": "鸡胸肉",
     "categoryId": 2,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 3
+    "aliases": []
   },
   {
     "id": 29,
     "name": "鸡翅中",
     "categoryId": 2,
     "unitBase": "g",
-    "aliases": ["鸡翅", "翅中"],
-    "shelfLifeDays": 3
+    "aliases": ["鸡翅", "翅中"]
   },
   {
     "id": 30,
     "name": "牛腩",
     "categoryId": 2,
     "unitBase": "g",
-    "aliases": ["牛肋肉"],
-    "shelfLifeDays": 3
+    "aliases": ["牛肋肉"]
   },
   {
     "id": 31,
     "name": "排骨",
     "categoryId": 2,
     "unitBase": "g",
-    "aliases": ["猪排骨"],
-    "shelfLifeDays": 3
+    "aliases": ["猪排骨"]
   },
   {
     "id": 32,
     "name": "羊肉",
     "categoryId": 2,
     "unitBase": "g",
-    "aliases": ["羊腿肉"],
-    "shelfLifeDays": 3
+    "aliases": ["羊腿肉"]
   },
   {
     "id": 33,
     "name": "鲈鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "aliases": ["海鲈鱼"],
-    "shelfLifeDays": 2
+    "aliases": ["海鲈鱼"]
   },
   {
     "id": 34,
     "name": "基围虾",
     "categoryId": 3,
     "unitBase": "g",
-    "aliases": ["虾", "明虾"],
-    "shelfLifeDays": 2
+    "aliases": ["虾", "明虾"]
   },
   {
     "id": 35,
     "name": "扇贝",
     "categoryId": 3,
     "unitBase": "g",
-    "aliases": ["带子"],
-    "shelfLifeDays": 2
+    "aliases": ["带子"]
   },
   {
     "id": 36,
     "name": "鱿鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "aliases": ["鱿鱼须"],
-    "shelfLifeDays": 2
+    "aliases": ["鱿鱼须"]
   },
   {
     "id": 37,
     "name": "紫菜",
     "categoryId": 3,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 38,
     "name": "鸡蛋",
     "categoryId": 4,
     "unitBase": "个",
-    "aliases": ["蛋", "土鸡蛋"],
-    "shelfLifeDays": 30
+    "aliases": ["蛋", "土鸡蛋"]
   },
   {
     "id": 39,
     "name": "牛奶",
     "categoryId": 4,
     "unitBase": "ml",
-    "aliases": [],
-    "shelfLifeDays": 10
+    "aliases": []
   },
   {
     "id": 40,
     "name": "大米",
     "categoryId": 5,
     "unitBase": "g",
-    "aliases": ["米"],
-    "shelfLifeDays": 180
+    "aliases": ["米"]
   },
   {
     "id": 41,
     "name": "小米",
     "categoryId": 5,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 180
+    "aliases": []
   },
   {
     "id": 42,
     "name": "面粉",
     "categoryId": 5,
     "unitBase": "g",
-    "aliases": ["小麦粉"],
-    "shelfLifeDays": 180
+    "aliases": ["小麦粉"]
   },
   {
     "id": 43,
     "name": "挂面",
     "categoryId": 5,
     "unitBase": "g",
-    "aliases": ["面条"],
-    "shelfLifeDays": 180
+    "aliases": ["面条"]
   },
   {
     "id": 44,
     "name": "馒头",
     "categoryId": 5,
     "unitBase": "个",
-    "aliases": [],
-    "shelfLifeDays": 3
+    "aliases": []
   },
   {
     "id": 45,
     "name": "米饭",
     "categoryId": 5,
     "unitBase": "g",
-    "aliases": ["剩米饭", "白饭"],
-    "shelfLifeDays": 1
+    "aliases": ["剩米饭", "白饭"]
   },
   {
     "id": 46,
     "name": "食用油",
     "categoryId": 6,
     "unitBase": "ml",
-    "aliases": ["油", "色拉油", "花生油"],
-    "shelfLifeDays": 365
+    "aliases": ["油", "色拉油", "花生油"]
   },
   {
     "id": 47,
     "name": "盐",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["食盐", "食用盐", "精盐", "海盐"],
-    "shelfLifeDays": 730
+    "aliases": ["食盐", "食用盐", "精盐", "海盐"]
   },
   {
     "id": 48,
     "name": "白糖",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["糖", "白砂糖"],
-    "shelfLifeDays": 730
+    "aliases": ["糖", "白砂糖"]
   },
   {
     "id": 49,
     "name": "生抽",
     "categoryId": 6,
     "unitBase": "ml",
-    "aliases": ["酱油"],
-    "shelfLifeDays": 730
+    "aliases": ["酱油"]
   },
   {
     "id": 50,
     "name": "老抽",
     "categoryId": 6,
     "unitBase": "ml",
-    "aliases": [],
-    "shelfLifeDays": 730
+    "aliases": []
   },
   {
     "id": 51,
     "name": "醋",
     "categoryId": 6,
     "unitBase": "ml",
-    "aliases": ["香醋", "米醋"],
-    "shelfLifeDays": 730
+    "aliases": ["香醋", "米醋"]
   },
   {
     "id": 52,
     "name": "料酒",
     "categoryId": 6,
     "unitBase": "ml",
-    "aliases": ["黄酒"],
-    "shelfLifeDays": 730
+    "aliases": ["黄酒"]
   },
   {
     "id": 53,
     "name": "蚝油",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 54,
     "name": "胡椒粉",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["白胡椒", "黑胡椒", "白胡椒粉", "黑胡椒粉"],
-    "shelfLifeDays": 730
+    "aliases": ["白胡椒", "黑胡椒", "白胡椒粉", "黑胡椒粉"]
   },
   {
     "id": 55,
     "name": "淀粉",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["生粉", "玉米淀粉"],
-    "shelfLifeDays": 730
+    "aliases": ["生粉", "玉米淀粉"]
   },
   {
     "id": 56,
     "name": "花椒",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["花椒粒"],
-    "shelfLifeDays": 730
+    "aliases": ["花椒粒"]
   },
   {
     "id": 57,
     "name": "干辣椒",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["辣椒干", "干辣椒段", "辣椒段", "辣椒碎"],
-    "shelfLifeDays": 730
+    "aliases": ["辣椒干", "干辣椒段", "辣椒段", "辣椒碎"]
   },
   {
     "id": 58,
     "name": "豆瓣酱",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["郫县豆瓣"],
-    "shelfLifeDays": 365
+    "aliases": ["郫县豆瓣"]
   },
   {
     "id": 59,
     "name": "番茄酱",
     "categoryId": 6,
     "unitBase": "ml",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 60,
     "name": "香油",
     "categoryId": 6,
     "unitBase": "ml",
-    "aliases": ["芝麻油"],
-    "shelfLifeDays": 365
+    "aliases": ["芝麻油"]
   },
   {
     "id": 61,
     "name": "孜然粉",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 730
+    "aliases": []
   },
   {
     "id": 62,
     "name": "鸡精",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["鸡粉"],
-    "shelfLifeDays": 730
+    "aliases": ["鸡粉"]
   },
   {
     "id": 63,
     "name": "蒸鱼豉油",
     "categoryId": 6,
     "unitBase": "ml",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 64,
     "name": "大葱",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["葱", "小葱", "香葱", "青葱", "葱白", "葱叶", "葱花", "大葱葱白"],
-    "shelfLifeDays": 10
+    "aliases": ["葱", "小葱", "香葱", "青葱", "葱白", "葱叶", "葱花", "大葱葱白"]
   },
   {
     "id": 65,
     "name": "生姜",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["姜", "老姜", "姜丝", "姜末", "姜片", "姜蓉"],
-    "shelfLifeDays": 30
+    "aliases": ["姜", "老姜", "姜丝", "姜末", "姜片", "姜蓉"]
   },
   {
     "id": 66,
     "name": "大蒜",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["蒜", "蒜瓣", "蒜末", "蒜蓉", "大蒜粒", "蒜片"],
-    "shelfLifeDays": 30
+    "aliases": ["蒜", "蒜瓣", "蒜末", "蒜蓉", "大蒜粒", "蒜片"]
   },
   {
     "id": 67,
     "name": "白芝麻",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["芝麻"],
-    "shelfLifeDays": 365
+    "aliases": ["芝麻"]
   },
   {
     "id": 68,
     "name": "豆腐",
     "categoryId": 7,
     "unitBase": "个",
-    "aliases": ["北豆腐", "南豆腐"],
-    "shelfLifeDays": 3
+    "aliases": ["北豆腐", "南豆腐"]
   },
   {
     "id": 69,
     "name": "粉丝",
     "categoryId": 5,
     "unitBase": "g",
-    "aliases": ["龙口粉丝"],
-    "shelfLifeDays": 365
+    "aliases": ["龙口粉丝"]
   },
   {
     "id": 70,
     "name": "木耳",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["黑木耳"],
-    "shelfLifeDays": 365
+    "aliases": ["黑木耳"]
   },
   {
     "id": 71,
     "name": "腐竹",
     "categoryId": 7,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 72,
     "name": "红枣",
     "categoryId": 7,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 73,
     "name": "枸杞",
     "categoryId": 7,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 74,
     "name": "可乐",
     "categoryId": 7,
     "unitBase": "ml",
-    "aliases": [],
-    "shelfLifeDays": 180
+    "aliases": []
   },
   {
     "id": 75,
     "name": "花生米",
     "categoryId": 7,
     "unitBase": "g",
-    "aliases": ["花生"],
-    "shelfLifeDays": 180
+    "aliases": ["花生"]
   },
   {
     "id": 76,
     "name": "草鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "aliases": ["鲩鱼", "草鱼段"],
-    "shelfLifeDays": 2
+    "aliases": ["鲩鱼", "草鱼段"]
   },
   {
     "id": 77,
     "name": "鳕鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 2
+    "aliases": []
   },
   {
     "id": 78,
     "name": "带鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 2
+    "aliases": []
   },
   {
     "id": 79,
     "name": "三文鱼",
     "categoryId": 3,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 2
+    "aliases": []
   },
   {
     "id": 80,
     "name": "八角",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["大料"],
-    "shelfLifeDays": 365
+    "aliases": ["大料"]
   },
   {
     "id": 81,
     "name": "桂皮",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 82,
     "name": "香叶",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["月桂叶"],
-    "shelfLifeDays": 365
+    "aliases": ["月桂叶"]
   },
   {
     "id": 83,
     "name": "青花椒",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["麻椒"],
-    "shelfLifeDays": 365
+    "aliases": ["麻椒"]
   },
   {
     "id": 84,
     "name": "五香粉",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 85,
     "name": "十三香",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": [],
-    "shelfLifeDays": 365
+    "aliases": []
   },
   {
     "id": 86,
     "name": "海参",
     "categoryId": 3,
     "unitBase": "个",
-    "aliases": ["泡发海参", "海参段"],
-    "shelfLifeDays": 3
+    "aliases": ["泡发海参", "海参段"]
   },
   {
     "id": 87,
     "name": "蟹味菇",
     "categoryId": 1,
     "unitBase": "g",
-    "aliases": ["海鲜菇"],
-    "shelfLifeDays": 5
+    "aliases": ["海鲜菇"]
   },
   {
     "id": 88,
     "name": "螺蛳粉",
     "categoryId": 5,
     "unitBase": "g",
-    "aliases": ["袋装螺蛳粉"],
-    "shelfLifeDays": 180
+    "aliases": ["袋装螺蛳粉"]
   },
   {
     "id": 89,
     "name": "辣椒粉",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["paprika", "Paprika", "红辣椒粉", "干辣椒粉"],
-    "shelfLifeDays": 365
+    "aliases": ["paprika", "Paprika", "红辣椒粉", "干辣椒粉"]
   },
   {
     "id": 90,
     "name": "咖喱粉",
     "categoryId": 6,
     "unitBase": "g",
-    "aliases": ["Masala", "masala", "咖喱"],
-    "shelfLifeDays": 365
+    "aliases": ["Masala", "masala", "咖喱"]
   }
 ]

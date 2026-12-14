@@ -11,7 +11,7 @@ import apiRouter from './routes/index.js'
 
 const app = express()
 
-// 1. CORS：只放行本地 Vite 与线上演示域名（curl/Postman 无 Origin 也放行）
+// 1. CORS：浏览器可跨域读取的来源由 config 决定；这不负责用户鉴权。
 app.use(
   cors({
     origin: config.corsOrigins,
@@ -48,9 +48,13 @@ const server = app.listen(config.port, () => {
   console.log(`[server] 数据库：${config.db.host}:${config.db.port}/${config.db.database}`)
 })
 
-// 7. 优雅退出：进程被 Ctrl+C / 容器停止时先关连接池再退出
+/**
+ * 停止接收 HTTP 请求，关闭数据库池后退出进程。
+ * @param {string} signal 触发关闭的进程信号，供日志排查
+ */
 async function shutdown(signal) {
   console.log(`[server] 收到 ${signal}，正在关闭…`)
+  // 先等 HTTP 连接收尾，否则已进入的请求可能失去正在使用的数据库连接。
   server.close(async () => {
     await pool.end()
     process.exit(0)

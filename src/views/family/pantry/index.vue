@@ -16,6 +16,7 @@ import { STORAGE_METHODS, UNITS } from '@/utils/constants'
 import { getBeijingDate } from '@/utils/date'
 import { FOOD_CATEGORY_DISPLAY_ORDER, FOOD_CATEGORY_FALLBACK_NAMES } from '@/utils/foodCategory'
 
+// 临期阈值影响界面分组，不会改变接口计算的到期日期。
 const EXPIRY_SOON_DAYS = 3
 const items = ref([])
 const categoryNames = ref({})
@@ -25,6 +26,7 @@ const failed = ref(false)
 const formRef = ref(null)
 const advice = ref(null)
 const adviceState = ref('idle')
+// id 为空是新增，有 ID 是编辑既有批次；form 只存草稿，提交成功后重读列表。
 const drawer = reactive({ visible: false, id: null, busy: false, legacy: false, form: {} })
 const title = computed(() => (drawer.id === null ? '添加食材' : '编辑食材'))
 const formRules = {
@@ -149,7 +151,11 @@ function openCreate() {
   drawer.visible = true
 }
 
-/** 编辑只回填所选批次；旧存放方式不猜，要求用户确认。 */
+/**
+ * 回填一个批次的表单；旧库存的存放方式不猜。
+ * @param {object} row 用户选中的批次及有效日期状态
+ * @returns {void} 打开编辑抽屉，不写库存
+ */
 function openEdit(row) {
   drawer.id = row.id
   drawer.legacy = row.hasLegacyExpiry && !row.storageMethod
@@ -190,6 +196,7 @@ watch(
       active = false
       preview.cancel()
     })
+    // 抽屉关闭或日期等关键输入不完整时不查询；无需等请求来校验明显不合法的预览。
     if (!visible || !name?.trim() || !storageMethod || !boughtAt || boughtAt > getBeijingDate())
       return
     adviceState.value = 'loading'
@@ -206,6 +213,7 @@ async function save() {
     if (!(await formRef.value?.validate().catch(() => false))) return
     const { name, ...fields } = drawer.form
     const payload = { ...fields, packageExpiresAt: fields.packageExpiresAt || null }
+    // 新增可由后端并入相容批次；编辑只更新当前 ID，不重新归并。
     const creating = drawer.id === null
     const saved = creating
       ? await createPantryItem({ ...payload, name: name.trim() })
@@ -247,6 +255,7 @@ async function removeItem() {
   }
 }
 
+// 冰箱列表每次进入重新读，因为采购入库和做菜扣减也会改变批次。
 onMounted(loadData)
 </script>
 
@@ -443,7 +452,7 @@ onMounted(loadData)
 // 面板只有一个外框，内部通过细分隔线组织信息。
 .pantry-groups :deep(.el-collapse-item) {
   overflow: hidden;
-  border: 1px solid $border-color-light;
+  border: 4px solid $border-color-light;
   border-radius: $radius-md;
   background: $bg-white;
 }
@@ -510,12 +519,14 @@ onMounted(loadData)
   font: inherit;
   text-align: left;
   cursor: pointer;
+  transition: 0.3s all;
 }
 
 // 点击反馈和键盘焦点作用于整条记录。
 .batch-row:hover {
   background: $bg-page;
 }
+// 键盘焦点画在行内，避免被卡片的 overflow 截断。
 .batch-row:focus-visible {
   outline: 2px solid $color-primary;
   outline-offset: -3px;
@@ -526,10 +537,12 @@ onMounted(loadData)
   font-weight: 600;
   overflow-wrap: anywhere;
 }
+// 数量与单位必须在同一行，优先让食材名换行。
 .batch-amount {
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
+// 次级箭头只提示整行可以打开批次表单。
 .batch-arrow {
   color: $text-secondary;
 }
@@ -560,9 +573,11 @@ onMounted(loadData)
 .batch-status {
   font-weight: 600;
 }
+// 即将到期用提醒色，和真正逾期区分。
 .batch-status--warning {
   color: $color-accent;
 }
+// 逾期项突出显示，同时保留明确文字。
 .batch-status--danger {
   color: $color-danger;
 }
@@ -573,6 +588,7 @@ onMounted(loadData)
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: $spacing-sm;
 }
+// 清除组件预设宽度，让数量和日期输入对齐网格。
 .pantry-form-pair :deep(.el-input-number),
 .pantry-form-pair :deep(.el-date-editor) {
   width: 100%;
@@ -586,14 +602,17 @@ onMounted(loadData)
   background: $bg-page;
   color: $text-regular;
 }
+// 标题先交代建议类型，再展示时长和来源说明。
 .storage-advice h3 {
   margin-bottom: $spacing-xs;
   font-size: $font-size-base;
   color: $text-primary;
 }
+// 分隔参考时长和附加说明，单段没有多余留白。
 .storage-advice p + p {
   margin-top: $spacing-xs;
 }
+// 包装日期及建议口径是辅助信息，长句在手机上换行。
 .form-note {
   color: $text-secondary;
   font-size: $font-size-xs;
@@ -605,11 +624,13 @@ onMounted(loadData)
   display: flex;
   gap: $spacing-sm;
 }
+// 主要动作与删除分居两侧，避免窄屏误触。
 .drawer-actions .el-button--primary {
   margin-left: auto;
   min-width: 110px;
 }
 
+// 平板限制为两栏，避免每个批次的信息区过窄。
 @media (max-width: $bp-tablet) {
   // 中等宽度留足每组两行内容的空间。
   .pantry-groups {
@@ -617,12 +638,14 @@ onMounted(loadData)
   }
 }
 
+// 手机优先给批次信息和日期控件完整行宽。
 @media (max-width: $bp-mobile) {
   // 手机用一列；日期上下排确保中文标签和完整日期可读。
   .pantry-groups {
     grid-template-columns: 1fr;
     gap: $spacing-sm;
   }
+  // 日期编辑器需要完整宽度，避免输入文本和尾部图标重叠。
   .pantry-form-pair--dates {
     grid-template-columns: 1fr;
     gap: 0;

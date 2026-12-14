@@ -10,6 +10,7 @@ const props = defineProps({
 const visible = defineModel({ type: Boolean, default: false })
 const emit = defineEmits(['confirmed', 'refresh-plan'])
 
+// draft 持有服务端快照和版本，rows 是用户可改的副本，不修改父页计划项。
 const draft = ref(null)
 const rows = ref([])
 const loading = ref(false)
@@ -18,7 +19,11 @@ const submitFailed = ref(false)
 const saving = ref(false)
 let requestId = 0
 
-/** 只校验当前可见用量；后端保存时按事务内的新库存再检查一次。 */
+/**
+ * 检查本地输入；未知用量不能留空，但明确填 0 表示不扣。
+ * @param {object} row 主料草稿，含实际用量和快照可用量
+ * @returns {boolean} 是否是快照范围内的非负整数；不访问后端
+ */
 function isValid(row) {
   return Number.isSafeInteger(row.amount) && row.amount >= 0 && row.amount <= row.available
 }
@@ -29,6 +34,7 @@ const canSave = computed(() => draft.value && rows.value.every(isValid) && !load
 async function loadDraft() {
   const id = props.item?.id
   if (!id) return
+  // 重新打开或切换项目后递增序号，只更新当前抽屉的结果和加载状态。
   const request = ++requestId
   loading.value = true
   loadFailed.value = false
@@ -54,6 +60,7 @@ async function save() {
   submitFailed.value = false
   try {
     const data = await confirmCooking(props.item.id, {
+      // 版本和真实用量是提交依据，建议用量与可用库存不需要客户端传回。
       version: draft.value.version,
       rows: rows.value.map(({ key, unit, amount }) => ({ key, unit, amount })),
     })

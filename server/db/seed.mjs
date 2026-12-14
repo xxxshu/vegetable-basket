@@ -163,7 +163,6 @@ export async function seedDatabase(connection) {
         categoryId: item.categoryId,
         unitBase: item.unitBase,
         aliases: item.aliases || [],
-        shelfLifeDays: item.shelfLifeDays,
         source: item.source || 'generated',
       }
       ingredientByName.set(row.name, row)
@@ -173,14 +172,13 @@ export async function seedDatabase(connection) {
   await insertRows(
     connection,
     'ingredients',
-    ['id', 'name', 'category_id', 'unit_base', 'aliases', 'shelf_life_days', 'source'],
+    ['id', 'name', 'category_id', 'unit_base', 'aliases', 'source'],
     ingredientRows.map((row) => [
       row.id,
       row.name,
       row.categoryId,
       row.unitBase,
       JSON.stringify(row.aliases),
-      row.shelfLifeDays,
       row.source,
     ]),
   )

@@ -161,16 +161,6 @@ function inferUnitBase(standardName, observation) {
   return 'g'
 }
 
-/** 保质期：cook 保质期表（按标准名/原始名匹配），兜底默认 5 天 */
-function inferShelfLife(standardName, observation, shelfLife) {
-  const items = shelfLife?.items || {}
-  if (items[standardName] !== undefined) return items[standardName]
-  for (const raw of observation?.raws || []) {
-    if (items[raw] !== undefined) return items[raw]
-  }
-  return shelfLife?.default ?? 5
-}
-
 /** 把字典条目转成菜谱解析结果 */
 function toResolveResult(entry) {
   return {
@@ -186,15 +176,13 @@ function toResolveResult(entry) {
  * @param {object} options
  * @param {Array} options.htcRecipes 解析后的 HowToCook 菜谱（含 ingredients[].name）
  * @param {Array} options.cookRows cook CSV 行（含 stuff 主料名）
- * @param {object} options.shelfLife cook 保质期表
- * @param {Map} options.foodGroups cook food.json 分组（仅在关键词不可用时兜底）
  * @returns {{
  *   categories: Array<{key:string,file:string,id:number,name:string,items:Array<object>}>,
  *   resolve: Function,
  *   stats: object
  * }}
  */
-export function buildDictionary({ htcRecipes, cookRows, shelfLife }) {
+export function buildDictionary({ htcRecipes, cookRows }) {
   // 1. 初始化 8 个品类容器（种子条目直接落到对应品类）
   const categoryById = new Map(
     INGREDIENT_CATEGORY_FILES.map((file) => [file.id, { ...file, items: [], byName: new Map() }]),
@@ -215,14 +203,12 @@ export function buildDictionary({ htcRecipes, cookRows, shelfLife }) {
   }
 
   // 2. 收集所有出现过的原料名与单位（只收集合法名称）
-  const observations = new Map() // 名称 → { units:Set, raws:Set }
+  const observations = new Map() // 名称 → { units: Set }
   const collect = (rawName, rawUnit) => {
     const normalized = normalizeName(rawName)
     if (!isValidIngredientName(normalized)) return
-    if (!observations.has(normalized))
-      observations.set(normalized, { units: new Set(), raws: new Set() })
+    if (!observations.has(normalized)) observations.set(normalized, { units: new Set() })
     const slot = observations.get(normalized)
-    slot.raws.add(normalized)
     if (rawUnit) slot.units.add(rawUnit)
   }
   for (const recipe of htcRecipes) {
@@ -246,7 +232,6 @@ export function buildDictionary({ htcRecipes, cookRows, shelfLife }) {
       categoryId: category.id,
       unitBase,
       aliases: [],
-      shelfLifeDays: inferShelfLife(name, observation, shelfLife),
       source: 'generated',
     }
     category.items.push(entry)

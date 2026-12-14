@@ -34,6 +34,7 @@ router.post('/recommend', authenticate, requireFamily, async (req, res, next) =>
         [familyId, today],
       ),
     ])
+    // 批量补齐配方，避免每个候选单独查一次数据库。比较和排序交给纯函数。
     const ingredientsByRecipe = await getRecipeIngredientRowsMap(recipeRows.map((row) => row.id))
     const recipes = recipeRows.map((row) => ({
       ...toRecipeSummary(row),

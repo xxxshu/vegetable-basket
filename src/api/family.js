@@ -35,7 +35,11 @@ export function clearFamilyActivities() {
   return request.delete('/family/activities')
 }
 
-/** 加入邀请码指向的家庭，送出请求前须由调用方确认清理旧家庭。 */
+/**
+ * 加入邀请码指向的家庭。调用方取得清理旧家庭的确认后才能请求。
+ * @param {string} inviteCode 目标家庭某成员的邀请码
+ * @returns {Promise<object>} 新家庭身份下的用户资料；不在 API 层写入 store
+ */
 export function joinFamily(inviteCode) {
   return request.post('/family/join', { inviteCode, confirm: true })
 }

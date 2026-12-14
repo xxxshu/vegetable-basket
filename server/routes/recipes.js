@@ -1,6 +1,6 @@
-// 菜谱接口（R9a）：家庭端读取 + 管理端 CRUD（沿用 Mock 契约）
+// 菜谱是平台共享数据：家庭端只读上架菜谱，管理员管理自建菜谱和上架状态。
 // 约定：
-// - 列表/详情需要登录；家庭用户只看已上架，管理员看全部（可用 status 参数再筛）
+// - 列表和详情需要登录，家庭用户只看已上架菜谱，管理员可看全部菜谱。
 // - 导入菜谱（id >= 10001 / source != 'local'）只读：管理端编辑/删除/上下架返回 403
 // - 查询全部使用参数化 SQL（? 占位），排序字段只从白名单映射，绝不拼接用户输入
 import { Router } from 'express'
@@ -40,7 +40,7 @@ const SORT_SQL = {
   'calories-desc': 'r.calories DESC, r.id ASC',
 }
 
-// 食材品类 → 菜品分类 key（与管理端新建菜谱时 Mock 的近似映射一致）
+// 菜品与食材不共用分类；新建菜谱按配方食材品类近似归类。
 const DISH_KEY_BY_INGREDIENT_CATEGORY = {
   1: 'vegetable',
   2: 'meat',
@@ -54,7 +54,7 @@ const DISH_KEY_BY_INGREDIENT_CATEGORY = {
 
 /**
  * 把库存（pantry_items）构造成「现有食材可做」用的名称集合
- * 口径与 Mock 一致：标准名 + 别名 + 用户自由名称都算命中
+ * 标准名、别名和用户自由名称都可命中；不检查实际用量。
  * @param {number} familyId 已认证的家庭 ID
  * @returns {Promise<Set<string>>}
  */
@@ -106,14 +106,9 @@ function buildListWhere(query, user) {
   const conditions = []
   const params = []
 
-  // 状态：管理员可用 status 参数筛选；其余角色（家庭）只看已上架
-  const statusParam =
-    query.status === undefined || query.status === '' ? null : Number(query.status)
+  // 管理端可维护所有菜谱，家庭端只展示已上架的菜谱。
   if (user.role !== 'admin') {
     conditions.push('r.status = 1')
-  } else if (statusParam !== null) {
-    conditions.push('r.status = ?')
-    params.push(statusParam)
   }
 
   // 关键词：菜名或简介包含（MySQL LIKE 默认不区分大小写，英文也兼容）
@@ -144,12 +139,6 @@ function buildListWhere(query, user) {
     conditions.push('r.difficulty = ?')
     params.push(Number(query.difficulty))
   }
-  // 只看有视频（0/1）
-  if (query.hasVideo !== undefined && query.hasVideo !== '') {
-    conditions.push('r.has_video = ?')
-    params.push(Number(query.hasVideo) === 1 ? 1 : 0)
-  }
-
   return {
     whereSql: conditions.length ? `WHERE ${conditions.join(' AND ')}` : '',
     params,
@@ -158,7 +147,7 @@ function buildListWhere(query, user) {
 
 /**
  * 查询菜谱列表
- * 支持：分页 / 关键词 / 烹饪方式 / 食材品类 / 菜品分类 / 难度 / 排序 / 有视频 / 现有食材可做
+ * 支持分页、排序，以及关键词、烹饪方式、食材品类、菜品分类、难度和库存筛选。
  * 返回：{ list, total, page, pageSize }
  */
 router.get('/', authenticate, async (req, res, next) => {
@@ -240,7 +229,7 @@ router.post('/:id/want-to-eat', authenticate, requireFamily, async (req, res, ne
       // 并发提交先按家庭排队，也避免菜谱正被下架或删除时创建无效通知。
       const actor = await lockFamilyActor(conn, req.user)
       const [[recipe]] = await conn.query(
-        'SELECT title FROM recipes WHERE id = ? AND status = 1 FOR SHARE',
+        'SELECT title FROM recipes WHERE id = ? AND status = 1 LOCK IN SHARE MODE',
         [id],
       )
       if (!recipe) throw notFound('菜谱不存在或已下架')
@@ -406,7 +395,7 @@ async function normalizeRecipePayload(body) {
     }
   })
 
-  // 菜品分类：按食材品类近似映射（与 Mock 本地菜谱口径一致）
+  // 菜品分类按配方食材品类推断，不是采购清单的分组规则。
   const dishKey = DISH_KEY_BY_INGREDIENT_CATEGORY[categoryId] || 'other'
   const [dishRows] = await pool.query(
     "SELECT id FROM categories WHERE type = 'dish' AND `key` = ? LIMIT 1",

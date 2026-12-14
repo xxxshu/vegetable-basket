@@ -20,7 +20,7 @@ import {
 
 const router = Router()
 
-// 冰箱的列表、分页与写操作都使用当前家庭。
+// 冰箱查询与写操作都使用当前家庭。
 router.use(authenticate, requireFamily)
 
 /**
@@ -164,44 +164,19 @@ router.get('/storage-advice', (req, res, next) => {
   }
 })
 
-/**
- * 查询冰箱：不传 page 返回数组（冰箱页分类/临期面板一次取全量）；传 page 返回分页对象。
- * 调味类不返回（即便库里有历史数据）。
- */
+/** 一次读取当前家庭正库存的非调味批次，供冰箱页按品类或临期状态分组。 */
 router.get('/', async (req, res, next) => {
   try {
-    const keyword = String(req.query.keyword || '').trim()
-    const categoryId =
-      req.query.categoryId === undefined || req.query.categoryId === ''
-        ? null
-        : Number(req.query.categoryId)
-    // 家庭条件在分页和无分页请求中始终生效。
-    const params = [req.user.familyId, FOOD_CATEGORY_ID.other, FOOD_CATEGORY_ID.condiment]
-    const conditions = ['p.family_id = ?', 'COALESCE(p.category_id, i.category_id, ?) <> ?']
-    if (keyword) {
-      conditions.push('COALESCE(p.name, i.name) LIKE ?')
-      params.push(`%${keyword}%`)
-    }
-    if (categoryId !== null) {
-      conditions.push('COALESCE(p.category_id, i.category_id, ?) = ?')
-      params.push(FOOD_CATEGORY_ID.other, categoryId)
-    }
     // 先按有效日期升序；没有日期的行留在最后，不占用临期分组。
     const [rows] = await pool.query(
-      `${PANTRY_SELECT} WHERE ${conditions.join(' AND ')}
+      `${PANTRY_SELECT}
+       WHERE p.family_id = ? AND p.amount > 0
+         AND COALESCE(p.category_id, i.category_id, ?) <> ?
        ORDER BY COALESCE(p.package_expires_at, p.suggested_at) IS NULL,
          COALESCE(p.package_expires_at, p.suggested_at), p.id`,
-      params,
+      [req.user.familyId, FOOD_CATEGORY_ID.other, FOOD_CATEGORY_ID.condiment],
     )
-    const list = rows.map(toPantryRow)
-    if (req.query.page !== undefined && req.query.page !== '') {
-      const page = Math.max(1, Number(req.query.page) || 1)
-      const pageSize = Math.max(1, Math.min(100, Number(req.query.pageSize) || 10))
-      const start = (page - 1) * pageSize
-      sendOk(res, { list: list.slice(start, start + pageSize), total: list.length, page, pageSize })
-      return
-    }
-    sendOk(res, list)
+    sendOk(res, rows.map(toPantryRow))
   } catch (error) {
     next(error)
   }

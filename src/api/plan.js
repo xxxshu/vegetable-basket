@@ -2,13 +2,12 @@
 import request from '@/utils/request'
 
 /**
- * 查询某一周的计划
- * @param {{ weekStart: string }} params 周一日期 YYYY-MM-DD
+ * 查询当前家庭的本周计划，周起点由服务端按北京时间计算。
  * @returns {Promise<{ weekStart: string, memberCount: number, items: object[] }>}
  *   计划项已含菜谱摘要，成员数为家庭实际人数。
  */
-export function getPlan(params) {
-  return request.get('/plans', { params })
+export function getPlan() {
+  return request.get('/plans')
 }
 
 /**
@@ -39,12 +38,21 @@ export function deletePlanItem(id) {
   return request.delete(`/plans/items/${id}`)
 }
 
-/** 读取本次未做份数、主要食材建议量和可用库存。 */
+/**
+ * 查询做菜抽屉需要的未做份数和库存快照。
+ * @param {number} id 当前计划项 ID
+ * @returns {Promise<object>} 版本、待做份数和主料行；这个请求不扣库存
+ */
 export function getCookingDraft(id) {
   return request.get(`/plans/items/${id}/cooking`)
 }
 
-/** 按预览版本提交逐项实际用量，服务器原子记录已做和批次扣减。 */
+/**
+ * 提交实际用量，由后端在同一事务扣库存并记录已做。
+ * @param {number} id 当前计划项 ID
+ * @param {object} data 预览 version 及每个主料的 key、unit、amount
+ * @returns {Promise<object>} 已做份数和更新后的版本
+ */
 export function confirmCooking(id, data) {
   return request.post(`/plans/items/${id}/cooking`, data)
 }

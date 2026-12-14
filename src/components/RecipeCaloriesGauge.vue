@@ -21,6 +21,7 @@ const props = defineProps({
 const firstCutoff = 300
 const secondCutoff = 600
 const chartRef = ref(null)
+// 区间文字和仪表使用同一组分界值，避免仅凭色带判断。
 const rangeLabel = computed(() => {
   if (props.kcal < firstCutoff) return `低于 ${firstCutoff} kcal`
   if (props.kcal < secondCutoff) return `${firstCutoff} 至不足 ${secondCutoff} kcal`

@@ -144,6 +144,7 @@ function goBack() {
         class="text-page__section"
       >
         <h2 class="text-page__section-title">{{ section.title }}</h2>
+        <!-- 接口返回结构化正文，用普通模板逐块渲染，不把原文当 HTML 注入。 -->
         <template v-for="(block, blockIndex) in section.blocks" :key="blockIndex">
           <h3 v-if="block.type === 'heading'" class="text-page__heading">{{ block.text }}</h3>
           <p v-else-if="block.type === 'paragraph'" class="text-page__paragraph">
@@ -157,6 +158,7 @@ function goBack() {
           <ul v-else-if="block.type === 'list'" class="text-page__list text-page__list--bullet">
             <li v-for="(item, itemIndex) in block.items" :key="itemIndex">{{ item }}</li>
           </ul>
+          <!-- 配方表由表头和数据行组成，保留原有的行列关系。 -->
           <table v-else-if="block.type === 'table'" class="text-page__table">
             <thead>
               <tr>

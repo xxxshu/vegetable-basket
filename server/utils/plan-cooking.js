@@ -12,12 +12,24 @@ import { badRequest } from './errors.js'
 import { parseJson } from './mappers.js'
 import { getEffectiveExpiry } from './pantry.js'
 
-/** 用字典身份优先认食材；没有身份时仅比较完整名称，不按相似词扣库。 */
+/**
+ * 生成食材匹配键，禁止按相似词扣库存。
+ * @param {object|null|undefined} ingredient 已识别的字典食材
+ * @param {string} name 没有字典身份时使用的完整名称
+ * @returns {string} 区分 ID 和归一名称的键
+ */
 function identify(ingredient, name) {
   return ingredient ? `ingredient:${ingredient.id}` : `name:${normalizeFoodName(name)}`
 }
 
-/** 只认菜谱已有的主料名单；可选行不计量，水和调味不参与。 */
+/**
+ * 把配方换算成本次未做份数的主料建议，水、调味和纯可选食材不扣。
+ * @param {object} recipe 菜谱摘要，含主料名单和默认份数
+ * @param {object[]} ingredients 配方明细
+ * @param {object} dictionary 食材字典
+ * @param {number} servings 待做份数
+ * @returns {Map} 按食材键分组的建议，不能可靠换算时用量为 null
+ */
 function getMainRows(recipe, ingredients, dictionary, servings) {
   const { byId, byName } = buildIngredientIndex(dictionary, normalizeFoodName)
   const grouped = new Map()
@@ -35,6 +47,7 @@ function getMainRows(recipe, ingredients, dictionary, servings) {
       grouped.set(identify(null, names[1]), rows)
   }
 
+  // 配方不一定全是主料；先建配方索引，再用主料名单决定扣哪几项。
   const drafts = new Map()
   const seen = new Set()
   for (const name of parseJson(recipe.main_ingredients, [])) {
@@ -45,6 +58,7 @@ function getMainRows(recipe, ingredients, dictionary, servings) {
     const category = ingredient?.categoryId ?? classifyFoodName(label)
     if (Number(category) === FOOD_CATEGORY_ID.condiment || WATER_NAME_REGEX.test(ingredient?.name))
       continue
+    // 标准名与原名可能指向同一组配方，避免算两遍；全是可选项的组不扣。
     const all = grouped.get(key) ?? []
     if (drafts.has(key) || (grouped.has(key) && seen.has(all))) continue
     const rows = all.filter((row) => !Number(row.optional))
@@ -76,7 +90,12 @@ function getMainRows(recipe, ingredients, dictionary, servings) {
   return drafts
 }
 
-/** 到期当天仍可用；有日期先扣，再按入库日及 ID，未知日期排最后。 */
+/**
+ * 按最早到期优先排列；到期相同再看入库日和批次 ID。
+ * @param {object[]} rows 当前家庭的库存批次
+ * @param {string} today 北京日期；到期当天可用，未来入库不可用
+ * @returns {object[]} 带实际到期日的有序副本；未知到期日排最后
+ */
 function getUsableBatches(rows, today) {
   return rows
     .map((row) => ({ ...row, expiry: getEffectiveExpiry(row) }))
@@ -89,7 +108,15 @@ function getUsableBatches(rows, today) {
     )
 }
 
-/** 基于同一事务连接读取预览。写入时锁住当前家庭的批次并重新计算可扣量。 */
+/**
+ * 组合计划、配方与冰箱。抽屉显示的是快照，确认时必须在锁内重算。
+ * @param {object} conn 调用方事务连接
+ * @param {object} item 已验证家庭归属的计划项
+ * @param {number} familyId 认证家庭 ID
+ * @param {string} today 当前北京时间日期
+ * @param {boolean} [lockBatches] 确认时锁住库存，预览不加此锁
+ * @returns {Promise<object>} 待做份数、版本和主料列表；不写库存
+ */
 export async function loadCookingDraft(conn, item, familyId, today, lockBatches = false) {
   if (item.date !== today) throw badRequest('只可登记今天的计划')
   if (!item.recipe_id) throw badRequest('菜谱已删除，不能登记做菜')
@@ -117,6 +144,7 @@ export async function loadCookingDraft(conn, item, familyId, today, lockBatches 
       const ingredient = dictionary[row.ingredient_id]
       return row.amount > 0 && identify(ingredient, row.name) === draft.key
     })
+    // 同一种食材不代表单位能直接相加，只将相容批次换到基准单位后加总。
     const matching = same.filter((row) => draft.unit && canMerge(draft.unit, row.unit))
     const available = matching.reduce(
       (total, row) => total + normalize(row.amount, row.unit).amount,
@@ -127,11 +155,17 @@ export async function loadCookingDraft(conn, item, familyId, today, lockBatches 
   return { pendingServings, version: item.version, rows }
 }
 
-/** 要求每条主料明确输入整数（可为零）；先验证整张表，再生成批次扣减清单。 */
+/**
+ * 验证实际用量，然后计算各批次会剩多少；本函数不写库。
+ * @param {object} draft 确认时重新计算的主料、单位和可用批次
+ * @param {object[]} entries 用户提交的食材键、单位和整数用量，可为零
+ * @returns {object[]} 各受影响批次的新余量和单位；amount 为 0 的批次交由路由删除
+ */
 export function buildDeductions(draft, entries) {
   if (!Array.isArray(entries) || entries.length !== draft.rows.length) {
     throw badRequest('主料清单已变化，请重新加载')
   }
+  // 用食材身份而非数组位置对齐输入，避免刷新或重排后扣错食材。
   const amounts = new Map(entries.map((entry) => [entry?.key, entry]))
   const changes = []
   for (const row of draft.rows) {
@@ -141,6 +175,7 @@ export function buildDeductions(draft, entries) {
     if (!Number.isSafeInteger(amount) || amount < 0)
       throw badRequest(`请填写「${row.name}」的实际用量，可填 0`)
     if (amount > row.available) throw badRequest(`「${row.name}」可用库存不足，请刷新并调整用量`)
+    // 按到期顺序扣批次；只计算结果，归零批次由调用方在当前事务中删除。
     for (const batch of row.batches) {
       if (!amount) break
       const current = normalize(batch.amount, batch.unit)
@@ -151,7 +186,12 @@ export function buildDeductions(draft, entries) {
       const keepUnit = remaining % factor === 0
       const balance = keepUnit ? remaining / factor : remaining
       if (balance > 4294967295) throw badRequest(`「${row.name}」的旧库存单位需先在冰箱调整`)
-      changes.push({ id: batch.id, amount: balance, unit: keepUnit ? batch.unit : current.unit })
+      changes.push({
+        id: batch.id,
+        amount: balance,
+        unit: keepUnit ? batch.unit : current.unit,
+        remove: remaining === 0,
+      })
       amount -= used
     }
   }

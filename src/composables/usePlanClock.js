@@ -2,7 +2,10 @@ import { computed, onActivated, onMounted, onUnmounted, ref } from 'vue'
 
 import { getBeijingDate, getBeijingMealTime, getWeekStart } from '@/utils/date'
 
-/** 给两个计划页提供会自动切换的北京时间；挂载时登记监听，卸载时清理。 */
+/**
+ * 计划与采购共用北京时间，不随设备时区改变。挂载时登记监听，卸载时清理。
+ * @returns {object} 当天、当周周一和当前餐次三个 computed 值
+ */
 export function usePlanClock() {
   const now = ref(new Date())
   const today = computed(() => getBeijingDate(now.value))
@@ -14,6 +17,7 @@ export function usePlanClock() {
   function syncClock() {
     now.value = new Date()
     clearTimeout(timer)
+    // 每次同步后只预约下一次餐次或日期切换，不逐秒轮询。
     timer = setTimeout(syncClock, getBeijingMealTime(now.value).delay)
   }
 
@@ -25,6 +29,7 @@ export function usePlanClock() {
     document.addEventListener('visibilitychange', syncClock)
   })
   onActivated(syncClock)
+  // 离开页面后停止计时与全局监听，避免重复挂载累积工作。
   onUnmounted(() => {
     clearTimeout(timer)
     window.removeEventListener('focus', syncClock)

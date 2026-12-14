@@ -100,7 +100,7 @@ router.get('/ingredients', authenticate, async (req, res, next) => {
     }
     const whereSql = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
     const [rows] = await pool.query(
-      `SELECT i.*, c.name AS category_name
+      `SELECT i.id, i.name, i.category_id, i.unit_base, i.aliases, i.source, c.name AS category_name
        FROM ingredients i
        LEFT JOIN categories c ON c.id = i.category_id
        ${whereSql}
@@ -158,17 +158,13 @@ async function normalizeIngredientPayload(body, currentItem = null) {
     if (usedRows[0]) throw badRequest('该食材已被菜谱引用，不能修改基准单位')
   }
 
-  const shelfLifeDays = Math.round(Number(body.shelfLifeDays ?? currentItem?.shelf_life_days ?? 7))
-  if (!(shelfLifeDays >= 1 && shelfLifeDays <= 3650)) {
-    throw badRequest('保质期需在 1-3650 天之间')
-  }
-
+  // 编辑请求省略别名时沿用原值，传空数组可以清空。
   const aliases =
     body.aliases === undefined
       ? parseJson(currentItem?.aliases, [])
       : normalizeAliases(body.aliases)
 
-  return { name, categoryId, unitBase, shelfLifeDays, aliases }
+  return { name, categoryId, unitBase, aliases }
 }
 
 /**
@@ -181,16 +177,9 @@ router.post('/ingredients', authenticate, requireAdmin, async (req, res, next) =
     const id = Number(rows[0].max_id) + 1
     await pool.query(
       `INSERT INTO ingredients
-        (id, name, category_id, unit_base, aliases, shelf_life_days, source)
-       VALUES (?, ?, ?, ?, ?, ?, 'manual')`,
-      [
-        id,
-        payload.name,
-        payload.categoryId,
-        payload.unitBase,
-        JSON.stringify(payload.aliases),
-        payload.shelfLifeDays,
-      ],
+        (id, name, category_id, unit_base, aliases, source)
+       VALUES (?, ?, ?, ?, ?, 'manual')`,
+      [id, payload.name, payload.categoryId, payload.unitBase, JSON.stringify(payload.aliases)],
     )
     sendOk(res, { id, ...payload })
   } catch (error) {
@@ -204,7 +193,11 @@ router.post('/ingredients', authenticate, requireAdmin, async (req, res, next) =
 router.put('/ingredients/:id', authenticate, requireAdmin, async (req, res, next) => {
   try {
     const id = Number(req.params.id)
-    const [rows] = await pool.query('SELECT * FROM ingredients WHERE id = ? LIMIT 1', [id])
+    // 取可编辑字段用于回填未传的值，来源用于保护导入生成的条目。
+    const [rows] = await pool.query(
+      'SELECT id, name, category_id, unit_base, aliases, source FROM ingredients WHERE id = ? LIMIT 1',
+      [id],
+    )
     const item = rows[0]
     if (!item) throw notFound('食材不存在')
     if (item.source === 'generated') {
@@ -213,16 +206,8 @@ router.put('/ingredients/:id', authenticate, requireAdmin, async (req, res, next
 
     const payload = await normalizeIngredientPayload(req.body || {}, item)
     await pool.query(
-      `UPDATE ingredients SET name = ?, category_id = ?, unit_base = ?,
-         aliases = ?, shelf_life_days = ? WHERE id = ?`,
-      [
-        payload.name,
-        payload.categoryId,
-        payload.unitBase,
-        JSON.stringify(payload.aliases),
-        payload.shelfLifeDays,
-        id,
-      ],
+      'UPDATE ingredients SET name = ?, category_id = ?, unit_base = ?, aliases = ? WHERE id = ?',
+      [payload.name, payload.categoryId, payload.unitBase, JSON.stringify(payload.aliases), id],
     )
     sendOk(res, { id, ...payload })
   } catch (error) {
@@ -236,7 +221,8 @@ router.put('/ingredients/:id', authenticate, requireAdmin, async (req, res, next
 router.delete('/ingredients/:id', authenticate, requireAdmin, async (req, res, next) => {
   try {
     const id = Number(req.params.id)
-    const [rows] = await pool.query('SELECT * FROM ingredients WHERE id = ? LIMIT 1', [id])
+    // 先确认条目存在且来源允许删除，再检查其他业务表的引用。
+    const [rows] = await pool.query('SELECT source FROM ingredients WHERE id = ? LIMIT 1', [id])
     const item = rows[0]
     if (!item) throw notFound('食材不存在')
     if (item.source === 'generated') throw forbidden('导入生成的食材为只读，不能删除')

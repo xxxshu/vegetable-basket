@@ -3,8 +3,8 @@ import request from '@/utils/request'
 
 /**
  * 查询菜谱列表（分页 + 筛选 + 排序）
- * @param {object} params 查询参数：keyword / method / categoryId / difficulty / sort / page / pageSize
- *   以及 R1 新增：stockOnly（1=只看现有食材可做）、hasVideo（1=只看有视频的菜谱）
+ * @param {object} params 筛选字段为 keyword、method、categoryId、dishCategoryId、difficulty 和 stockOnly。
+ *   stockOnly 为 1 时只看现有食材可做的菜谱，sort、page 和 pageSize 控制排序及分页。
  * @returns {Promise<{ list: object[], total: number, page: number, pageSize: number }>}
  *   列表行含 R7 只读标记：source（导入来源 / local）、readOnly（导入菜谱为 true，管理端不可编辑）
  */
@@ -21,7 +21,11 @@ export function getRecipeDetail(id) {
   return request.get(`/recipes/${id}`)
 }
 
-/** 通知当前家庭，同一成员对同一道菜重复提交仍返回已通知。 */
+/**
+ * 发送想吃通知；同家庭、同账号、同菜谱已通知时不会再写一条。
+ * @param {number|string} id 被通知的菜谱 ID
+ * @returns {Promise<object>} 当前成员的通知结果
+ */
 export function notifyRecipeWant(id) {
   return request.post(`/recipes/${id}/want-to-eat`)
 }

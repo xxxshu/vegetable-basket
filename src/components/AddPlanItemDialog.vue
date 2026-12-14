@@ -16,8 +16,6 @@ const props = defineProps({
   modelValue: { type: Boolean, default: false },
   // 要加入计划的菜谱（摘要或详情均可，至少含 id/title）
   recipe: { type: Object, default: null },
-  // 智能配菜按真实成员人数预填，其他菜谱入口沿用现有份数。
-  useFamilyServings: { type: Boolean, default: false },
 })
 
 const emit = defineEmits(['update:modelValue', 'added'])
@@ -35,8 +33,8 @@ const weekStart = ref(getWeekStart(today.value))
 const planItems = ref([])
 const loading = ref(false)
 const submitting = ref(false)
-// 表单：日期 / 餐次 / 份数
-const form = reactive({ date: '', mealType: 'dinner', servings: 2 })
+// 单菜加入从 1 份开始；家庭成员数不会替用户决定计划份数。
+const form = reactive({ date: '', mealType: 'dinner', servings: 1 })
 
 // 餐次选项：从常量生成 [{ value, label }]
 const MEAL_OPTIONS = Object.entries(MEAL_LABEL).map(([value, label]) => ({ value, label }))
@@ -71,18 +69,13 @@ const emptySlots = computed(() => {
  */
 async function prepare() {
   loading.value = true
-  // 获取计划失败或从普通菜谱打开时保留原有的 2 份默认值。
-  let defaultServings = 2
   try {
     // 弹窗可能跨天保留；打开时按北京时间重算可选日期。
     today.value = getBeijingDate()
     weekStart.value = getWeekStart(today.value)
-    const plan = await getPlan({ weekStart: weekStart.value })
+    // 只用服务端计划计算首个空餐次；份数默认值不依赖家庭成员数。
+    const plan = await getPlan()
     planItems.value = plan.items
-    // 只设置初始值，用户仍可按需要修改份数。
-    if (props.useFamilyServings && plan.memberCount > 0) {
-      defaultServings = plan.memberCount
-    }
   } catch {
     // 失败提示由请求层统一弹出；这里保留空计划，用户仍可手动选日期
     planItems.value = []
@@ -95,7 +88,8 @@ async function prepare() {
     }
     form.date = slot.date
     form.mealType = slot.mealType
-    form.servings = defaultServings
+    // 每次打开都以 1 份开始，用户仍可主动调整。
+    form.servings = 1
     loading.value = false
   }
 }

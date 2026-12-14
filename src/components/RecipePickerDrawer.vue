@@ -45,7 +45,8 @@ const pageSize = 12
 const loading = ref(false)
 // 当前选中的菜谱与份数
 const selectedRecipe = ref(null)
-const servings = ref(2)
+// 单菜加入时统一从 1 份起步，不把家庭人数隐式当作用户的份数选择。
+const servings = ref(1)
 
 // 关键词防抖 300ms：连续输入只发最后一次请求
 const { run: runSearch } = useDebounce(() => {
@@ -103,7 +104,8 @@ watch(
   (open) => {
     if (!open) return
     selectedRecipe.value = null
-    servings.value = 2
+    // 每次打开都恢复为 1 份，避免沿用上次选择或家庭人数推测。
+    servings.value = 1
     page.value = 1
     fetchList()
   },

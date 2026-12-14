@@ -123,12 +123,7 @@ function goDetail(recipe) {
   </el-drawer>
 
   <!-- 加入计划弹窗：R3 起复用共享组件 AddPlanItemDialog -->
-  <AddPlanItemDialog
-    v-model="addVisible"
-    :recipe="selectedRecipe"
-    use-family-servings
-    @added="emit('added')"
-  />
+  <AddPlanItemDialog v-model="addVisible" :recipe="selectedRecipe" @added="emit('added')" />
 </template>
 
 <style scoped lang="scss">

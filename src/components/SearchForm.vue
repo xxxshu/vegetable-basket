@@ -2,7 +2,7 @@
   配置化搜索表单（S5）：用 fields 描述"有哪些查询项"，避免每个列表页复制一套 el-form。
   用法：
   <SearchForm v-model="filters" :fields="filterFields" :show-search="false" @search="handleSearch" @reset="handleReset" />
-  fields 项：{ type: 'input' | 'select' | 'number', label, prop, placeholder?, options?, width? }
+  fields 项可配置 { type: 'input' | 'select', label, prop, placeholder?, options?, width? }
 -->
 <script setup>
 import { reactive, watch } from 'vue'
@@ -46,7 +46,7 @@ function handleReset() {
 <template>
   <!-- 搜索表单：按 fields 配置渲染查询项 + 操作按钮 -->
   <el-form class="search-form" :inline="true" @submit.prevent>
-    <!-- 按字段配置渲染：input / select / number 三种类型 -->
+    <!-- 按字段配置渲染文本输入或下拉选项。 -->
     <el-form-item
       v-for="field in fields"
       :key="field.prop"
@@ -77,14 +77,6 @@ function handleReset() {
           :value="option.value"
         />
       </el-select>
-      <!-- 数字输入 -->
-      <el-input-number
-        v-else-if="field.type === 'number'"
-        v-model="form[field.prop]"
-        :min="field.min ?? 0"
-        :max="field.max ?? 9999"
-        :style="{ width: field.width || '140px' }"
-      />
     </el-form-item>
 
     <!-- 操作按钮：查询（可选） + 重置 -->
@@ -145,8 +137,7 @@ function handleReset() {
   // 覆盖字段配置的固定宽度；仅在小屏发生，不改查询数据结构。
   .search-form__field :deep(.el-form-item__content),
   .search-form__field :deep(.el-input),
-  .search-form__field :deep(.el-select),
-  .search-form__field :deep(.el-input-number) {
+  .search-form__field :deep(.el-select) {
     width: 100% !important;
     min-width: 0;
   }

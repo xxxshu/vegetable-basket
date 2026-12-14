@@ -22,7 +22,13 @@ const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
   <div class="meal-cell">
     <!-- 已排的菜：菜名 + 份数 + 操作 -->
     <template v-if="items.length > 0">
-      <div v-for="item in items" :key="item.id" class="meal-cell__item">
+      <!-- 有做菜记录的计划保留显示，但用删除线标记且不提供改删操作。 -->
+      <div
+        v-for="item in items"
+        :key="item.id"
+        class="meal-cell__item"
+        :class="{ 'is-cooked': item.cookedServings > 0 }"
+      >
         <!-- 只有已失去菜谱引用的计划项没有详情入口。 -->
         <button
           v-if="item.recipeId"
@@ -34,21 +40,10 @@ const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
         </button>
         <span v-else class="meal-cell__title">{{ item.recipe.title }}</span>
         <span class="meal-cell__servings">×{{ item.servings }}</span>
-        <span class="meal-cell__actions">
+        <!-- 已做计划不可再改份数或删除；未做计划仍保留原操作。 -->
+        <span v-if="!item.cookedServings" class="meal-cell__actions">
           <el-button link type="primary" size="small" @click="emit('edit', item)"> 改 </el-button>
-          <el-button
-            link
-            type="danger"
-            size="small"
-            v-if="!item.cookedServings"
-            @click="emit('remove', item)"
-          >
-            删
-          </el-button>
-        </span>
-        <!-- 有已做记录不展示删除，文字说明操作为何不可用。 -->
-        <span v-if="item.cookedServings" class="meal-cell__cooked">
-          已做 {{ item.cookedServings }} 份 · 不可删除
+          <el-button link type="danger" size="small" @click="emit('remove', item)"> 删 </el-button>
         </span>
       </div>
     </template>
@@ -112,6 +107,12 @@ const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
   cursor: pointer;
 }
 
+// 已做计划像采购清单中的已购项一样划线；同时取消详情入口的下划线装饰。
+.meal-cell__item.is-cooked .meal-cell__title {
+  color: $text-secondary;
+  text-decoration: line-through;
+}
+
 // 份数：主色强调
 .meal-cell__servings {
   color: $color-primary-dark;
@@ -126,13 +127,6 @@ const emit = defineEmits(['add', 'edit', 'remove', 'view-detail'])
 .meal-cell__empty {
   font-size: $font-size-sm;
   color: $text-placeholder;
-}
-
-// 已做是家庭历史记录，单独一行，避免挤占菜名和份数位置。
-.meal-cell__cooked {
-  flex-basis: 100%;
-  color: $text-secondary;
-  font-size: $font-size-xs;
 }
 
 // 添加入口：小号链接按钮

@@ -3,7 +3,12 @@ import { buildIngredientIndex } from './aggregate.js'
 import { getBeijingDate, parseDate } from './date.js'
 import { normalizeFoodName } from './foodCategory.js'
 
-/** 编译家庭忌口：有字典身份按 id；字典外的配方项按归一后的完整名称。 */
+/**
+ * 构建可以重复使用的忌口判断，菜谱列表和推荐共用。
+ * @param {string[]} preferences 家庭选择的忌口食材名称
+ * @param {object} ingredientMap 共享字典，用于解析 ID、标准名和别名
+ * @returns {Function} 传入一条配方，返回是否命中忌口；不读库存或网络
+ */
 export function createPreferenceMatcher(preferences, ingredientMap) {
   const { byId, byName } = buildIngredientIndex(ingredientMap, normalizeFoodName)
   const names = new Set(preferences.map(normalizeFoodName).filter(Boolean))
@@ -23,7 +28,11 @@ export function createPreferenceMatcher(preferences, ingredientMap) {
   }
 }
 
-/** 从菜谱、字典、库存和家庭偏好计算推荐，不读写外部状态。 */
+/**
+ * 先剔除忌口，再按命中的食材种类排序，不判断库存是否够做指定份数。
+ * @param {object} input 候选菜谱、字典、库存、忌口、北京日期与返回条数
+ * @returns {object[]} 菜谱摘要、命中的食材和推荐理由；不修改输入
+ */
 export function recommendRecipes({
   recipes = [],
   ingredientMap = {},

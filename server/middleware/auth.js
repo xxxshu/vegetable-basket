@@ -1,13 +1,13 @@
 // 认证中间件（R9a）
 // 职责：解析 Authorization: Bearer <token> → 校验签名/过期 → 查用户 → 挂到 req.user。
-// 所有业务路由（除登录/健康检查）都必须先过 authenticate；管理端接口再过 requireAdmin。
+// 登录、注册和健康检查不依赖会话；受保护的路由先认证，再按需检查家庭或管理员权限。
 import { pool } from '../db/pool.js'
 import { forbidden, unauthorized } from '../utils/errors.js'
 import { toUserInfo } from '../utils/mappers.js'
 import { verifyToken } from '../utils/token.js'
 
 /**
- * 从请求头取 token（容错大小写与多余空格）
+ * 从 Authorization 取候选 token（去掉可识别的 Bearer 前缀和两端空格）。这里只提取，不验签。
  * @param {import('express').Request} req
  * @returns {string} token（没有则空串）
  */
@@ -26,6 +26,7 @@ function extractBearerToken(req) {
  */
 export async function authenticate(req, res, next) {
   try {
+    // 签名只证明 token 曾经签发过，不能证明账号还存在或仍在原家庭。
     const token = extractBearerToken(req)
     if (!token) throw unauthorized()
     const payload = verifyToken(token)

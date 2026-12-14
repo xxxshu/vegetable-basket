@@ -2,15 +2,18 @@
 import request from '@/utils/request'
 
 /**
- * 查询冰箱食材：不传分页参数时返回完整数组（R6 冰箱页分类/临期面板一次取全量）
- * 说明：调味类不纳入冰箱，接口不会返回 categoryId=6 的条目
+ * 一次读取当前家庭的非调味批次，供页面切换品类和临期视图。
  * @returns {Promise<Array<object>>} 批次及可空的有效日期、来源和剩余天数
  */
 export function getPantry() {
   return request.get('/pantry')
 }
 
-/** 预览已审核的存放参考，不写入批次。 */
+/**
+ * 预览实际存放方式对应的参考；不写批次。
+ * @param {object} params 食材 name、storageMethod 和 boughtAt
+ * @returns {Promise<object>} 参考文字、可选的建议日期及规则来源
+ */
 export function getPantryStorageAdvice(params) {
   return request.get('/pantry/storage-advice', { params })
 }

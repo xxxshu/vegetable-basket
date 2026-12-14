@@ -9,7 +9,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": ["油", "色拉油", "花生油"],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -18,7 +17,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["食盐", "食用盐", "精盐", "海盐"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -27,7 +25,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["糖", "白砂糖"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -36,7 +33,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": ["酱油"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -45,7 +41,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -54,7 +49,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": ["香醋", "米醋"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -63,7 +57,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": ["黄酒"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -72,7 +65,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -81,7 +73,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["白胡椒", "黑胡椒", "白胡椒粉", "黑胡椒粉"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -90,7 +81,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["生粉", "玉米淀粉"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -99,7 +89,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["花椒粒"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -108,7 +97,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["辣椒干", "干辣椒段", "辣椒段", "辣椒碎"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -117,7 +105,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["郫县豆瓣"],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -126,7 +113,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -135,7 +121,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": ["芝麻油"],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -144,7 +129,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -153,7 +137,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["鸡粉"],
-      "shelfLifeDays": 730,
       "source": "seed"
     },
     {
@@ -162,7 +145,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -171,7 +153,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["葱", "小葱", "香葱", "青葱", "葱白", "葱叶", "葱花", "大葱葱白"],
-      "shelfLifeDays": 10,
       "source": "seed"
     },
     {
@@ -180,7 +161,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["姜", "老姜", "姜丝", "姜末", "姜片", "姜蓉"],
-      "shelfLifeDays": 30,
       "source": "seed"
     },
     {
@@ -189,7 +169,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["蒜", "蒜瓣", "蒜末", "蒜蓉", "大蒜粒", "蒜片"],
-      "shelfLifeDays": 30,
       "source": "seed"
     },
     {
@@ -198,7 +177,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["芝麻"],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -207,7 +185,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["大料"],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -216,7 +193,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -225,7 +201,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["月桂叶"],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -234,7 +209,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["麻椒"],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -243,7 +217,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -252,7 +225,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -261,7 +233,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["paprika", "Paprika", "红辣椒粉", "干辣椒粉"],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -270,7 +241,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": ["Masala", "masala", "咖喱"],
-      "shelfLifeDays": 365,
       "source": "seed"
     },
     {
@@ -279,7 +249,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -288,7 +257,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -297,7 +265,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -306,7 +273,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -315,7 +281,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -324,7 +289,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -333,7 +297,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -342,7 +305,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -351,7 +313,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -360,7 +321,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -369,7 +329,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -378,7 +337,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -387,7 +345,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -396,7 +353,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -405,7 +361,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -414,7 +369,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -423,7 +377,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -432,7 +385,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -441,7 +393,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -450,7 +401,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -459,7 +409,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -468,7 +417,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -477,7 +425,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -486,7 +433,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -495,7 +441,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -504,7 +449,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -513,7 +457,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -522,7 +465,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -531,7 +473,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -540,7 +481,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -549,7 +489,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -558,7 +497,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -567,7 +505,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -576,7 +513,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -585,7 +521,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -594,7 +529,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -603,7 +537,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -612,7 +545,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -621,7 +553,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -630,7 +561,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -639,7 +569,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -648,7 +577,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -657,7 +585,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -666,7 +593,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -675,7 +601,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -684,7 +609,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -693,7 +617,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -702,7 +625,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -711,7 +633,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -720,7 +641,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -729,7 +649,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -738,7 +657,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -747,7 +665,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -756,7 +673,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -765,7 +681,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -774,7 +689,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -783,7 +697,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -792,7 +705,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -801,7 +713,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -810,7 +721,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -819,7 +729,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -828,7 +737,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -837,7 +745,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -846,7 +753,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -855,7 +761,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -864,7 +769,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -873,7 +777,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -882,7 +785,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -891,7 +793,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -900,7 +801,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -909,7 +809,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -918,7 +817,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -927,7 +825,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -936,7 +833,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -945,7 +841,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -954,7 +849,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -963,7 +857,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -972,7 +865,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -981,7 +873,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -990,7 +881,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -999,7 +889,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1008,7 +897,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1017,7 +905,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1026,7 +913,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1035,7 +921,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1044,7 +929,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1053,7 +937,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1062,7 +945,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1071,7 +953,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1080,7 +961,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1089,7 +969,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1098,7 +977,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1107,7 +985,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1116,7 +993,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1125,7 +1001,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1134,7 +1009,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1143,7 +1017,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1152,7 +1025,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1161,7 +1033,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1170,7 +1041,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1179,7 +1049,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1188,7 +1057,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1197,7 +1065,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1206,7 +1073,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1215,7 +1081,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1224,7 +1089,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1233,7 +1097,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1242,7 +1105,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1251,7 +1113,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1260,7 +1121,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1269,7 +1129,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1278,7 +1137,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1287,7 +1145,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1296,7 +1153,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1305,7 +1161,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1314,7 +1169,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1323,7 +1177,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1332,7 +1185,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1341,7 +1193,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1350,7 +1201,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1359,7 +1209,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1368,7 +1217,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1377,7 +1225,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1386,7 +1233,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1395,7 +1241,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1404,7 +1249,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1413,7 +1257,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1422,7 +1265,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1431,7 +1273,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1440,7 +1281,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1449,7 +1289,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1458,7 +1297,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1467,7 +1305,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1476,7 +1313,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1485,7 +1321,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1494,7 +1329,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1503,7 +1337,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1512,7 +1345,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1521,7 +1353,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1530,7 +1361,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1539,7 +1369,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1548,7 +1377,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1557,7 +1385,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1566,7 +1393,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1575,7 +1401,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1584,7 +1409,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1593,7 +1417,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1602,7 +1425,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1611,7 +1433,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1620,7 +1441,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1629,7 +1449,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1638,7 +1457,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1647,7 +1465,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1656,7 +1473,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1665,7 +1481,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1674,7 +1489,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1683,7 +1497,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1692,7 +1505,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1701,7 +1513,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1710,7 +1521,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1719,7 +1529,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1728,7 +1537,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1737,7 +1545,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1746,7 +1553,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1755,7 +1561,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1764,7 +1569,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1773,7 +1577,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1782,7 +1585,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1791,7 +1593,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1800,7 +1601,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1809,7 +1609,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1818,7 +1617,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1827,7 +1625,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1836,7 +1633,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1845,7 +1641,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1854,7 +1649,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1863,7 +1657,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1872,7 +1665,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1881,7 +1673,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1890,7 +1681,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1899,7 +1689,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1908,7 +1697,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1917,7 +1705,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1926,7 +1713,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1935,7 +1721,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1944,7 +1729,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1953,7 +1737,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1962,7 +1745,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1971,7 +1753,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1980,7 +1761,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1989,7 +1769,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -1998,7 +1777,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -2007,7 +1785,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -2016,7 +1793,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -2025,7 +1801,6 @@
       "categoryId": 6,
       "unitBase": "ml",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -2034,7 +1809,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -2043,7 +1817,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     },
     {
@@ -2052,7 +1825,6 @@
       "categoryId": 6,
       "unitBase": "g",
       "aliases": [],
-      "shelfLifeDays": 5,
       "source": "generated"
     }
   ]

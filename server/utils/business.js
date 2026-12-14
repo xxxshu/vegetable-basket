@@ -147,7 +147,7 @@ export async function getWeekPlanItems(familyId, weekStart, conn = pool) {
      WHERE p.family_id = ? AND p.id = ? ORDER BY i.date, i.id`,
     [familyId, plan.id],
   )
-  // 按「日期 → 餐次 → id」排序，与 Mock 返回顺序一致
+  // 同一天按早餐、午餐、晚餐重排，不按餐次字符串的字母顺序排。
   items.sort(
     (a, b) =>
       String(a.date).localeCompare(String(b.date)) ||
@@ -179,14 +179,22 @@ export async function getPendingShoppingItems(familyId, weekStart, today, conn) 
     )
     .map((item) => ({
       recipeId: Number(item.recipe_id),
+      // 采购看剩余份数：做了 2 份又追加到 3 份时，只采购 1 份。
       servings: Number(item.servings) - Number(item.cooked_servings),
       date: item.date,
       mealType: item.meal_type,
     }))
 }
 
-/** 已筛好的采购计划与本家庭常备调料，组成原聚合函数的输入。 */
-export async function buildShoppingInput(familyId, weekItems, conn) {
+/**
+ * 把数据库记录组装成聚合函数的输入，聚合函数不用认识 SQL 字段。
+ * @param {number} familyId 当前家庭，决定读取哪些库存与常备调料
+ * @param {object[]} weekItems 该家庭今天到周日的未做份数
+ * @param {string} today 当前北京时间日期，用于排除过期和未来入库批次
+ * @param {object} conn 调用方事务连接
+ * @returns {Promise<object>} 计划、配方、可用库存、字典、分类和常备调料；只读不改库
+ */
+export async function buildShoppingInput(familyId, weekItems, today, conn) {
   const recipeRows = await getRecipeSummaryRows(
     weekItems.map((item) => item.recipeId),
     conn,
@@ -216,12 +224,28 @@ export async function buildShoppingInput(familyId, weekItems, conn) {
   const [categoryRows] = await conn.query(
     "SELECT id, name FROM categories WHERE type = 'ingredient' ORDER BY id",
   )
+  // 只把当前家庭已入库、数量大于零且尚未过有效到期日的批次用于采购抵扣。
+  const [stockRows] = await conn.query(
+    `SELECT ingredient_id AS ingredientId, name, amount, unit
+     FROM pantry_items
+     WHERE family_id = ? AND amount > 0 AND bought_at <= ?
+       AND (COALESCE(package_expires_at, suggested_at) IS NULL
+         OR COALESCE(package_expires_at, suggested_at) >= ?)`,
+    [familyId, today, today],
+  )
   const family = await getFamilySettings(familyId, conn)
 
   return {
     weekItems,
     recipeMap,
     ingredientMap,
+    // 聚合算法按食材身份和兼容单位扣除这些可用批次。
+    stock: stockRows.map((row) => ({
+      ingredientId: row.ingredientId,
+      name: row.name,
+      amount: Number(row.amount),
+      unit: row.unit,
+    })),
     categories: categoryRows.map((row) => ({ id: row.id, name: row.name })),
     defaultPantry: family.defaultPantry,
   }

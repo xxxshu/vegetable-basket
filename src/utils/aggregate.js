@@ -1,13 +1,5 @@
-// 采购清单聚合引擎（S7 核心算法，纯函数：给定输入 → 返回清单，不读写任何外部状态）
-// R5 最终口径（已移除库存抵扣），7 个步骤全部在本文件内完成：
-//   ① 收集：遍历计划 → 菜谱食材 ×（份数 / 默认份数），四舍五入成整数
-//   ② 归一：别名 → 标准食材（西红柿 → 番茄）
-//   ③ 排除水类：自来水 / 清水 / 开水 / 热水等不采购
-//   ④ 调味按需：品类 id=6 的调味类不识别份量，归入「调味」分组显示「按需购买」
-//   ⑤ 合并换算：可换算单位（g/kg、ml/L）归一并累加；计数单位（个/根/把…）按食材品类单独成行
-//   ⑥ 过滤：排除常备调料（名称/别名归一后匹配）
-//   ⑦ 分组 + 来源：按食材品类分组、组内数量降序；每一行记录来源菜谱 sources
-// 说明：库存（冰箱）不参与采购抵扣（R5 验收要求），冰箱只用于「现有食材可做」与智能配菜打分。
+// 采购聚合纯函数：不查数据库或当前日期，只处理调用方传入的计划、可用库存和字典。
+// 服务端先筛选今天到周日的未做份数及有效库存；这里按配方缩放、扣除兼容库存、过滤并分组。
 import { canMerge, getBaseUnit, normalize, toDisplay } from './unit.js'
 
 // 无结构化用量分组的展示名（菜谱没有提供数量的食材放这里）
@@ -59,9 +51,10 @@ function resolveNameSet(names, byName) {
 /**
  * 聚合采购清单（纯函数）
  * @param {object} input 输入数据
- * @param {Array<{ recipeId:number|string, servings:number, date?:string, mealType?:string }>} input.weekItems 本周计划项
+ * @param {Array<{ recipeId:number|string, servings:number, date?:string, mealType?:string }>} input.weekItems 已筛好的采购计划项，servings 是未做份数
  * @param {object} input.recipeMap id → { baseServings, ingredients: [{ ingredientId?, name?, amount, unit, perServings? }] }
  * @param {object} input.ingredientMap id → { id, name, aliases, unitBase, categoryId }
+ * @param {Array<{ ingredientId?:number|string|null, name?:string, amount:number, unit:string }>} [input.stock] 当前家庭可用的冰箱批次
  * @param {Array<{ id:number|string, name:string }>} [input.categories] 食材品类（决定分组顺序与名称）
  * @param {string[]} [input.defaultPantry] 家庭常备调料名（可用别名，如 油/盐/糖）
  * @returns {{
@@ -74,16 +67,41 @@ export function aggregateShoppingList({
   weekItems = [],
   recipeMap = {},
   ingredientMap = {},
+  stock = [],
   categories = [],
   defaultPantry = [],
 } = {}) {
   const { byName, byId } = buildIngredientIndex(ingredientMap)
 
-  // ===== ⑤ 过滤所需：常备调料 的食材 id 集合 =====
+  // 用字典 ID 排除常备调料，同一食材即使用别名也不重复采购。
   const pantryIds = resolveNameSet(defaultPantry, byName)
 
-  // ===== ① 收集 + ② 归一 + ③ 合并（重量/体积） =====
-  // key = 食材id + 基准单位 → 需要购买的数量（整数最小单位）
+  // 按食材 ID 和归一单位合并可用库存；字典外名称无法可靠匹配时不猜测抵扣。
+  const stockMap = new Map()
+  stock.forEach((row) => {
+    const ingredient =
+      (row.ingredientId != null && byId.get(Number(row.ingredientId))) || byName.get(row.name)
+    const amount = Number(row.amount)
+    const unit = typeof row.unit === 'string' ? row.unit : ''
+    if (!ingredient || !unit || !Number.isFinite(amount) || amount <= 0) return
+
+    // 重量和体积先归到 g/ml，同单位的计数库存仅与相同单位需求互相抵扣。
+    const normalized = normalize(amount, unit)
+    const key = `${Number(ingredient.id)}__${normalized.unit}`
+    stockMap.set(key, (stockMap.get(key) || 0) + normalized.amount)
+  })
+
+  /** 只从相同食材及可比较单位的库存中扣减，不产生负采购量。 */
+  const subtractStock = (ingredientId, unit, requiredAmount) => {
+    const key = `${ingredientId}__${unit}`
+    const availableAmount = stockMap.get(key) || 0
+    const usedAmount = Math.min(availableAmount, requiredAmount)
+    if (usedAmount > 0) stockMap.set(key, availableAmount - usedAmount)
+    return requiredAmount - usedAmount
+  }
+
+  // 两张 Map 分开处理可换算的已知数量与保留原单位或按需购买的条目。
+  // key = 食材id + 基准单位 → 汇总后的计划需求量（整数最小单位，尚未扣库存）
   const mergedMap = new Map()
   // 不可换算/无用量：key = 食材id + 单位 → { ingredient, amount, unit, isUnknownAmount, recipes:Set }
   // R5：无用量（amount 为空）进「按需购买」组；有明确数量但单位不可换算（个/根/把…）按品类单独成行
@@ -145,20 +163,21 @@ export function aggregateShoppingList({
         return
       }
 
-      // × 份数：先算再多四舍五入到整数（用量一律整数克/毫升，避免浮点误差）
+      // 先判断有没有结构化数值；缺量不是用量 0。
       const amountValue = Number(row.amount)
       const hasAmount =
         row.amount !== null &&
         row.amount !== undefined &&
         Number.isFinite(amountValue) &&
         amountValue > 0
-      // R5：没有结构化用量的菜谱，食材仍要出现在「按需购买」组（不丢弃、不参与计价）
+      // 缺少结构化用量时保留食材和来源，归入按需购买。
       if (!hasAmount) {
-        // 显式 0 视为无效用量直接跳过；空值/文字用量进入按需购买
+        // 非空但无效的数量直接跳过，不当成有效的按需条目。
         if (row.amount !== null && row.amount !== undefined) return
         addUnmergeablePart(ingredient, 0, '', recipeTitle, true)
         return
       }
+      // 配方数量 × 待做份数 ÷ 配方份数；目前在原单位上取整，再进行单位换算。
       const rawAmount = Math.round(amountValue * ratio)
       if (rawAmount <= 0) return
 
@@ -173,6 +192,7 @@ export function aggregateShoppingList({
           amount: 0,
           recipes: new Set(),
         }
+        // 食材和基准单位都相同才累加；同一道菜只留一份来源。
         current.amount += normalized.amount
         if (recipeTitle) current.recipes.add(recipeTitle)
         mergedMap.set(key, current)
@@ -184,7 +204,7 @@ export function aggregateShoppingList({
     })
   })
 
-  // ===== ⑤ 过滤 + ⑦ 计价 =====
+  // 给已经合并好的明细补齐分类与展示单位；展示量不替代基准量。
   const categoryMap = new Map(categories.map((category) => [Number(category.id), category]))
   const groupedItems = new Map() // categoryId → items[]
 
@@ -195,15 +215,19 @@ export function aggregateShoppingList({
     // ⑤ 过滤：常备调料 不出现在采购清单里
     if (pantryIds.has(ingredientId)) return
 
+    // 已有库存覆盖需求时不生成采购项；不足时只展示缺少的整数基准单位数量。
+    const amount = subtractStock(ingredientId, merged.unit, merged.amount)
+    if (amount <= 0) return
+
     const categoryId = Number(ingredient.categoryId)
     const items = groupedItems.get(categoryId) || []
     items.push({
       key: `${ingredientId}__${merged.unit}`,
       ingredientId,
       name: ingredient.name,
-      amount: merged.amount,
+      amount,
       unit: merged.unit,
-      display: toDisplay(merged.amount, merged.unit),
+      display: toDisplay(amount, merged.unit),
       // 来源菜谱：可购买分类同样备注来源（R5 验收意见）
       sources: [...merged.recipes],
     })
@@ -233,6 +257,10 @@ export function aggregateShoppingList({
 
     // 有数量但单位与基准单位不可换算（如 洋葱 1 个）→ 放回对应食材品类，保留数量
     if (!entry.isUnknownAmount) {
+      // 计数类等不可换算单位只按完全相同单位抵扣，不跨单位估算数量。
+      const amount = subtractStock(ingredientId, entry.unit, entry.amount)
+      if (amount <= 0) return
+
       const categoryId = Number(entry.ingredient.categoryId)
       let group = groups.find((item) => Number(item.categoryId) === categoryId)
       if (!group) {
@@ -247,9 +275,9 @@ export function aggregateShoppingList({
         key: `${ingredientId}__${entry.unit}`,
         ingredientId,
         name: entry.ingredient.name,
-        amount: entry.amount,
+        amount,
         unit: entry.unit,
-        display: `${entry.amount} ${entry.unit}`,
+        display: `${amount} ${entry.unit}`,
         // 来源菜谱：分类食材行也要展示来源
         sources: [...entry.recipes],
       })
@@ -311,7 +339,7 @@ export function aggregateShoppingList({
       items: unmergeableItems,
     },
     summary: {
-      // 清单条目数（可购买条目 + 不可换算条目）
+      // 分类组已包含有明确数量的原单位条目；这里只额外加上独立的缺量分组。
       itemCount: mergedItemCount + unmergeableItems.length,
       groupCount: groups.length,
       recipeCount: recipeIds.size,

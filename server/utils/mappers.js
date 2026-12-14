@@ -62,14 +62,13 @@ export function toIngredient(row) {
     categoryName: row.category_name || '',
     unitBase: row.unit_base,
     aliases: parseJson(row.aliases, []),
-    shelfLifeDays: row.shelf_life_days,
     source: row.source,
   }
 }
 
 /**
  * 菜谱行（带分类名称 join）→ 列表卡片/管理端表格字段
- * 字段口径与 Mock 的 toImportedSummary / toLocalRecipeSummary 保持一致，R9b 前端切真实接口不用改页面。
+ * 统一菜谱列表、计划与推荐消费的摘要字段，不包含完整步骤。
  * @param {object} row recipes 查询行（LEFT JOIN categories 两处 + 已解析 JSON）
  * @returns {object}
  */

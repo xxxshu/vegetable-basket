@@ -12,7 +12,7 @@ export function getCategories(params) {
 }
 
 /**
- * 查询食材字典（含单位/别名/均价/保质期，供表单与聚合使用）
+ * 查询食材字典，基准单位用于汇总用量，别名用于归一食材名称。
  * @returns {Promise<object[]>} 食材列表
  */
 export function getIngredients() {
@@ -31,7 +31,7 @@ export function getIngredientPage(params) {
 
 /**
  * 新增食材
- * @param {object} data { name, categoryId, unitBase, aliases, shelfLifeDays }
+ * @param {object} data { name, categoryId, unitBase, aliases }
  * @returns {Promise<object>} 新增后的食材
  */
 export function createIngredient(data) {

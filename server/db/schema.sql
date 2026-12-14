@@ -66,7 +66,6 @@ CREATE TABLE ingredients (
   category_id INT UNSIGNED NOT NULL,
   unit_base VARCHAR(10) NOT NULL DEFAULT 'g',
   aliases JSON NULL,
-  shelf_life_days SMALLINT UNSIGNED NOT NULL DEFAULT 7,
   source VARCHAR(20) NOT NULL DEFAULT 'manual',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   UNIQUE KEY uk_ingredients_name (name),

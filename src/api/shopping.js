@@ -46,7 +46,11 @@ export function deleteShoppingItem(id) {
   return request.delete(`/shopping/items/${id}`)
 }
 
-/** 只清除所选行，或按所选存放方式入库后清除。 */
+/**
+ * 批量完成当前周已选采购项，不由前端决定实际入库数量。
+ * @param {object} data weekStart、mode 和条目的 id、可选 storageMethod
+ * @returns {Promise<object>} 更新后的清单、已清除和已入库的项数
+ */
 export function completeShopping(data) {
   return request.post('/shopping/complete', data)
 }

@@ -246,13 +246,50 @@ onBeforeUnmount(() => {
   document.removeEventListener('visibilitychange', loadActivities)
 })
 
+/**
+ * 兜底复制：navigator.clipboard 只在「安全上下文」可用（https 或 localhost）。
+ * 本系统可能以 http://域名:端口 形式部署，此时 Clipboard API 不存在，
+ * 必须退回到隐藏 textarea + execCommand('copy')，否则一律复制失败。
+ */
+function fallbackCopyText(text) {
+  const textarea = document.createElement('textarea')
+  textarea.value = text
+  textarea.setAttribute('readonly', '')
+  textarea.style.position = 'fixed'
+  textarea.style.left = '-9999px'
+  textarea.style.top = '0'
+  document.body.appendChild(textarea)
+  textarea.focus()
+  textarea.select()
+  // iOS Safari 只调 select() 可能选不中，补一个 setSelectionRange
+  try {
+    textarea.setSelectionRange(0, textarea.value.length)
+  } catch {
+    /* 个别环境不支持，忽略 */
+  }
+  const copied = document.execCommand('copy')
+  document.body.removeChild(textarea)
+  return copied
+}
+
 /** 把当前账号的邀请码复制到剪贴板，无法复制时保留可选择的原文。 */
 async function copyInviteCode() {
-  try {
-    // 浏览器剪贴板可能无法使用，复制失败时仍可在页面上选中代码。
-    await navigator.clipboard.writeText(inviteCode.value)
+  const code = inviteCode.value
+  if (!code) return
+  // 1) 安全上下文优先用 Clipboard API
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(code)
+      ElMessage.success('邀请码已复制')
+      return
+    } catch {
+      // 权限被拒（如 iframe / 用户拒绝），继续走兜底
+    }
+  }
+  // 2) HTTP 部署时 navigator.clipboard 根本不存在，用 execCommand 兜底
+  if (fallbackCopyText(code)) {
     ElMessage.success('邀请码已复制')
-  } catch {
+  } else {
     ElMessage.error('无法自动复制，请选中邀请码后手动复制')
   }
 }
@@ -325,10 +362,16 @@ async function handleJoin() {
   }
 }
 
-/** 保存一个偏好字段。接收字段名和选中值，更新表单与请求反馈，无返回值。 */
+/**
+ * 选中即保存，只送改动的一组，不覆盖其他成员刚改的另一组。
+ * @param {'preferences'|'defaultPantry'} field 本次修改的偏好组
+ * @param {string[]} values 控件提交的完整新选项
+ * @returns {Promise<void>} 先展示新值，成功以服务端为准，失败恢复旧值
+ */
 async function savePreference(field, values) {
   // 一个请求完成再允许下一次修改，避免两次保存的响应覆盖彼此。
   if (settingsError.value || loading.value || joining.value || saving.value) return
+  // 保留上一次已确认的数组供失败恢复；新值单独复制。
   const previous = form[field]
   const token = userStore.token
   const familyId = currentUser.value?.familyId

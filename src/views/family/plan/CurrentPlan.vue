@@ -14,6 +14,7 @@ import { getWeekdayLabel } from '@/utils/date'
 
 const router = useRouter()
 const { today, weekStart, currentMeal } = usePlanClock()
+// 系统餐次只用于初始化和切餐；用户可手动看今天的任意一餐。
 const selectedMeal = ref(currentMeal.value)
 const dateLabel = computed(() => `${today.value} · ${getWeekdayLabel(today.value)}`)
 const items = ref([])
@@ -27,6 +28,7 @@ const detailVisible = ref(false)
 const detailRecipeId = ref(null)
 const cookVisible = ref(false)
 const cookItem = ref(null)
+// 只让最新的读取请求改页面，避免跨日刷新时被晚到的旧结果覆盖。
 let loadId = 0
 
 // 当前餐与整周用同一个数据源；菜谱被删除的项目仍可看到历史状态。
@@ -40,6 +42,7 @@ const mealCards = computed(() =>
       item.cookedServings >= item.servings
         ? '全部已做'
         : `已做 ${item.cookedServings} / ${item.servings} 份`,
+    // 份数可追加；曾经做过不等于已全部做完。
     done: item.cookedServings >= item.servings,
   })),
 )
@@ -50,7 +53,7 @@ async function fetchPlan() {
   loading.value = true
   failed.value = false
   try {
-    const data = await getPlan({ weekStart: weekStart.value })
+    const data = await getPlan()
     if (request === loadId) items.value = data.items
   } catch {
     if (request === loadId) failed.value = true
@@ -67,6 +70,7 @@ watch([today, currentMeal], ([date, meal], [previous]) => {
     cookVisible.value = false
   }
 })
+// 打开时先取计划；变日重读，换餐只需过滤当前周的已有数据。
 watch(today, fetchPlan, { immediate: true })
 
 /** 打开选菜，锁定点击时的日期和餐次，避免时间切换后把菜排错。 */
@@ -76,7 +80,11 @@ function chooseRecipe() {
   pickerVisible.value = true
 }
 
-/** 复用添加接口，已存在同格同菜时由后端合并份数。 */
+/**
+ * 提交打开选菜时锁定的格子，后端决定新增或累加已有菜。
+ * @param {object} selection 选菜抽屉提交的 recipe 和 servings
+ * @returns {Promise<void>} 添加成功后重读计划，失败保留选菜入口
+ */
 async function addRecipe({ recipe, servings }) {
   if (adding.value) return
   adding.value = true
