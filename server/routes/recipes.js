@@ -111,11 +111,13 @@ function buildListWhere(query, user) {
     conditions.push('r.status = 1')
   }
 
-  // 关键词：菜名或简介包含（MySQL LIKE 默认不区分大小写，英文也兼容）
+  // 去掉首尾空白，将完整关键词作为一段连续文字匹配菜名。
   const keyword = String(query.keyword || '').trim()
   if (keyword) {
-    conditions.push('(r.title LIKE ? OR r.description LIKE ?)')
-    params.push(`%${keyword}%`, `%${keyword}%`)
+    // 外侧 % 允许命中菜名任意位置，输入里的 !、% 和 _ 按原字符匹配。
+    const pattern = `%${keyword.replace(/[!%_]/g, '!$&')}%`
+    conditions.push("r.title LIKE ? ESCAPE '!'")
+    params.push(pattern)
   }
 
   // 烹饪方式精确匹配

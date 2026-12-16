@@ -4,6 +4,7 @@ import request from '@/utils/request'
 /**
  * 查询菜谱列表（分页 + 筛选 + 排序）
  * @param {object} params 筛选字段为 keyword、method、categoryId、dishCategoryId、difficulty 和 stockOnly。
+ *   keyword 去掉首尾空白后，匹配菜名中的连续文字。
  *   stockOnly 为 1 时只看现有食材可做的菜谱，sort、page 和 pageSize 控制排序及分页。
  * @returns {Promise<{ list: object[], total: number, page: number, pageSize: number }>}
  *   列表行含 R7 只读标记：source（导入来源 / local）、readOnly（导入菜谱为 true，管理端不可编辑）

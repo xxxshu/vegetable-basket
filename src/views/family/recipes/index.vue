@@ -61,7 +61,7 @@ const filterFields = computed(() => [
     type: 'input',
     label: '关键词',
     prop: 'keyword',
-    placeholder: '搜索菜名 / 简介',
+    placeholder: '搜索菜名',
     width: '220px',
   },
   { type: 'select', label: '烹饪方式', prop: 'method', options: methodOptions, width: '130px' },
