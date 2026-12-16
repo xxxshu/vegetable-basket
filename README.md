@@ -4,10 +4,8 @@
 
 家庭菜篮子是一个移动优先的家庭膳食管理 Web 应用，覆盖菜谱浏览、每周排餐、采购清单、食材入库与做菜扣库存。家庭成员可以共享计划和库存，也可以在自己的账号中管理偏好、查看家庭动态。
 
-[在线体验](http://vegetablebasket.duckdns.org:18080) · [GitHub 源码](https://github.com/xxxshu/vegetable-basket)
+[在线体验](https://vegetable-basket.icu) · [GitHub 源码](https://github.com/xxxshu/vegetable-basket)
 
-> 公网演示目前使用 HTTP。部署设备所在局域网可能不支持 NAT 回环；若在同一 Wi-Fi 下无法打开，请切换到移动网络或其他外网访问。
->
 > 家庭端体验账号：用户名 <code>family</code>，密码 <code>123456</code>。这是共享演示账号，请勿录入个人敏感信息；演示数据可能被其他访客修改。也可以注册新账号，创建独立家庭体验。
 
 ## 项目概览
